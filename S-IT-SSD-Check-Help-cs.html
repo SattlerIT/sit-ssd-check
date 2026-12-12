@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-IT SSD-Check – Nápověda</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #F5F5F5;
+         color: #2C3E50; font-size: 14px; line-height: 1.6; }
+  header { background: #2C3E50; color: #fff; padding: 24px 36px 18px 36px; }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p  { font-size: 12px; color: #BDC3C7; }
+  nav { background: #34495E; padding: 0 36px; display: flex; flex-wrap: wrap; gap: 2px; }
+  nav a { color: #BDC3C7; text-decoration: none; padding: 10px 14px;
+          font-size: 13px; display: block; }
+  nav a:hover { background: #2C3E50; color: #fff; }
+  .container { max-width: 920px; margin: 28px auto; padding: 0 20px 60px 20px; }
+  h2 { font-size: 20px; color: #2C3E50; border-bottom: 3px solid #3498DB;
+       padding-bottom: 6px; margin: 36px 0 16px 0; }
+  h3 { font-size: 15px; color: #2980B9; margin: 20px 0 8px 0; }
+  h4 { font-size: 13px; color: #7F8C8D; margin: 16px 0 6px 0;
+       text-transform: uppercase; letter-spacing: .06em; }
+  p  { margin-bottom: 10px; }
+  ul, ol { padding-left: 22px; margin-bottom: 12px; }
+  li { margin-bottom: 5px; }
+  .box { background: #fff; border-radius: 8px; padding: 18px 22px;
+         box-shadow: 0 2px 6px rgba(0,0,0,.07); margin-bottom: 16px; }
+  .box > h3:first-child { margin-top: 0; }
+  .info  { background: #EBF5FB; border-left: 4px solid #3498DB;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .warn  { background: #FEF9E7; border-left: 4px solid #F39C12;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .tip   { background: #EAFAF1; border-left: 4px solid #27AE60;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .danger{ background: #FDEDEC; border-left: 4px solid #E74C3C;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .info p:last-child, .warn p:last-child, .tip p:last-child,
+  .danger p:last-child { margin-bottom: 0; }
+  code   { background: #ECF0F1; padding: 2px 6px; border-radius: 3px;
+           font-family: Consolas, monospace; font-size: 12px; }
+  table  { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th     { background: #2C3E50; color: #fff; padding: 8px 12px; text-align: left; }
+  td     { padding: 7px 12px; border-bottom: 1px solid #ECF0F1; vertical-align: top; }
+  tr:nth-child(even) td { background: #F8F9FA; }
+  .k { display: inline-block; padding: 1px 9px; border-radius: 4px;
+       font-size: 12px; font-weight: 600; color: #fff; background: #34495E;
+       white-space: nowrap; }
+  footer { background: #2C3E50; color: #95A5A6; text-align: center;
+           padding: 14px; font-size: 11px; margin-top: 40px; }
+  .toc { background: #fff; border-radius: 8px; padding: 16px 22px;
+         box-shadow: 0 2px 6px rgba(0,0,0,.07); margin-bottom: 28px; }
+  .toc h3 { color: #2C3E50; margin: 0 0 10px 0; }
+  .toc ol { padding-left: 20px; columns: 2; }
+  .toc li { margin: 4px 0; }
+  .toc a  { color: #3498DB; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .ampel { display:inline-block; width:13px; height:13px; border-radius:50%;
+           vertical-align:middle; margin-right:6px; }
+  .ziffer { display:inline-block; min-width:17px; height:17px; border-radius:50%;
+            background:#F1C40F; color:#2C3E50; border:1px solid #B7950B;
+            text-align:center; font-size:11px; font-weight:bold; line-height:15px;
+            padding:0 2px; vertical-align:-3px; }
+  .grundsatz { background:#fff; border-left:5px solid #2980B9; border-radius:0 6px 6px 0;
+               padding:14px 20px; margin:14px 0; box-shadow:0 2px 6px rgba(0,0,0,.07); }
+  .grundsatz h3 { margin-top:0; }
+  @media print { nav { display:none; } body { background:#fff; }
+                 .box, .grundsatz, .toc { box-shadow:none; border:1px solid #D5DBDB; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>📖 S-IT SSD-Check – Nápověda</h1>
+  <p>Verze 2.0 &nbsp;•&nbsp; © 2026 Hans Udo Sattler &nbsp;•&nbsp; Sattler IT-Service, Greifenstein</p>
+</header>
+
+<nav>
+  <a href="#schnellstart">Rychlý start</a>
+  <a href="#fenster">Okno</a>
+  <a href="#seiten">Disky</a>
+  <a href="#strategie">Hodnocení</a>
+  <a href="#werte">Hodnoty</a>
+  <a href="#echtheit">Pravost</a>
+  <a href="#tempo">Rychlost</a>
+  <a href="#verlauf">Historie</a>
+  <a href="#berichte">Zprávy</a>
+  <a href="#anschluss">Připojení</a>
+  <a href="#einstellungen">Nastavení</a>
+  <a href="#dateien">Soubory</a>
+  <a href="#faq">Otázky</a>
+  <a href="#lizenzen">Licence</a>
+</nav>
+
+<div class="container">
+
+  <div class="info">
+      <p><strong>O tomto překladu:</strong> Snažili jsme se tuto nápovědu přeložit dobře, nejsme však profesionální překladatelé. V případě pochybností platí německá verze.</p>
+  </div>
+  <div class="toc">
+    <h3>Obsah</h3>
+    <ol>
+      <li><a href="#schnellstart">Rychlý start</a></li>
+      <li><a href="#fenster">Okno v přehledu</a></li>
+      <li><a href="#seiten">Přehled disků a Podrobnosti disku</a></li>
+      <li><a href="#strategie">Jak program hodnotí</a></li>
+      <li><a href="#werte">Nejdůležitější hodnoty srozumitelně</a></li>
+      <li><a href="#echtheit">Pravost: věrohodnost a kapacita</a></li>
+      <li><a href="#tempo">Rychlost</a></li>
+      <li><a href="#verlauf">Historie</a></li>
+      <li><a href="#berichte">Zprávy</a></li>
+      <li><a href="#anschluss">Připojení a čitelnost</a></li>
+      <li><a href="#einstellungen">Nastavení, Zobrazení, Expertní režim a DIAG</a></li>
+      <li><a href="#dateien">Složky a soubory</a></li>
+      <li><a href="#faq">Časté otázky</a></li>
+      <li><a href="#lizenzen">Programy třetích stran a licence</a></li>
+    </ol>
+  </div>
+
+  <h2 id="schnellstart">1. Rychlý start</h2>
+  <div class="box">
+    <h3>Kontrola disku ve třech krocích</h3>
+    <ol>
+      <li><strong>Spusťte program</strong> – poklepejte na <code>s-it-ssd-start.exe</code>. Systém Windows požádá o oprávnění správce; jsou nutná ke čtení disků.</li>
+      <li><strong>Počkejte</strong> – Program načte všechny disky a postupně je zkontroluje. Trvá to několik sekund na disk a nic se přitom nemění. Poté je v <span class="k">Přehledu disků</span> u každého disku uveden jeho stav.</li>
+      <li><strong>Klikněte na disk</strong> – Kliknutím na řádek disk vyberete. Vlevo v části <span class="k">Podrobnosti disku</span> je pak uveden verdikt, zdůvodnění a doporučení.</li>
+    </ol>
+    <div class="tip">
+      <p><strong>Tip:</strong> U disku koupeného z druhé ruky nebo u nápadně levného USB nosiče se poté vyplatí stránka <span class="k">Pravost</span>. Tam se kontroluje, zda hlášené hodnoty k sobě pasují a zda uvedená kapacita skutečně existuje.</p>
+    </div>
+    <p>Výsledek lze vpravo dole uložit jako <span class="k">Krátkou zprávu</span> nebo <span class="k">Úplnou zprávu</span>, k vytištění nebo předání dál.</p>
+  </div>
+
+  <h2 id="fenster">2. Okno v přehledu</h2>
+  <div class="box">
+    <p>Okno se skládá ze tří částí: vlevo lišta se stránkami, uprostřed zvolená stránka, dole zápatí se stavem kontroly a se zprávami.</p>
+    <h3>Levá lišta</h3>
+    <table>
+      <tr><th style="width:230px">Položka</th><th>Co tam najdete</th></tr>
+      <tr><td><strong>Přehled disků</strong></td><td>Všechny disky tohoto počítače s jejich stavem, pás úložiště a přiřazená písmena jednotek. Zde se vybírá a kontroluje.</td></tr>
+      <tr><td><strong>Podrobnosti disku</strong></td><td>Verdikt, zdůvodnění a doporučení pro vybraný disk, pod tím všechny hodnoty ve třech sloupcích.</td></tr>
+      <tr><td><strong>Pravost</strong></td><td>Dvě doplňkové kontroly: zda hlášené hodnoty k sobě pasují a zda uvedená kapacita existuje.</td></tr>
+      <tr><td><strong>Rychlost</strong></td><td>Na přání změří, jak rychle disk čte a zapisuje, a výsledek zařadí podle připojení.</td></tr>
+      <tr><td><strong>Historie</strong></td><td>Ukazuje, jak se hodnoty disku vyvíjely během několika kontrol.</td></tr>
+      <tr><td><strong>Podrobnosti SMART, Nezpracované hodnoty</strong></td><td>Viditelné jen v expertním režimu: všechny hlášené jednotlivé hodnoty a data tak, jak byla načtena.</td></tr>
+      <tr><td><strong>Nastavení</strong></td><td>Chování programu: kontrola při spuštění, sériové číslo, historie, expertní režim.</td></tr>
+      <tr><td><strong>Zobrazení</strong></td><td>Vzhled: barvy, jazyk, měřítko a velikost okna.</td></tr>
+      <tr><td><strong>Nápověda, Příručka, DIAG</strong></td><td>Tato nápověda a příručka ve formátu PDF, v němčině nebo angličtině. DIAG se zobrazí jen tehdy, je-li zapnut v Nastavení, a je určen pro testery programu a jako zpětná vazba pro vývoj.</td></tr>
+    </table>
+    <h3>Rámeček „Vybráno“</h3>
+    <p>Na všech stránkách, které se týkají jednoho disku, je rámeček <strong>Vybráno</strong> s výrobcem, kapacitou a typem, cestou zařízení, písmeny jednotek a sériovým číslem. Tak je kdykoli zřejmé, ke kterému disku stránka patří. Disk se mění v <span class="k">Přehledu disků</span>.</p>
+    <h3>Zápatí</h3>
+    <p>Vlevo je uvedeno, co program právě dělá nebo co udělal naposledy. Vedle toho vlajka se zkratkou ukazuje nastavený jazyk. Vpravo jsou tlačítka <span class="k">Krátká zpráva</span> a <span class="k">Úplná zpráva</span>; vždy se týkají vybraného disku.</p>
+    <div class="info">
+      <p><strong>Barvy a velikost:</strong> V části <span class="k">Zobrazení</span> je na výběr šest barevných režimů od tmavého po světlý. Barvy semaforu jsou ve všech barevných režimech stejné. Lze tam také změnit měřítko, pokud se okno a text zdají příliš malé nebo příliš velké.</p>
+    </div>
+  </div>
+
+  <h2 id="seiten">3. Přehled disků a Podrobnosti disku</h2>
+  <div class="box">
+    <h3>Přehled disků</h3>
+    <p>Seznam u každého disku ukazuje druh, připojení, zařízení, kapacitu, písmena jednotek, model a stav. Ve sloupci <strong>Stav</strong> je jen krátké slovo; zdůvodnění je na stránce <span class="k">Podrobnosti disku</span>.</p>
+    <table>
+      <tr><th style="width:250px">Stav</th><th>Význam</th></tr>
+      <tr><td><strong>Velmi dobrý, Dobrý, SMART o.k.</strong></td><td>Zkontrolováno a v pořádku. U pevných disků se uvádí „SMART o.k.“ (viz oddíl 4).</td></tr>
+      <tr><td><strong>Sledovat</strong></td><td>Zkontrolováno, s nápadností. Disk funguje; co bylo zjištěno a co z toho plyne, je uvedeno v podrobnostech disku.</td></tr>
+      <tr><td><strong>Vyměnit!, Chyby – zkontrolovat</strong></td><td>Existuje doklad o závadě.</td></tr>
+      <tr><td><strong>Kapacita zfalšována</strong></td><td>Kontrola kapacity prokázala, že úložného prostoru je méně, než je uvedeno. Toto zjištění má přednost před všemi ostatními hodnotami.</td></tr>
+      <tr><td><strong>Žádné hodnoty SMART</strong></td><td>Disk byl zkontrolován, ale provozní hodnoty nejsou k dispozici. U USB flash disků a paměťových karet je to běžný stav, nikoli nedostatek.</td></tr>
+      <tr><td><strong>dosud nezkontrolováno</strong></td><td>Pro tento disk ještě nebylo nic načteno.</td></tr>
+    </table>
+    <p><span class="k">Načíst znovu</span> znovu vyhledá připojené disky, například po připojení USB nosiče. <span class="k">Zkontrolovat nyní</span> načte vybraný disk; tlačítko je aktivní jen do té doby, dokud disk nebyl zkontrolován. Je-li nezkontrolovaných disků více, nabídne rámeček s upozorněním <span class="k">Zkontrolovat vše</span>.</p>
+    <h4>Úložiště tohoto počítače</h4>
+    <p>Pás pod seznamem ukazuje všechny disky v poměru k jejich kapacitě. Barva každého bloku udává stav: zkontrolováno a v pořádku, zkontrolováno s nápadností, nález, žádné hodnoty SMART nebo dosud nezkontrolováno. Legenda je pod ním.</p>
+    <h4>Přiřazená písmena jednotek</h4>
+    <p>Pod tím je každé písmeno jednotky zobrazeno jako dlaždice s názvem a obsazením. Síťové jednotky a jednotky, které poskytuje některý program (například cloudové úložiště), jsou označeny „nelze zkontrolovat“: nestojí za nimi žádný datový nosič tohoto počítače.</p>
+    <div class="info">
+      <p><strong>K údaji o kapacitě:</strong> Program uvádí kapacitu tak, jak je na obalu – v krocích po tisíci (1 TB = 1000 GB). Systém Windows počítá v krocích po 1024, a proto u téhož disku ukazuje menší číslo, například 931 GB u disku s 1 TB. Oba údaje znamenají stejné množství.</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>Podrobnosti disku</h3>
+    <p>Nahoře je verdikt: slovo v barvě semaforu, zbývající životnost, prognóza a doporučení. <strong>Více informací o prognóze</strong> vysvětluje, na čem se prognóza zakládá.</p>
+    <p>Pod tím jsou hodnoty ve třech sloupcích. <strong>Disk</strong>: model, výrobce, kontrolní číslo, firmware, rozhraní a kapacita. <strong>Stav</strong>: stav SMART, životnost, rezervní bloky, provozní hodiny, teplota a množství zapsaných dat. <strong>Čítače chyb</strong>: přemístěné sektory, čekající sektory, neopravitelné sektory, hlášené chyby čtení, chyby média, chyby CRC a čítače cyklů. Kdo chce vědět, zda existuje závada, podívá se do třetího sloupce.</p>
+    <h4>Semafor</h4>
+    <ul>
+      <li><span class="ampel" style="background:#27AE60;"></span><strong>Velmi dobrý</strong> – od 95 % zbývající životnosti: téměř žádné opotřebení, žádné chyby; použitelný bez omezení</li>
+      <li><span class="ampel" style="background:#2ECC71;"></span><strong>Dobrý</strong> – 80 až 94 % zbývající životnosti: dobře zachovalý, žádné chyby; rovněž použitelný bez omezení</li>
+      <li><span class="ampel" style="background:#F1C40F;"></span><strong>Ještě dobrý</strong> – znatelně používaný, ale bez chyb; vhodný pro běžné používání</li>
+      <li><span class="ampel" style="background:#E67E22;"></span><strong>Pozor</strong> – silně používaný nebo s nápadností, která ještě není potvrzena; disk funguje, aktuální záloha začíná být důležitá</li>
+      <li><span class="ampel" style="background:#E74C3C;"></span><strong>Vyměnit!</strong> – existuje doklad o závadě, nebo je zásoba paměti flash prokazatelně vyčerpána; vyměnit</li>
+      <li><span class="ampel" style="background:#7F8C8D;"></span><strong>Stav nelze vyhodnotit</strong> – hodnoty SMART nejsou k dispozici; program pak verdikt nevydává</li>
+      <li><span class="ampel" style="background:#E74C3C;"></span><strong>Padělek</strong> – kontrola kapacity prokázala, že úložného prostoru je méně, než je uvedeno</li>
+    </ul>
+    <p>U pevných disků znějí slova <strong>SMART o.k.</strong>, <strong>SMART o.k. – sledovat</strong> a <strong>Chyby – zkontrolovat</strong>, protože tam platí jiná měřítka (viz oddíl 4).</p>
+    <p><strong>Velmi dobrý</strong> a <strong>Dobrý</strong> jsou oba zelené a oba vhodné bez omezení. Rozdíl říká jen to, kolik životnosti je již spotřebováno; při koupi použitého zboží to patří do stanovení ceny. Žlutá a oranžová se v přehledu disků jmenují shodně „Sledovat“.</p>
+    <h4>Znak ⓘ a žlutá číslice</h4>
+    <div class="info">
+      <p><strong>ⓘ</strong> vedle označení vysvětluje hodnotu obecně. Je tam vždy, nezávisle na kontrolovaném disku.</p>
+      <p><span class="ziffer">1</span> za hodnotou hlásí nález právě u tohoto disku. Číslice se zobrazí jen tehdy, je-li co hlásit; příslušné vysvětlení je pod třemi sloupci v rámečku se stejnou číslicí.</p>
+    </div>
+    <h4>Sériové číslo a kontrolní číslo</h4>
+    <p><strong>Kontrolní číslo</strong> se vypočítává z modelu a sériového čísla. Při každé kontrole označuje tentýž disk stejně, sériové číslo z něj však odvodit nelze. Zda se navíc zobrazuje sériové číslo, rozhodujete v části <span class="k">Nastavení</span>. Zapnuté je potřeba, když zpráva putuje k prodejci jako doklad; je-li vypnuté, je všude jen kontrolní číslo.</p>
+  </div>
+
+  <h2 id="strategie">4. Jak program hodnotí</h2>
+  <p>Tento oddíl vysvětluje, <em>proč</em> program dospěl ke svému verdiktu. Máte mít možnost jej sledovat, nikoli mu jen věřit.</p>
+  <div class="grundsatz">
+    <h3>Zásada 1: opotřebení a závada jsou dvě různé věci</h3>
+    <ul>
+      <li><strong>Opotřebení</strong> odpovídá na otázku: kolik zásoby paměti flash početně ještě zbývá? To je uvedeno ve zbývající životnosti a v množství zapsaných dat.</li>
+      <li><strong>Závada</strong> odpovídá na otázku: ztrácejí se na tomto disku data <em>nyní</em>? To je uvedeno v čítačích chyb.</li>
+    </ul>
+    <div class="danger">
+      <p>Obojí je na sobě nezávislé. U disku SSD může být hlášeno 100 % zbývající životnosti, zatímco jsou současně některé sektory nečitelné. Proto platí: <strong>Prokázaná závada má přednost před každou dobrou hodnotou opotřebení.</strong></p>
+    </div>
+  </div>
+  <div class="grundsatz">
+    <h3>Zásada 2: červená jen s dokladem</h3>
+    <p>Červený verdikt disk znehodnocuje. Dokud disk funguje bezvadně, je proto hodnocen nejvýše žlutě nebo oranžově – bez ohledu na to, jak je starý a jak vysoké jsou jednotlivé hodnoty. Červenou program uděluje jen tehdy, existuje-li alespoň jeden z těchto <strong>dokladů</strong>:</p>
+    <ul>
+      <li>Vlastní hodnocení SMART je hlášeno jako neúspěšné</li>
+      <li>Čekající sektory – oblasti, které se nepodařilo spolehlivě přečíst</li>
+      <li>Offline neopravitelné sektory – data v nich jsou ztracena</li>
+      <li>Chyby média (u disků SSD NVMe)</li>
+      <li>Deset nebo více přemístěných sektorů</li>
+      <li>Deset nebo více hlášených chyb čtení</li>
+      <li>Rezervní bloky pod prahem výrobce</li>
+    </ul>
+    <p>K tomu přistupuje jeden případ bez závady: dokládají-li zbývající životnost a zapsané množství společně, že zásoba paměti flash disku SSD je téměř vyčerpána a že jej brzy bude možné jen číst, uděluje se rovněž červená. Je-li hlášena pouze kritická zbývající životnost, aniž by ji potvrzovala jiná naměřená hodnota, zůstává oranžová s poznámkou, že hodnota není potvrzena.</p>
+    <p><strong>Výjimka u čekajících sektorů:</strong> U disků SSD některých výrobců tento čítač, jak je známo, krátce vyskočí na malou hodnotu a zase klesne na 0, aniž by šlo o závadu. Je-li tam poprvé načtena hodnota vyšší než 0, zní proto verdikt nejprve „Sledovat“. Dokladem se stává teprve tehdy, trvá-li i při pozdější kontrole, nejdříve následující den. K tomu musí být zapnuta historie.</p>
+  </div>
+  <div class="grundsatz">
+    <h3>Zásada 3: nevěrohodné hodnoty se zahazují</h3>
+    <p>Hlášené hodnoty jsou občas chybné. Je-li u disku SSD po čtyřech letech provozu hlášeno zapsané množství 0,3 GB, nezjišťuje se u kontrolovaného disku SSD žádná zvláštnost, ale čítač hlásí nepoužitelnou hodnotu.</p>
+    <p>Takové hodnoty program kontroluje na věrohodnost. Co kontrolou neprojde, je <strong>zahozeno</strong> a do hodnocení nevstupuje. V zobrazení je pak <code>n/a</code> a žlutá číslice uvádí důvod.</p>
+    <div class="info">
+      <p>Ze stejného důvodu je u nehlášené hodnoty uvedeno <code>n/a</code>, a nikoli <code>0</code>. Nula by znamenala tvrzení o měření, které neexistuje.</p>
+    </div>
+  </div>
+  <div class="grundsatz">
+    <h3>Zásada 4: SSD a pevný disk se hodnotí odlišně</h3>
+    <p><strong>SSD</strong> se opotřebovává zápisem. Provozní hodiny o jeho stavu neříkají téměř nic – SSD může běžet roky a být přitom sotva opotřebený.</p>
+    <p><strong>Pevný disk</strong> nemá opotřebení paměti flash, ale mechaniku. Hodnotí se proto jeho skutečný stav chyb. Provozní hodiny se zohledňují doplňkově: podle dlouhodobých dat z velkých datových center poruchovost zhruba po pěti letech nepřetržitého provozu statisticky znatelně roste. Přibližně od 50 000 hodin proto program bezchybný pevný disk nastaví na žlutou – ne proto, že by šlo o závadu, ale proto, že záloha je pak důležitější. Samotná dlouhá doba provozu k červené nevede.</p>
+  </div>
+  <div class="grundsatz">
+    <h3>Zásada 5: mezery v datech se uvádějí otevřeně</h3>
+    <p>Pokud se hodnotu nepodařilo načíst nebo musela být zahozena, je to uvedeno přímo na místě hodnoty a ve zprávě. Máte vidět, na čem se verdikt zakládá a na čem ne.</p>
+    <p>Proto existuje také <strong>šedá</strong> barva. Neznamená „špatné“, ale „k tomu nejsou k dispozici hodnoty“. Verdikt bez podkladu program nevydává.</p>
+  </div>
+  <div class="danger">
+      <p><strong>Hranice každé kontroly:</strong> Program říká, co lze změřit, nikoli co se stane. I zeleně hodnocený disk může zítra selhat – například kvůli závadě elektroniky, kterou žádná hodnota SMART neohlásí. Naopak červeně hodnocený disk může běžet ještě měsíce. <strong>Kontrola nenahrazuje zálohu.</strong></p>
+  </div>
+
+  <h2 id="werte">5. Nejdůležitější hodnoty srozumitelně</h2>
+  <div class="box">
+    <table>
+      <tr><th style="width:200px">Hodnota</th><th>Význam</th></tr>
+      <tr><td><strong>Stav SMART</strong></td><td>Vlastní hodnocení, které je pro disk hlášeno. <code>PASSED</code> znamená: vyhověl – hrubý údaj; <code>PASSED</code> je často hlášeno i u disků se závadami. <code>n/a</code> znamená: žádné hodnocení není hlášeno. To je něco jiného než nevyhovující test.</td></tr>
+      <tr><td><strong>Zbývající životnost</strong></td><td>U disků SSD zbývající zásoba paměti flash (100 % = jako nový). Klesá s množstvím zapsaných dat. Neříká nic o chybách, které již existují.</td></tr>
+      <tr><td><strong>Rezervní bloky</strong></td><td>Náhradní kapacita pro vadné oblasti. Klesne-li hodnota pod práh výrobce, je to doklad o závadě.</td></tr>
+      <tr><td><strong>Dosud zapsáno (TBW)</strong></td><td>Celkové množství dat zapsaných na disk SSD – míra opotřebení. Vypovídací hodnotu získává teprve v poměru ke kapacitě: 10 TB je na disku SSD s 256 GB velmi mnoho a na disku se 4 TB téměř nic.</td></tr>
+      <tr><td><strong>Provozní hodiny</strong></td><td>Čistá doba zapnutí. <code>0 h</code> znamená disk nový z výroby, <code>n/a</code> jen tehdy, není-li hodnota hlášena. U disků SSD nejde o míru opotřebení, u pevných disků o statistický rizikový faktor.</td></tr>
+      <tr><td><strong>Teplota</strong></td><td>Aktuální teplota disku. Od jaké hodnoty program varuje, závisí na typu disku; disk SSD NVMe se za provozu zahřívá více než pevný disk.</td></tr>
+      <tr><td><strong>Přemístěné sektory</strong></td><td>Oblasti, které již byly nahrazeny rezervou. Jednotlivé nejsou kritické, od deseti se to považuje za doklad o závadě.</td></tr>
+      <tr><td><strong>Čekající sektory</strong></td><td>Oblasti, které se při čtení nepodařilo spolehlivě rozluštit a jsou označeny ke kontrole. Hodnota vyšší než 0 je dokladem o závadě (k výjimce viz oddíl 4, zásada 2).</td></tr>
+      <tr><td><strong>Offline neopravitelné</strong></td><td>Oblasti, které již nebyly čitelné ani všemi opravnými postupy – data v nich jsou ztracena. Každá hodnota vyšší než 0 je dokladem o závadě.</td></tr>
+      <tr><td><strong>Hlášené chyby čtení</strong></td><td>Oblasti, které měly být přečteny a nemohly být dodány – počítač při tom obdržel chybu čtení. Čítač je nutný, protože oblast, která již není čitelná, lze nahradit teprve tehdy, když se do ní znovu <em>zapisuje</em>: u dat, která se jen čtou – fotografie, archivy, staré zálohy –, zůstávají přemístěné sektory na 0. Od deseti se to považuje za doklad o závadě; jednotlivé případy v menším počtu mohou pocházet z vadného kontaktu nebo z výpadku proudu během čtení.</td></tr>
+      <tr><td><strong>Chyby média</strong></td><td>Odpovídající údaj u disků SSD NVMe. Nad 0 je dokladem o závadě.</td></tr>
+      <tr><td><strong>Chyby CRC</strong></td><td>Chyby přenosu na <em>spojení</em> – kabel, konektor nebo USB můstek –, nikoli na samotném disku. Čítač se nikdy nenuluje: neměnná hodnota znamená žádné nové chyby, jen rostoucí ukazuje na aktuální problém. Vysoké starší hodnoty ke snížení hodnocení nevedou.</td></tr>
+      <tr><td><strong>Cykly parkování hlav</strong></td><td>Jen u pevných disků: kolikrát byly hlavy zaparkovány. Obvyklá návrhová hodnota je přibližně 300 000. Výrazně více ukazuje na časté parkování hlav – mechanické opotřebení, ale žádná závada a žádné snížení hodnocení.</td></tr>
+      <tr><td><strong>Cykly start/stop</strong></td><td>Rozběhy mechaniky pevného disku.</td></tr>
+      <tr><td><strong>Cykly zapnutí</strong></td><td>Kolikrát byl disk zapnut. Jsou-li navíc hlášeny výpadky napájení, uvádí žlutá číslice jejich podíl a jeho význam.</td></tr>
+      <tr><td><strong>Windows TRIM</strong></td><td>Nastavení systému Windows pro všechny disky SSD, nikoli vlastnost jednotlivého disku.</td></tr>
+      <tr><td><strong>Kontrolní číslo</strong></td><td>Program je vypočítává z modelu a sériového čísla; označuje disk, aniž by prozradilo sériové číslo.</td></tr>
+    </table>
+  </div>
+
+  <h2 id="echtheit">6. Pravost: věrohodnost a kapacita</h2>
+  <p>Stránka <span class="k">Pravost</span> klade dvě otázky, které patří k sobě: souhlasí hodnoty, které jsou pro disk hlášeny – a souhlasí uvedená kapacita? Na první otázku odpovídají samotné hlášené hodnoty, na druhou jen měření. Proto se tam nabízejí dvě kontroly.</p>
+  <div class="box">
+    <h3>Kontrola věrohodnosti – Jsou hodnoty nezměněné?</h3>
+    <p>Tato kontrola hledá v hodnotách SMART vnitřní rozpory, a tak rozpozná nejčastější podvod u použitého zboží: vynulované čítače, tedy disk prodávaný jako „nový“, ve skutečnosti však použitý. Porovnávají se doba provozu, opotřebení, zapsané množství a čítače chyb. Jsou-li v historii dřívější měření, zahrnou se: čítač, který se zmenšil, je při tom nápadný.</p>
+    <p>Spouští se tlačítkem <span class="k">Zkontrolovat hodnoty</span>; výsledek je k dispozici ihned. Výhradně čte. Pod znakem ⓘ je uvedeno, co přesně se porovnává.</p>
+    <p>Prahy jsou záměrně zvoleny zdrženlivě, aby disky ve stavu jako nové nebyly hlášeny jako nápadné. Zelený výsledek znamená: nebyly nalezeny žádné známky změněných hodnot.</p>
+    <div class="info">
+      <p><strong>Na co tato kontrola odpovědět nemůže:</strong> zda uvedená kapacita skutečně existuje. Řadič, který hlásí „2 TB“, to hlásí i tehdy, když je za tím skutečně k dispozici jen 32 GB. Z hlášených hodnot pak nelze odvodit žádný rozpor. Teprve kontrola kapacity odhalí nesoulad a rozpozná datový nosič jako padělek.</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>Kontrola kapacity – Je uvedená kapacita pravá?</h3>
+    <p>Tato kontrola zjišťuje, zda má datový nosič uvedenou kapacitu doopravdy. Na tomto místě program sám měří a jde nad rámec čtení hlášených hodnot.</p>
+    <p>Může být užitečná u každého datového nosiče z neznámého zdroje: zboží z tržišť a aukcí, nápadně levné USB flash disky a paměťové karty, pevné disky a disky SSD z počítačů koupených z druhé ruky. U disku, který jste sami koupili nový u prodejce, nutná není.</p>
+    <p>Spouští se tlačítkem <span class="k">Změřit kapacitu</span> a trvá asi půl minuty. Předtím okno uvede datový nosič, jeho uvedenou kapacitu a průběh.</p>
+    <h4>Jak se měří</h4>
+    <p>Program zapíše zkušební vzor přibližně na 500 míst rozložených po celém adresním rozsahu a přečte jej zpět. Každý vzor obsahuje adresu, na kterou byl zapsán. Vrátí-li se na některém místě vzor <em>jiné</em> adresy, je tím doloženo, že na požadované adrese není vlastní úložný prostor.</p>
+    <p>Měří se <strong>celý datový nosič</strong>: přes všechny oddíly a také přes místo, které nepatří k žádnému oddílu. Protože se zapisují jen vzorky, netrvá to déle ani u několika terabajtů.</p>
+    <p>Během měření jsou všechny jednotky tohoto datového nosiče uzamčeny a v Průzkumníku nedostupné. K tomu musí být všechny soubory na něm zavřené; otevřená okna Průzkumníka program po dotazu zavře sám.</p>
+    <h4>Co se děje se stávajícími daty</h4>
+    <p>Obsah každého zkušebního místa se předem přečte a poté se beze změny zapíše zpět. První a poslední megabajt zůstávají nedotčeny – tam leží tabulka oddílů a její záložní kopie. Přesouvá se přitom několik megabajtů, nikoli obsah celého datového nosiče.</p>
+    <p><strong>Technicky je to tak:</strong> U padělaného datového nosiče nelze obsah zachovat úplně. Je na něm méně paměti, než je uvedeno. Co se zapíše za hranici skutečně dostupné paměti, dopadne znovu na začátek a přepíše data, která tam leží. To se u takového nosiče děje už při běžném používání, a právě to měření prokazuje. Stávající data by proto měla být před měřením zálohována.</p>
+    <h4>Výsledek</h4>
+    <table>
+      <tr><th style="width:230px">Výsledek</th><th>Význam</th></tr>
+      <tr><td><strong>Kapacita potvrzena</strong></td><td>Na všech místech v rozsahu uvedené kapacity bylo zapsáno a beze změny přečteno zpět. Kapacita je doložena.</td></tr>
+      <tr><td><strong>Kapacita zfalšována</strong></td><td>Za určitou hranicí se vracejí cizí obsahy, nuly nebo chyby. Nalezená hranice je uvedena ve výsledku. Toto zjištění má <strong>přednost před všemi ostatními hodnotami</strong> a je uvedeno v nadpisu zprávy. Takový datový nosič by měl být zaslán zpět prodejci.</td></tr>
+      <tr><td><strong>Zkontrolováno jen zčásti</strong></td><td>Dosažitelná byla jen část adresního rozsahu; tato část je doložena. O zbytku výsledek nic neříká. Většinou pomůže zavřít všechny soubory a okna Průzkumníka na datovém nosiči a změřit znovu.</td></tr>
+      <tr><td><strong>Chyby čtení – nejde o padělek</strong></td><td>Jednotlivá místa se nevrátila beze změny, místa za nimi však bezvadně. Zfalšovaná kapacita nekončí uprostřed – to svědčí o nečitelných oblastech, a nikoli o padělku.</td></tr>
+      <tr><td><strong>Nelze vyhodnotit</strong></td><td>Nepodařilo se zapisovat. Je to údaj o tomto počítači, nikoli o datovém nosiči (viz níže).</td></tr>
+    </table>
+    <div class="info">
+      <p>Místo, kde systém Windows odmítl přístup, vede program jako <strong>nezkontrolované</strong> – nikdy jako známku padělku.</p>
+    </div>
+    <h4>Zobrazení</h4>
+    <p>Během měření okno průběžně kreslí. <strong>Prstenec</strong> ukazuje poměr uvedené a prokazatelně použitelné kapacity, s podílem jako číslem uprostřed. <strong>Pás</strong> ukazuje polohu na datovém nosiči: vlevo začátek, vpravo konec, na něm zkušební místa.</p>
+    <p>Barvy: zelená prokazatelně použitelné, červená prokazatelně neexistující, světle šedá nezkontrolováno, tmavě šedá zkontrolováno, ale nečitelné. U padělku je okamžitě vidět, že úložný prostor existuje jen v prvním úseku uvedené kapacity.</p>
+    <h4>Když měření znemožní ochranný program</h4>
+    <p>Tento případ je častý a program jej hlásí zřetelně: <strong>„Přístup pro zápis není možný“</strong>. Navíc uvede ochranné programy, které na tomto počítači běží.</p>
+    <p><strong>Technicky je to tak:</strong> Programy na ochranu před šifrovacími trojskými koni znemožňují zápis na datové nosiče, protože takový trojský kůň dělá totéž co toto měření – zapisuje po celém nosiči. Ochrana působí i s oprávněním správce a ne vždy se přitom ohlásí.</p>
+    <p>Takto lze měření umožnit: ochranu příslušného programu po dobu měření pozastavit a poté ji znovu zapnout. Nastavení se podle programu jmenuje <em>Active Protection</em>, <em>Ochrana před ransomwarem</em> nebo <em>Řízený přístup ke složkám</em> a nachází se tam, kde program spravuje ochranu v reálném čase. Je i v zálohovacích programech, nejen v antivirových.</p>
+    <div class="warn">
+      <p><strong>Je dobré vědět:</strong> Aktualizace může vypnutou ochranu znovu zapnout, aniž by to ohlásila. Objeví-li se hlášení znovu, ačkoli byla ochrana vypnuta, je třeba otevřít ochranný program a znovu to tam zkontrolovat.</p>
+    </div>
+    <h4>Které datové nosiče se měří</h4>
+    <p>Měří se datové nosiče připojené přes USB a pevně vestavěné, pokud lze uzamknout všechny jejich jednotky. <strong>Vyňaty jsou systémový a spouštěcí disk</strong>; tam je tlačítko zablokováno a důvod je uveden vedle něj: stávající obsah zůstane zachován jen tehdy, pokud během měření na nosič nezapisuje nikdo jiný, a disk, ze kterého běží systém Windows, uzamknout nelze. Systémový disk se proto měří na jiném počítači, připojený přes adaptér.</p>
+  </div>
+
+  <h2 id="tempo">7. Rychlost</h2>
+  <div class="box">
+    <p>Stránka <span class="k">Rychlost</span> na přání změří, jak rychle vybraný disk čte a zapisuje. K tomu se vytvoří zkušební soubor o velikosti 256 MB, který se po měření odstraní; stávající data zůstávají beze změny. Měří se ve třech průchodech. První slouží k zahřátí; zobrazuje se průměr dvou následujících.</p>
+    <p>Výsledek je uveden v dlaždicích:</p>
+    <table>
+      <tr><th style="width:180px">Dlaždice</th><th>Co ukazuje</th></tr>
+      <tr><td><strong>Čtení</strong></td><td>Rychlost čtení v MB/s, pod ní pruh s rozsahem, který je pro toto připojení obvyklý.</td></tr>
+      <tr><td><strong>Zápis</strong></td><td>Rychlost zápisu, zařazená stejným způsobem.</td></tr>
+      <tr><td><strong>Připojení</strong></td><td>Přes jaké připojení disk na tomto počítači běží. To určuje, jaká rychlost je vůbec dosažitelná.</td></tr>
+      <tr><td><strong>Čtení s mezipamětí</strong></td><td>Tato hodnota nepochází z disku, ale z operační paměti: systém Windows zkušební soubor ještě drží a vrátí jej, aniž by se dotazoval disku. Nevstupuje do žádného hodnocení a je uvedena jen proto, že ji jiné programy ukazují jako špičkovou hodnotu.</td></tr>
+    </table>
+    <p>V části <strong>Pro srovnání</strong> jsou orientační hodnoty podle připojení se značkou u naměřené hodnoty. Rychlost se hodnotí odděleně od stavu a podle měřítka daného typu disku: bezchybný starší disk SSD nebo pevný disk je podle dnešních měřítek pomalejší, aniž by šlo o závadu. Přes USB jsou hodnoty nižší než při přímém připojení a USB flash disky se porovnávají s USB flash disky.</p>
+    <p>Trvá-li měření déle než 90 sekund, ukončí se a výsledek se odpovídajícím způsobem označí. Nemá-li datový nosič volné místo nebo zapisovatelný systém souborů, nabídne program <span class="k">Změřit jen čtení</span>. Pak se zjišťuje jen rychlost čtení.</p>
+    <div class="tip">
+      <p><strong>Tip:</strong> Tlačítkem <span class="k">Změřit znovu</span> lze měření zopakovat. Pro vypovídající výsledek by mezitím k disku neměly přistupovat jiné programy.</p>
+    </div>
+  </div>
+
+  <h2 id="verlauf">8. Historie</h2>
+  <div class="box">
+    <p>Jednotlivá kontrola je momentka. Několik kontrol dává <strong>historii</strong> – a ta odpovídá na otázky, na které momentka odpovědět nemůže: roste čítač chyb, nebo už měsíce stojí?</p>
+    <h3>Zaznamenávání</h3>
+    <p>Ve výchozím stavu program při každé kontrole zaznamená klíčové údaje disku jako měřicí bod. Vypnout to lze v části <span class="k">Nastavení</span>, v oddílu Historie. Měřicí body jsou ve složce <code>S-IT-Verlauf</code> a zůstávají na tomto počítači.</p>
+    <h3>Stránka „Historie“</h3>
+    <table>
+      <tr><th style="width:180px">Oblast</th><th>Co tam najdete</th></tr>
+      <tr><td><strong>Verdikt nahoře</strong></td><td>Hlavní sdělení za všechna měření, s obdobím – například „Stabilní po dobu sedmi měsíců“.</td></tr>
+      <tr><td><strong>Seznam hodnot</strong></td><td>U každého klíčového údaje první a poslední hodnota s datem, změna a – v posledním sloupci – zařazení. Zobrazuje se jen to, co je pro disk skutečně hlášeno.</td></tr>
+      <tr><td><strong>Graf</strong></td><td>Kreslí průběh řádku, na který jste klikli.</td></tr>
+    </table>
+    <div class="tip">
+      <p>Sloupec <strong>Zařazení</strong> je vlastním přínosem. Dvojice čísel říká málo; teprve zařazení z ní dělá sdělení – například „již 95 dní žádná nová chyba CRC – spojení je v pořádku“.</p>
+    </div>
+    <h3>Tři druhy grafu</h3>
+    <p>Podoba se řídí hodnotou, protože hodnoty odpovídají na různé otázky. Program ji volí sám.</p>
+    <table>
+      <tr><th style="width:160px">Podoba</th><th>K čemu</th><th>Co je vidět</th></tr>
+      <tr><td><strong>Křivka s pruhem</strong></td><td>Hodnoty, které nutně rostou: provozní hodiny, zapsané množství, opotřebení, cykly</td><td>Křivka ukazuje, jak rovnoměrně to postupuje; pruh vedle ní, jak daleko je ještě k hranici</td></tr>
+      <tr><td><strong>Časová osa</strong></td><td>Hodnoty, které mají zůstat nulové: chyby CRC, sektory, chyby čtení</td><td>Jeden bod na měření. Pokud se něco stalo, osa se od tohoto místa zbarví – je tak ihned vidět, zda je událost čerstvá, nebo dávná</td></tr>
+      <tr><td><strong>Pásmo rozpětí</strong></td><td>Hodnoty, které kolísají: teplota</td><td>Rozsah, ve kterém se hodnota pohybuje, na pozadí varovných prahů programu</td></tr>
+    </table>
+    <p>U křivky s hranicí je za nadpisem znak ⓘ. Tam je vysvětleno, odkud značka pochází – a že jde o varovný práh, nikoli o hranici selhání.</p>
+    <h3>Načtení dřívějších měření</h3>
+    <p>Kdo program používá déle, má na disku zprávy a diagnostické archivy – každý soubor je jedno měření. Lze je načíst v části <span class="k">Nastavení</span>, v oddílu Import; zvolí se složka a podsložky se zahrnou. Každé měření se přiřadí k disku, ke kterému patří, a nejprve se uloží do <strong>zásobníku</strong> – i pro disky, které právě nejsou připojeny. Na stránce <span class="k">Historie</span> disku se pak zobrazí rámeček s počtem měření a obdobím; kliknutím na tlačítko v něm se měření převezmou do historie.</p>
+    <p>Hodnoty, které do řady měření nezapadají, program přitom vynechá. Čítač se nemůže zmenšit, zbývající životnost nemůže růst – takové skoky pocházejí z oprav vyhodnocení v dřívějších verzích programu a o disku nic neříkají. Na konci je uvedeno, co bylo přeskočeno a proč.</p>
+    <h3>Záloha</h3>
+    <p>Historie je to jediné, co tento program vytváří a co <strong>nelze znovu získat</strong>: zprávu lze kdykoli vytvořit znovu, měření staré tři měsíce nikoli.</p>
+    <p>Záloha uloží kopii do složky <code>_Backups</code>, pojmenovanou podle programu a času. Tato složka leží o úroveň výše než složka se souborem <code>s-it-ssd-start.exe</code>; po instalaci instalačním programem je to <code>C:\S-IT-Tools\_Backups</code>. Najde-li program později prázdnou historii, ačkoli tam záloha leží – stav po nové instalaci –, nabídne její obnovení sám. Přitom se jen doplňuje, nikdy nepřepisuje.</p>
+    <p>Záloha se vytváří v části <span class="k">Nastavení</span>, v oddílu Záloha, tlačítkem <span class="k">Zálohovat nyní</span>; zásobník se zálohuje také. <span class="k">Obnovit …</span> doplní historii ze zvolené zálohy.</p>
+    <div class="tip">
+      <p><strong>K sériovému číslu:</strong> Soubory historie obsahují sériové číslo disku – jen ono přiřadí měření bez pochybností témuž zařízení. Soubory zůstávají na vašem počítači. Diagnostické soubory, které zasíláte, obsahují jen kontrolní číslo.</p>
+    </div>
+  </div>
+
+  <h2 id="berichte">9. Zprávy</h2>
+  <div class="box">
+    <p>Vpravo dole jsou dvě tlačítka. Obě vytvoří zprávu pro vybraný disk jako soubor HTML, který lze otevřít v prohlížeči, vytisknout a předat dál – například jako doklad při prodeji použitého disku nebo při reklamaci.</p>
+    <table>
+      <tr><th style="width:180px">Zpráva</th><th>Obsah</th></tr>
+      <tr><td><strong>Krátká zpráva</strong></td><td>Verdikt, doporučení a nejdůležitější údaje na jednom listu.</td></tr>
+      <tr><td><strong>Úplná zpráva</strong></td><td>Navíc všechny jednotlivé hodnoty, výsledky pravosti a rychlosti a vysvětlení k nim.</td></tr>
+    </table>
+    <p><strong>Dotazy před zprávou:</strong> Je-li kontrola kapacity možná, ale nebyla provedena, program se předem zeptá – zpráva bez tohoto údaje může způsobit, že padělaný datový nosič vypadá jako zkontrolovaný. U vestavěných disků navíc připomene měření rychlosti; tuto připomínku lze vypnout. V obou případech lze zprávu vytvořit i bez tohoto údaje. Neprovedená kontrola je ve zprávě tak i pojmenována a není nedostatkem disku.</p>
+    <p><strong>Sériové číslo:</strong> Ve zprávě je vždy kontrolní číslo. Sériové číslo je tam navíc jen tehdy, je-li zapnuto v části <span class="k">Nastavení</span>.</p>
+    <p><strong>Tisk:</strong> Zpráva je připravena pro formát A4 na výšku při 100 %. Nevejde-li se obsah na jeden list, zalomí se na smysluplném místě; oddíl se přitom nedělí. Jako PDF ji lze uložit přes dialog tisku v prohlížeči (CTRL + P).</p>
+    <p>Zpráva existuje i pro datový nosič bez hodnot SMART. Zachycuje, co je známo a zda byla kapacita změřena.</p>
+  </div>
+
+  <h2 id="anschluss">10. Připojení a čitelnost</h2>
+  <div class="box">
+    <p>Kolik lze načíst, závisí na připojení.</p>
+    <table>
+      <tr><th style="width:300px">Připojení</th><th>Co lze očekávat</th></tr>
+      <tr><td><strong>Vestavěný (SATA, M.2/NVMe)</strong></td><td>Úplné hodnoty. To je nejspolehlivější cesta.</td></tr>
+      <tr><td><strong>USB adaptér nebo USB box pro SATA/NVMe</strong></td><td>Zpravidla úplné hodnoty, pokud můstek v adaptéru SMART propouští. Některé můstky a dokovací stanice jednotlivé hodnoty nepropouštějí.</td></tr>
+      <tr><td><strong>USB flash disky, paměťové karty, čtečky karet</strong></td><td>Žádné hodnoty SMART – u výměnných médií tohoto druhu se provozní hodnoty nevedou, tj. nelze nic načíst. Měření rychlosti a kontrola kapacity jsou přesto možné.</td></tr>
+      <tr><td><strong>Provoz v režimu RAID nebo Intel RST</strong></td><td>Hodnoty SMART často nelze načíst, protože ovladač přímý přístup nepředává. Program to ohlásí a verdikt nevydá. Je-li kontrola nutná a má-li se provést, je třeba disk pro úplnou kontrolu vyjmout. Poté jej připojte přes USB adaptér nebo USB box a zkontrolujte.</td></tr>
+      <tr><td><strong>Síťové jednotky, cloudové jednotky</strong></td><td>Nelze zkontrolovat: nestojí za nimi žádný datový nosič tohoto počítače.</td></tr>
+    </table>
+    <div class="info">
+      <p><strong>Rozdílné výsledky podle boxu nebo adaptéru:</strong> U téhož disku lze na dvou různých připojeních načíst různý počet hodnot. Je-li u hodnoty uvedeno <code>n/a</code>, ačkoli ji očekáváte: vyzkoušejte jiný adaptér nebo disk připojte přímo.</p>
+    </div>
+    <div class="warn">
+      <p><strong>Bez hodnot SMART není verdikt.</strong> Program pak zobrazí „Stav nelze vyhodnotit“ a uvede důvod. Odhad na tomto místě by byl tvrzením bez podkladu.</p>
+    </div>
+  </div>
+
+  <h2 id="einstellungen">11. Nastavení, Zobrazení, Expertní režim a DIAG</h2>
+  <div class="box">
+    <h3>Nastavení</h3>
+    <table>
+      <tr><th style="width:280px">Nastavení</th><th>Účinek</th></tr>
+      <tr><td><strong>Expertní režim</strong></td><td>Zobrazí v levé liště skupinu „Expertní režim“ se stránkami Podrobnosti SMART a Nezpracované hodnoty. Na hodnocení ani na zprávě se nic nemění.</td></tr>
+      <tr><td><strong>Zobrazit nabídku DIAG (testeři)</strong></td><td>Zobrazí dole v liště položku DIAG. Pro běžné používání není potřeba; výchozí nastavení je „vypnuto“. Volba je určena pro testery programu a jako zpětná vazba o zařízeních pro vývoj a doplňování interní databáze.</td></tr>
+      <tr><td><strong>Při spuštění zkontrolovat všechny disky</strong></td><td>Po načtení se přečtou a vyhodnotí provozní hodnoty všech nalezených disků. Je-li nastavení vypnuto, kontroluje se až po stisknutí tlačítka.</td></tr>
+      <tr><td><strong>Zobrazit sériové číslo</strong></td><td>Je-li zapnuto, je sériové číslo v podrobnostech disku a ve zprávách; je-li vypnuto, jen kontrolní číslo.</td></tr>
+      <tr><td><strong>Připomínat měření rychlosti</strong></td><td>Před zprávou pro vestavěný disk se zobrazí okno, které nabídne měření, pokud ještě chybí.</td></tr>
+      <tr><td><strong>Zaznamenávat při každé kontrole</strong></td><td>Při každé kontrole zaznamená měřicí bod pro historii (viz oddíl 8).</td></tr>
+      <tr><td><strong>Import</strong></td><td>Načte dřívější zprávy a diagnostické archivy ze zvolené složky do zásobníku (viz oddíl 8).</td></tr>
+      <tr><td><strong>Záloha</strong></td><td><span class="k">Zálohovat nyní</span> uloží kopii historie a zásobníku do <code>_Backups</code>, <span class="k">Obnovit …</span> doplní chybějící měření ze zálohy (viz oddíl 8).</td></tr>
+    </table>
+    <h3>Zobrazení</h3>
+    <table>
+      <tr><th style="width:280px">Nastavení</th><th>Účinek</th></tr>
+      <tr><td><strong>Barvy</strong></td><td>Šest barevných režimů od tmavého po světlý. Změna je vidět ihned. Barvy semaforu zůstávají ve všech barevných režimech stejné.</td></tr>
+      <tr><td><strong>Jazyk</strong></td><td>Deutsch, English, Nederlands, Español, Français, Italiano, Polski, Hrvatski, Čeština. Po změně se program zeptá, zda se má spustit znovu.</td></tr>
+      <tr><td><strong>Měřítko</strong></td><td>Určuje velikost okna a textu: 80 % až 200 % nebo „Automaticky“. „Automaticky“ se řídí nastavením systému Windows, pokud se okno vejde na obrazovku. Změna se projeví po novém spuštění programu.</td></tr>
+      <tr><td><strong>Velikost okna</strong></td><td><span class="k">Zapamatovat aktuální velikost</span> uchová aktuální velikost okna pro příští spuštění, <span class="k">Zahodit uloženou velikost</span> obnoví výchozí stav.</td></tr>
+    </table>
+  </div>
+  <div class="box">
+    <h3>Expertní režim: Podrobnosti SMART a Nezpracované hodnoty</h3>
+    <p><strong>Podrobnosti SMART</strong> ukazují všechny hlášené jednotlivé hodnoty v tabulce: číslo, označení s hlášeným názvem, aktuální hodnotu, práh a vysvětlení srozumitelným jazykem. Znak v každém řádku ukazuje, které hodnoty vstupují do hodnocení. Nad tabulkou je uvedeno, z jakých zdrojů hodnoty pocházejí.</p>
+    <p><strong>Nezpracované hodnoty</strong> ukazují data tak, jak byla načtena, pro ověření a pro odborníky. Tlačítkem <span class="k">Uložit nezpracované hodnoty</span> v zápatí je lze uložit do souboru; místo sériového čísla je v něm kontrolní číslo.</p>
+  </div>
+  <div class="box">
+    <h3>DIAG – diagnostická data pro další vývoj</h3>
+    <p>Stránka <span class="k">DIAG</span> je určena pro testery programu a jako zpětná vazba pro vývoj a ve výchozím stavu je skrytá. Diagnostická data vznikají jen na vaši žádost; žádný soubor se nevytváří automaticky a nic se neodesílá.</p>
+    <ul>
+      <li><strong>Jednotlivý diag</strong> – diagnostická data vybraného disku</li>
+      <li><strong>Diag-All</strong> – postupně načte všechny nalezené disky</li>
+      <li><strong>Diag-All jako čitelný text</strong> – totéž s čitelnými soubory: pro každý disk nezpracovaná data SMART, zpráva a seznam disků systému Windows</li>
+      <li><strong>Čtení diagů</strong> – otevře vytvořený archiv, abyste si mohli prohlédnout vlastní data</li>
+    </ul>
+    <p>V každém případě vznikne právě jeden soubor (<code>.zip</code>) ve složce <code>S-IT-Diagnose</code>. Lze jej beze změny odeslat na adresu <code>tool-entwicklung@sattler-it.de</code>. Zaslaná data slouží výhradně ke zlepšování pravidel hodnocení a databáze disků programu; nepředávají se dál. DIAG funguje i u disků, které nelze vyhodnotit – právě tyto případy pomáhají při dalším vývoji.</p>
+    <div class="tip">
+      <p><strong>Ochrana údajů:</strong> Diagnostické soubory neobsahují sériové číslo, ale jen kontrolní číslo. Program sám od sebe nic neodesílá: žádná telemetrie, žádné spojení ven, žádná registrace.</p>
+    </div>
+  </div>
+
+  <h2 id="dateien">12. Složky a soubory</h2>
+  <div class="box">
+    <table>
+      <tr><th style="width:240px">Složka / soubor</th><th>Obsah</th></tr>
+      <tr><td><code>s-it-ssd-start.exe</code></td><td>Spouští program</td></tr>
+      <tr><td><code>sit-ssd_program\</code></td><td>Program a soubory, které potřebuje ke kontrole</td></tr>
+      <tr><td style="padding-left:30px"><code>smartctl.exe</code></td><td>Čte hodnoty SMART (smartmontools, GPL v2) – nezbytně nutný</td></tr>
+      <tr><td style="padding-left:30px"><code>drivedb.h</code></td><td>Databáze disků programu smartctl – zajišťuje správné názvy hodnot</td></tr>
+      <tr><td style="padding-left:30px"><code>LANG\</code></td><td>Jazykové balíčky (<code>sit_ssdtexte_*.scl</code>). Němčina je vestavěná a soubor nepotřebuje.</td></tr>
+      <tr><td style="padding-left:30px"><code>SSD-Check-werte.sin</code></td><td>Měřicí a srovnávací hodnoty programu. Soubor je podepsán; program jej použije jen tehdy, je-li podpis v pořádku. Pokud chybí, platí hodnoty vestavěné v programu. Srovnávací hodnoty tak lze aktualizovat bez nové instalace programu.</td></tr>
+      <tr><td><code>Help\</code></td><td>Tato nápověda v devíti jazycích. Položka „Nápověda“ otevře nápovědu v nastaveném jazyce.</td></tr>
+      <tr><td><code>Manual-DE_EN\</code></td><td>Příručka ve formátu PDF, v němčině a angličtině</td></tr>
+      <tr><td><code>Config\</code></td><td>Nastavení (<code>SSD-Check-config.ini</code>) – v případě potřeby se vytvoří samo</td></tr>
+      <tr><td><code>S-IT-Verlauf\</code></td><td>Zaznamenané měřicí body, jeden soubor na disk. Obsahuje klíčové údaje, datum a sériové číslo. K vymazání stačí odstranit složku nebo jednotlivé soubory.</td></tr>
+      <tr><td><code>S-IT-Diagnose\</code></td><td>Archivy vytvořené na stránce DIAG</td></tr>
+      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="../Lizenz-Disclaimer/Disclaimer.txt">Vyloučení odpovědnosti</a> (<code>Disclaimer.txt</code>) – přečtěte si prosím před použitím. K tomu licenční podmínky programu a programu smartctl.</td></tr>
+      <tr><td><code>..\_Backups\</code></td><td>Leží o úroveň výše. Společně ji používají všechny nástroje S-IT nainstalované instalačním programem: zálohy historie</td></tr>
+    </table>
+    <div class="info">
+      <p>Instalační program nainstaluje program do <code>C:\S-IT-Tools</code>. Program je navíc přenosný: lze jej spustit bez instalace, i z USB flash disku. Zkopíruje se k tomu celá složka se všemi podsložkami; názvy podsložek se nesmějí měnit.</p>
+    </div>
+  </div>
+
+  <h2 id="faq">13. Časté otázky</h2>
+  <div class="box">
+    <h3>Windows SmartScreen nebo ochranný program soubor zadrží</h3>
+    <p>Programy malých výrobců jsou funkci Windows SmartScreen a ochranným programům zpočátku neznámé, a proto jsou preventivně zadržovány. Zařazení vychází z malého rozšíření souboru, nikoli z jeho obsahu. V takovém případě přidejte program ve svém bezpečnostním softwaru jako <strong>důvěryhodný</strong>, případně jako <strong>výjimku</strong>.</p>
+    <h3>Proč program potřebuje oprávnění správce?</h3>
+    <p>Hodnoty SMART leží pod systémem souborů. Systém Windows k nim povoluje přístup jen s oprávněním správce. Přitom se výhradně čte; zapisuje se jen při měření rychlosti a při kontrole kapacity, a jen po stisknutí tlačítka.</p>
+    <h3>Hlášení zobrazuje: „Žádné hodnoty SMART“ nebo „Stav nelze vyhodnotit“</h3>
+    <p>Pro tento disk nejsou k dispozici provozní hodnoty. U USB flash disků a paměťových karet je to běžný stav. Vestavěný disk pak pravděpodobně běží v poli RAID nebo Intel RST; u disku v USB boxu můstek hodnoty nepropouští. Důvod je uveden v podrobnostech disku, řešení v oddílu 10.</p>
+    <h3>Kontrola kapacity hlásí „Přístup pro zápis není možný“</h3>
+    <p>Ochranný program znemožňuje zápis na datový nosič – to je nejčastější případ a nejde o chybu disku. Ochranu po dobu měření pozastavte a poté ji znovu zapněte. Podrobnosti v oddílu 6.</p>
+    <h3>Tlačítko „Změřit kapacitu“ je zablokováno</h3>
+    <p>Pak je vybraný disk systémový nebo spouštěcí. Nelze jej uzamknout a bez uzamčení stávající obsah nezůstane spolehlivě zachován. Důvod je uveden vedle tlačítka a podrobně v oddílu 6.</p>
+    <h3>Datový nosič je menší, než je uvedeno – mohu jej přesto používat?</h3>
+    <p>Jako úložiště ne. Systém Windows a tabulka oddílů nadále vycházejí z uvedené kapacity a ukládají data i tam, kde žádný úložný prostor není. Co tam dorazí, se ztratí nebo přepíše data blíže začátku. Takový datový nosič by měl být zaslán zpět prodejci; zpráva je k tomu dokladem.</p>
+    <h3>U „Provozních hodin“ je 0 – je to chyba?</h3>
+    <p>Ne. <code>0 h</code> znamená, že disk ještě nemá žádnou dobu provozu, tedy že je nový z výroby. <code>n/a</code> je uvedeno jen tehdy, není-li hodnota hlášena.</p>
+    <h3>Proč je u hodnoty „n/a“ místo čísla?</h3>
+    <p>Možné důvody jsou tři: hodnota není pro tento disk hlášena, připojení ji nepropouští, nebo byla hlášená hodnota nevěrohodná a byla zahozena (viz oddíl 4, zásada 3). U zahozených hodnot uvádí důvod žlutá číslice.</p>
+    <h3>Zbývající životnost je vysoká, verdikt přesto „Vyměnit!“ – rozpor?</h3>
+    <p>Ne, to je důležité rozhodnutí: verdikt vychází z dokladu o závadě a tento doklad má přednost před hodnotou zbývající životnosti. Hodnota opotřebení říká, kolik zásoby paměti flash početně zbývá. Neříká nic o tom, zda se právě nyní sektory stávají nečitelnými (viz oddíl 4, zásada 1). Která naměřená hodnota k verdiktu vedla, je uvedeno v podrobnostech disku.</p>
+    <h3>Starý disk s vysokými hodnotami je jen žlutý – proč ne červený?</h3>
+    <p>Protože vysoké hodnoty nejsou závada. Dokud disk pracuje bez chyb, zní verdikt nejvýše „Sledovat“, spolu s radou mít aktuální zálohu. Červenou program uděluje jen s dokladem (viz oddíl 4, zásada 2).</p>
+    <h3>Jiný kontrolní program ukazuje něco jiného – kdo má pravdu?</h3>
+    <p>Většinou oba; hodnoty pocházejí ze stejného zdroje. Rozdíly vznikají <em>výkladem</em>: některé programy přepočítávají nezpracované hodnoty závislé na výrobci na procenta, která tak nejsou míněna. Tento program používá jen hodnoty, které jsou hlášeny jednoznačně. Roli hraje i okamžik – dvě měření s odstupem jedné hodiny ukazují různé teploty a provozní hodiny.</p>
+    <h3>Okno a text jsou příliš malé nebo příliš velké</h3>
+    <p>V části <span class="k">Zobrazení</span> zvolte jiné měřítko (80 % až 200 %). „Automaticky“ obnoví samočinné přizpůsobení. Nastavení se projeví po novém spuštění programu a zůstává zachováno.</p>
+    <h3>Mohu program používat z USB flash disku?</h3>
+    <p>Ano, program je přenosný. Zkopírujte celou složku se všemi podsložkami na USB flash disk. Nastavení a historie leží v podsložkách <code>Config</code> a <code>S-IT-Verlauf</code> a zkopírují se spolu s ní.</p>
+    <h3>Disk je starý, ale bez chyb – mohu se na něj spolehnout?</h3>
+    <p>Dobrý výsledek znamená „v současnosti žádné varovné příznaky“ – nikoli „zaručeně bezpečný“. Část selhání se v hodnotách SMART neohlašuje.</p>
+    <div class="danger">
+      <p><strong>Důležité: kontrola nenahrazuje zálohu.</strong> Před ztrátou dat spolehlivě chrání jen aktuální záloha – bez ohledu na stáří, barvu semaforu nebo výsledek kontroly.</p>
+    </div>
+  </div>
+
+  <h2 id="lizenzen">14. Programy třetích stran a licence</h2>
+  <div class="box">
+    <p>S-IT SSD-Check používá jeden program třetí strany s otevřeným zdrojovým kódem. Dodává se beze změny; úplný text licence je ve složce <code>Lizenz-Disclaimer</code>.</p>
+    <table>
+      <tr><th style="width:190px">Program</th><th>Použití a licence</th></tr>
+      <tr><td><code>smartctl.exe</code><br>(smartmontools)</td><td>Čte hodnoty SMART disků. Licencováno pod GNU GPL v2. Zdrojový kód a projekt: <a href="https://www.smartmontools.org">www.smartmontools.org</a></td></tr>
+    </table>
+    <p>Diagnostické archivy vytváří program sám ve formátu ZIP; komprimační program k tomu není potřeba.</p>
+    <div class="info">
+      <p>Samotný S-IT SSD-Check je <strong>freeware</strong> společnosti Sattler IT-Service. Program třetí strany si ponechává svou licenci; je šířen v souladu s GPL.</p>
+    </div>
+  </div>
+
+  <div class="box" style="background:#EBF5FB; text-align:center; padding:24px;">
+    <p style="font-size:15px; font-weight:600; color:#2C3E50; margin-bottom:8px;">Pomohl vám tento program?</p>
+    <p style="color:#7F8C8D; margin-bottom:16px;">S-IT SSD-Check je vyvíjen a udržován zdarma. Malý dar pomáhá program dále rozvíjet. Srdečně děkujeme! 🙏</p>
+    <a href="https://www.paypal.com/donate/?business=tool-entwicklung%40sattler-it.de&currency_code=EUR" target="_blank"
+       style="display:inline-block; background:#009CDE; color:#fff; font-weight:700;
+              font-size:15px; padding:10px 28px; border-radius:6px; text-decoration:none;">☕ Přispět přes PayPal</a>
+    <p style="margin-top:10px; font-size:11px; color:#95A5A6;">tool-entwicklung@sattler-it.de</p>
+  </div>
+
+</div>
+
+<footer>
+  <p style="margin-bottom:6px">Všechny údaje bez záruky – hodnocení je momentka a není ujištěním o stavu disku.
+    <a href="../Lizenz-Disclaimer/Disclaimer.txt" style="color:#BDC3C7">Úplné vyloučení odpovědnosti</a></p>
+  S-IT SSD-Check &nbsp;•&nbsp; © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Autor: Hans Udo Sattler
+</footer>
+</body>
+</html>

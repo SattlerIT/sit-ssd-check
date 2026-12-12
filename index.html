@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>S-IT SSD-Check – SSD-Gesundheit prüfen für PC, Laptop &amp; Gebrauchtkauf</title>
+  <title>S-IT SSD-Check – Universelles Prüfwerkzeug für SSD, NVMe, Festplatte und USB-Datenträger</title>
   <link rel="icon" type="image/x-icon" href="s-it-icon140.ico">
   <style>
     :root {
@@ -34,7 +34,7 @@
       margin: 0 auto;
       display: flex;
       align-items: flex-end;
-      gap: 20px;
+      gap: 12px;
       flex-wrap: wrap;
     }
     .logo { display: flex; align-items: baseline; gap: 0; }
@@ -57,6 +57,11 @@
     }
 
     .lang-badge { background: #1F6FA8 !important; border-color: #1F6FA8 !important; }
+    .header-lang { color: var(--light); font-size: 12px; text-decoration: none; padding: 5px 12px; border: 1px solid rgba(255,255,255,.2); border-radius: 20px; white-space: nowrap; }
+    .header-lang:hover { border-color: rgba(255,255,255,.6); }
+    .help-langs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 32px; }
+    .help-langs a { font-size: 13px; color: var(--primary); text-decoration: none; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 5px 12px; }
+    .help-langs a:hover { border-color: var(--blue); color: var(--blue); }
 
     /* Rote Trennlinie */
     .divider { height: 3px; background: var(--red); }
@@ -88,6 +93,13 @@
       line-height: 1.7;
       margin-bottom: 24px;
     }
+    .hero-list { list-style: none; margin: -10px 0 16px; }
+    .hero-list li {
+      display: grid; grid-template-columns: 26px 1fr;
+      color: var(--border); font-size: 14px; line-height: 1.5; padding: 3px 0;
+    }
+    .hero-list b { color: #fff; font-weight: 600; }
+    .hero p.hero-fuer { color: var(--light); font-size: 13px; margin-bottom: 20px; }
     .btn-download {
       display: inline-block;
       background: var(--green);
@@ -122,12 +134,16 @@
       text-align: center;
       max-width: 260px;
     }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-row .btn-download { padding: 12px 22px; }
+    .btn-row .btn-secondary { padding: 12px 14px; margin-left: 0; }
     .btn-hint {
       display: block;
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 12px;
       color: var(--light);
       opacity: .75;
+      line-height: 1.5;
     }
     .btn-secondary {
       display: inline-block;
@@ -373,9 +389,10 @@
       <span class="logo-sit">S-IT</span>
       <span class="logo-name">&nbsp;SSD-Check</span>
     </div>
-    <span class="header-sub">SSD-Gesundheit prüfen – für PC, Laptop &amp; Gebrauchtkauf</span>
-    <span class="header-badge">Freeware · Portable · Windows</span>
-    <span class="header-badge lang-badge">🇩🇪 DE · 🇬🇧 EN · 🇳🇱 NL</span>
+    <span class="header-sub">Prüfwerkzeug für SSD · NVMe · Festplatte · USB</span>
+    <span class="header-badge">Freeware · Windows</span>
+    <span class="header-badge lang-badge">🌐 9 Sprachen</span>
+    <a class="header-lang" href="index_en.html" title="English version">🇬🇧 English</a>
   </div>
 </header>
 <div class="divider"></div>
@@ -384,16 +401,21 @@
 <div class="hero">
   <div class="hero-inner">
     <div>
-      <h1>Wie fit ist deine SSD?<br>Schnell prüfen – ohne Herstellertools</h1>
-      <p>S-IT SSD-Check zeigt dir in Sekunden, wie es um die Gesundheit deiner SSD oder Festplatte steht – im eigenen PC, im Laptop oder bei einer gebrauchten SSD vor dem Kauf. Ampel-Bewertung, SMART-Details und ein druckfertiger Kundenbericht auf Knopfdruck. Und jeder Wert ist nachvollziehbar: Das Tool legt offen, worauf sein Urteil beruht.</p>
-      <div class="btn-row-download">
-        <a href="https://github.com/SattlerIT/sit-ssd-check/releases/download/v1.7.0/sit-ssdcheck_latest.zip" class="btn-download">⬇ Download (portabel)</a>
-        <a href="https://github.com/SattlerIT/sit-ssd-check/releases/download/v1.7.0/sit-ssdcheck_setup.zip" class="btn-download-alt">⬇ Download (mit Setup)</a>
+      <h1>Das Programm prüft jedes Laufwerk.<br>Egal ob SSD, HDD oder USB.</h1>
+      <p>S-IT SSD-Check beurteilt den Zustand in Klartext – mit Begründung und Empfehlung, Rot nur mit Beleg. Dazu prüft es, was sich aus den ausgelesenen Herstellerwerten allein nicht ablesen lässt:</p>
+      <ul class="hero-list">
+        <li><span>🛡️</span><span><b>Gefälschte Größe</b> – misst nach, ob der angegebene Speicher wirklich vorhanden ist</span></li>
+        <li><span>🔍</span><span><b>Zurückgesetzte Zähler</b> – erkennt Gebrauchtware, die als neu verkauft wird</span></li>
+        <li><span>⚡</span><span><b>Geschwindigkeit</b> – eingeordnet nach Anschluss, vom USB-Stick bis NVMe</span></li>
+        <li><span>📈</span><span><b>Verlauf</b> – zeigt, was sich seit der letzten Prüfung verändert hat</span></li>
+      </ul>
+      <p class="hero-fuer">Für den eigenen PC und Laptop und für externe USB-Laufwerke. Gut bei Gebraucht- und Auktionsware – mit ausdruckbarem Bericht.</p>
+      <div class="btn-row">
+        <a href="https://github.com/SattlerIT/sit-ssd-check/releases/download/v2.0/sit-ssdcheck_latest.zip" class="btn-download">⬇ Download v2.0</a>
+        <a href="S-IT-SSD-Check-Hilfe.html" target="_blank" class="btn-secondary">📖 Hilfe online</a>
+        <a href="Manual/S-IT-SSD-Check-Handbuch.pdf" target="_blank" class="btn-secondary">📘 Handbuch (PDF)</a>
       </div>
-      <div style="margin-top:16px;">
-        <a href="https://github.com/sattlerit/sit-ssd-check/releases" class="btn-secondary" style="margin-left:0;">Alle Versionen</a>
-      </div>
-      <span class="btn-hint">Version 1.7.0 · „Portabel“ direkt starten, kein Setup nötig · „Mit Setup“ installiert das Tool mit Eintrag in der Windows-Programmliste (auch portabel möglich)</span>
+      <span class="btn-hint">Version 2.0 &middot; Der Download enthält das Setup und das Programmarchiv. Bitte die Zip vollständig entpacken und <strong style="white-space:nowrap">S-IT-SSDCheck-Setup.exe</strong> starten &ndash; das Setup installiert das Programm oder richtet es portabel ein, zum Beispiel auf einem USB&#8209;Stick.</span>
     </div>
     <div class="hero-screenshot">
       <img src="screenshots/screenshot-overview.png" alt="S-IT SSD-Check – Übersicht mit Ampel-Ergebnis">
@@ -425,7 +447,7 @@
         <div class="ampel-dot" style="background:#F1C40F"></div>
         <div class="ampel-item-text">
           <strong>Noch gut (40 – 79 %)</strong>
-          <span>Bei günstigem Preis empfehlenswert</span>
+          <span>Weiter nutzbar – beim Kauf auf den Preis achten</span>
         </div>
       </div>
       <div class="ampel-item">
@@ -439,7 +461,7 @@
         <div class="ampel-dot" style="background:#E74C3C"></div>
         <div class="ampel-item-text">
           <strong>Tauschen! (&lt; 20 %)</strong>
-          <span>Hohes Ausfallrisiko – nicht kaufen</span>
+          <span>Hohes Ausfallrisiko – Daten sichern, Laufwerk ersetzen, nicht kaufen</span>
         </div>
       </div>
       <div class="ampel-item">
@@ -465,94 +487,83 @@
   <div class="cards">
     <div class="card">
       <div class="card-icon">💾</div>
-      <h3>SATA &amp; NVMe</h3>
-      <p>Unterstützt alle gängigen SSD-Typen: 2,5"-SATA, M.2 SATA und M.2 NVMe – intern sowie über USB-SATA-Adapter und Dockingstationen.</p>
+      <h3>Jedes Laufwerk</h3>
+      <p>SSD (2,5"-SATA, M.2 SATA, M.2 NVMe), Festplatte und USB-Datenträger – intern, über USB-Adapter oder Dockingstation. SSD und Festplatte werden nach eigenen Regeln bewertet.</p>
     </div>
     <div class="card">
-      <div class="card-icon">🔍</div>
-      <h3>Automatische Laufwerkserkennung</h3>
-      <p>Zeigt alle angeschlossenen Laufwerke mit Typ (INT/USB), Medienart (SSD/HDD), Größe, Laufwerksbuchstaben und Modellname – sortiert nach Größe.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">📈</div>
-      <h3>Messungsverlauf <span style="font-size:10px;font-weight:700;color:#fff;background:var(--green);padding:1px 7px;border-radius:10px;vertical-align:middle">NEU</span></h3>
-      <p>Hält bei jeder Prüfung die Kennzahlen fest. Aus mehreren Messungen
-         entsteht ein Verlauf, der zeigt, was sich verändert hat – und was
-         nicht: „CRC-Fehler: seit 95 Tagen kein neuer.“ Frühere Berichte und
-         Diagnosedateien lassen sich einlesen, der Verlauf muss nicht bei null
-         anfangen.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🌐</div>
-      <h3>Drei Sprachen <span style="font-size:10px;font-weight:700;color:#fff;background:var(--green);padding:1px 7px;border-radius:10px;vertical-align:middle">NEU</span></h3>
-      <p>Oberfläche, Erklärtexte, Meldungen und der HTML-Bericht auf Deutsch,
-         Englisch und Niederländisch. Umgestellt wird unter „Einstellungen“;
-         Deutsch ist fest eingebaut und braucht keine Beilage.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">📊</div>
-      <h3>SMART-Analyse</h3>
-      <p>Liest Restlebensdauer, Betriebsstunden, Temperatur, TBW, Reserveblöcke (NVMe), CRC-Fehler, umgesetzte Blöcke, gemeldete Lesefehler und Medienfehler aus.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🔎</div>
-      <h3>Echtheits-Check</h3>
-      <p>Prüft die SMART-Werte auf Plausibilität und erkennt zurückgesetzte Zähler – etwa wenn ein gebrauchtes Laufwerk als „neu“ verkauft wird. Findet Widersprüche zwischen Laufzeit, Verschleiß und Schreibzyklen.</p>
+      <div class="card-icon">🚦</div>
+      <h3>Prüfung beim Start <span style="font-size:10px;font-weight:700;color:#fff;background:var(--green);padding:1px 7px;border-radius:10px;vertical-align:middle">NEU</span></h3>
+      <p>Alle Laufwerke werden beim Start geprüft (abschaltbar). Die Laufwerksübersicht zeigt jedes mit Ampel, Größe und Laufwerksbuchstaben, dazu das Speicherband des Rechners.</p>
     </div>
     <div class="card">
       <div class="card-icon">🧭</div>
-      <h3>Nachvollziehbare Bewertung <span style="font-size:10px;font-weight:700;color:#fff;background:var(--green);padding:1px 7px;border-radius:10px;vertical-align:middle">NEU</span></h3>
-      <p>Kein Urteil ohne Grundlage: Ein rotes Ergebnis verlangt einen belegten Defekt, der Text nennt den verbrauchten Anteil, und unglaubwürdige Werte werden offen als „k.A.“ ausgewiesen statt behauptet. Wie das Tool bewertet, steht in der Hilfe.</p>
+      <h3>Nachvollziehbare Bewertung</h3>
+      <p>Urteil, Begründung und Empfehlung, darunter jeder Wert mit einer Einordnung im Klartext. Rot gibt es nur mit belegtem Defekt; unglaubwürdige Werte werden als „k.A.“ ausgewiesen statt behauptet.</p>
     </div>
     <div class="card">
-      <div class="card-icon">🏭</div>
-      <h3>Hersteller-Erkennung</h3>
-      <p>Erkennt automatisch den Hersteller aus dem Modellnamen: Samsung, Crucial, WD, Seagate, Kingston, SanDisk, LiteOn, InnovationIT u.v.m.</p>
+      <div class="card-icon">🛡️</div>
+      <h3>Größenprüfung <span style="font-size:10px;font-weight:700;color:#fff;background:var(--green);padding:1px 7px;border-radius:10px;vertical-align:middle">NEU</span></h3>
+      <p>Misst nach, ob die angegebene Größe wirklich vorhanden ist, und erkennt gefälschte USB-Sticks, Speicherkarten und SSDs. Dauert etwa eine halbe Minute, mit Messfenster und Ergebnisgrafik.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔎</div>
+      <h3>Plausibilitätsprüfung</h3>
+      <p>Findet Widersprüche zwischen Laufzeit, Verschleiß und Schreibmenge – etwa zurückgesetzte Zähler bei einem Laufwerk, das als „neu“ verkauft wird – schon bei der ersten Messung. Liegen frühere Messungen im Verlauf vor, fällt zusätzlich ein Zähler auf, der kleiner geworden ist.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>Geschwindigkeit</h3>
+      <p>Lesen und Schreiben, eingeordnet nach Anschluss: Ein USB-Stick wird mit USB-Sticks verglichen, nicht mit einer NVMe-SSD. Hat ein Stick keinen freien Platz, wird nur gelesen.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <h3>Verlauf und Bestand</h3>
+      <p>Hält bei jeder Prüfung die Kennzahlen fest. Frühere Berichte und Diagnose-Archive lassen sich einlesen – auch für Laufwerke, die gerade nicht angeschlossen sind; sie warten im Bestand, bis sie übernommen werden.</p>
     </div>
     <div class="card">
       <div class="card-icon">📄</div>
-      <h3>HTML-Bericht</h3>
-      <p>Exportiert einen übersichtlichen Prüfbericht als HTML-Datei – für die eigene Dokumentation, zur Weitergabe an Kunden oder als Nachweis beim Gebrauchtkauf. Für A4 hochkant bei 100&nbsp;% eingerichtet, mit sauberem Seitenumbruch.</p>
+      <h3>Kurz- und Vollbericht <span style="font-size:10px;font-weight:700;color:#fff;background:var(--green);padding:1px 7px;border-radius:10px;vertical-align:middle">NEU</span></h3>
+      <p>Der Kurzbericht passt auf ein Blatt, der Vollbericht enthält alle Werte samt Echtheit und Geschwindigkeit. Für A4 eingerichtet, als PDF speicherbar. Im Bericht steht die Prüfnummer, die Seriennummer nur auf Wunsch.</p>
     </div>
     <div class="card">
-      <div class="card-icon">🖥</div>
-      <h3>DPI-Skalierung</h3>
-      <p>Passt sich automatisch dem verfügbaren Bildschirmplatz an, statt stur der Windows-Einstellung zu folgen. Feste Werte von 80 % bis 200 % bleiben wählbar und werden gespeichert – startet sofort korrekt auf jedem Monitor.</p>
+      <div class="card-icon">🌐</div>
+      <h3>Neun Sprachen <span style="font-size:10px;font-weight:700;color:#fff;background:var(--green);padding:1px 7px;border-radius:10px;vertical-align:middle">NEU</span></h3>
+      <p>Deutsch, English, Nederlands, Français, Español, Italiano, Polski, Hrvatski und Čeština – Oberfläche, Bericht und Hilfe. Das Programm startet in der Sprache von Windows, sonst auf Englisch.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎨</div>
+      <h3>Sechs Farbmodi</h3>
+      <p>Von dunkel bis hell; die Ampelfarben bleiben in allen gleich. Die Skalierung passt sich dem Bildschirm an und lässt sich von Hand festlegen.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💾</div>
+      <h3>Sicherung</h3>
+      <p>Der Verlauf lässt sich nach <code>_Backups</code> sichern; nach einer Neuinstallation bietet das Programm die Rückholung von selbst an. Das Setup sichert vor jedem Update.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔒</div>
+      <h3>Nichts verlässt den Rechner</h3>
+      <p>Keine Telemetrie, keine Registrierung, kein Aufruf nach außen. Diagnose-Dateien entstehen nur auf Wunsch und enthalten statt der Seriennummer nur die Prüfnummer.</p>
     </div>
   </div>
 
-
-
-  <!-- SPRACHEN -->
-  <div class="section-title">🌍 Drei Sprachen <span style="font-size:10px;font-weight:700;color:#fff;background:var(--green);padding:1px 7px;border-radius:10px;vertical-align:middle">NEU</span></div>
-  <p style="font-size:14px; margin-bottom:16px;">
-    Seit Version 1.7.0 spricht S-IT SSD-Check <strong>Deutsch, Englisch und
-    Niederländisch</strong> – Oberfläche, Erklärtexte, Meldungen und der
-    HTML-Bericht. Umgestellt wird unter <strong>⚙ Einstellungen</strong>;
-    Deutsch ist fest eingebaut und braucht keine Beilage.
-  </p>
-
-  <div class="cards">
-    <div class="card">
-      <div class="card-icon">🇩🇪</div>
-      <h3>Deutsch</h3>
-      <p><a href="S-IT-SSD-Check-Hilfe.html" style="color:var(--blue)">Hilfe &amp; Dokumentation</a><br>
-         <a href="S-IT-SSDCheck-ChangeLog.html" style="color:var(--blue)">Änderungsverlauf</a></p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🇬🇧</div>
-      <h3>English</h3>
-      <p><a href="S-IT-SSD-Check-Help.html" style="color:var(--blue)">Help &amp; documentation</a></p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🇳🇱</div>
-      <h3>Nederlands</h3>
-      <p><a href="S-IT-SSD-Check-Help-nl.html" style="color:var(--blue)">Help &amp; documentatie</a></p>
-    </div>
+  <!-- DOWNLOAD & DOKUMENTATION -->
+  <div class="section-title">⬇ Download &amp; Dokumentation</div>
+  <p style="font-size:14px; margin-bottom:16px;">Die aktuelle Version steht im <a href="https://github.com/SattlerIT/sit-ssd-check/releases" style="color:var(--blue)">Release-Bereich auf GitHub</a>. Das <strong>Handbuch</strong>: <a href="Manual/S-IT-SSD-Check-Handbuch.pdf" target="_blank" style="color:var(--blue)">Deutsch (PDF)</a> &middot; <a href="Manual/S-IT-SSD-Check-Manual.pdf" target="_blank" style="color:var(--blue)">English (PDF)</a>. Die Hilfe ist im Programm enthalten und lässt sich auch hier ohne Download lesen:</p>
+  <div class="help-langs">
+    <a href="S-IT-SSD-Check-Hilfe.html" target="_blank">🇩🇪 Deutsch</a>
+    <a href="S-IT-SSD-Check-Help.html" target="_blank">🇬🇧 English</a>
+    <a href="S-IT-SSD-Check-Help-nl.html" target="_blank">🇳🇱 Nederlands</a>
+    <a href="S-IT-SSD-Check-Help-es.html" target="_blank">🇪🇸 Español</a>
+    <a href="S-IT-SSD-Check-Help-fr.html" target="_blank">🇫🇷 Français</a>
+    <a href="S-IT-SSD-Check-Help-it.html" target="_blank">🇮🇹 Italiano</a>
+    <a href="S-IT-SSD-Check-Help-pl.html" target="_blank">🇵🇱 Polski</a>
+    <a href="S-IT-SSD-Check-Help-hr.html" target="_blank">🇭🇷 Hrvatski</a>
+    <a href="S-IT-SSD-Check-Help-cs.html" target="_blank">🇨🇿 Čeština</a>
   </div>
 
   <!-- MESSUNGSVERLAUF -->
-  <div class="section-title">📈 Neu: Der Messungsverlauf</div>
+  <div class="section-title">📈 Der Messungsverlauf</div>
   <div class="card" style="margin-bottom:26px">
     <p style="margin:0 0 14px">Eine einzelne Prüfung ist eine Momentaufnahme.
        Mehrere Prüfungen ergeben einen Verlauf – und der beantwortet Fragen,
@@ -775,20 +786,20 @@
 
   <!-- INFO-BOX -->
   <div class="info-box">
-    <strong>ℹ Voraussetzungen:</strong> Das Programm benötigt <strong>smartctl.exe</strong> aus dem
+    <strong>ℹ Voraussetzungen:</strong> Windows 10 oder 11. Das Programm benötigt <strong>smartctl.exe</strong> aus dem
     <a href="https://www.smartmontools.org" target="_blank" style="color:#1A5276">smartmontools-Projekt</a>
-    (GPLv2) – die Datei liegt bereits im ZIP-Archiv bei. Administrator-Rechte werden automatisch
-    per UAC angefordert.
+    (GPLv2) – die Datei ist im Paket enthalten. Administratorrechte werden beim Start
+    über die Windows-Benutzerkontensteuerung angefordert.
   </div>
 
   <div class="warn-box">
     <strong>⚠ Optimal per USB-Adapter / Dockingstation:</strong> Die zuverlässigsten Ergebnisse
     liefert das Tool bei direkt oder per USB-SATA-Adapter bzw. Dockingstation angeschlossenen
-    SSDs – vorausgesetzt, der Adapter unterstützt SMART-Passthrough (gute Erfahrung mit
+    Laufwerken – vorausgesetzt, der Adapter unterstützt SMART-Passthrough (gute Erfahrung mit
     Realtek-RTL9210- und ASMedia-Chips; manche günstigen Gehäuse reichen nicht alle Werte durch
     oder blockieren die Erkennung). Bei intern in <strong>RAID-/Intel-RST-Systemen</strong>
     verbauten Laufwerken (häufig in Marken-Laptops) sind die SMART-Werte herstellerbedingt oft
-    nicht auslesbar – in diesem Fall die SSD ausbauen und per Adapter prüfen.
+    nicht auslesbar – in diesem Fall das Laufwerk ausbauen und per Adapter prüfen.
     <br><br>
     <a href="erlaeuterung_ssd.html" style="color:#7D6608;font-weight:600">
       → Ausführliche Erläuterung: Tool-Zweck, geeignete Adapter &amp; Bewertungsgrenzen
@@ -815,18 +826,17 @@
   <div class="section-title">📋 Changelog</div>
   <div class="changelog">
     <div class="changelog-entry">
-      <div class="changelog-version">v1.7.0 <span>August 2026</span></div>
+      <div class="changelog-version">v2.0 <span>Dezember 2026</span></div>
       <ul>
-        <li><strong>Messungsverlauf:</strong> Das Tool hält bei jeder Prüfung die Kennzahlen fest. Aus mehreren Messungen entsteht ein Verlauf, der zeigt, was sich verändert hat – und was nicht. Ein eigener Reiter fasst das zusammen: Urteil über den Zeitraum, die Werte mit ihrer Veränderung, dazu ein Diagramm</li>
-        <li><strong>Frühere Messungen einlesen:</strong> Vorhandene Berichte und Diagnosedateien lassen sich importieren – der Verlauf muss nicht bei null anfangen. Werte, die nicht zur Messreihe passen, werden dabei ausgelassen und benannt</li>
-        <li><strong>Drei Sprachen:</strong> Oberfläche, Erklärtexte, Meldungen und HTML-Bericht auf Deutsch, Englisch und Niederländisch; umgestellt wird unter „Einstellungen“</li>
-        <li><strong>Neuer Knopf „Einstellungen“:</strong> Sprache, automatischer Geschwindigkeitstest, DIAG-Menü und Verlauf stehen beisammen. „Ansicht“ enthält nur noch, was das Fenster betrifft</li>
-        <li><strong>Sicherung der Messdaten:</strong> Der Verlauf lässt sich sichern; nach einer Neuinstallation bietet das Tool die Rückholung von selbst an</li>
-        <li>100&nbsp;% Restlebensdauer bei nachgewiesenem Defekt wird entwertet – der Wert stand bisher unkommentiert neben einem roten Urteil</li>
-        <li>Der Bericht weist den geprüften Datenträgertyp aus: SSD (SATA), SSD (NVMe), Festplatte mit Drehzahl oder USB-Datenträger</li>
-        <li>Berichte lassen sich wieder auf Netzwerkfreigaben speichern</li>
-        <li>Der Reiter heißt jetzt „Zustand &amp; Empfehlung“ – der alte Name benannte einen Anlass, beurteilt wird längst jedes Laufwerk</li>
-        <li>Hinweis im Berichtsfuß auf den Weg zum PDF; Hilfe dreisprachig, Lizenzen und Haftungsausschluss ebenso</li>
+        <li><strong>Neue Oberfläche:</strong> Seitenleiste mit Laufwerksübersicht, Laufwerksdetails, Echtheit, Geschwindigkeit und Verlauf; Prüfung aller Laufwerke beim Start; sechs Farbmodi</li>
+        <li><strong>Größenprüfung:</strong> misst nach, ob die angegebene Größe vorhanden ist, und weist gefälschte Datenträger als solche aus</li>
+        <li><strong>Plausibilitätsprüfung</strong> zusätzlich mit Vergleich zu früheren Messungen: Ein Zähler, der kleiner geworden ist, fällt auf</li>
+        <li><strong>Geschwindigkeit</strong> eingeordnet nach Anschluss; bei Sticks ohne freien Platz wird nur gelesen</li>
+        <li><strong>Bestand:</strong> eingelesene Messungen werden ihrem Laufwerk zugeordnet und mit einem Klick in den Verlauf übernommen – auch für Laufwerke, die gerade nicht angeschlossen sind</li>
+        <li><strong>Kurz- und Vollbericht;</strong> im Bericht steht die Prüfnummer, die Seriennummer nur auf Wunsch</li>
+        <li><strong>Neun Sprachen</strong> für Oberfläche, Bericht und Hilfe; Handbuch als PDF auf Deutsch und Englisch</li>
+        <li><strong>DIAG</strong> als eine ZIP-Datei ohne Seriennummer, nur auf Aufruf</li>
+        <li><strong>Installation über das Setup,</strong> fest oder portabel; ein Update von 1.x übernimmt Einstellungen, Verlauf und Diagnose-Dateien</li>
       </ul>
     </div>
     </div>

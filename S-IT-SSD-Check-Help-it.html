@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-IT SSD-Check – Guida</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #F5F5F5;
+         color: #2C3E50; font-size: 14px; line-height: 1.6; }
+  header { background: #2C3E50; color: #fff; padding: 24px 36px 18px 36px; }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p  { font-size: 12px; color: #BDC3C7; }
+  nav { background: #34495E; padding: 0 36px; display: flex; flex-wrap: wrap; gap: 2px; }
+  nav a { color: #BDC3C7; text-decoration: none; padding: 10px 14px;
+          font-size: 13px; display: block; }
+  nav a:hover { background: #2C3E50; color: #fff; }
+  .container { max-width: 920px; margin: 28px auto; padding: 0 20px 60px 20px; }
+  h2 { font-size: 20px; color: #2C3E50; border-bottom: 3px solid #3498DB;
+       padding-bottom: 6px; margin: 36px 0 16px 0; }
+  h3 { font-size: 15px; color: #2980B9; margin: 20px 0 8px 0; }
+  h4 { font-size: 13px; color: #7F8C8D; margin: 16px 0 6px 0;
+       text-transform: uppercase; letter-spacing: .06em; }
+  p  { margin-bottom: 10px; }
+  ul, ol { padding-left: 22px; margin-bottom: 12px; }
+  li { margin-bottom: 5px; }
+  .box { background: #fff; border-radius: 8px; padding: 18px 22px;
+         box-shadow: 0 2px 6px rgba(0,0,0,.07); margin-bottom: 16px; }
+  .box > h3:first-child { margin-top: 0; }
+  .info  { background: #EBF5FB; border-left: 4px solid #3498DB;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .warn  { background: #FEF9E7; border-left: 4px solid #F39C12;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .tip   { background: #EAFAF1; border-left: 4px solid #27AE60;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .danger{ background: #FDEDEC; border-left: 4px solid #E74C3C;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .info p:last-child, .warn p:last-child, .tip p:last-child,
+  .danger p:last-child { margin-bottom: 0; }
+  code   { background: #ECF0F1; padding: 2px 6px; border-radius: 3px;
+           font-family: Consolas, monospace; font-size: 12px; }
+  table  { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th     { background: #2C3E50; color: #fff; padding: 8px 12px; text-align: left; }
+  td     { padding: 7px 12px; border-bottom: 1px solid #ECF0F1; vertical-align: top; }
+  tr:nth-child(even) td { background: #F8F9FA; }
+  .k { display: inline-block; padding: 1px 9px; border-radius: 4px;
+       font-size: 12px; font-weight: 600; color: #fff; background: #34495E;
+       white-space: nowrap; }
+  footer { background: #2C3E50; color: #95A5A6; text-align: center;
+           padding: 14px; font-size: 11px; margin-top: 40px; }
+  .toc { background: #fff; border-radius: 8px; padding: 16px 22px;
+         box-shadow: 0 2px 6px rgba(0,0,0,.07); margin-bottom: 28px; }
+  .toc h3 { color: #2C3E50; margin: 0 0 10px 0; }
+  .toc ol { padding-left: 20px; columns: 2; }
+  .toc li { margin: 4px 0; }
+  .toc a  { color: #3498DB; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .ampel { display:inline-block; width:13px; height:13px; border-radius:50%;
+           vertical-align:middle; margin-right:6px; }
+  .ziffer { display:inline-block; min-width:17px; height:17px; border-radius:50%;
+            background:#F1C40F; color:#2C3E50; border:1px solid #B7950B;
+            text-align:center; font-size:11px; font-weight:bold; line-height:15px;
+            padding:0 2px; vertical-align:-3px; }
+  .grundsatz { background:#fff; border-left:5px solid #2980B9; border-radius:0 6px 6px 0;
+               padding:14px 20px; margin:14px 0; box-shadow:0 2px 6px rgba(0,0,0,.07); }
+  .grundsatz h3 { margin-top:0; }
+  @media print { nav { display:none; } body { background:#fff; }
+                 .box, .grundsatz, .toc { box-shadow:none; border:1px solid #D5DBDB; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>📖 S-IT SSD-Check – Guida</h1>
+  <p>Versione 2.0 &nbsp;•&nbsp; © 2026 Hans Udo Sattler &nbsp;•&nbsp; Sattler IT-Service, Greifenstein</p>
+</header>
+
+<nav>
+  <a href="#schnellstart">Avvio rapido</a>
+  <a href="#fenster">Finestra</a>
+  <a href="#seiten">Unità</a>
+  <a href="#strategie">Valutazione</a>
+  <a href="#werte">Valori</a>
+  <a href="#echtheit">Autenticità</a>
+  <a href="#tempo">Velocità</a>
+  <a href="#verlauf">Cronologia</a>
+  <a href="#berichte">Rapporti</a>
+  <a href="#anschluss">Collegamento</a>
+  <a href="#einstellungen">Impostazioni</a>
+  <a href="#dateien">File</a>
+  <a href="#faq">Domande</a>
+  <a href="#lizenzen">Licenze</a>
+</nav>
+
+<div class="container">
+
+  <div class="info">
+      <p><strong>Su questa traduzione:</strong> Ci siamo impegnati per offrire una buona traduzione di questa guida, ma non siamo traduttori professionisti. In caso di dubbio fa fede la versione tedesca.</p>
+  </div>
+  <div class="toc">
+    <h3>Indice</h3>
+    <ol>
+      <li><a href="#schnellstart">Avvio rapido</a></li>
+      <li><a href="#fenster">La finestra in sintesi</a></li>
+      <li><a href="#seiten">Panoramica delle unità e Dettagli dell'unità</a></li>
+      <li><a href="#strategie">Come valuta il programma</a></li>
+      <li><a href="#werte">I valori più importanti, spiegati</a></li>
+      <li><a href="#echtheit">Autenticità: plausibilità e capacità</a></li>
+      <li><a href="#tempo">Velocità</a></li>
+      <li><a href="#verlauf">Cronologia</a></li>
+      <li><a href="#berichte">Rapporti</a></li>
+      <li><a href="#anschluss">Collegamento e leggibilità</a></li>
+      <li><a href="#einstellungen">Impostazioni, Visualizzazione, Modalità esperto e DIAG</a></li>
+      <li><a href="#dateien">Cartelle e file</a></li>
+      <li><a href="#faq">Domande frequenti</a></li>
+      <li><a href="#lizenzen">Programmi di terzi e licenze</a></li>
+    </ol>
+  </div>
+
+  <h2 id="schnellstart">1. Avvio rapido</h2>
+  <div class="box">
+    <h3>Verificare un'unità in tre passaggi</h3>
+    <ol>
+      <li><strong>Avviare il programma</strong> – fare doppio clic su <code>s-it-ssd-start.exe</code>. Windows chiede i diritti di amministratore; servono per leggere le unità.</li>
+      <li><strong>Attendere</strong> – Il programma rileva tutte le unità e le verifica una dopo l'altra. Occorrono pochi secondi per unità e non viene modificato nulla. Poi, nella <span class="k">Panoramica delle unità</span>, accanto a ogni unità compare il suo stato.</li>
+      <li><strong>Fare clic su un'unità</strong> – Un clic su una riga seleziona l'unità. A sinistra, in <span class="k">Dettagli dell'unità</span>, compaiono allora il giudizio, la motivazione e un consiglio.</li>
+    </ol>
+    <div class="tip">
+      <p><strong>Suggerimento:</strong> Per un'unità acquistata usata o per un supporto USB dal prezzo sorprendentemente basso conviene poi aprire la pagina <span class="k">Autenticità</span>. Lì si verifica se i valori segnalati sono coerenti tra loro e se la capacità indicata esiste davvero.</p>
+    </div>
+    <p>Il risultato si può salvare in basso a destra come <span class="k">Rapporto breve</span> o <span class="k">Rapporto completo</span>, per stamparlo o consegnarlo ad altri.</p>
+  </div>
+
+  <h2 id="fenster">2. La finestra in sintesi</h2>
+  <div class="box">
+    <p>La finestra è composta da tre parti: a sinistra la barra con le pagine, al centro la pagina scelta, in basso il piè di finestra con lo stato della verifica e i rapporti.</p>
+    <h3>La barra di sinistra</h3>
+    <table>
+      <tr><th style="width:230px">Voce</th><th>Che cosa contiene</th></tr>
+      <tr><td><strong>Panoramica delle unità</strong></td><td>Tutte le unità di questo computer con il loro stato, la banda dello spazio di archiviazione e le lettere di unità assegnate. Qui si seleziona e si verifica.</td></tr>
+      <tr><td><strong>Dettagli dell'unità</strong></td><td>Giudizio, motivazione e consiglio per l'unità selezionata; sotto, tutti i valori in tre colonne.</td></tr>
+      <tr><td><strong>Autenticità</strong></td><td>Due verifiche aggiuntive: se i valori segnalati sono coerenti tra loro e se la capacità indicata esiste.</td></tr>
+      <tr><td><strong>Velocità</strong></td><td>Misura su richiesta la velocità di lettura e scrittura dell'unità e colloca il risultato in base al collegamento.</td></tr>
+      <tr><td><strong>Cronologia</strong></td><td>Mostra come si sono evoluti i valori di un'unità nel corso di più verifiche.</td></tr>
+      <tr><td><strong>Dettagli SMART, Valori grezzi</strong></td><td>Visibili solo in modalità esperto: tutti i singoli valori segnalati e i dati così come sono stati letti.</td></tr>
+      <tr><td><strong>Impostazioni</strong></td><td>Il comportamento del programma: verifica all'avvio, numero di serie, cronologia, modalità esperto.</td></tr>
+      <tr><td><strong>Visualizzazione</strong></td><td>L'aspetto: colori, lingua, scala e dimensione della finestra.</td></tr>
+      <tr><td><strong>Guida, Manuale, DIAG</strong></td><td>Questa guida e il manuale in PDF, in tedesco o in inglese. DIAG compare solo se è attivato in Impostazioni ed è pensato per i tester del programma e come riscontro per lo sviluppo.</td></tr>
+    </table>
+    <h3>Il riquadro «Selezionata»</h3>
+    <p>In tutte le pagine che riguardano una singola unità compare il riquadro <strong>Selezionata</strong> con produttore, capacità e tipo, il percorso del dispositivo, le lettere di unità e il numero di serie. Così è sempre chiaro a quale unità si riferisce la pagina. L'unità si cambia nella <span class="k">Panoramica delle unità</span>.</p>
+    <h3>Il piè di finestra</h3>
+    <p>A sinistra è indicato ciò che il programma sta facendo o ha fatto per ultimo. Accanto, una bandiera con una sigla mostra la lingua impostata. A destra si trovano i pulsanti <span class="k">Rapporto breve</span> e <span class="k">Rapporto completo</span>; valgono sempre per l'unità selezionata.</p>
+    <div class="info">
+      <p><strong>Colori e dimensione:</strong> In <span class="k">Visualizzazione</span> si può scegliere fra sei modalità di colore, da scura a chiara. I colori del semaforo sono gli stessi in tutte le modalità di colore. Lì si può anche modificare la scala se finestra e testo appaiono troppo piccoli o troppo grandi.</p>
+    </div>
+  </div>
+
+  <h2 id="seiten">3. Panoramica delle unità e Dettagli dell'unità</h2>
+  <div class="box">
+    <h3>Panoramica delle unità</h3>
+    <p>L'elenco mostra per ogni unità tipo, collegamento, dispositivo, capacità, lettere di unità, modello e stato. Nella colonna <strong>Stato</strong> c'è solo una parola breve; la motivazione si trova nella pagina <span class="k">Dettagli dell'unità</span>.</p>
+    <table>
+      <tr><th style="width:250px">Stato</th><th>Significato</th></tr>
+      <tr><td><strong>Ottimo, Buono, SMART o.k.</strong></td><td>Verificata e in ordine. Per i dischi rigidi la dicitura è «SMART o.k.» (vedere la sezione 4).</td></tr>
+      <tr><td><strong>Da tenere d'occhio</strong></td><td>Verificata, con un'anomalia. L'unità funziona; che cosa è stato notato e che cosa ne consegue è indicato nei dettagli dell'unità.</td></tr>
+      <tr><td><strong>Sostituire!, Errori – verificare</strong></td><td>Esiste una prova di un difetto.</td></tr>
+      <tr><td><strong>Capacità contraffatta</strong></td><td>La verifica della capacità ha dimostrato che lo spazio presente è inferiore a quello indicato. Questo riscontro ha la precedenza su tutti gli altri valori.</td></tr>
+      <tr><td><strong>Nessun valore SMART</strong></td><td>L'unità è stata verificata, ma non sono disponibili valori di funzionamento. Per chiavette USB e schede di memoria è il caso normale e non un difetto.</td></tr>
+      <tr><td><strong>non ancora verificata</strong></td><td>Per questa unità non è ancora stato letto nulla.</td></tr>
+    </table>
+    <p><span class="k">Rileggi</span> cerca di nuovo le unità collegate, per esempio dopo aver inserito un supporto USB. <span class="k">Verifica ora</span> legge l'unità selezionata; il pulsante è attivo solo finché l'unità non è stata verificata. Se più unità non sono verificate, un riquadro di avviso propone <span class="k">Verifica tutte</span>.</p>
+    <h4>Spazio di archiviazione di questo computer</h4>
+    <p>La banda sotto l'elenco mostra tutte le unità in proporzione alla loro capacità. Il colore di ogni blocco indica la situazione: verificata e in ordine, verificata con un'anomalia, riscontro, nessun valore SMART disponibile oppure non ancora verificata. La legenda si trova sotto.</p>
+    <h4>Lettere di unità assegnate</h4>
+    <p>Sotto, ogni lettera di unità compare come riquadro con nome e occupazione. Le unità di rete e quelle messe a disposizione da un programma (per esempio uno spazio cloud) sono contrassegnate come «non verificabile»: dietro di esse non c'è alcun supporto dati di questo computer.</p>
+    <div class="info">
+      <p><strong>Sull'indicazione della capacità:</strong> Il programma indica la capacità così come è riportata sulla confezione, in multipli di mille (1 TB = 1000 GB). Windows calcola in multipli di 1024 e mostra quindi un numero più piccolo per la stessa unità, per esempio 931 GB per un'unità da 1 TB. Entrambe le indicazioni si riferiscono alla stessa quantità.</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>Dettagli dell'unità</h3>
+    <p>In alto c'è il giudizio: una parola nel colore del semaforo, la durata residua, una previsione e un consiglio. <strong>Altre informazioni sulla previsione</strong> spiega su che cosa si basa la previsione.</p>
+    <p>Sotto ci sono i valori in tre colonne. <strong>Unità</strong>: modello, produttore, numero di verifica, firmware, interfaccia e capacità. <strong>Stato</strong>: stato SMART, durata, blocchi di riserva, ore di funzionamento, temperatura e quantità di dati scritti. <strong>Contatori di errori</strong>: settori riallocati, settori in sospeso, settori non correggibili, errori di lettura segnalati, errori del supporto, errori CRC e i contatori dei cicli. Chi vuole sapere se esiste un difetto guarda la terza colonna.</p>
+    <h4>Il semaforo</h4>
+    <ul>
+      <li><span class="ampel" style="background:#27AE60;"></span><strong>Ottimo</strong> – dal 95 % di durata residua: usura quasi nulla, nessun errore; utilizzabile senza limitazioni</li>
+      <li><span class="ampel" style="background:#2ECC71;"></span><strong>Buono</strong> – dall'80 al 94 % di durata residua: ben conservata, nessun errore; anch'essa utilizzabile senza limitazioni</li>
+      <li><span class="ampel" style="background:#F1C40F;"></span><strong>Ancora buono</strong> – uso evidente, ma senza errori; adatta all'uso quotidiano</li>
+      <li><span class="ampel" style="background:#E67E22;"></span><strong>Attenzione</strong> – molto usata o con un'anomalia non ancora confermata; l'unità funziona, un backup aggiornato diventa importante</li>
+      <li><span class="ampel" style="background:#E74C3C;"></span><strong>Sostituire!</strong> – esiste una prova di un difetto, oppure la riserva di memoria flash è dimostrabilmente esaurita; sostituire</li>
+      <li><span class="ampel" style="background:#7F8C8D;"></span><strong>Valutazione dello stato non possibile</strong> – non sono disponibili valori SMART; il programma in tal caso non esprime alcun giudizio</li>
+      <li><span class="ampel" style="background:#E74C3C;"></span><strong>Contraffatta</strong> – la verifica della capacità ha dimostrato che lo spazio presente è inferiore a quello indicato</li>
+    </ul>
+    <p>Per i dischi rigidi le diciture sono <strong>SMART o.k.</strong>, <strong>SMART o.k. – da tenere d'occhio</strong> ed <strong>Errori – verificare</strong>, perché lì valgono altri criteri (vedere la sezione 4).</p>
+    <p><strong>Ottimo</strong> e <strong>Buono</strong> sono entrambi verdi ed entrambi adatti senza limitazioni. La differenza dice solo quanta durata è già stata consumata; nell'acquisto dell'usato questo rientra nella determinazione del prezzo. Giallo e arancione nella panoramica delle unità si chiamano entrambi «Da tenere d'occhio».</p>
+    <h4>La ⓘ e la cifra gialla</h4>
+    <div class="info">
+      <p><strong>ⓘ</strong> accanto a una denominazione spiega il valore in generale. C'è sempre, indipendentemente dall'unità verificata.</p>
+      <p><span class="ziffer">1</span> dopo un valore segnala un riscontro proprio su questa unità. La cifra compare solo quando c'è qualcosa da segnalare; la relativa spiegazione si trova sotto le tre colonne, in un riquadro con la stessa cifra.</p>
+    </div>
+    <h4>Numero di serie e numero di verifica</h4>
+    <p>Il <strong>numero di verifica</strong> viene calcolato dal modello e dal numero di serie. Indica la stessa unità allo stesso modo a ogni verifica, ma non permette di risalire al numero di serie. Se mostrare in più il numero di serie lo decide l'utente in <span class="k">Impostazioni</span>. Attivato, serve quando un rapporto viene consegnato a un rivenditore come prova; disattivato, ovunque compare solo il numero di verifica.</p>
+  </div>
+
+  <h2 id="strategie">4. Come valuta il programma</h2>
+  <p>Questa sezione spiega <em>perché</em> il programma arriva al suo giudizio. L'utente deve poterlo seguire, non doverlo semplicemente credere.</p>
+  <div class="grundsatz">
+    <h3>Principio 1: usura e difetto sono due cose diverse</h3>
+    <ul>
+      <li><strong>Usura</strong> risponde alla domanda: quanta riserva di memoria flash rimane secondo il calcolo? È indicato dalla durata residua e dalla quantità di dati scritti.</li>
+      <li><strong>Difetto</strong> risponde alla domanda: su questa unità si stanno perdendo dati <em>adesso</em>? È indicato dai contatori di errori.</li>
+    </ul>
+    <div class="danger">
+      <p>Le due cose sono indipendenti. Per un SSD può essere segnalato il 100 % di durata residua mentre allo stesso tempo ci sono settori illeggibili. Perciò vale: <strong>Un difetto dimostrato ha la precedenza su qualsiasi buon valore di usura.</strong></p>
+    </div>
+  </div>
+  <div class="grundsatz">
+    <h3>Principio 2: il rosso solo con una prova</h3>
+    <p>Un giudizio rosso toglie valore a un'unità. Finché un'unità funziona perfettamente, viene quindi classificata al massimo gialla o arancione, qualunque sia la sua età e per quanto alti siano singoli valori. Il programma assegna il rosso solo se esiste almeno una di queste <strong>prove</strong>:</p>
+    <ul>
+      <li>L'autovalutazione SMART è segnalata come non superata</li>
+      <li>Settori in sospeso: aree che non è stato possibile leggere in modo sicuro</li>
+      <li>Settori non correggibili offline: i dati che contengono sono persi</li>
+      <li>Errori del supporto (negli SSD NVMe)</li>
+      <li>Dieci o più settori riallocati</li>
+      <li>Dieci o più errori di lettura segnalati</li>
+      <li>Blocchi di riserva sotto la soglia del produttore</li>
+    </ul>
+    <p>Si aggiunge un caso senza difetto: se durata residua e quantità scritta dimostrano insieme che la riserva di memoria flash di un SSD è quasi esaurita e che presto potrà solo essere letto, viene assegnato ugualmente il rosso. Se è segnalata soltanto una durata residua critica senza che un altro valore misurato la confermi, il giudizio resta arancione, con l'indicazione che il valore non è confermato.</p>
+    <p><strong>Un'eccezione per i settori in sospeso:</strong> Negli SSD di alcuni produttori questo contatore, com'è noto, sale brevemente a un valore piccolo e torna a 0 senza che vi sia un difetto. Se lì viene letto per la prima volta un valore superiore a 0, il giudizio è quindi inizialmente «Da tenere d'occhio». Diventa una prova solo se è ancora presente a una verifica successiva, non prima del giorno seguente. Per questo la cronologia deve essere attivata.</p>
+  </div>
+  <div class="grundsatz">
+    <h3>Principio 3: i valori non credibili vengono scartati</h3>
+    <p>I valori segnalati talvolta sono errati. Se per un SSD, dopo quattro anni di funzionamento, viene segnalata una quantità scritta di 0,3 GB, per l'SSD verificato non si constata alcuna particolarità: è il contatore a segnalare un valore inutilizzabile.</p>
+    <p>Il programma verifica la plausibilità di questi valori. Ciò che non supera la verifica viene <strong>scartato</strong> e non entra nella valutazione. Nella visualizzazione compare allora <code>n.d.</code>, e la cifra gialla ne indica il motivo.</p>
+    <div class="info">
+      <p>Per lo stesso motivo, per un valore non segnalato compare <code>n.d.</code> e non <code>0</code>. Uno zero significherebbe affermare una misurazione che non esiste.</p>
+    </div>
+  </div>
+  <div class="grundsatz">
+    <h3>Principio 4: SSD e disco rigido sono valutati in modo diverso</h3>
+    <p>Un <strong>SSD</strong> si usura con la scrittura. Le ore di funzionamento non dicono quasi nulla sul suo stato: un SSD può funzionare per anni ed essere appena usurato.</p>
+    <p>Un <strong>disco rigido</strong> non ha usura della memoria flash, ma meccanica. Si valuta quindi il suo effettivo stato di errore. Le ore di funzionamento vengono considerate in aggiunta: secondo dati a lungo termine di grandi centri di calcolo, il tasso di guasto aumenta in modo statisticamente sensibile dopo circa cinque anni di funzionamento continuo. A partire da circa 50.000 ore il programma porta quindi al giallo un disco rigido privo di errori, non perché vi sia un difetto, ma perché il backup diventa più importante. Un lungo tempo di funzionamento da solo non porta al rosso.</p>
+  </div>
+  <div class="grundsatz">
+    <h3>Principio 5: le lacune nei dati vengono dichiarate</h3>
+    <p>Se un valore non ha potuto essere letto o ha dovuto essere scartato, questo è indicato nel punto del valore stesso e nel rapporto. L'utente deve poter vedere su che cosa si basa un giudizio e su che cosa no.</p>
+    <p>Per questo esiste anche il colore <strong>grigio</strong>. Non significa «cattivo», ma «per questo non sono disponibili valori». Il programma non esprime un giudizio privo di fondamento.</p>
+  </div>
+  <div class="danger">
+      <p><strong>Il limite di ogni verifica:</strong> Il programma dice ciò che è misurabile, non ciò che accadrà. Anche un'unità valutata verde può guastarsi domani, per esempio per un difetto dell'elettronica che nessun valore SMART preannuncia. Viceversa, un'unità valutata rossa può funzionare ancora per mesi. <strong>Una verifica non sostituisce un backup.</strong></p>
+  </div>
+
+  <h2 id="werte">5. I valori più importanti, spiegati</h2>
+  <div class="box">
+    <table>
+      <tr><th style="width:200px">Valore</th><th>Significato</th></tr>
+      <tr><td><strong>Stato SMART</strong></td><td>L'autovalutazione segnalata per l'unità. <code>PASSED</code> significa superata: un'indicazione approssimativa; <code>PASSED</code> viene spesso segnalato anche per unità con difetti. <code>n.d.</code> significa che non viene segnalata alcuna valutazione. È una cosa diversa da un test non superato.</td></tr>
+      <tr><td><strong>Durata residua</strong></td><td>Negli SSD, la riserva di memoria flash rimanente (100 % = come nuovo). Diminuisce con la quantità di dati scritti. Non dice nulla sugli errori già presenti.</td></tr>
+      <tr><td><strong>Blocchi di riserva</strong></td><td>Capacità sostitutiva per le aree guaste. Se il valore scende sotto la soglia del produttore, è la prova di un difetto.</td></tr>
+      <tr><td><strong>Scritti finora (TBW)</strong></td><td>La quantità totale di dati scritti sull'SSD: la misura dell'usura. Diventa significativa solo in rapporto alla capacità: 10 TB sono moltissimi su un SSD da 256 GB e quasi nulla su uno da 4 TB.</td></tr>
+      <tr><td><strong>Ore di funzionamento</strong></td><td>Puro tempo di accensione. <code>0 h</code> indica un'unità nuova di fabbrica, <code>n.d.</code> solo se il valore non viene segnalato. Negli SSD non è una misura dell'usura; nei dischi rigidi è un fattore di rischio statistico.</td></tr>
+      <tr><td><strong>Temperatura</strong></td><td>La temperatura attuale dell'unità. Il valore a partire dal quale il programma avvisa dipende dal tipo; un SSD NVMe in funzione si scalda più di un disco rigido.</td></tr>
+      <tr><td><strong>Settori riallocati</strong></td><td>Aree già sostituite con la riserva. Poche non sono critiche; da dieci in su vale come prova di un difetto.</td></tr>
+      <tr><td><strong>Settori in sospeso</strong></td><td>Aree che in lettura non è stato possibile decifrare in modo sicuro e che sono segnate per un controllo. Un valore superiore a 0 è la prova di un difetto (per l'eccezione vedere la sezione 4, principio 2).</td></tr>
+      <tr><td><strong>Non correggibili offline</strong></td><td>Aree che non erano più leggibili nemmeno con tutti i metodi di correzione: i dati che contengono sono persi. Qualsiasi valore superiore a 0 è la prova di un difetto.</td></tr>
+      <tr><td><strong>Errori di lettura segnalati</strong></td><td>Aree che dovevano essere lette e non hanno potuto essere fornite: il computer ha ricevuto un errore di lettura. Il contatore è necessario perché un'area non più leggibile può essere sostituita solo quando vi si <em>scrive</em> di nuovo: con dati che vengono soltanto letti (foto, archivi, vecchi backup) i settori riallocati restano a 0. Da dieci in su vale come prova di un difetto; pochi episodi isolati possono derivare da un contatto instabile o da un'interruzione di corrente durante la lettura.</td></tr>
+      <tr><td><strong>Errori del supporto</strong></td><td>Il dato corrispondente negli SSD NVMe. Sopra 0 è la prova di un difetto.</td></tr>
+      <tr><td><strong>Errori CRC</strong></td><td>Errori di trasmissione sul <em>collegamento</em> (cavo, connettore o bridge USB), non sull'unità stessa. Il contatore non viene mai azzerato: un valore costante significa nessun nuovo errore, solo un valore in crescita indica un problema attuale. La presenza di valori elevati meno recenti non comporta un declassamento.</td></tr>
+      <tr><td><strong>Cicli di carico/parcheggio</strong></td><td>Solo nei dischi rigidi: quante volte sono state parcheggiate le testine. Il valore di progetto abituale è di circa 300.000. Molto di più indica un parcheggio frequente delle testine: usura meccanica, ma né difetto né declassamento.</td></tr>
+      <tr><td><strong>Cicli di avvio/arresto</strong></td><td>Avviamenti della meccanica di un disco rigido.</td></tr>
+      <tr><td><strong>Cicli di accensione</strong></td><td>Quante volte l'unità è stata accesa. Se vengono segnalate anche interruzioni di corrente, la cifra gialla ne indica la quota e il significato.</td></tr>
+      <tr><td><strong>TRIM di Windows</strong></td><td>Un'impostazione di Windows per tutti gli SSD, non una proprietà della singola unità.</td></tr>
+      <tr><td><strong>Numero di verifica</strong></td><td>Calcolato dal programma dal modello e dal numero di serie; identifica l'unità senza rivelare il numero di serie.</td></tr>
+    </table>
+  </div>
+
+  <h2 id="echtheit">6. Autenticità: plausibilità e capacità</h2>
+  <p>La pagina <span class="k">Autenticità</span> pone due domande che vanno insieme: i valori segnalati per l'unità sono corretti, e la capacità indicata è corretta? Alla prima rispondono i valori segnalati stessi, alla seconda solo una misurazione. Per questo lì vengono offerte due verifiche.</p>
+  <div class="box">
+    <h3>Verifica di plausibilità – I valori sono inalterati?</h3>
+    <p>Questa verifica cerca contraddizioni interne nei valori SMART e riconosce così il raggiro più frequente nell'usato: contatori azzerati, cioè un'unità venduta come «nuova» ma in realtà usata. Si confrontano tempo di funzionamento, usura, quantità scritta e contatori di errori. Se nella cronologia ci sono misurazioni precedenti, vengono considerate: un contatore che è diminuito salta all'occhio.</p>
+    <p>Si avvia con <span class="k">Verifica i valori</span>; il risultato compare subito. Legge soltanto. Dietro la ⓘ è indicato che cosa viene confrontato nel dettaglio.</p>
+    <p>Le soglie sono scelte volutamente con prudenza, perché le unità pari al nuovo non vengano segnalate come sospette. Un risultato verde significa: nessun indizio di valori alterati.</p>
+    <div class="info">
+      <p><strong>Ciò a cui questa verifica non può rispondere:</strong> se la capacità indicata esiste davvero. Un controller che segnala «2 TB» lo fa anche quando dietro sono presenti solo 32 GB. Dai valori segnalati non si può allora dedurre alcuna contraddizione. Solo la verifica della capacità rivela la discrepanza e riconosce il supporto dati come contraffatto.</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>Verifica della capacità – La capacità indicata è reale?</h3>
+    <p>Questa verifica accerta se il supporto dati ha davvero la capacità indicata. Qui il programma misura direttamente e va oltre la lettura dei valori segnalati.</p>
+    <p>Può essere utile per ogni supporto dati di provenienza sconosciuta: merce da mercatino e da asta, chiavette USB e schede di memoria dal prezzo sorprendentemente basso, dischi rigidi e SSD di computer acquistati usati. Per un'unità acquistata nuova di persona presso un rivenditore non è necessaria.</p>
+    <p>Si avvia con <span class="k">Misura la capacità</span> e dura circa mezzo minuto. Prima, una finestra indica il supporto dati, la capacità indicata e lo svolgimento.</p>
+    <h4>Come si misura</h4>
+    <p>Il programma scrive un motivo di prova in circa 500 punti distribuiti sull'intero intervallo di indirizzi e lo rilegge. Ogni motivo contiene l'indirizzo in cui è stato scritto. Se in un punto torna il motivo di un <em>altro</em> indirizzo, è dimostrato che all'indirizzo richiesto non c'è uno spazio di archiviazione proprio.</p>
+    <p>Si misura <strong>l'intero supporto dati</strong>: attraverso tutte le partizioni e anche lo spazio che non appartiene ad alcuna partizione. Poiché si scrivono solo campioni, non occorre più tempo nemmeno con diversi terabyte.</p>
+    <p>Durante la misurazione tutte le unità di questo supporto dati sono bloccate e non raggiungibili in Esplora file. Per questo tutti i file che contiene devono essere chiusi; le finestre di Esplora file aperte vengono chiuse dal programma stesso, dopo una richiesta di conferma.</p>
+    <h4>Che cosa accade ai dati presenti</h4>
+    <p>Il contenuto di ogni punto di prova viene letto prima e riscritto invariato dopo. Il primo e l'ultimo megabyte non vengono toccati: lì si trovano la tabella delle partizioni e la sua copia di riserva. Vengono spostati alcuni megabyte, non il contenuto dell'intero supporto dati.</p>
+    <p><strong>Per ragioni tecniche è così:</strong> In un supporto dati contraffatto il contenuto non può essere conservato del tutto. Su di esso è presente meno memoria di quella indicata. Ciò che viene scritto oltre la memoria effettivamente presente ricade all'inizio e sovrascrive i dati che vi si trovano. In un supporto simile questo accade già nell'uso normale, ed è proprio ciò che la misurazione dimostra. Per questo è opportuno avere un backup dei dati presenti prima della misurazione.</p>
+    <h4>Il risultato</h4>
+    <table>
+      <tr><th style="width:230px">Risultato</th><th>Significato</th></tr>
+      <tr><td><strong>Capacità confermata</strong></td><td>In tutti i punti lungo la capacità indicata si è scritto e riletto senza modifiche. La capacità è dimostrata.</td></tr>
+      <tr><td><strong>Capacità contraffatta</strong></td><td>Oltre un certo limite tornano contenuti estranei, zeri o errori. Il limite trovato è indicato nel risultato. Questo riscontro ha <strong>la precedenza su tutti gli altri valori</strong> e compare nel titolo del rapporto. Un supporto dati simile dovrebbe essere rispedito al venditore.</td></tr>
+      <tr><td><strong>Verificata solo in parte</strong></td><td>È stato possibile raggiungere solo una parte dell'intervallo di indirizzi; quella parte è dimostrata. Sul resto il risultato non dice nulla. Di solito basta chiudere tutti i file e le finestre di Esplora file sul supporto dati e misurare di nuovo.</td></tr>
+      <tr><td><strong>Errori di lettura – nessuna contraffazione</strong></td><td>Singoli punti non sono tornati invariati, ma punti successivi sì, senza problemi. Una capacità contraffatta non finisce a metà: questo indica aree illeggibili e non una contraffazione.</td></tr>
+      <tr><td><strong>Valutazione non possibile</strong></td><td>Non è stato possibile scrivere. È un'indicazione su questo computer e non sul supporto dati (vedere sotto).</td></tr>
+    </table>
+    <div class="info">
+      <p>Un punto in cui Windows ha negato l'accesso viene registrato dal programma come <strong>non verificato</strong>, mai come indizio di contraffazione.</p>
+    </div>
+    <h4>La rappresentazione</h4>
+    <p>Durante la misurazione una finestra disegna man mano. L'<strong>anello</strong> mostra il rapporto tra la capacità indicata e quella dimostrata utilizzabile, con la quota come numero al centro. La <strong>banda</strong> mostra la posizione sul supporto dati: a sinistra l'inizio, a destra la fine, con sopra i punti di prova.</p>
+    <p>I colori: verde, dimostrato utilizzabile; rosso, dimostrato inesistente; grigio chiaro, non verificato; grigio scuro, verificato ma non leggibile. In caso di contraffazione si vede subito che lo spazio esiste solo nel primo tratto della capacità indicata.</p>
+    <h4>Quando un programma di protezione impedisce la misurazione</h4>
+    <p>Questo caso è frequente e il programma lo segnala chiaramente: <strong>«Accesso in scrittura non possibile»</strong>. Inoltre indica i programmi di protezione attivi su questo computer.</p>
+    <p><strong>Per ragioni tecniche è così:</strong> I programmi di protezione dai trojan che cifrano i dati impediscono gli accessi in scrittura ai supporti dati, perché un trojan simile fa la stessa cosa di questa misurazione: scrive sull'intero supporto. La protezione agisce anche con i diritti di amministratore e non sempre si manifesta.</p>
+    <p>Così la misurazione diventa possibile: sospendere la protezione del programma interessato per la durata della misurazione e poi riattivarla. A seconda del programma l'impostazione si chiama <em>Active Protection</em>, <em>Protezione ransomware</em> o <em>Accesso alle cartelle controllato</em> e si trova dove il programma gestisce la protezione in tempo reale. È presente anche nei programmi di backup, non solo negli antivirus.</p>
+    <div class="warn">
+      <p><strong>Da sapere:</strong> Un aggiornamento può riattivare una protezione disattivata senza segnalarlo. Se il messaggio ricompare benché la protezione fosse disattivata, conviene aprire il programma di protezione e controllare di nuovo lì.</p>
+    </div>
+    <h4>Quali supporti dati vengono misurati</h4>
+    <p>Vengono misurati i supporti dati collegati via USB e quelli installati in modo fisso, purché tutte le loro unità possano essere bloccate. <strong>Sono escluse l'unità di sistema e quella di avvio</strong>; lì il pulsante è bloccato e il motivo è indicato accanto: il contenuto presente si conserva solo finché nessun altro scrive sul supporto durante la misurazione, e l'unità da cui funziona Windows non può essere bloccata. Un'unità di sistema si misura quindi su un altro computer, collegata tramite un adattatore.</p>
+  </div>
+
+  <h2 id="tempo">7. Velocità</h2>
+  <div class="box">
+    <p>La pagina <span class="k">Velocità</span> misura su richiesta la velocità di lettura e scrittura dell'unità selezionata. A questo scopo viene creato un file di prova da 256 MB, rimosso dopo la misurazione; i dati presenti restano invariati. Si misura in tre passate. La prima serve da riscaldamento; viene mostrata la media delle due successive.</p>
+    <p>Il risultato compare in riquadri:</p>
+    <table>
+      <tr><th style="width:180px">Riquadro</th><th>Che cosa mostra</th></tr>
+      <tr><td><strong>Lettura</strong></td><td>La velocità di lettura in MB/s; sotto, una barra con l'intervallo abituale per questo collegamento.</td></tr>
+      <tr><td><strong>Scrittura</strong></td><td>La velocità di scrittura, collocata allo stesso modo.</td></tr>
+      <tr><td><strong>Collegamento</strong></td><td>Attraverso quale collegamento l'unità funziona su questo computer. Determina quale velocità è raggiungibile.</td></tr>
+      <tr><td><strong>Lettura con cache</strong></td><td>Questo valore non proviene dall'unità, ma dalla memoria di lavoro: Windows conserva ancora il file di prova e lo restituisce senza interrogare l'unità. Non entra in alcuna valutazione ed è riportato solo perché altri programmi lo mostrano come valore di picco.</td></tr>
+    </table>
+    <p>In <strong>Per confronto</strong> ci sono valori di riferimento per collegamento, con un contrassegno sul valore misurato. La velocità è valutata separatamente dallo stato e secondo il criterio del tipo di unità: un SSD o un disco rigido più vecchio e privo di errori è più lento secondo i criteri odierni senza che vi sia un difetto. Via USB i valori sono più bassi rispetto al collegamento diretto, e le chiavette USB vengono confrontate con chiavette USB.</p>
+    <p>Se una misurazione dura più di 90 secondi, viene terminata e il risultato viene contrassegnato di conseguenza. Se un supporto dati non ha spazio libero o non ha un file system scrivibile, il programma propone <span class="k">Misura solo la lettura</span>. In tal caso viene rilevata solo la velocità di lettura.</p>
+    <div class="tip">
+      <p><strong>Suggerimento:</strong> Con <span class="k">Misura di nuovo</span> la misurazione si può ripetere. Per un risultato significativo, nel frattempo nessun altro programma dovrebbe accedere all'unità.</p>
+    </div>
+  </div>
+
+  <h2 id="verlauf">8. Cronologia</h2>
+  <div class="box">
+    <p>Una singola verifica è un'istantanea. Più verifiche formano una <strong>cronologia</strong>, che risponde a domande a cui un'istantanea non può rispondere: un contatore di errori sta crescendo, o è fermo da mesi?</p>
+    <h3>Registrare</h3>
+    <p>Per impostazione predefinita il programma registra a ogni verifica i dati chiave dell'unità come punto di misura. Si può disattivare in <span class="k">Impostazioni</span>, nella sezione Cronologia. I punti di misura si trovano nella cartella <code>S-IT-Verlauf</code> e restano su questo computer.</p>
+    <h3>La pagina «Cronologia»</h3>
+    <table>
+      <tr><th style="width:180px">Area</th><th>Che cosa contiene</th></tr>
+      <tr><td><strong>Giudizio in alto</strong></td><td>L'affermazione principale su tutte le misurazioni, con il periodo; per esempio «Stabile da sette mesi».</td></tr>
+      <tr><td><strong>Elenco dei valori</strong></td><td>Per ogni dato chiave il primo e l'ultimo valore con la data, la variazione e, nell'ultima colonna, l'interpretazione. Viene mostrato solo ciò che è effettivamente segnalato per l'unità.</td></tr>
+      <tr><td><strong>Grafico</strong></td><td>Disegna l'andamento della riga su cui si è fatto clic.</td></tr>
+    </table>
+    <div class="tip">
+      <p>La colonna <strong>Interpretazione</strong> è il vero vantaggio. Una coppia di numeri dice poco; solo l'interpretazione ne fa un'affermazione, per esempio «nessun nuovo errore CRC da 95 giorni: il collegamento è in ordine».</p>
+    </div>
+    <h3>Tre tipi di grafico</h3>
+    <p>La forma dipende dal valore, perché i valori rispondono a domande diverse. Il programma la sceglie da sé.</p>
+    <table>
+      <tr><th style="width:160px">Forma</th><th>Per che cosa</th><th>Che cosa si vede</th></tr>
+      <tr><td><strong>Curva con barra</strong></td><td>Valori che crescono inevitabilmente: ore di funzionamento, quantità scritta, usura, cicli</td><td>La curva mostra quanto è regolare l'andamento; la barra accanto, quanto manca a un limite</td></tr>
+      <tr><td><strong>Linea del tempo</strong></td><td>Valori che devono restare a zero: errori CRC, settori, errori di lettura</td><td>Un punto per misurazione. Se è accaduto qualcosa, la linea cambia colore da quel punto: si vede subito se un episodio è recente o molto lontano nel tempo</td></tr>
+      <tr><td><strong>Banda di oscillazione</strong></td><td>Valori che oscillano: temperatura</td><td>L'intervallo in cui si muove il valore, sullo sfondo delle soglie di avviso del programma</td></tr>
+    </table>
+    <p>Per una curva con limite, dopo il titolo c'è una ⓘ. Lì è spiegato da dove proviene il contrassegno, e che è una soglia di avviso e non un limite di guasto.</p>
+    <h3>Importare misurazioni precedenti</h3>
+    <p>Chi usa il programma da tempo ha rapporti e archivi di diagnosi sul disco: ogni file è una misurazione. Si possono leggere in <span class="k">Impostazioni</span>, sezione Importazione; si sceglie una cartella e le sottocartelle vengono incluse. Ogni misurazione viene assegnata all'unità a cui appartiene e messa prima nel <strong>deposito</strong>, anche per le unità che al momento non sono collegate. Nella pagina <span class="k">Cronologia</span> di un'unità compare poi un riquadro con il numero e il periodo; un clic sul pulsante al suo interno aggiunge le misurazioni alla cronologia.</p>
+    <p>Il programma tralascia i valori che non si accordano con la serie di misurazioni. Un contatore non può diminuire, una durata residua non può aumentare: salti di questo tipo derivano da correzioni dell'analisi in versioni precedenti del programma e non dicono nulla sull'unità. Alla fine è indicato che cosa è stato saltato e perché.</p>
+    <h3>Backup</h3>
+    <p>La cronologia è l'unica cosa prodotta da questo programma che <strong>non si può ricostruire</strong>: un rapporto si può creare di nuovo in qualsiasi momento, una misurazione di tre mesi fa no.</p>
+    <p>Il backup salva una copia nella cartella <code>_Backups</code>, con il nome del programma e la data e l'ora. Questa cartella si trova un livello sopra la cartella che contiene <code>s-it-ssd-start.exe</code>; dopo un'installazione con il programma di installazione è <code>C:\S-IT-Tools\_Backups</code>. Se in seguito il programma trova una cronologia vuota benché lì ci sia un backup (la situazione dopo una reinstallazione), propone da sé il ripristino. I dati vengono solo aggiunti, mai sovrascritti.</p>
+    <p>Il backup si esegue in <span class="k">Impostazioni</span>, sezione Backup, con <span class="k">Esegui backup ora</span>; il deposito viene incluso. <span class="k">Ripristina …</span> completa la cronologia a partire da un backup scelto.</p>
+    <div class="tip">
+      <p><strong>Sul numero di serie:</strong> I file della cronologia contengono il numero di serie dell'unità: solo quello associa senza dubbio una misurazione allo stesso dispositivo. I file restano sul computer dell'utente. I file di diagnosi inviati contengono solo il numero di verifica.</p>
+    </div>
+  </div>
+
+  <h2 id="berichte">9. Rapporti</h2>
+  <div class="box">
+    <p>In basso a destra ci sono due pulsanti. Entrambi creano un rapporto per l'unità selezionata come file HTML che si può aprire nel browser, stampare e consegnare ad altri, per esempio come prova nella vendita di un'unità usata o in un reclamo.</p>
+    <table>
+      <tr><th style="width:180px">Rapporto</th><th>Contenuto</th></tr>
+      <tr><td><strong>Rapporto breve</strong></td><td>Giudizio, consiglio e i dati più importanti su un solo foglio.</td></tr>
+      <tr><td><strong>Rapporto completo</strong></td><td>In più tutti i singoli valori, i risultati di autenticità e velocità e le relative spiegazioni.</td></tr>
+    </table>
+    <p><strong>Domande prima del rapporto:</strong> Se la verifica della capacità è possibile ma non è stata eseguita, il programma lo chiede prima: un rapporto senza questa indicazione può far apparire come verificato un supporto dati contraffatto. Per le unità interne ricorda inoltre la misurazione della velocità; questo promemoria si può disattivare. In entrambi i casi il rapporto si può creare anche senza l'indicazione. Una verifica non eseguita è indicata come tale nel rapporto e non è un difetto dell'unità.</p>
+    <p><strong>Numero di serie:</strong> Nel rapporto c'è sempre il numero di verifica. Il numero di serie compare in più solo se è attivato in <span class="k">Impostazioni</span>.</p>
+    <p><strong>Stampa:</strong> Il rapporto è predisposto per A4 verticale al 100 %. Se il contenuto non sta in un foglio, l'interruzione avviene in un punto sensato; una sezione non viene divisa. Si può salvare come PDF tramite la finestra di stampa del browser (CTRL + P).</p>
+    <p>Anche per un supporto dati senza valori SMART esiste un rapporto. Documenta ciò che è noto e se la capacità è stata misurata.</p>
+  </div>
+
+  <h2 id="anschluss">10. Collegamento e leggibilità</h2>
+  <div class="box">
+    <p>Quanto si può leggere dipende dal collegamento.</p>
+    <table>
+      <tr><th style="width:300px">Collegamento</th><th>Che cosa aspettarsi</th></tr>
+      <tr><td><strong>Interno (SATA, M.2/NVMe)</strong></td><td>I valori completi. È la via più affidabile.</td></tr>
+      <tr><td><strong>Adattatore USB o box USB per SATA/NVMe</strong></td><td>Di norma i valori completi, purché il bridge dell'adattatore lasci passare SMART. Alcuni bridge e docking station non lasciano passare singoli valori.</td></tr>
+      <tr><td><strong>Chiavette USB, schede di memoria, lettori di schede</strong></td><td>Nessun valore SMART: per i supporti rimovibili di questo tipo non vengono tenuti valori di funzionamento, cioè non c'è nulla da leggere. La misurazione della velocità e la verifica della capacità sono comunque possibili.</td></tr>
+      <tr><td><strong>Funzionamento in RAID o Intel RST</strong></td><td>Spesso i valori SMART non sono leggibili, perché il driver non lascia passare l'accesso diretto. Il programma lo segnala e non esprime un giudizio. Se la verifica è necessaria e deve essere eseguita, per una verifica completa occorre smontare l'unità. Collegarla poi tramite un adattatore USB o un box USB e verificarla.</td></tr>
+      <tr><td><strong>Unità di rete, unità cloud</strong></td><td>Non verificabili: dietro non c'è alcun supporto dati di questo computer.</td></tr>
+    </table>
+    <div class="info">
+      <p><strong>Risultati diversi a seconda del box o dell'adattatore:</strong> Per la stessa unità si può leggere un numero diverso di valori su due collegamenti differenti. Se per un valore compare <code>n.d.</code> benché lo si attenda: provare un altro adattatore o collegare l'unità direttamente.</p>
+    </div>
+    <div class="warn">
+      <p><strong>Senza valori SMART non c'è giudizio.</strong> Il programma mostra allora «Valutazione dello stato non possibile» e ne indica il motivo. Una stima in questo punto sarebbe un'affermazione priva di fondamento.</p>
+    </div>
+  </div>
+
+  <h2 id="einstellungen">11. Impostazioni, Visualizzazione, Modalità esperto e DIAG</h2>
+  <div class="box">
+    <h3>Impostazioni</h3>
+    <table>
+      <tr><th style="width:280px">Impostazione</th><th>Effetto</th></tr>
+      <tr><td><strong>Modalità esperto</strong></td><td>Mostra nella barra di sinistra il gruppo «Modalità esperto» con le pagine Dettagli SMART e Valori grezzi. Nella valutazione e nel rapporto non cambia nulla.</td></tr>
+      <tr><td><strong>Mostra menu DIAG (tester)</strong></td><td>Mostra in basso nella barra la voce DIAG. Per l'uso normale non serve; l'impostazione predefinita è «disattivato». L'opzione è pensata per i tester del programma e come riscontro sui dispositivi per lo sviluppo e l'ampliamento del database interno.</td></tr>
+      <tr><td><strong>Verifica tutte le unità all'avvio</strong></td><td>Dopo il rilevamento vengono letti e valutati i valori di funzionamento di tutte le unità trovate. Se l'impostazione è disattivata, la verifica avviene solo premendo il pulsante.</td></tr>
+      <tr><td><strong>Mostra numero di serie</strong></td><td>Attivato, il numero di serie compare nei dettagli dell'unità e nei rapporti; disattivato, solo il numero di verifica.</td></tr>
+      <tr><td><strong>Ricorda la misurazione della velocità</strong></td><td>Prima del rapporto per un'unità interna compare una finestra che propone la misurazione, se manca ancora.</td></tr>
+      <tr><td><strong>Registra a ogni verifica</strong></td><td>Registra a ogni verifica un punto di misura per la cronologia (vedere la sezione 8).</td></tr>
+      <tr><td><strong>Importazione</strong></td><td>Legge rapporti e archivi di diagnosi precedenti da una cartella scelta e li mette nel deposito (vedere la sezione 8).</td></tr>
+      <tr><td><strong>Backup</strong></td><td><span class="k">Esegui backup ora</span> salva una copia di cronologia e deposito in <code>_Backups</code>; <span class="k">Ripristina …</span> aggiunge le misurazioni mancanti da un backup (vedere la sezione 8).</td></tr>
+    </table>
+    <h3>Visualizzazione</h3>
+    <table>
+      <tr><th style="width:280px">Impostazione</th><th>Effetto</th></tr>
+      <tr><td><strong>Colori</strong></td><td>Sei modalità di colore, da scura a chiara. La modifica è visibile subito. I colori del semaforo restano uguali in tutte le modalità di colore.</td></tr>
+      <tr><td><strong>Lingua</strong></td><td>Deutsch, English, Nederlands, Español, Français, Italiano, Polski, Hrvatski, Čeština. Dopo il cambio il programma chiede se deve riavviarsi.</td></tr>
+      <tr><td><strong>Scala</strong></td><td>Determina la dimensione di finestra e testo: dall'80 % al 200 % oppure «Automatico». «Automatico» segue l'impostazione di Windows nella misura in cui la finestra sta sullo schermo. La modifica ha effetto dopo il riavvio del programma.</td></tr>
+      <tr><td><strong>Dimensione della finestra</strong></td><td><span class="k">Ricorda dimensione attuale</span> conserva la dimensione attuale della finestra per il prossimo avvio; <span class="k">Scarta dimensione salvata</span> ripristina il valore predefinito.</td></tr>
+    </table>
+  </div>
+  <div class="box">
+    <h3>Modalità esperto: Dettagli SMART e Valori grezzi</h3>
+    <p><strong>Dettagli SMART</strong> mostra tutti i singoli valori segnalati in una tabella: il numero, la denominazione con il nome segnalato, il valore attuale, la soglia e una spiegazione in chiaro. Un segno in ogni riga mostra quali valori entrano nella valutazione. Sopra è indicato da quali fonti provengono i valori.</p>
+    <p><strong>Valori grezzi</strong> mostra i dati così come sono stati letti, per verifica e per gli specialisti. Con <span class="k">Salva valori grezzi</span> nel piè di finestra si possono salvare in un file; al posto del numero di serie vi compare il numero di verifica.</p>
+  </div>
+  <div class="box">
+    <h3>DIAG – dati di diagnosi per lo sviluppo</h3>
+    <p>La pagina <span class="k">DIAG</span> è pensata per i tester del programma e come riscontro per lo sviluppo, ed è nascosta per impostazione predefinita. I dati di diagnosi vengono creati solo su richiesta dell'utente; nessun file viene creato automaticamente e nulla viene inviato.</p>
+    <ul>
+      <li><strong>Diag singolo</strong> – i dati di diagnosi dell'unità selezionata</li>
+      <li><strong>Diag-All</strong> – legge una dopo l'altra tutte le unità trovate</li>
+      <li><strong>Diag-All in chiaro</strong> – lo stesso con file leggibili: per ogni unità i dati SMART grezzi, il rapporto e l'elenco delle unità di Windows</li>
+      <li><strong>Leggi diag</strong> – apre un archivio creato, perché l'utente possa consultare i propri dati</li>
+    </ul>
+    <p>In ogni caso viene creato esattamente un file (<code>.zip</code>) nella cartella <code>S-IT-Diagnose</code>. Può essere inviato senza modifiche a <code>tool-entwicklung@sattler-it.de</code>. I dati inviati servono esclusivamente a migliorare le regole di valutazione e il database delle unità del programma; non vengono ceduti a terzi. DIAG funziona anche con le unità che non si possono valutare: proprio questi casi aiutano lo sviluppo.</p>
+    <div class="tip">
+      <p><strong>Protezione dei dati:</strong> I file di diagnosi non contengono il numero di serie, ma solo il numero di verifica. Il programma non invia nulla di propria iniziativa: nessuna telemetria, nessuna connessione verso l'esterno, nessuna registrazione.</p>
+    </div>
+  </div>
+
+  <h2 id="dateien">12. Cartelle e file</h2>
+  <div class="box">
+    <table>
+      <tr><th style="width:240px">Cartella / file</th><th>Contenuto</th></tr>
+      <tr><td><code>s-it-ssd-start.exe</code></td><td>Avvia il programma</td></tr>
+      <tr><td><code>sit-ssd_program\</code></td><td>Il programma e i file di cui ha bisogno per la verifica</td></tr>
+      <tr><td style="padding-left:30px"><code>smartctl.exe</code></td><td>Legge i valori SMART (smartmontools, GPL v2); indispensabile</td></tr>
+      <tr><td style="padding-left:30px"><code>drivedb.h</code></td><td>Database delle unità di smartctl; fornisce i nomi corretti dei valori</td></tr>
+      <tr><td style="padding-left:30px"><code>LANG\</code></td><td>Pacchetti di lingua (<code>sit_ssdtexte_*.scl</code>). Il tedesco è integrato e non richiede un file.</td></tr>
+      <tr><td style="padding-left:30px"><code>SSD-Check-werte.sin</code></td><td>Valori di misura e di confronto del programma. Il file è firmato; il programma lo usa solo se la firma è corretta. Se manca, valgono i valori integrati nel programma. In questo modo i valori di confronto si possono aggiornare senza reinstallare il programma.</td></tr>
+      <tr><td><code>Help\</code></td><td>Questa guida in nove lingue. La voce «Guida» apre la guida nella lingua impostata.</td></tr>
+      <tr><td><code>Manual-DE_EN\</code></td><td>Il manuale in PDF, in tedesco e in inglese</td></tr>
+      <tr><td><code>Config\</code></td><td>Le impostazioni (<code>SSD-Check-config.ini</code>); viene creato automaticamente quando serve</td></tr>
+      <tr><td><code>S-IT-Verlauf\</code></td><td>I punti di misura registrati, un file per unità. Contiene dati chiave, data e numero di serie. Per eliminare basta rimuovere la cartella o singoli file.</td></tr>
+      <tr><td><code>S-IT-Diagnose\</code></td><td>Gli archivi creati nella pagina DIAG</td></tr>
+      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="../Lizenz-Disclaimer/Disclaimer.txt">Esclusione di responsabilità</a> (<code>Disclaimer.txt</code>) – da leggere prima dell'uso. Inoltre le condizioni di licenza del programma e di smartctl.</td></tr>
+      <tr><td><code>..\_Backups\</code></td><td>Si trova un livello più in alto. Viene usata in comune da tutti gli strumenti S-IT installati con un programma di installazione: i backup della cronologia</td></tr>
+    </table>
+    <div class="info">
+      <p>Il programma di installazione installa il programma in <code>C:\S-IT-Tools</code>. Il programma è inoltre portatile: si può avviare senza installazione, anche da una chiavetta USB. A tale scopo si copia l'intera cartella con tutte le sottocartelle; i nomi delle sottocartelle non vanno modificati.</p>
+    </div>
+  </div>
+
+  <h2 id="faq">13. Domande frequenti</h2>
+  <div class="box">
+    <h3>Windows SmartScreen o un programma di protezione trattiene il file</h3>
+    <p>I programmi di piccoli sviluppatori sono inizialmente sconosciuti a Windows SmartScreen e ai programmi di protezione e vengono quindi trattenuti per precauzione. La classificazione si basa sulla scarsa diffusione del file, non sul suo contenuto. In tal caso aggiungere il programma nel proprio software di sicurezza come <strong>attendibile</strong> oppure come <strong>eccezione</strong>.</p>
+    <h3>Perché il programma ha bisogno dei diritti di amministratore?</h3>
+    <p>I valori SMART si trovano al di sotto del file system. Windows consente di accedervi solo con i diritti di amministratore. In questo accesso si legge esclusivamente; si scrive solo nella misurazione della velocità e nella verifica della capacità, e solo premendo il pulsante.</p>
+    <h3>Il messaggio mostra: «Nessun valore SMART» o «Valutazione dello stato non possibile»</h3>
+    <p>Per questa unità non sono disponibili valori di funzionamento. Per chiavette USB e schede di memoria è il caso normale. Un'unità interna funziona allora probabilmente in un sistema RAID o Intel RST; per un'unità in un box USB il bridge non lascia passare i valori. Il motivo è indicato nei dettagli dell'unità, il rimedio nella sezione 10.</p>
+    <h3>La verifica della capacità segnala «Accesso in scrittura non possibile»</h3>
+    <p>Un programma di protezione impedisce gli accessi in scrittura al supporto dati: è il caso più frequente e non un guasto dell'unità. Sospendere la protezione per la durata della misurazione e poi riattivarla. Dettagli nella sezione 6.</p>
+    <h3>Il pulsante «Misura la capacità» è bloccato</h3>
+    <p>Allora l'unità selezionata è quella di sistema o di avvio. Non può essere bloccata, e senza blocco il contenuto presente non si conserva in modo affidabile. Il motivo è indicato accanto al pulsante e, in dettaglio, nella sezione 6.</p>
+    <h3>Il supporto dati è più piccolo di quanto indicato: posso usarlo lo stesso?</h3>
+    <p>Come spazio di archiviazione no. Windows e la tabella delle partizioni continuano a basarsi sulla capacità indicata e collocano dati anche dove non c'è spazio. Ciò che arriva lì va perso o sovrascrive dati più avanti. Un supporto simile dovrebbe essere rispedito al venditore; il rapporto ne è la prova.</p>
+    <h3>In «Ore di funzionamento» c'è 0: è un errore?</h3>
+    <p>No. <code>0 h</code> significa che l'unità non ha ancora tempo di funzionamento, cioè che è nuova di fabbrica. <code>n.d.</code> compare solo se il valore non viene segnalato.</p>
+    <h3>Perché per un valore compare «n.d.» invece di un numero?</h3>
+    <p>I motivi possibili sono tre: il valore non viene segnalato per questa unità, il collegamento non lo lascia passare, oppure il valore segnalato non era credibile ed è stato scartato (vedere la sezione 4, principio 3). Per i valori scartati la cifra gialla indica il motivo.</p>
+    <h3>La durata residua è alta, eppure il giudizio è «Sostituire!»: una contraddizione?</h3>
+    <p>No, è una decisione importante: il giudizio si basa su una prova di difetto, e questa prova ha la precedenza sul valore di vita residua. Il valore di usura dice quanta riserva di memoria flash rimane secondo il calcolo. Non dice nulla sul fatto che in questo momento dei settori stiano diventando illeggibili (vedere la sezione 4, principio 1). Quale valore misurato ha portato al giudizio è indicato nei dettagli dell'unità.</p>
+    <h3>Una vecchia unità con valori alti risulta solo gialla: perché non rossa?</h3>
+    <p>Perché valori alti non sono un difetto. Finché un'unità funziona senza errori, il giudizio è al massimo «Da tenere d'occhio», insieme al consiglio di avere un backup aggiornato. Il programma assegna il rosso solo con una prova (vedere la sezione 4, principio 2).</p>
+    <h3>Un altro programma di verifica mostra qualcosa di diverso: chi ha ragione?</h3>
+    <p>Di solito entrambi; i valori provengono dalla stessa fonte. Le differenze nascono dall'<em>interpretazione</em>: alcuni programmi convertono valori grezzi dipendenti dal produttore in percentuali che non sono intese così. Questo programma usa solo valori segnalati in modo univoco. Conta anche il momento: due misurazioni a un'ora di distanza mostrano temperature e ore di funzionamento diverse.</p>
+    <h3>Finestra e testo sono troppo piccoli o troppo grandi</h3>
+    <p>Scegliere un'altra scala in <span class="k">Visualizzazione</span> (dall'80 % al 200 %). «Automatico» ripristina l'adattamento automatico. L'impostazione ha effetto dopo il riavvio del programma e viene conservata.</p>
+    <h3>Posso usare il programma da una chiavetta USB?</h3>
+    <p>Sì, il programma è portatile. Copiare l'intera cartella con tutte le sottocartelle sulla chiavetta USB. Impostazioni e cronologia si trovano nelle sottocartelle <code>Config</code> e <code>S-IT-Verlauf</code> e vengono copiate insieme.</p>
+    <h3>L'unità è vecchia ma senza errori: posso fidarmi?</h3>
+    <p>Un buon risultato significa «al momento nessun segnale di allarme», non «sicura con garanzia». Una parte dei guasti non si preannuncia nei valori SMART.</p>
+    <div class="danger">
+      <p><strong>Importante: una verifica non sostituisce un backup.</strong> Solo un backup aggiornato protegge in modo affidabile dalla perdita di dati, indipendentemente da età, colore del semaforo o risultato della verifica.</p>
+    </div>
+  </div>
+
+  <h2 id="lizenzen">14. Programmi di terzi e licenze</h2>
+  <div class="box">
+    <p>S-IT SSD-Check utilizza un programma di terzi a codice aperto. Viene fornito senza modifiche; il testo completo della licenza si trova nella cartella <code>Lizenz-Disclaimer</code>.</p>
+    <table>
+      <tr><th style="width:190px">Programma</th><th>Uso e licenza</th></tr>
+      <tr><td><code>smartctl.exe</code><br>(smartmontools)</td><td>Legge i valori SMART delle unità. Con licenza GNU GPL v2. Codice sorgente e progetto: <a href="https://www.smartmontools.org">www.smartmontools.org</a></td></tr>
+    </table>
+    <p>Il programma crea da sé gli archivi di diagnosi in formato ZIP; non serve un programma di compressione.</p>
+    <div class="info">
+      <p>S-IT SSD-Check stesso è <strong>freeware</strong> di Sattler IT-Service. Il programma di terzi mantiene la propria licenza; viene distribuito secondo i termini della GPL.</p>
+    </div>
+  </div>
+
+  <div class="box" style="background:#EBF5FB; text-align:center; padding:24px;">
+    <p style="font-size:15px; font-weight:600; color:#2C3E50; margin-bottom:8px;">Questo programma le è stato utile?</p>
+    <p style="color:#7F8C8D; margin-bottom:16px;">S-IT SSD-Check viene sviluppato e mantenuto gratuitamente. Una piccola donazione aiuta a continuare lo sviluppo del programma. Grazie di cuore! 🙏</p>
+    <a href="https://www.paypal.com/donate/?business=tool-entwicklung%40sattler-it.de&currency_code=EUR" target="_blank"
+       style="display:inline-block; background:#009CDE; color:#fff; font-weight:700;
+              font-size:15px; padding:10px 28px; border-radius:6px; text-decoration:none;">☕ Dona tramite PayPal</a>
+    <p style="margin-top:10px; font-size:11px; color:#95A5A6;">tool-entwicklung@sattler-it.de</p>
+  </div>
+
+</div>
+
+<footer>
+  <p style="margin-bottom:6px">Tutte le indicazioni sono fornite senza garanzia: la valutazione è un'istantanea e non un'assicurazione sullo stato di un'unità.
+    <a href="../Lizenz-Disclaimer/Disclaimer.txt" style="color:#BDC3C7">Esclusione di responsabilità completa</a></p>
+  S-IT SSD-Check &nbsp;•&nbsp; © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Autore: Hans Udo Sattler
+</footer>
+</body>
+</html>

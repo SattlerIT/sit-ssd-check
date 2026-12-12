@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-IT SSD-Check – Pomoc</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #F5F5F5;
+         color: #2C3E50; font-size: 14px; line-height: 1.6; }
+  header { background: #2C3E50; color: #fff; padding: 24px 36px 18px 36px; }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p  { font-size: 12px; color: #BDC3C7; }
+  nav { background: #34495E; padding: 0 36px; display: flex; flex-wrap: wrap; gap: 2px; }
+  nav a { color: #BDC3C7; text-decoration: none; padding: 10px 14px;
+          font-size: 13px; display: block; }
+  nav a:hover { background: #2C3E50; color: #fff; }
+  .container { max-width: 920px; margin: 28px auto; padding: 0 20px 60px 20px; }
+  h2 { font-size: 20px; color: #2C3E50; border-bottom: 3px solid #3498DB;
+       padding-bottom: 6px; margin: 36px 0 16px 0; }
+  h3 { font-size: 15px; color: #2980B9; margin: 20px 0 8px 0; }
+  h4 { font-size: 13px; color: #7F8C8D; margin: 16px 0 6px 0;
+       text-transform: uppercase; letter-spacing: .06em; }
+  p  { margin-bottom: 10px; }
+  ul, ol { padding-left: 22px; margin-bottom: 12px; }
+  li { margin-bottom: 5px; }
+  .box { background: #fff; border-radius: 8px; padding: 18px 22px;
+         box-shadow: 0 2px 6px rgba(0,0,0,.07); margin-bottom: 16px; }
+  .box > h3:first-child { margin-top: 0; }
+  .info  { background: #EBF5FB; border-left: 4px solid #3498DB;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .warn  { background: #FEF9E7; border-left: 4px solid #F39C12;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .tip   { background: #EAFAF1; border-left: 4px solid #27AE60;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .danger{ background: #FDEDEC; border-left: 4px solid #E74C3C;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .info p:last-child, .warn p:last-child, .tip p:last-child,
+  .danger p:last-child { margin-bottom: 0; }
+  code   { background: #ECF0F1; padding: 2px 6px; border-radius: 3px;
+           font-family: Consolas, monospace; font-size: 12px; }
+  table  { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th     { background: #2C3E50; color: #fff; padding: 8px 12px; text-align: left; }
+  td     { padding: 7px 12px; border-bottom: 1px solid #ECF0F1; vertical-align: top; }
+  tr:nth-child(even) td { background: #F8F9FA; }
+  .k { display: inline-block; padding: 1px 9px; border-radius: 4px;
+       font-size: 12px; font-weight: 600; color: #fff; background: #34495E;
+       white-space: nowrap; }
+  footer { background: #2C3E50; color: #95A5A6; text-align: center;
+           padding: 14px; font-size: 11px; margin-top: 40px; }
+  .toc { background: #fff; border-radius: 8px; padding: 16px 22px;
+         box-shadow: 0 2px 6px rgba(0,0,0,.07); margin-bottom: 28px; }
+  .toc h3 { color: #2C3E50; margin: 0 0 10px 0; }
+  .toc ol { padding-left: 20px; columns: 2; }
+  .toc li { margin: 4px 0; }
+  .toc a  { color: #3498DB; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .ampel { display:inline-block; width:13px; height:13px; border-radius:50%;
+           vertical-align:middle; margin-right:6px; }
+  .ziffer { display:inline-block; min-width:17px; height:17px; border-radius:50%;
+            background:#F1C40F; color:#2C3E50; border:1px solid #B7950B;
+            text-align:center; font-size:11px; font-weight:bold; line-height:15px;
+            padding:0 2px; vertical-align:-3px; }
+  .grundsatz { background:#fff; border-left:5px solid #2980B9; border-radius:0 6px 6px 0;
+               padding:14px 20px; margin:14px 0; box-shadow:0 2px 6px rgba(0,0,0,.07); }
+  .grundsatz h3 { margin-top:0; }
+  @media print { nav { display:none; } body { background:#fff; }
+                 .box, .grundsatz, .toc { box-shadow:none; border:1px solid #D5DBDB; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>📖 S-IT SSD-Check – Pomoc</h1>
+  <p>Wersja 2.0 &nbsp;•&nbsp; © 2026 Hans Udo Sattler &nbsp;•&nbsp; Sattler IT-Service, Greifenstein</p>
+</header>
+
+<nav>
+  <a href="#schnellstart">Szybki start</a>
+  <a href="#fenster">Okno</a>
+  <a href="#seiten">Dyski</a>
+  <a href="#strategie">Ocena</a>
+  <a href="#werte">Wartości</a>
+  <a href="#echtheit">Autentyczność</a>
+  <a href="#tempo">Szybkość</a>
+  <a href="#verlauf">Historia</a>
+  <a href="#berichte">Raporty</a>
+  <a href="#anschluss">Podłączenie</a>
+  <a href="#einstellungen">Ustawienia</a>
+  <a href="#dateien">Pliki</a>
+  <a href="#faq">Pytania</a>
+  <a href="#lizenzen">Licencje</a>
+</nav>
+
+<div class="container">
+
+  <div class="info">
+      <p><strong>O tym tłumaczeniu:</strong> Dołożyliśmy starań, aby ta pomoc była dobrze przetłumaczona, ale nie jesteśmy zawodowymi tłumaczami. W razie wątpliwości obowiązuje wersja niemiecka.</p>
+  </div>
+  <div class="toc">
+    <h3>Spis treści</h3>
+    <ol>
+      <li><a href="#schnellstart">Szybki start</a></li>
+      <li><a href="#fenster">Okno w skrócie</a></li>
+      <li><a href="#seiten">Przegląd dysków i Szczegóły dysku</a></li>
+      <li><a href="#strategie">Jak program ocenia</a></li>
+      <li><a href="#werte">Najważniejsze wartości – objaśnienie</a></li>
+      <li><a href="#echtheit">Autentyczność: wiarygodność i pojemność</a></li>
+      <li><a href="#tempo">Szybkość</a></li>
+      <li><a href="#verlauf">Historia</a></li>
+      <li><a href="#berichte">Raporty</a></li>
+      <li><a href="#anschluss">Podłączenie i możliwość odczytu</a></li>
+      <li><a href="#einstellungen">Ustawienia, Widok, Tryb eksperta i DIAG</a></li>
+      <li><a href="#dateien">Foldery i pliki</a></li>
+      <li><a href="#faq">Częste pytania</a></li>
+      <li><a href="#lizenzen">Programy innych producentów i licencje</a></li>
+    </ol>
+  </div>
+
+  <h2 id="schnellstart">1. Szybki start</h2>
+  <div class="box">
+    <h3>Sprawdzenie dysku w trzech krokach</h3>
+    <ol>
+      <li><strong>Uruchomić program</strong> – dwukrotnie kliknąć <code>s-it-ssd-start.exe</code>. System Windows prosi o uprawnienia administratora; są one potrzebne do odczytania dysków.</li>
+      <li><strong>Poczekać</strong> – Program wykrywa wszystkie dyski i sprawdza je po kolei. Trwa to kilka sekund na dysk i niczego przy tym nie zmienia. Następnie w <span class="k">Przeglądzie dysków</span> przy każdym dysku widać jego stan.</li>
+      <li><strong>Kliknąć dysk</strong> – Kliknięcie wiersza wybiera dysk. Po lewej stronie, w <span class="k">Szczegółach dysku</span>, widać wtedy ocenę, uzasadnienie i zalecenie.</li>
+    </ol>
+    <div class="tip">
+      <p><strong>Wskazówka:</strong> W przypadku dysku kupionego z drugiej ręki albo podejrzanie taniego nośnika USB warto potem otworzyć stronę <span class="k">Autentyczność</span>. Sprawdza się tam, czy zgłaszane wartości do siebie pasują i czy podana pojemność rzeczywiście istnieje.</p>
+    </div>
+    <p>Wynik można zapisać u dołu po prawej jako <span class="k">Raport skrócony</span> albo <span class="k">Raport pełny</span>, do wydruku lub przekazania dalej.</p>
+  </div>
+
+  <h2 id="fenster">2. Okno w skrócie</h2>
+  <div class="box">
+    <p>Okno składa się z trzech części: po lewej pasek ze stronami, pośrodku wybrana strona, u dołu stopka ze stanem sprawdzania i raportami.</p>
+    <h3>Lewy pasek</h3>
+    <table>
+      <tr><th style="width:230px">Pozycja</th><th>Co się tam znajduje</th></tr>
+      <tr><td><strong>Przegląd dysków</strong></td><td>Wszystkie dyski tego komputera wraz ze stanem, pasek pamięci masowej i przypisane litery dysków. Tutaj wybiera się dysk i uruchamia sprawdzanie.</td></tr>
+      <tr><td><strong>Szczegóły dysku</strong></td><td>Ocena, uzasadnienie i zalecenie dla wybranego dysku, a poniżej wszystkie wartości w trzech kolumnach.</td></tr>
+      <tr><td><strong>Autentyczność</strong></td><td>Dwie dodatkowe kontrole: czy zgłaszane wartości do siebie pasują i czy podana pojemność istnieje.</td></tr>
+      <tr><td><strong>Szybkość</strong></td><td>Na życzenie mierzy, jak szybko dysk czyta i zapisuje, i odnosi wynik do rodzaju podłączenia.</td></tr>
+      <tr><td><strong>Historia</strong></td><td>Pokazuje, jak wartości dysku zmieniały się w kolejnych sprawdzeniach.</td></tr>
+      <tr><td><strong>Szczegóły SMART, Wartości surowe</strong></td><td>Widoczne tylko w trybie eksperta: wszystkie zgłaszane pojedyncze wartości oraz dane w postaci, w jakiej zostały odczytane.</td></tr>
+      <tr><td><strong>Ustawienia</strong></td><td>Zachowanie programu: sprawdzanie przy starcie, numer seryjny, historia, tryb eksperta.</td></tr>
+      <tr><td><strong>Widok</strong></td><td>Wygląd: kolory, język, skalowanie i rozmiar okna.</td></tr>
+      <tr><td><strong>Pomoc, Podręcznik, DIAG</strong></td><td>Ta pomoc oraz podręcznik w formacie PDF, po niemiecku lub angielsku. DIAG pojawia się tylko wtedy, gdy jest włączony w Ustawieniach, i jest przeznaczony dla testerów programu oraz jako informacja zwrotna dla rozwoju programu.</td></tr>
+    </table>
+    <h3>Pole „Wybrany”</h3>
+    <p>Na wszystkich stronach dotyczących pojedynczego dysku widać pole <strong>Wybrany</strong> z producentem, pojemnością i rodzajem, ścieżką urządzenia, literami dysków i numerem seryjnym. Dzięki temu zawsze wiadomo, do którego dysku odnosi się strona. Dysk zmienia się w <span class="k">Przeglądzie dysków</span>.</p>
+    <h3>Stopka</h3>
+    <p>Po lewej widać, co program właśnie robi albo co zrobił ostatnio. Obok flaga ze skrótem pokazuje ustawiony język. Po prawej znajdują się przyciski <span class="k">Raport skrócony</span> i <span class="k">Raport pełny</span>; dotyczą zawsze wybranego dysku.</p>
+    <div class="info">
+      <p><strong>Kolory i rozmiar:</strong> W <span class="k">Widoku</span> do wyboru jest sześć trybów kolorów, od ciemnego do jasnego. Kolory sygnalizatora są we wszystkich trybach kolorów takie same. Można tam też zmienić skalowanie, jeśli okno i tekst wydają się za małe albo za duże.</p>
+    </div>
+  </div>
+
+  <h2 id="seiten">3. Przegląd dysków i Szczegóły dysku</h2>
+  <div class="box">
+    <h3>Przegląd dysków</h3>
+    <p>Lista pokazuje dla każdego dysku rodzaj, podłączenie, urządzenie, pojemność, litery dysków, model i stan. W kolumnie <strong>Stan</strong> jest tylko krótkie słowo; uzasadnienie znajduje się na stronie <span class="k">Szczegóły dysku</span>.</p>
+    <table>
+      <tr><th style="width:250px">Stan</th><th>Znaczenie</th></tr>
+      <tr><td><strong>Bardzo dobry, Dobry, SMART o.k.</strong></td><td>Sprawdzony i w porządku. Przy dyskach twardych jest to „SMART o.k.” (zob. rozdział 4).</td></tr>
+      <tr><td><strong>Obserwować</strong></td><td>Sprawdzony, z nieprawidłowością. Dysk działa; co zwróciło uwagę i co z tego wynika, podano w szczegółach dysku.</td></tr>
+      <tr><td><strong>Wymienić!, Błędy – sprawdzić</strong></td><td>Istnieje dowód usterki.</td></tr>
+      <tr><td><strong>Pojemność sfałszowana</strong></td><td>Kontrola pojemności wykazała, że pamięci jest mniej, niż podano. To ustalenie ma pierwszeństwo przed wszystkimi innymi wartościami.</td></tr>
+      <tr><td><strong>Brak wartości SMART</strong></td><td>Dysk został sprawdzony, ale wartości eksploatacyjne nie są dostępne. W przypadku pamięci USB i kart pamięci to sytuacja normalna, a nie wada.</td></tr>
+      <tr><td><strong>jeszcze niesprawdzony</strong></td><td>Dla tego dysku jeszcze niczego nie odczytano.</td></tr>
+    </table>
+    <p><span class="k">Wczytaj ponownie</span> ponownie wyszukuje podłączone dyski, na przykład po podłączeniu nośnika USB. <span class="k">Sprawdź teraz</span> odczytuje wybrany dysk; przycisk jest aktywny tylko dopóty, dopóki dysk nie został sprawdzony. Jeśli niesprawdzonych jest kilka dysków, pole z informacją proponuje <span class="k">Sprawdź wszystkie</span>.</p>
+    <h4>Pamięć masowa tego komputera</h4>
+    <p>Pasek pod listą pokazuje wszystkie dyski proporcjonalnie do ich pojemności. Kolor każdego bloku informuje o stanie: sprawdzony i w porządku, sprawdzony z nieprawidłowością, ustalenie, brak wartości SMART albo jeszcze niesprawdzony. Legenda znajduje się poniżej.</p>
+    <h4>Przypisane litery dysków</h4>
+    <p>Poniżej każda litera dysku ma własny kafelek z nazwą i zajętością. Dyski sieciowe oraz dyski udostępniane przez program (na przykład pamięć w chmurze) są oznaczone jako „nie można sprawdzić”: nie stoi za nimi żaden nośnik danych tego komputera.</p>
+    <div class="info">
+      <p><strong>O podawaniu pojemności:</strong> Program podaje pojemność tak, jak widnieje ona na opakowaniu – w krokach co tysiąc (1 TB = 1000 GB). System Windows liczy w krokach co 1024 i dlatego pokazuje dla tego samego dysku mniejszą liczbę, na przykład 931 GB przy dysku 1 TB. Obie wartości oznaczają tę samą ilość.</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>Szczegóły dysku</h3>
+    <p>U góry znajduje się ocena: słowo w kolorze sygnalizatora, pozostała żywotność, prognoza i zalecenie. <strong>Więcej informacji o prognozie</strong> wyjaśnia, na czym opiera się prognoza.</p>
+    <p>Poniżej wartości są ułożone w trzech kolumnach. <strong>Dysk</strong>: model, producent, numer kontrolny, oprogramowanie układowe, interfejs i pojemność. <strong>Stan</strong>: stan SMART, żywotność, bloki rezerwowe, godziny pracy, temperatura i ilość zapisanych danych. <strong>Liczniki błędów</strong>: sektory przeniesione, sektory oczekujące, sektory niekorygowalne, zgłoszone błędy odczytu, błędy nośnika, błędy CRC i liczniki cykli. Kto chce wiedzieć, czy występuje usterka, patrzy w trzecią kolumnę.</p>
+    <h4>Sygnalizator</h4>
+    <ul>
+      <li><span class="ampel" style="background:#27AE60;"></span><strong>Bardzo dobry</strong> – od 95 % pozostałej żywotności: prawie bez zużycia, bez błędów; nadaje się do użytku bez ograniczeń</li>
+      <li><span class="ampel" style="background:#2ECC71;"></span><strong>Dobry</strong> – od 80 do 94 % pozostałej żywotności: dobrze zachowany, bez błędów; również nadaje się do użytku bez ograniczeń</li>
+      <li><span class="ampel" style="background:#F1C40F;"></span><strong>Jeszcze dobry</strong> – wyraźnie używany, ale bez błędów; nadaje się do codziennego użytku</li>
+      <li><span class="ampel" style="background:#E67E22;"></span><strong>Ostrożnie</strong> – mocno używany albo z nieprawidłowością, która nie jest jeszcze potwierdzona; dysk działa, aktualna kopia zapasowa staje się ważna</li>
+      <li><span class="ampel" style="background:#E74C3C;"></span><strong>Wymienić!</strong> – istnieje dowód usterki albo zapas pamięci flash jest w sposób udowodniony wyczerpany; wymienić</li>
+      <li><span class="ampel" style="background:#7F8C8D;"></span><strong>Ocena stanu niemożliwa</strong> – wartości SMART nie są dostępne; program nie wydaje wtedy oceny</li>
+      <li><span class="ampel" style="background:#E74C3C;"></span><strong>Podrobiony</strong> – kontrola pojemności wykazała, że pamięci jest mniej, niż podano</li>
+    </ul>
+    <p>Przy dyskach twardych słowa brzmią <strong>SMART o.k.</strong>, <strong>SMART o.k. – obserwować</strong> i <strong>Błędy – sprawdzić</strong>, ponieważ obowiązują tam inne kryteria (zob. rozdział 4).</p>
+    <p><strong>Bardzo dobry</strong> i <strong>Dobry</strong> są oba zielone i oba nadają się bez ograniczeń. Różnica mówi tylko o tym, ile żywotności już zużyto; przy zakupie używanego sprzętu należy to uwzględnić w cenie. Żółty i pomarańczowy w przeglądzie dysków nazywają się jednakowo „Obserwować”.</p>
+    <h4>Znak ⓘ i żółta cyfra</h4>
+    <div class="info">
+      <p><strong>ⓘ</strong> obok nazwy objaśnia wartość ogólnie. Jest tam zawsze, niezależnie od sprawdzanego dysku.</p>
+      <p><span class="ziffer">1</span> za wartością zgłasza ustalenie dotyczące właśnie tego dysku. Cyfra pojawia się tylko wtedy, gdy jest coś do zgłoszenia; odpowiednie objaśnienie znajduje się pod trzema kolumnami, w polu z tą samą cyfrą.</p>
+    </div>
+    <h4>Numer seryjny i numer kontrolny</h4>
+    <p><strong>Numer kontrolny</strong> jest obliczany z modelu i numeru seryjnego. Przy każdym sprawdzeniu oznacza ten sam dysk tak samo, ale nie pozwala odtworzyć numeru seryjnego. O tym, czy dodatkowo pokazywany jest numer seryjny, decyduje użytkownik w <span class="k">Ustawieniach</span>. Włączony jest potrzebny, gdy raport trafia do sprzedawcy jako dowód; po wyłączeniu wszędzie widać tylko numer kontrolny.</p>
+  </div>
+
+  <h2 id="strategie">4. Jak program ocenia</h2>
+  <p>Ten rozdział wyjaśnia, <em>dlaczego</em> program dochodzi do swojej oceny. Użytkownik powinien móc to prześledzić, a nie po prostu uwierzyć.</p>
+  <div class="grundsatz">
+    <h3>Zasada 1: zużycie i usterka to dwie różne rzeczy</h3>
+    <ul>
+      <li><strong>Zużycie</strong> odpowiada na pytanie: ile zapasu pamięci flash rachunkowo jeszcze zostało? Mówią o tym pozostała żywotność i ilość zapisanych danych.</li>
+      <li><strong>Usterka</strong> odpowiada na pytanie: czy na tym dysku <em>teraz</em> giną dane? Mówią o tym liczniki błędów.</li>
+    </ul>
+    <div class="danger">
+      <p>Jedno nie zależy od drugiego. Dla dysku SSD może być zgłaszane 100 % pozostałej żywotności, podczas gdy jednocześnie część sektorów jest nieczytelna. Dlatego obowiązuje: <strong>Udowodniona usterka ma pierwszeństwo przed każdą dobrą wartością zużycia.</strong></p>
+    </div>
+  </div>
+  <div class="grundsatz">
+    <h3>Zasada 2: czerwony tylko z dowodem</h3>
+    <p>Czerwona ocena odbiera dyskowi wartość. Dopóki dysk działa bez zarzutu, otrzymuje więc najwyżej kolor żółty albo pomarańczowy – niezależnie od wieku i od tego, jak wysokie są poszczególne wartości. Program przyznaje czerwony tylko wtedy, gdy istnieje co najmniej jeden z tych <strong>dowodów</strong>:</p>
+    <ul>
+      <li>Samoocena SMART jest zgłaszana jako niezaliczona</li>
+      <li>Sektory oczekujące – obszary, których nie udało się pewnie odczytać</li>
+      <li>Sektory niekorygowalne offline – zawarte w nich dane są utracone</li>
+      <li>Błędy nośnika (w dyskach SSD NVMe)</li>
+      <li>Dziesięć lub więcej sektorów przeniesionych</li>
+      <li>Dziesięć lub więcej zgłoszonych błędów odczytu</li>
+      <li>Bloki rezerwowe poniżej progu producenta</li>
+    </ul>
+    <p>Dochodzi do tego jeden przypadek bez usterki: jeżeli pozostała żywotność i ilość zapisanych danych wspólnie wskazują, że zapas pamięci flash dysku SSD jest prawie wyczerpany i wkrótce będzie go można już tylko odczytywać, również przyznawany jest czerwony. Jeżeli zgłaszana jest tylko krytyczna pozostała żywotność, a żadna inna wartość pomiarowa tego nie potwierdza, pozostaje kolor pomarańczowy z informacją, że wartość jest niepotwierdzona.</p>
+    <p><strong>Wyjątek przy sektorach oczekujących:</strong> W dyskach SSD niektórych producentów ten licznik, jak wiadomo, na krótko skacze do małej wartości i wraca do 0, choć nie ma usterki. Jeżeli po raz pierwszy zostanie tam odczytana wartość powyżej 0, ocena brzmi więc najpierw „Obserwować”. Dowodem staje się dopiero wtedy, gdy utrzymuje się przy późniejszym sprawdzeniu, najwcześniej następnego dnia. Historia musi być w tym celu włączona.</p>
+  </div>
+  <div class="grundsatz">
+    <h3>Zasada 3: niewiarygodne wartości są odrzucane</h3>
+    <p>Zgłaszane wartości bywają błędne. Jeżeli dla dysku SSD po czterech latach pracy zgłaszana jest ilość zapisanych danych 0,3 GB, to dla sprawdzanego dysku SSD nie stwierdza się żadnej szczególnej cechy, lecz licznik zgłasza bezużyteczną wartość.</p>
+    <p>Program sprawdza wiarygodność takich wartości. To, co nie przejdzie kontroli, jest <strong>odrzucane</strong> i nie wchodzi do oceny. Na ekranie widać wtedy <code>b.d.</code>, a żółta cyfra podaje powód.</p>
+    <div class="info">
+      <p>Z tego samego powodu przy niezgłoszonej wartości widać <code>b.d.</code>, a nie <code>0</code>. Zero oznaczałoby twierdzenie o pomiarze, którego nie ma.</p>
+    </div>
+  </div>
+  <div class="grundsatz">
+    <h3>Zasada 4: SSD i dysk twardy są oceniane inaczej</h3>
+    <p><strong>SSD</strong> zużywa się przez zapisywanie. Godziny pracy prawie nic nie mówią o jego stanie – SSD może pracować latami i być przy tym ledwie zużyty.</p>
+    <p><strong>Dysk twardy</strong> nie ma zużycia pamięci flash, lecz mechanikę. Dlatego oceniany jest jego rzeczywisty stan błędów. Godziny pracy są uwzględniane dodatkowo: według wieloletnich danych z dużych centrów danych awaryjność statystycznie wyraźnie rośnie po około pięciu latach pracy ciągłej. Od około 50 000 godzin program ustawia więc bezbłędny dysk twardy na żółto – nie dlatego, że występuje usterka, lecz dlatego, że kopia zapasowa staje się wtedy ważniejsza. Sam długi czas pracy nie prowadzi do koloru czerwonego.</p>
+  </div>
+  <div class="grundsatz">
+    <h3>Zasada 5: braki w danych są ujawniane</h3>
+    <p>Jeżeli wartości nie udało się odczytać albo trzeba ją było odrzucić, jest to podane w miejscu samej wartości oraz w raporcie. Użytkownik powinien widzieć, na czym ocena się opiera, a na czym nie.</p>
+    <p>Dlatego istnieje też kolor <strong>szary</strong>. Nie oznacza „źle”, lecz „nie ma do tego wartości”. Program nie wydaje oceny bez podstawy.</p>
+  </div>
+  <div class="danger">
+      <p><strong>Granica każdego sprawdzenia:</strong> Program mówi, co da się zmierzyć, a nie co się wydarzy. Także dysk oceniony na zielono może jutro ulec awarii – na przykład wskutek usterki elektroniki, której nie zapowiada żadna wartość SMART. I odwrotnie: dysk oceniony na czerwono może działać jeszcze miesiącami. <strong>Sprawdzenie nie zastępuje kopii zapasowej.</strong></p>
+  </div>
+
+  <h2 id="werte">5. Najważniejsze wartości – objaśnienie</h2>
+  <div class="box">
+    <table>
+      <tr><th style="width:200px">Wartość</th><th>Znaczenie</th></tr>
+      <tr><td><strong>Stan SMART</strong></td><td>Samoocena zgłaszana dla dysku. <code>PASSED</code> oznacza: zaliczona – to ogólna informacja; <code>PASSED</code> jest często zgłaszane także dla dysków z usterkami. <code>b.d.</code> oznacza: żadna ocena nie jest zgłaszana. To coś innego niż niezaliczony test.</td></tr>
+      <tr><td><strong>Pozostała żywotność</strong></td><td>W dyskach SSD pozostały zapas pamięci flash (100 % = jak nowy). Maleje wraz z ilością zapisanych danych. Nic nie mówi o błędach, które już występują.</td></tr>
+      <tr><td><strong>Bloki rezerwowe</strong></td><td>Pojemność zastępcza dla obszarów, które zawiodły. Jeżeli wartość spadnie poniżej progu producenta, jest to dowód usterki.</td></tr>
+      <tr><td><strong>Dotychczas zapisano (TBW)</strong></td><td>Łączna ilość danych zapisanych na dysku SSD – miara zużycia. Nabiera znaczenia dopiero w odniesieniu do pojemności: 10 TB to bardzo dużo dla SSD 256 GB i prawie nic dla SSD 4 TB.</td></tr>
+      <tr><td><strong>Godziny pracy</strong></td><td>Sam czas włączenia. <code>0 h</code> oznacza dysk fabrycznie nowy, <code>b.d.</code> tylko wtedy, gdy wartość nie jest zgłaszana. W dyskach SSD nie jest miarą zużycia, w dyskach twardych to statystyczny czynnik ryzyka.</td></tr>
+      <tr><td><strong>Temperatura</strong></td><td>Aktualna temperatura dysku. Od jakiej wartości program ostrzega, zależy od rodzaju dysku; SSD NVMe nagrzewa się podczas pracy bardziej niż dysk twardy.</td></tr>
+      <tr><td><strong>Sektory przeniesione</strong></td><td>Obszary, które zostały już zastąpione rezerwą. Pojedyncze nie są groźne; od dziesięciu uznaje się to za dowód usterki.</td></tr>
+      <tr><td><strong>Sektory oczekujące</strong></td><td>Obszary, których przy odczycie nie udało się pewnie odczytać i które są oznaczone do sprawdzenia. Wartość powyżej 0 jest dowodem usterki (wyjątek: zob. rozdział 4, zasada 2).</td></tr>
+      <tr><td><strong>Niekorygowalne offline</strong></td><td>Obszary, których nie dało się już odczytać nawet wszystkimi metodami korekcji – zawarte w nich dane są utracone. Każda wartość powyżej 0 jest dowodem usterki.</td></tr>
+      <tr><td><strong>Zgłoszone błędy odczytu</strong></td><td>Obszary, które miały zostać odczytane i nie mogły zostać dostarczone – komputer otrzymał przy tym błąd odczytu. Licznik jest potrzebny, ponieważ obszar, którego nie da się już odczytać, może zostać zastąpiony dopiero wtedy, gdy znów nastąpi w nim <em>zapis</em>: przy danych, które są tylko odczytywane – zdjęcia, archiwa, stare kopie – sektory przeniesione pozostają na 0. Od dziesięciu uznaje się to za dowód usterki; pojedyncze zdarzenia w mniejszej liczbie mogą wynikać z luźnego styku albo zaniku zasilania podczas odczytu.</td></tr>
+      <tr><td><strong>Błędy nośnika</strong></td><td>Odpowiednik w dyskach SSD NVMe. Powyżej 0 to dowód usterki.</td></tr>
+      <tr><td><strong>Błędy CRC</strong></td><td>Błędy transmisji na <em>połączeniu</em> – kabel, wtyk albo mostek USB – a nie na samym dysku. Licznik nigdy nie jest zerowany: stała wartość oznacza brak nowych błędów, tylko rosnąca wskazuje na aktualny problem. Wysokie starsze wartości nie prowadzą do obniżenia oceny.</td></tr>
+      <tr><td><strong>Cykle ładowania/parkowania</strong></td><td>Tylko w dyskach twardych: ile razy parkowano głowice. Typowa wartość projektowa to około 300 000. Wyraźnie więcej wskazuje na częste parkowanie głowic – zużycie mechaniczne, ale nie usterka i bez obniżenia oceny.</td></tr>
+      <tr><td><strong>Cykle start/stop</strong></td><td>Rozruchy mechaniki dysku twardego.</td></tr>
+      <tr><td><strong>Cykle włączenia</strong></td><td>Ile razy dysk był włączany. Jeżeli dodatkowo zgłaszane są zaniki zasilania, żółta cyfra podaje ich udział i jego znaczenie.</td></tr>
+      <tr><td><strong>Windows TRIM</strong></td><td>Ustawienie systemu Windows dla wszystkich dysków SSD, a nie właściwość pojedynczego dysku.</td></tr>
+      <tr><td><strong>Numer kontrolny</strong></td><td>Obliczany przez program z modelu i numeru seryjnego; oznacza dysk, nie ujawniając numeru seryjnego.</td></tr>
+    </table>
+  </div>
+
+  <h2 id="echtheit">6. Autentyczność: wiarygodność i pojemność</h2>
+  <p>Strona <span class="k">Autentyczność</span> stawia dwa pytania, które należą do siebie: czy wartości zgłaszane dla dysku się zgadzają – i czy zgadza się podana pojemność? Na pierwsze pytanie odpowiadają same zgłaszane wartości, na drugie tylko pomiar. Dlatego oferowane są tam dwie kontrole.</p>
+  <div class="box">
+    <h3>Kontrola wiarygodności – Czy wartości są niezmienione?</h3>
+    <p>Ta kontrola szuka w wartościach SMART wewnętrznych sprzeczności i w ten sposób wykrywa najczęstsze oszustwo przy sprzęcie używanym: wyzerowane liczniki, czyli dysk sprzedawany jako „nowy”, a w rzeczywistości używany. Porównywane są czas pracy, zużycie, ilość zapisanych danych i liczniki błędów. Jeżeli w historii są wcześniejsze pomiary, zostają uwzględnione: licznik, który się zmniejszył, zwraca uwagę.</p>
+    <p>Uruchamia się ją przyciskiem <span class="k">Sprawdź wartości</span>; wynik pojawia się od razu. Kontrola wyłącznie odczytuje. Pod znakiem ⓘ podano, co dokładnie jest porównywane.</p>
+    <p>Progi dobrano celowo ostrożnie, aby dyski w stanie jak nowe nie były zgłaszane jako podejrzane. Zielony wynik oznacza: nie znaleziono oznak zmienionych wartości.</p>
+    <div class="info">
+      <p><strong>Na co ta kontrola nie może odpowiedzieć:</strong> czy podana pojemność rzeczywiście istnieje. Kontroler, który zgłasza „2 TB”, zgłasza to także wtedy, gdy w rzeczywistości dostępne jest tylko 32 GB. Ze zgłaszanych wartości nie da się wtedy wyprowadzić sprzeczności. Dopiero kontrola pojemności ujawnia rozbieżność i rozpoznaje nośnik danych jako podróbkę.</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>Kontrola pojemności – Czy podana pojemność jest prawdziwa?</h3>
+    <p>Ta kontrola ustala, czy nośnik danych rzeczywiście ma podaną pojemność. W tym miejscu program sam wykonuje pomiar i wychodzi poza odczyt zgłaszanych wartości.</p>
+    <p>Może być przydatna przy każdym nośniku danych z nieznanego źródła: towar z targu i z aukcji, podejrzanie tanie pamięci USB i karty pamięci, dyski twarde i SSD z komputerów kupionych z drugiej ręki. Przy dysku kupionym osobiście jako nowy u sprzedawcy nie jest konieczna.</p>
+    <p>Uruchamia się ją przyciskiem <span class="k">Zmierz pojemność</span>; trwa około pół minuty. Wcześniej okno podaje nośnik danych, jego podaną pojemność i przebieg.</p>
+    <h4>Jak przebiega pomiar</h4>
+    <p>Program zapisuje wzorzec testowy w około 500 miejscach rozłożonych w całym zakresie adresów i odczytuje go z powrotem. Każdy wzorzec zawiera adres, pod którym został zapisany. Jeżeli w jakimś miejscu wraca wzorzec <em>innego</em> adresu, jest to dowód, że pod żądanym adresem nie ma własnej pamięci.</p>
+    <p>Mierzony jest <strong>cały nośnik danych</strong>: przez wszystkie partycje, a także przez miejsce, które nie należy do żadnej partycji. Ponieważ zapisywane są tylko próbki, nie trwa to dłużej nawet przy kilku terabajtach.</p>
+    <p>Podczas pomiaru wszystkie dyski tego nośnika danych są zablokowane i niedostępne w Eksploratorze. Wszystkie pliki na nim muszą być w tym celu zamknięte; otwarte okna Eksploratora program zamyka sam, po zapytaniu.</p>
+    <h4>Co dzieje się z istniejącymi danymi</h4>
+    <p>Zawartość każdego miejsca próbki jest wcześniej odczytywana, a potem zapisywana z powrotem bez zmian. Pierwszy i ostatni megabajt pozostają nietknięte – znajdują się tam tablica partycji i jej kopia zapasowa. Przenoszonych jest przy tym kilka megabajtów, a nie zawartość całego nośnika danych.</p>
+    <p><strong>Ze względów technicznych jest tak:</strong> Na podrobionym nośniku danych zawartości nie da się zachować w całości. Jest na nim mniej pamięci, niż podano. To, co zostanie zapisane poza rzeczywiście dostępną pamięcią, trafia znów na początek i nadpisuje dane, które się tam znajdują. Na takim nośniku dzieje się to już przy zwykłym użytkowaniu, i właśnie to wykazuje pomiar. Dlatego istniejące dane powinny mieć kopię zapasową przed pomiarem.</p>
+    <h4>Wynik</h4>
+    <table>
+      <tr><th style="width:230px">Wynik</th><th>Znaczenie</th></tr>
+      <tr><td><strong>Pojemność potwierdzona</strong></td><td>We wszystkich miejscach w zakresie podanej pojemności dane zapisano i odczytano z powrotem bez zmian. Pojemność jest udowodniona.</td></tr>
+      <tr><td><strong>Pojemność sfałszowana</strong></td><td>Powyżej pewnej granicy wracają obce treści, zera albo błędy. Znaleziona granica jest podana w wyniku. To ustalenie ma <strong>pierwszeństwo przed wszystkimi pozostałymi wartościami</strong> i znajduje się w nagłówku raportu. Taki nośnik danych powinien zostać odesłany sprzedawcy.</td></tr>
+      <tr><td><strong>Sprawdzono tylko częściowo</strong></td><td>Dostępna była tylko część zakresu adresów; ta część jest udowodniona. O reszcie wynik nic nie mówi. Zwykle pomaga zamknięcie wszystkich plików i okien Eksploratora na nośniku danych i ponowny pomiar.</td></tr>
+      <tr><td><strong>Błędy odczytu – to nie podróbka</strong></td><td>Pojedyncze miejsca nie wróciły bez zmian, ale miejsca położone dalej wróciły bez zarzutu. Sfałszowana pojemność nie kończy się w środku – wskazuje to na nieczytelne obszary, a nie na podróbkę.</td></tr>
+      <tr><td><strong>Ocena niemożliwa</strong></td><td>Nie udało się zapisać. To informacja o tym komputerze, a nie o nośniku danych (zob. niżej).</td></tr>
+    </table>
+    <div class="info">
+      <p>Miejsce, w którym system Windows odmówił dostępu, program zapisuje jako <strong>niesprawdzone</strong> – nigdy jako oznakę podróbki.</p>
+    </div>
+    <h4>Przedstawienie</h4>
+    <p>Podczas pomiaru okno rysuje na bieżąco. <strong>Pierścień</strong> pokazuje stosunek pojemności podanej do pojemności udowodnionej jako użyteczna, z udziałem w postaci liczby pośrodku. <strong>Pasek</strong> pokazuje położenie na nośniku danych: po lewej początek, po prawej koniec, a na nim miejsca testowe.</p>
+    <p>Kolory: zielony – udowodniono, że użyteczne; czerwony – udowodniono, że nie istnieje; jasnoszary – niesprawdzone; ciemnoszary – sprawdzone, ale nieczytelne. Przy podróbce od razu widać, że pamięć istnieje tylko w pierwszym odcinku podanej pojemności.</p>
+    <h4>Gdy program ochronny uniemożliwia pomiar</h4>
+    <p>Ten przypadek jest częsty, a program zgłasza go wyraźnie: <strong>„Brak możliwości zapisu”</strong>. Dodatkowo podaje programy ochronne działające na tym komputerze.</p>
+    <p><strong>Ze względów technicznych jest tak:</strong> Programy chroniące przed trojanami szyfrującymi blokują zapis na nośnikach danych, ponieważ taki trojan robi to samo co ten pomiar – zapisuje na całym nośniku. Ochrona działa także przy uprawnieniach administratora i nie zawsze o tym informuje.</p>
+    <p>Tak można umożliwić pomiar: wstrzymać ochronę danego programu na czas pomiaru, a potem włączyć ją ponownie. Ustawienie nazywa się, zależnie od programu, <em>Active Protection</em>, <em>Ochrona przed ransomware</em> albo <em>Kontrolowany dostęp do folderów</em> i znajduje się tam, gdzie program zarządza ochroną w czasie rzeczywistym. Występuje też w programach do kopii zapasowych, nie tylko w antywirusach.</p>
+    <div class="warn">
+      <p><strong>Warto wiedzieć:</strong> Aktualizacja może ponownie włączyć wyłączoną ochronę, nie informując o tym. Jeżeli komunikat pojawia się znowu, choć ochrona była wyłączona, należy otworzyć program ochronny i ponownie tam sprawdzić.</p>
+    </div>
+    <h4>Które nośniki danych są mierzone</h4>
+    <p>Mierzone są nośniki danych podłączone przez USB oraz wbudowane na stałe, o ile wszystkie ich dyski da się zablokować. <strong>Wyłączone są dysk systemowy i dysk rozruchowy</strong>; przycisk jest tam zablokowany, a powód podano obok: istniejąca zawartość zostaje zachowana tylko wtedy, gdy podczas pomiaru nikt inny nie zapisuje na nośniku, a dysku, z którego działa system Windows, nie da się zablokować. Dysk systemowy mierzy się więc na innym komputerze, po podłączeniu przez adapter.</p>
+  </div>
+
+  <h2 id="tempo">7. Szybkość</h2>
+  <div class="box">
+    <p>Strona <span class="k">Szybkość</span> na życzenie mierzy, jak szybko wybrany dysk czyta i zapisuje. W tym celu tworzony jest plik testowy o rozmiarze 256 MB, usuwany po pomiarze; istniejące dane pozostają bez zmian. Pomiar odbywa się w trzech przebiegach. Pierwszy służy rozgrzaniu; wyświetlana jest średnia z dwóch kolejnych.</p>
+    <p>Wynik jest pokazany w kafelkach:</p>
+    <table>
+      <tr><th style="width:180px">Kafelek</th><th>Co pokazuje</th></tr>
+      <tr><td><strong>Odczyt</strong></td><td>Szybkość odczytu w MB/s, a poniżej pasek z zakresem typowym dla tego podłączenia.</td></tr>
+      <tr><td><strong>Zapis</strong></td><td>Szybkość zapisu, odniesiona w ten sam sposób.</td></tr>
+      <tr><td><strong>Podłączenie</strong></td><td>Przez jakie podłączenie dysk działa w tym komputerze. Od niego zależy, jaka szybkość jest w ogóle osiągalna.</td></tr>
+      <tr><td><strong>Odczyt z pamięcią podręczną</strong></td><td>Ta wartość nie pochodzi z dysku, lecz z pamięci operacyjnej: system Windows nadal przechowuje plik testowy i zwraca go bez odpytywania dysku. Nie wchodzi do żadnej oceny i jest podana tylko dlatego, że inne programy pokazują ją jako wartość szczytową.</td></tr>
+    </table>
+    <p>W części <strong>Dla porównania</strong> znajdują się wartości orientacyjne dla każdego podłączenia, ze znacznikiem przy wartości zmierzonej. Szybkość jest oceniana oddzielnie od stanu i według miary właściwej dla rodzaju dysku: starszy SSD lub dysk twardy bez błędów jest według dzisiejszych miar wolniejszy, choć nie ma usterki. Przez USB wartości są niższe niż przy podłączeniu bezpośrednim, a pamięci USB porównuje się z pamięciami USB.</p>
+    <p>Jeżeli pomiar trwa dłużej niż 90 sekund, zostaje zakończony, a wynik odpowiednio oznaczony. Jeżeli nośnik danych nie ma wolnego miejsca albo systemu plików, na którym można zapisywać, program proponuje <span class="k">Zmierz tylko odczyt</span>. Wtedy ustalana jest tylko szybkość odczytu.</p>
+    <div class="tip">
+      <p><strong>Wskazówka:</strong> Przyciskiem <span class="k">Zmierz ponownie</span> można powtórzyć pomiar. Aby wynik był miarodajny, w tym czasie inne programy nie powinny korzystać z dysku.</p>
+    </div>
+  </div>
+
+  <h2 id="verlauf">8. Historia</h2>
+  <div class="box">
+    <p>Pojedyncze sprawdzenie to obraz chwili. Kilka sprawdzeń tworzy <strong>historię</strong> – a ta odpowiada na pytania, na które obraz chwili odpowiedzieć nie może: czy licznik błędów rośnie, czy od miesięcy stoi w miejscu?</p>
+    <h3>Zapisywanie</h3>
+    <p>Fabrycznie program przy każdym sprawdzeniu zapisuje kluczowe wartości dysku jako punkt pomiarowy. Można to wyłączyć w <span class="k">Ustawieniach</span>, w części Historia. Punkty pomiarowe znajdują się w folderze <code>S-IT-Verlauf</code> i pozostają na tym komputerze.</p>
+    <h3>Strona „Historia”</h3>
+    <table>
+      <tr><th style="width:180px">Obszar</th><th>Co się tam znajduje</th></tr>
+      <tr><td><strong>Ocena u góry</strong></td><td>Główny wniosek ze wszystkich pomiarów, z okresem – na przykład „Stabilnie od siedmiu miesięcy”.</td></tr>
+      <tr><td><strong>Lista wartości</strong></td><td>Dla każdej kluczowej wartości pierwsza i ostatnia wartość z datą, zmiana oraz – w ostatniej kolumnie – interpretacja. Pokazywane jest tylko to, co rzeczywiście jest zgłaszane dla dysku.</td></tr>
+      <tr><td><strong>Wykres</strong></td><td>Rysuje przebieg klikniętego wiersza.</td></tr>
+    </table>
+    <div class="tip">
+      <p>Kolumna <strong>Interpretacja</strong> to właściwa korzyść. Para liczb mówi niewiele; dopiero interpretacja robi z niej wniosek – na przykład „od 95 dni żadnego nowego błędu CRC – połączenie jest w porządku”.</p>
+    </div>
+    <h3>Trzy rodzaje wykresu</h3>
+    <p>Forma zależy od wartości, bo wartości odpowiadają na różne pytania. Program wybiera ją sam.</p>
+    <table>
+      <tr><th style="width:160px">Forma</th><th>Do czego</th><th>Co widać</th></tr>
+      <tr><td><strong>Krzywa z paskiem</strong></td><td>Wartości, które z natury rosną: godziny pracy, ilość zapisanych danych, zużycie, cykle</td><td>Krzywa pokazuje, jak równomiernie to postępuje; pasek obok – ile jeszcze zostało do granicy</td></tr>
+      <tr><td><strong>Oś czasu</strong></td><td>Wartości, które mają pozostać zerowe: błędy CRC, sektory, błędy odczytu</td><td>Jeden punkt na pomiar. Jeżeli coś się wydarzyło, linia od tego miejsca zmienia kolor – od razu widać, czy zdarzenie jest świeże, czy dawne</td></tr>
+      <tr><td><strong>Pasmo zakresu</strong></td><td>Wartości, które się wahają: temperatura</td><td>Zakres, w którym porusza się wartość, na tle progów ostrzegawczych programu</td></tr>
+    </table>
+    <p>Przy krzywej z granicą za nagłówkiem znajduje się znak ⓘ. Wyjaśniono tam, skąd pochodzi znacznik – oraz że jest to próg ostrzegawczy, a nie granica awarii.</p>
+    <h3>Wczytywanie wcześniejszych pomiarów</h3>
+    <p>Kto używa programu od dłuższego czasu, ma na dysku raporty i archiwa diagnostyczne – każdy plik to pomiar. Można je wczytać w <span class="k">Ustawieniach</span>, w sekcji Import; wybiera się folder, a podfoldery są uwzględniane. Każdy pomiar zostaje przypisany do dysku, do którego należy, i najpierw trafia do <strong>zbioru</strong> – także dla dysków, które w tej chwili nie są podłączone. Na stronie <span class="k">Historia</span> danego dysku pojawia się wtedy ramka z liczbą pomiarów i okresem; kliknięcie przycisku w niej przenosi pomiary do historii.</p>
+    <p>Wartości, które nie pasują do serii pomiarów, program przy tym pomija. Licznik nie może się zmniejszyć, pozostała żywotność nie może wzrosnąć – takie skoki wynikają z poprawek analizy we wcześniejszych wersjach programu i nic nie mówią o dysku. Na końcu podano, co pominięto i dlaczego.</p>
+    <h3>Kopia zapasowa</h3>
+    <p>Historia to jedyna rzecz tworzona przez ten program, której <strong>nie da się odtworzyć</strong>: raport można w każdej chwili utworzyć ponownie, pomiaru sprzed trzech miesięcy – nie.</p>
+    <p>Kopia zapasowa umieszcza kopię w folderze <code>_Backups</code>, nazwaną według programu i czasu. Ten folder znajduje się o poziom wyżej niż folder z plikiem <code>s-it-ssd-start.exe</code>; po instalacji instalatorem jest to <code>C:\S-IT-Tools\_Backups</code>. Jeżeli później program znajdzie pustą historię, choć jest tam kopia zapasowa – sytuacja po ponownej instalacji – sam zaproponuje jej przywrócenie. Dane są przy tym tylko uzupełniane, nigdy nadpisywane.</p>
+    <p>Kopię tworzy się w <span class="k">Ustawieniach</span>, w sekcji Kopia zapasowa, przyciskiem <span class="k">Utwórz kopię teraz</span>; zbiór jest w niej uwzględniony. <span class="k">Przywróć …</span> uzupełnia historię z wybranej kopii.</p>
+    <div class="tip">
+      <p><strong>O numerze seryjnym:</strong> Pliki historii zawierają numer seryjny dysku – tylko on bez wątpliwości przypisuje pomiar do tego samego urządzenia. Pliki pozostają na komputerze użytkownika. Przesyłane pliki diagnostyczne zawierają tylko numer kontrolny.</p>
+    </div>
+  </div>
+
+  <h2 id="berichte">9. Raporty</h2>
+  <div class="box">
+    <p>U dołu po prawej są dwa przyciski. Oba tworzą raport dla wybranego dysku jako plik HTML, który można otworzyć w przeglądarce, wydrukować i przekazać dalej – na przykład jako dowód przy sprzedaży używanego dysku albo przy reklamacji.</p>
+    <table>
+      <tr><th style="width:180px">Raport</th><th>Zawartość</th></tr>
+      <tr><td><strong>Raport skrócony</strong></td><td>Ocena, zalecenie i najważniejsze dane na jednej stronie.</td></tr>
+      <tr><td><strong>Raport pełny</strong></td><td>Dodatkowo wszystkie pojedyncze wartości, wyniki autentyczności i szybkości oraz objaśnienia do nich.</td></tr>
+    </table>
+    <p><strong>Pytania przed raportem:</strong> Jeżeli kontrola pojemności jest możliwa, ale nie została wykonana, program wcześniej o to pyta – raport bez tej informacji może sprawić, że podrobiony nośnik danych będzie wyglądał na sprawdzony. Przy dyskach wbudowanych przypomina ponadto o pomiarze szybkości; to przypomnienie można wyłączyć. W obu przypadkach raport można utworzyć także bez tej informacji. Niewykonana kontrola jest w raporcie tak właśnie nazwana i nie jest wadą dysku.</p>
+    <p><strong>Numer seryjny:</strong> W raporcie zawsze znajduje się numer kontrolny. Numer seryjny pojawia się dodatkowo tylko wtedy, gdy jest włączony w <span class="k">Ustawieniach</span>.</p>
+    <p><strong>Wydruk:</strong> Raport jest przygotowany na format A4 w pionie przy 100 %. Jeżeli treść nie mieści się na jednej kartce, podział następuje w sensownym miejscu; sekcja nie jest przy tym dzielona. Jako PDF można go zapisać przez okno drukowania przeglądarki (CTRL + P).</p>
+    <p>Raport jest dostępny także dla nośnika danych bez wartości SMART. Zawiera to, co wiadomo, oraz informację, czy pojemność została zmierzona.</p>
+  </div>
+
+  <h2 id="anschluss">10. Podłączenie i możliwość odczytu</h2>
+  <div class="box">
+    <p>To, ile da się odczytać, zależy od podłączenia.</p>
+    <table>
+      <tr><th style="width:300px">Podłączenie</th><th>Czego się spodziewać</th></tr>
+      <tr><td><strong>Wbudowany (SATA, M.2/NVMe)</strong></td><td>Pełne wartości. To najpewniejsza droga.</td></tr>
+      <tr><td><strong>Adapter USB lub obudowa USB dla SATA/NVMe</strong></td><td>Z reguły pełne wartości, o ile mostek w adapterze przepuszcza SMART. Niektóre mostki i stacje dokujące nie przepuszczają pojedynczych wartości.</td></tr>
+      <tr><td><strong>Pamięci USB, karty pamięci, czytniki kart</strong></td><td>Brak wartości SMART – dla nośników wymiennych tego rodzaju wartości eksploatacyjne nie są prowadzone, tzn. nie da się nic odczytać. Pomiar szybkości i kontrola pojemności są mimo to możliwe.</td></tr>
+      <tr><td><strong>Praca w trybie RAID lub Intel RST</strong></td><td>Wartości SMART często nie da się odczytać, ponieważ sterownik nie przekazuje bezpośredniego dostępu. Program to zgłasza i nie wydaje oceny. Jeżeli kontrola jest konieczna i ma zostać wykonana, do pełnego sprawdzenia należy wymontować dysk. Następnie podłączyć go przez adapter USB albo obudowę USB i sprawdzić.</td></tr>
+      <tr><td><strong>Dyski sieciowe, dyski w chmurze</strong></td><td>Nie można sprawdzić: nie stoi za nimi żaden nośnik danych tego komputera.</td></tr>
+    </table>
+    <div class="info">
+      <p><strong>Różne wyniki zależnie od obudowy lub adaptera:</strong> Dla tego samego dysku na dwóch różnych podłączeniach można odczytać różną liczbę wartości. Jeżeli przy wartości widać <code>b.d.</code>, choć jest oczekiwana: wypróbować inny adapter albo podłączyć dysk bezpośrednio.</p>
+    </div>
+    <div class="warn">
+      <p><strong>Bez wartości SMART nie ma oceny.</strong> Program pokazuje wtedy „Ocena stanu niemożliwa” i podaje powód. Szacunek w tym miejscu byłby twierdzeniem bez podstawy.</p>
+    </div>
+  </div>
+
+  <h2 id="einstellungen">11. Ustawienia, Widok, Tryb eksperta i DIAG</h2>
+  <div class="box">
+    <h3>Ustawienia</h3>
+    <table>
+      <tr><th style="width:280px">Ustawienie</th><th>Działanie</th></tr>
+      <tr><td><strong>Tryb eksperta</strong></td><td>Pokazuje w lewym pasku grupę „Tryb eksperta” ze stronami Szczegóły SMART i Wartości surowe. W ocenie i w raporcie nic się nie zmienia.</td></tr>
+      <tr><td><strong>Pokaż menu DIAG (testerzy)</strong></td><td>Pokazuje u dołu paska pozycję DIAG. Do zwykłego użytku nie jest potrzebna; ustawienie domyślne to „wyłączone”. Opcja jest przeznaczona dla testerów programu oraz jako informacja zwrotna o urządzeniach dla rozwoju programu i uzupełniania wewnętrznej bazy danych.</td></tr>
+      <tr><td><strong>Sprawdź wszystkie dyski przy starcie</strong></td><td>Po wykryciu odczytywane i oceniane są wartości eksploatacyjne wszystkich znalezionych dysków. Jeżeli ustawienie jest wyłączone, sprawdzanie następuje dopiero po naciśnięciu przycisku.</td></tr>
+      <tr><td><strong>Pokaż numer seryjny</strong></td><td>Po włączeniu numer seryjny widać w szczegółach dysku i w raportach; po wyłączeniu tylko numer kontrolny.</td></tr>
+      <tr><td><strong>Przypominaj o pomiarze szybkości</strong></td><td>Przed raportem dla dysku wbudowanego pojawia się okno proponujące pomiar, jeżeli jeszcze go brakuje.</td></tr>
+      <tr><td><strong>Zapisuj przy każdym sprawdzeniu</strong></td><td>Przy każdym sprawdzeniu zapisuje punkt pomiarowy do historii (zob. rozdział 8).</td></tr>
+      <tr><td><strong>Import</strong></td><td>Wczytuje wcześniejsze raporty i archiwa diagnostyczne z wybranego folderu do zbioru (zob. rozdział 8).</td></tr>
+      <tr><td><strong>Kopia zapasowa</strong></td><td><span class="k">Utwórz kopię teraz</span> zapisuje kopię historii i zbioru w <code>_Backups</code>, <span class="k">Przywróć …</span> uzupełnia brakujące pomiary z kopii (zob. rozdział 8).</td></tr>
+    </table>
+    <h3>Widok</h3>
+    <table>
+      <tr><th style="width:280px">Ustawienie</th><th>Działanie</th></tr>
+      <tr><td><strong>Kolory</strong></td><td>Sześć trybów kolorów, od ciemnego do jasnego. Zmianę widać od razu. Kolory sygnalizatora pozostają takie same we wszystkich trybach kolorów.</td></tr>
+      <tr><td><strong>Język</strong></td><td>Deutsch, English, Nederlands, Español, Français, Italiano, Polski, Hrvatski, Čeština. Po zmianie program pyta, czy ma się uruchomić ponownie.</td></tr>
+      <tr><td><strong>Skalowanie</strong></td><td>Określa rozmiar okna i tekstu: od 80 % do 200 % albo „Automatycznie”. „Automatycznie” stosuje ustawienie systemu Windows w takim zakresie, w jakim okno mieści się na ekranie. Zmiana działa po ponownym uruchomieniu programu.</td></tr>
+      <tr><td><strong>Rozmiar okna</strong></td><td><span class="k">Zapamiętaj bieżący rozmiar</span> zachowuje bieżący rozmiar okna na następne uruchomienie, <span class="k">Odrzuć zapisany rozmiar</span> przywraca ustawienie domyślne.</td></tr>
+    </table>
+  </div>
+  <div class="box">
+    <h3>Tryb eksperta: Szczegóły SMART i Wartości surowe</h3>
+    <p><strong>Szczegóły SMART</strong> pokazują wszystkie zgłaszane pojedyncze wartości w tabeli: numer, nazwę wraz z nazwą zgłaszaną, wartość bieżącą, próg i objaśnienie zwykłym językiem. Znak w każdym wierszu pokazuje, które wartości wchodzą do oceny. Powyżej podano, z jakich źródeł pochodzą wartości.</p>
+    <p><strong>Wartości surowe</strong> pokazują dane w postaci, w jakiej zostały odczytane – do weryfikacji i dla specjalistów. Przyciskiem <span class="k">Zapisz wartości surowe</span> w stopce można je zapisać do pliku; zamiast numeru seryjnego jest w nim numer kontrolny.</p>
+  </div>
+  <div class="box">
+    <h3>DIAG – dane diagnostyczne na potrzeby rozwoju programu</h3>
+    <p>Strona <span class="k">DIAG</span> jest przeznaczona dla testerów programu oraz jako informacja zwrotna dla rozwoju programu i jest fabrycznie ukryta. Dane diagnostyczne powstają tylko na żądanie użytkownika; żaden plik nie jest tworzony automatycznie i nic nie jest wysyłane.</p>
+    <ul>
+      <li><strong>Diag pojedynczy</strong> – dane diagnostyczne wybranego dysku</li>
+      <li><strong>Diag-All</strong> – odczytuje po kolei wszystkie znalezione dyski</li>
+      <li><strong>Diag-All jako czytelny tekst</strong> – to samo z czytelnymi plikami: dla każdego dysku surowe dane SMART, raport i lista dysków systemu Windows</li>
+      <li><strong>Odczyt diagów</strong> – otwiera utworzone archiwum, aby można było przejrzeć własne dane</li>
+    </ul>
+    <p>W każdym przypadku powstaje dokładnie jeden plik (<code>.zip</code>) w folderze <code>S-IT-Diagnose</code>. Można go wysłać bez zmian na adres <code>tool-entwicklung@sattler-it.de</code>. Przesłane dane służą wyłącznie ulepszaniu reguł oceny i bazy dysków programu; nie są przekazywane dalej. DIAG działa także przy dyskach, których nie da się ocenić – właśnie takie przypadki pomagają w rozwoju programu.</p>
+    <div class="tip">
+      <p><strong>Ochrona danych:</strong> Pliki diagnostyczne nie zawierają numeru seryjnego, tylko numer kontrolny. Program sam z siebie niczego nie wysyła: żadnej telemetrii, żadnych połączeń na zewnątrz, żadnej rejestracji.</p>
+    </div>
+  </div>
+
+  <h2 id="dateien">12. Foldery i pliki</h2>
+  <div class="box">
+    <table>
+      <tr><th style="width:240px">Folder / plik</th><th>Zawartość</th></tr>
+      <tr><td><code>s-it-ssd-start.exe</code></td><td>Uruchamia program</td></tr>
+      <tr><td><code>sit-ssd_program\</code></td><td>Program i pliki, których potrzebuje do sprawdzania</td></tr>
+      <tr><td style="padding-left:30px"><code>smartctl.exe</code></td><td>Odczytuje wartości SMART (smartmontools, GPL v2) – bezwzględnie wymagany</td></tr>
+      <tr><td style="padding-left:30px"><code>drivedb.h</code></td><td>Baza dysków programu smartctl – zapewnia właściwe nazwy wartości</td></tr>
+      <tr><td style="padding-left:30px"><code>LANG\</code></td><td>Pakiety językowe (<code>sit_ssdtexte_*.scl</code>). Niemiecki jest wbudowany i nie wymaga pliku.</td></tr>
+      <tr><td style="padding-left:30px"><code>SSD-Check-werte.sin</code></td><td>Wartości pomiarowe i porównawcze programu. Plik jest podpisany; program używa go tylko wtedy, gdy podpis się zgadza. Jeżeli pliku brakuje, obowiązują wartości wbudowane w program. Dzięki temu wartości porównawcze można aktualizować bez ponownej instalacji programu.</td></tr>
+      <tr><td><code>Help\</code></td><td>Ta pomoc w dziewięciu językach. Pozycja „Pomoc” otwiera pomoc w ustawionym języku.</td></tr>
+      <tr><td><code>Manual-DE_EN\</code></td><td>Podręcznik w formacie PDF, po niemiecku i po angielsku</td></tr>
+      <tr><td><code>Config\</code></td><td>Ustawienia (<code>SSD-Check-config.ini</code>) – plik tworzony w razie potrzeby samoczynnie</td></tr>
+      <tr><td><code>S-IT-Verlauf\</code></td><td>Zapisane punkty pomiarowe, jeden plik na dysk. Zawiera kluczowe wartości, datę i numer seryjny. Aby je usunąć, wystarczy skasować folder albo pojedyncze pliki.</td></tr>
+      <tr><td><code>S-IT-Diagnose\</code></td><td>Archiwa utworzone na stronie DIAG</td></tr>
+      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="../Lizenz-Disclaimer/Disclaimer.txt">Wyłączenie odpowiedzialności</a> (<code>Disclaimer.txt</code>) – prosimy przeczytać przed użyciem. Do tego warunki licencji programu i programu smartctl.</td></tr>
+      <tr><td><code>..\_Backups\</code></td><td>Znajduje się o poziom wyżej. Korzystają z niego wspólnie wszystkie narzędzia S-IT zainstalowane instalatorem: kopie zapasowe historii</td></tr>
+    </table>
+    <div class="info">
+      <p>Instalator instaluje program w <code>C:\S-IT-Tools</code>. Program jest ponadto przenośny: można go uruchomić bez instalacji, także z pamięci USB. W tym celu kopiuje się cały folder ze wszystkimi podfolderami; nazw podfolderów nie wolno zmieniać.</p>
+    </div>
+  </div>
+
+  <h2 id="faq">13. Częste pytania</h2>
+  <div class="box">
+    <h3>Windows SmartScreen albo program ochronny zatrzymuje plik</h3>
+    <p>Programy małych producentów są początkowo nieznane funkcji Windows SmartScreen i programom ochronnym, dlatego są zapobiegawczo zatrzymywane. Klasyfikacja wynika z małego rozpowszechnienia pliku, a nie z jego zawartości. W takim przypadku należy dodać program w swoim oprogramowaniu zabezpieczającym jako <strong>zaufany</strong> albo jako <strong>wyjątek</strong>.</p>
+    <h3>Dlaczego program potrzebuje uprawnień administratora?</h3>
+    <p>Wartości SMART leżą poniżej systemu plików. System Windows zezwala na dostęp do nich tylko z uprawnieniami administratora. Przy tym dane są wyłącznie odczytywane; zapis następuje tylko przy pomiarze szybkości i kontroli pojemności, i tylko po naciśnięciu przycisku.</p>
+    <h3>Komunikat pokazuje: „Brak wartości SMART” albo „Ocena stanu niemożliwa”</h3>
+    <p>Dla tego dysku wartości eksploatacyjne nie są dostępne. W przypadku pamięci USB i kart pamięci to sytuacja normalna. Dysk wbudowany pracuje wtedy prawdopodobnie w układzie RAID lub Intel RST; przy dysku w obudowie USB mostek nie przepuszcza wartości. Powód podano w szczegółach dysku, rozwiązanie w rozdziale 10.</p>
+    <h3>Kontrola pojemności zgłasza „Brak możliwości zapisu”</h3>
+    <p>Program ochronny blokuje zapis na nośniku danych – to najczęstszy przypadek, a nie błąd dysku. Należy wstrzymać ochronę na czas pomiaru, a potem włączyć ją ponownie. Szczegóły w rozdziale 6.</p>
+    <h3>Przycisk „Zmierz pojemność” jest zablokowany</h3>
+    <p>Wybrany dysk jest wtedy dyskiem systemowym albo rozruchowym. Nie da się go zablokować, a bez blokady istniejąca zawartość nie zostaje niezawodnie zachowana. Powód podano obok przycisku, a szczegółowo w rozdziale 6.</p>
+    <h3>Nośnik danych jest mniejszy, niż podano – czy mimo to mogę go używać?</h3>
+    <p>Jako pamięci – nie. System Windows i tablica partycji nadal przyjmują podaną pojemność i umieszczają dane także tam, gdzie pamięci nie ma. To, co tam trafi, ginie albo nadpisuje dane położone bliżej początku. Taki nośnik powinien zostać odesłany sprzedawcy; raport jest na to dowodem.</p>
+    <h3>Przy „Godzinach pracy” jest 0 – czy to błąd?</h3>
+    <p>Nie. <code>0 h</code> oznacza, że dysk nie ma jeszcze czasu pracy, czyli jest fabrycznie nowy. <code>b.d.</code> pojawia się tylko wtedy, gdy wartość nie jest zgłaszana.</p>
+    <h3>Dlaczego przy wartości jest „b.d.” zamiast liczby?</h3>
+    <p>Możliwe są trzy powody: wartość nie jest zgłaszana dla tego dysku, podłączenie jej nie przepuszcza albo zgłoszona wartość była niewiarygodna i została odrzucona (zob. rozdział 4, zasada 3). Przy odrzuconych wartościach żółta cyfra podaje powód.</p>
+    <h3>Pozostała żywotność jest wysoka, a ocena mimo to brzmi „Wymienić!” – sprzeczność?</h3>
+    <p>Nie, to ważna decyzja: ocena opiera się na dowodzie usterki, a ten dowód ma pierwszeństwo przed wartością pozostałej żywotności. Wartość zużycia mówi, ile zapasu pamięci flash rachunkowo zostało. Nic nie mówi o tym, czy właśnie teraz sektory stają się nieczytelne (zob. rozdział 4, zasada 1). Która wartość pomiarowa doprowadziła do oceny, podano w szczegółach dysku.</p>
+    <h3>Stary dysk z wysokimi wartościami jest tylko żółty – dlaczego nie czerwony?</h3>
+    <p>Ponieważ wysokie wartości nie są usterką. Dopóki dysk pracuje bez błędów, ocena brzmi najwyżej „Obserwować”, wraz z radą, aby mieć aktualną kopię zapasową. Czerwony program przyznaje tylko z dowodem (zob. rozdział 4, zasada 2).</p>
+    <h3>Inny program sprawdzający pokazuje coś innego – kto ma rację?</h3>
+    <p>Zwykle oba; wartości pochodzą z tego samego źródła. Różnice wynikają z <em>interpretacji</em>: niektóre programy przeliczają zależne od producenta wartości surowe na procenty, które nie są tak pomyślane. Ten program używa tylko wartości zgłaszanych jednoznacznie. Znaczenie ma też chwila pomiaru – dwa pomiary w odstępie godziny pokazują różne temperatury i godziny pracy.</p>
+    <h3>Okno i tekst są za małe albo za duże</h3>
+    <p>W <span class="k">Widoku</span> wybrać inne skalowanie (od 80 % do 200 %). „Automatycznie” przywraca samoczynne dopasowanie. Ustawienie działa po ponownym uruchomieniu programu i jest zachowywane.</p>
+    <h3>Czy mogę używać programu z pamięci USB?</h3>
+    <p>Tak, program jest przenośny. Wystarczy skopiować cały folder ze wszystkimi podfolderami na pamięć USB. Ustawienia i historia znajdują się w podfolderach <code>Config</code> i <code>S-IT-Verlauf</code> i są kopiowane razem z nim.</p>
+    <h3>Dysk jest stary, ale bez błędów – czy mogę na nim polegać?</h3>
+    <p>Dobry wynik oznacza „obecnie brak sygnałów ostrzegawczych” – a nie „gwarantowane bezpieczeństwo”. Część awarii nie zapowiada się w wartościach SMART.</p>
+    <div class="danger">
+      <p><strong>Ważne: sprawdzenie nie zastępuje kopii zapasowej.</strong> Przed utratą danych niezawodnie chroni tylko aktualna kopia zapasowa – niezależnie od wieku, koloru sygnalizatora czy wyniku sprawdzenia.</p>
+    </div>
+  </div>
+
+  <h2 id="lizenzen">14. Programy innych producentów i licencje</h2>
+  <div class="box">
+    <p>S-IT SSD-Check korzysta z jednego programu innego producenta o otwartym kodzie źródłowym. Jest on dostarczany bez zmian; pełny tekst licencji znajduje się w folderze <code>Lizenz-Disclaimer</code>.</p>
+    <table>
+      <tr><th style="width:190px">Program</th><th>Zastosowanie i licencja</th></tr>
+      <tr><td><code>smartctl.exe</code><br>(smartmontools)</td><td>Odczytuje wartości SMART dysków. Na licencji GNU GPL v2. Kod źródłowy i projekt: <a href="https://www.smartmontools.org">www.smartmontools.org</a></td></tr>
+    </table>
+    <p>Archiwa diagnostyczne program tworzy sam w formacie ZIP; program pakujący nie jest do tego potrzebny.</p>
+    <div class="info">
+      <p>Sam S-IT SSD-Check jest programem <strong>freeware</strong> firmy Sattler IT-Service. Program innego producenta zachowuje swoją licencję; jest rozpowszechniany na warunkach GPL.</p>
+    </div>
+  </div>
+
+  <div class="box" style="background:#EBF5FB; text-align:center; padding:24px;">
+    <p style="font-size:15px; font-weight:600; color:#2C3E50; margin-bottom:8px;">Czy ten program okazał się pomocny?</p>
+    <p style="color:#7F8C8D; margin-bottom:16px;">S-IT SSD-Check jest rozwijany i utrzymywany bezpłatnie. Niewielka darowizna pomaga rozwijać program dalej. Serdecznie dziękujemy! 🙏</p>
+    <a href="https://www.paypal.com/donate/?business=tool-entwicklung%40sattler-it.de&currency_code=EUR" target="_blank"
+       style="display:inline-block; background:#009CDE; color:#fff; font-weight:700;
+              font-size:15px; padding:10px 28px; border-radius:6px; text-decoration:none;">☕ Darowizna przez PayPal</a>
+    <p style="margin-top:10px; font-size:11px; color:#95A5A6;">tool-entwicklung@sattler-it.de</p>
+  </div>
+
+</div>
+
+<footer>
+  <p style="margin-bottom:6px">Wszystkie informacje bez gwarancji – ocena jest obrazem chwili i nie stanowi zapewnienia o stanie dysku.
+    <a href="../Lizenz-Disclaimer/Disclaimer.txt" style="color:#BDC3C7">Pełne wyłączenie odpowiedzialności</a></p>
+  S-IT SSD-Check &nbsp;•&nbsp; © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Autor: Hans Udo Sattler
+</footer>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>S-IT SSD-Check – Help (Nederlands)</title>
+<title>S-IT SSD-Check – Help</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Segoe UI', Arial, sans-serif; background: #F5F5F5;
@@ -12,20 +12,21 @@
   header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
   header p  { font-size: 12px; color: #BDC3C7; }
   nav { background: #34495E; padding: 0 36px; display: flex; flex-wrap: wrap; gap: 2px; }
-  nav a { color: #BDC3C7; text-decoration: none; padding: 10px 16px;
+  nav a { color: #BDC3C7; text-decoration: none; padding: 10px 14px;
           font-size: 13px; display: block; }
   nav a:hover { background: #2C3E50; color: #fff; }
   .container { max-width: 920px; margin: 28px auto; padding: 0 20px 60px 20px; }
   h2 { font-size: 20px; color: #2C3E50; border-bottom: 3px solid #3498DB;
        padding-bottom: 6px; margin: 36px 0 16px 0; }
   h3 { font-size: 15px; color: #2980B9; margin: 20px 0 8px 0; }
-  h4 { font-size: 13px; color: #7F8C8D; margin: 14px 0 6px 0;
+  h4 { font-size: 13px; color: #7F8C8D; margin: 16px 0 6px 0;
        text-transform: uppercase; letter-spacing: .06em; }
   p  { margin-bottom: 10px; }
   ul, ol { padding-left: 22px; margin-bottom: 12px; }
   li { margin-bottom: 5px; }
   .box { background: #fff; border-radius: 8px; padding: 18px 22px;
          box-shadow: 0 2px 6px rgba(0,0,0,.07); margin-bottom: 16px; }
+  .box > h3:first-child { margin-top: 0; }
   .info  { background: #EBF5FB; border-left: 4px solid #3498DB;
            padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
   .warn  { background: #FEF9E7; border-left: 4px solid #F39C12;
@@ -34,27 +35,23 @@
            padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
   .danger{ background: #FDEDEC; border-left: 4px solid #E74C3C;
            padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .info p:last-child, .warn p:last-child, .tip p:last-child,
+  .danger p:last-child { margin-bottom: 0; }
   code   { background: #ECF0F1; padding: 2px 6px; border-radius: 3px;
            font-family: Consolas, monospace; font-size: 12px; }
   table  { width: 100%; border-collapse: collapse; margin: 12px 0; }
   th     { background: #2C3E50; color: #fff; padding: 8px 12px; text-align: left; }
   td     { padding: 7px 12px; border-bottom: 1px solid #ECF0F1; vertical-align: top; }
   tr:nth-child(even) td { background: #F8F9FA; }
-  .btn-demo { display: inline-block; padding: 4px 12px; border-radius: 4px;
-              font-size: 12px; font-weight: 600; color: #fff; margin: 2px;
-              white-space: nowrap; }
-  .btn-green  { background: #27AE60; }
-  .btn-blue   { background: #3498DB; }
-  .btn-orange { background: #E67E22; }
-  .btn-dark   { background: #2C3E50; }
-  .btn-red    { background: #E74C3C; }
-  .btn-grey   { background: #7F8C8D; }
+  .k { display: inline-block; padding: 1px 9px; border-radius: 4px;
+       font-size: 12px; font-weight: 600; color: #fff; background: #34495E;
+       white-space: nowrap; }
   footer { background: #2C3E50; color: #95A5A6; text-align: center;
            padding: 14px; font-size: 11px; margin-top: 40px; }
   .toc { background: #fff; border-radius: 8px; padding: 16px 22px;
          box-shadow: 0 2px 6px rgba(0,0,0,.07); margin-bottom: 28px; }
-  .toc h3 { color: #2C3E50; margin-bottom: 10px; }
-  .toc ol { padding-left: 20px; }
+  .toc h3 { color: #2C3E50; margin: 0 0 10px 0; }
+  .toc ol { padding-left: 20px; columns: 2; }
   .toc li { margin: 4px 0; }
   .toc a  { color: #3498DB; text-decoration: none; }
   .toc a:hover { text-decoration: underline; }
@@ -67,623 +64,482 @@
   .grundsatz { background:#fff; border-left:5px solid #2980B9; border-radius:0 6px 6px 0;
                padding:14px 20px; margin:14px 0; box-shadow:0 2px 6px rgba(0,0,0,.07); }
   .grundsatz h3 { margin-top:0; }
+  @media print { nav { display:none; } body { background:#fff; }
+                 .box, .grundsatz, .toc { box-shadow:none; border:1px solid #D5DBDB; } }
 </style>
 </head>
 <body>
+<header>
+  <h1>📖 S-IT SSD-Check – Help</h1>
+  <p>Versie 2.0 &nbsp;•&nbsp; © 2026 Hans Udo Sattler &nbsp;•&nbsp; Sattler IT-Service, Greifenstein</p>
+</header>
+
+<nav>
+  <a href="#schnellstart">Snelstart</a>
+  <a href="#fenster">Venster</a>
+  <a href="#seiten">Schijven</a>
+  <a href="#strategie">Beoordeling</a>
+  <a href="#werte">Waarden</a>
+  <a href="#echtheit">Echtheid</a>
+  <a href="#tempo">Snelheid</a>
+  <a href="#verlauf">Geschiedenis</a>
+  <a href="#berichte">Rapporten</a>
+  <a href="#anschluss">Aansluiting</a>
+  <a href="#einstellungen">Instellingen</a>
+  <a href="#dateien">Bestanden</a>
+  <a href="#faq">Vragen</a>
+  <a href="#lizenzen">Licenties</a>
+</nav>
+
 <div class="container">
 
-  <h1>📖 S-IT SSD-Check &ndash; Help</h1>
-  <p class="sub">Versie 1.7 &nbsp;&bull;&nbsp; &copy; 2026 Hans Udo Sattler &nbsp;&bull;&nbsp;
-     Sattler IT-Service, Greifenstein</p>
-
   <div class="info">
-    <strong>Over deze vertaling:</strong> Wij hebben ons best gedaan op een
-    goede Nederlandse tekst, maar wij zijn geen professionele vertalers.
-    Klopt er iets niet of leest een zin krom? Laat het ons weten &ndash;
-    <code>tool-entwicklung@sattler-it.de</code>. De Duitse en Engelse versie
-    van deze help staan naast het programma.
+      <p><strong>Over deze vertaling:</strong> Wij hebben ons best gedaan om deze hulp goed te vertalen, maar wij zijn geen professionele vertalers. Bij twijfel geldt de Duitse versie.</p>
   </div>
-
   <div class="toc">
     <h3>Inhoud</h3>
     <ol>
-      <li><a href="#snelstart">Snel aan de slag</a></li>
-      <li><a href="#venster">Het programmavenster in het kort</a></li>
-      <li><a href="#tabbladen">De tabbladen in detail</a></li>
-      <li><a href="#strategie">Hoe het programma beoordeelt &ndash; de strategie</a></li>
-      <li><a href="#waarden">De belangrijkste waarden uitgelegd</a></li>
-      <li><a href="#echtheid">Echtheidscontrole</a></li>
-      <li><a href="#geschiedenis">Metinggeschiedenis</a></li>
-      <li><a href="#aansluiting">Aansluiting &amp; uitleesbaarheid</a></li>
-      <li><a href="#bestanden">DIAG, rapport &amp; bestanden</a></li>
+      <li><a href="#schnellstart">Snelstart</a></li>
+      <li><a href="#fenster">Het venster in één oogopslag</a></li>
+      <li><a href="#seiten">Schijvenoverzicht en Schijfdetails</a></li>
+      <li><a href="#strategie">Hoe het programma beoordeelt</a></li>
+      <li><a href="#werte">De belangrijkste waarden uitgelegd</a></li>
+      <li><a href="#echtheit">Echtheid: plausibiliteit en capaciteit</a></li>
+      <li><a href="#tempo">Snelheid</a></li>
+      <li><a href="#verlauf">Geschiedenis</a></li>
+      <li><a href="#berichte">Rapporten</a></li>
+      <li><a href="#anschluss">Aansluiting en uitleesbaarheid</a></li>
+      <li><a href="#einstellungen">Instellingen, Weergave, Expertmodus en DIAG</a></li>
+      <li><a href="#dateien">Mappen en bestanden</a></li>
       <li><a href="#faq">Veelgestelde vragen</a></li>
-      <li><a href="#licenties">Programma's van derden &amp; licenties</a></li>
+      <li><a href="#lizenzen">Programma's van derden en licenties</a></li>
     </ol>
   </div>
 
-  <!-- SNELSTART -->
-  <h2 id="snelstart">1. Snel aan de slag</h2>
+  <h2 id="schnellstart">1. Snelstart</h2>
   <div class="box">
-    <h3>Een schijf controleren in 3 stappen</h3>
+    <h3>Een schijf controleren in drie stappen</h3>
     <ol>
-      <li><strong>Programma starten</strong> &ndash; dubbelklik op
-          <code>S-IT-SSD-Check.exe</code>. Beheerdersrechten worden
-          automatisch gevraagd (die zijn nodig om de waarden uit te lezen).</li>
-      <li><strong>Schijf kiezen</strong> &ndash; kies bovenin het vak de schijf
-          die u wilt controleren (aansluiting, grootte, stationsletter en model
-          worden getoond).</li>
-      <li><strong>Controleren</strong> &ndash; klik op
-          <span class="btn-demo btn-green">&#9654; Nu controleren</span>. De
-          tabbladen vullen zich daarna met de resultaten.</li>
+      <li><strong>Programma starten</strong> – dubbelklik op <code>s-it-ssd-start.exe</code>. Windows vraagt om beheerdersrechten; die zijn nodig om de schijven uit te lezen.</li>
+      <li><strong>Wachten</strong> – Het programma leest alle schijven in en controleert ze één voor één. Dat duurt enkele seconden per schijf, en er wordt daarbij niets gewijzigd. Daarna staat in het <span class="k">Schijvenoverzicht</span> achter elke schijf de toestand.</li>
+      <li><strong>Schijf aanklikken</strong> – Een klik op een regel selecteert de schijf. Links onder <span class="k">Schijfdetails</span> staan dan het oordeel, de onderbouwing en een advies.</li>
     </ol>
     <div class="tip">
-      <strong>Tip:</strong> Bij tweedehands schijven loont het om na de
-      controle het tabblad
-      <span class="btn-demo btn-blue">&#128270; Echtheid</span> te bekijken
-      &ndash; dat herkent de gebruikelijke trucs zoals gereset tellers.
+      <p><strong>Tip:</strong> Bij een tweedehands gekochte schijf of een opvallend goedkope USB-gegevensdrager loont daarna de pagina <span class="k">Echtheid</span>. Daar wordt gecontroleerd of de gemelde waarden bij elkaar passen en of de opgegeven capaciteit werkelijk aanwezig is.</p>
+    </div>
+    <p>Het resultaat kan rechtsonder worden opgeslagen als <span class="k">Kort rapport</span> of <span class="k">Volledig rapport</span>, om af te drukken of door te geven.</p>
+  </div>
+
+  <h2 id="fenster">2. Het venster in één oogopslag</h2>
+  <div class="box">
+    <p>Het venster bestaat uit drie delen: links de balk met de pagina's, in het midden de gekozen pagina, onderaan de voetregel met de stand van de controle en de rapporten.</p>
+    <h3>De linkerbalk</h3>
+    <table>
+      <tr><th style="width:230px">Item</th><th>Wat daar staat</th></tr>
+      <tr><td><strong>Schijvenoverzicht</strong></td><td>Alle schijven van deze computer met hun toestand, de opslagband en de toegewezen stationsletters. Hier wordt geselecteerd en gecontroleerd.</td></tr>
+      <tr><td><strong>Schijfdetails</strong></td><td>Oordeel, onderbouwing en advies voor de geselecteerde schijf, daaronder alle waarden in drie kolommen.</td></tr>
+      <tr><td><strong>Echtheid</strong></td><td>Twee extra controles: of de gemelde waarden bij elkaar passen en of de opgegeven capaciteit aanwezig is.</td></tr>
+      <tr><td><strong>Snelheid</strong></td><td>Meet op verzoek hoe snel de schijf leest en schrijft, en plaatst het resultaat in het kader van de aansluiting.</td></tr>
+      <tr><td><strong>Geschiedenis</strong></td><td>Laat zien hoe de waarden van een schijf zich over meerdere controles hebben ontwikkeld.</td></tr>
+      <tr><td><strong>SMART-details, Ruwe waarden</strong></td><td>Alleen zichtbaar in de expertmodus: alle gemelde afzonderlijke waarden en de gegevens zoals ze zijn uitgelezen.</td></tr>
+      <tr><td><strong>Instellingen</strong></td><td>Het gedrag van het programma: controle bij het starten, serienummer, geschiedenis, expertmodus.</td></tr>
+      <tr><td><strong>Weergave</strong></td><td>Het uiterlijk: kleuren, taal, schaal en venstergrootte.</td></tr>
+      <tr><td><strong>Help, Handleiding, DIAG</strong></td><td>Deze hulp en de handleiding als pdf, in het Duits of Engels. DIAG verschijnt alleen als het onder Instellingen is ingeschakeld, en is bedoeld voor programmatesters en als feedback voor de ontwikkeling.</td></tr>
+    </table>
+    <h3>Het vak „Geselecteerd“</h3>
+    <p>Op alle pagina's die over één enkele schijf gaan, staat het vak <strong>Geselecteerd</strong> met fabrikant, capaciteit en type, het apparaatpad, de stationsletters en het serienummer. Zo is altijd duidelijk bij welke schijf de pagina hoort. Een andere schijf kiest u in het <span class="k">Schijvenoverzicht</span>.</p>
+    <h3>De voetregel</h3>
+    <p>Links staat wat het programma op dit moment doet of als laatste heeft gedaan. Daarnaast toont een vlag met afkorting de ingestelde taal. Rechts staan de knoppen <span class="k">Kort rapport</span> en <span class="k">Volledig rapport</span>; ze gelden altijd voor de geselecteerde schijf.</p>
+    <div class="info">
+      <p><strong>Kleuren en grootte:</strong> Onder <span class="k">Weergave</span> kunt u kiezen uit zes kleurmodi van donker tot licht. De stoplichtkleuren zijn in alle kleurmodi dezelfde. Daar kunt u ook de schaal wijzigen als venster en tekst te klein of te groot lijken.</p>
     </div>
   </div>
 
-  <!-- VENSTER -->
-  <h2 id="venster">2. Het programmavenster in het kort</h2>
+  <h2 id="seiten">3. Schijvenoverzicht en Schijfdetails</h2>
   <div class="box">
-    <h3>Knoppen onder de schijfkeuze</h3>
+    <h3>Schijvenoverzicht</h3>
+    <p>De lijst toont per schijf soort, aansluiting, apparaat, capaciteit, stationsletters, model en toestand. In de kolom <strong>Toestand</strong> staat alleen een kort woord; de onderbouwing staat op de pagina <span class="k">Schijfdetails</span>.</p>
     <table>
-      <tr><th style="width:220px">Knop</th><th>Functie</th></tr>
-      <tr><td><span class="btn-demo btn-blue">&#8635; Vernieuwen</span></td>
-          <td>Leest de lijst met aangesloten schijven opnieuw in</td></tr>
-      <tr><td><span class="btn-demo btn-green">&#9654; Nu controleren</span></td>
-          <td>Start het uitlezen en beoordelen van de gekozen schijf. Het
-              scherm vult zich binnen enkele seconden.</td></tr>
-      <tr><td><span class="btn-demo btn-dark">&#128196; Rapport</span></td>
-          <td>Slaat het resultaat op als HTML-bestand &ndash; om te bewaren,
-              af te drukken of door te geven. Het rapport is opgemaakt voor A4;
-              met Ctrl+P in de browser en bestemming &bdquo;Opslaan als
-              PDF&rdquo; krijgt u een nette PDF.</td></tr>
+      <tr><th style="width:250px">Toestand</th><th>Betekenis</th></tr>
+      <tr><td><strong>Zeer goed, Goed, SMART o.k.</strong></td><td>Gecontroleerd en in orde. Bij harde schijven luidt het „SMART o.k.“ (zie hoofdstuk 4).</td></tr>
+      <tr><td><strong>In de gaten houden</strong></td><td>Gecontroleerd, met een opvallend punt. De schijf werkt; wat is opgevallen en wat daaruit volgt, staat in de schijfdetails.</td></tr>
+      <tr><td><strong>Vervangen!, Fouten – controleren</strong></td><td>Er is bewijs voor een defect.</td></tr>
+      <tr><td><strong>Capaciteit vervalst</strong></td><td>De capaciteitscontrole heeft aangetoond dat er minder opslag aanwezig is dan opgegeven. Deze vondst gaat vóór alle andere waarden.</td></tr>
+      <tr><td><strong>Geen SMART-waarden</strong></td><td>De schijf is gecontroleerd, maar er zijn geen bedrijfswaarden beschikbaar. Bij USB-sticks en geheugenkaarten is dat het normale geval en geen gebrek.</td></tr>
+      <tr><td><strong>nog niet gecontroleerd</strong></td><td>Voor deze schijf is nog niets gelezen.</td></tr>
     </table>
-
-    <h3>Knoppen in de kopregel (altijd zichtbaar)</h3>
-    <table>
-      <tr><th style="width:220px">Knop</th><th>Functie</th></tr>
-      <tr><td><span class="btn-demo" style="background:#5D6D7E;">&#9881; Instellingen</span></td>
-          <td>Alles wat het <em>gedrag</em> van het programma betreft: taal
-              (Deutsch, English, Nederlands), automatische snelheidstest,
-              DIAG-menu en de metinggeschiedenis. Bij elk onderdeel staat een
-              <span class="badge">&#9432;</span> met uitleg. Na het wisselen
-              van taal start het programma opnieuw.</td></tr>
-      <tr><td><span class="btn-demo" style="background:#5D6D7E;">&#128421; Weergave</span></td>
-          <td>Alles wat het <em>venster</em> betreft: weergavegrootte
-              (80&nbsp;%&ndash;200&nbsp;% of <em>&#8635; Automatisch</em>) en
-              de venstergrootte opslaan. Na het wijzigen van de grootte start
-              het programma opnieuw.</td></tr>
-      <tr><td><span class="btn-demo" style="background:#1A5276;">? Help</span></td>
-          <td>Opent deze help</td></tr>
-    </table>
-    <p>Met <strong>ESC</strong> sluit u het programma.</p>
-
+    <p><span class="k">Opnieuw inlezen</span> zoekt de aangesloten schijven opnieuw, bijvoorbeeld na het aansluiten van een USB-gegevensdrager. <span class="k">Nu controleren</span> leest de geselecteerde schijf; de knop is alleen actief zolang de schijf nog niet is gecontroleerd. Zijn er meerdere schijven niet gecontroleerd, dan biedt een meldingsvak <span class="k">Alles controleren</span> aan.</p>
+    <h4>Opslag van deze computer</h4>
+    <p>De band onder de lijst toont alle schijven in verhouding tot hun capaciteit. De kleur van elk blok geeft de stand aan: gecontroleerd en in orde, gecontroleerd met een opvallend punt, vondst, geen SMART-waarden beschikbaar of nog niet gecontroleerd. De legenda staat eronder.</p>
+    <h4>Toegewezen stationsletters</h4>
+    <p>Daaronder staat elke stationsletter als tegel met naam en bezetting. Netwerkstations en stations die door een programma worden aangeboden (bijvoorbeeld cloudopslag) zijn gemarkeerd als „niet controleerbaar“: daarachter staat geen gegevensdrager van deze computer.</p>
     <div class="info">
-      <strong>Over de weergavegrootte:</strong> Het programma kiest die bij de
-      eerste start zelf zo, dat het venster met werkruimte ernaast op het
-      scherm past. De achtergrond: het venster heeft een vaste indeling, en op
-      een klein notebookscherm zou het bij 100&nbsp;% onderaan wegvallen. Lijkt
-      alles te klein of te groot, stel de grootte dan met de hand in via
-      <span class="btn-demo" style="background:#5D6D7E;">&#128421; Weergave</span>
-      &ndash; de instelling wordt onthouden.
-    </div>
-
-    <div class="info">
-      <strong>Over de taal:</strong> Duits zit vast in het programma en heeft
-      geen extra bestand nodig. Engels en Nederlands komen als taalpakket naast
-      het programma. De afkorting met vlag rechtsonder toont welke taal actief
-      is.
+      <p><strong>Over de capaciteitsopgave:</strong> Het programma noemt de capaciteit zoals die op de verpakking staat – in stappen van duizend (1 TB = 1000 GB). Windows rekent in stappen van 1024 en toont daarom voor dezelfde schijf een kleiner getal, bijvoorbeeld 931 GB bij een schijf van 1 TB. Beide opgaven bedoelen dezelfde hoeveelheid.</p>
     </div>
   </div>
-
-  <!-- TABBLADEN -->
-  <h2 id="tabbladen">3. De tabbladen in detail</h2>
   <div class="box">
-    <h3>&#128202; Overzicht</h3>
-    <p>Alle meetwaarden in &eacute;&eacute;n oogopslag, in drie kolommen:</p>
+    <h3>Schijfdetails</h3>
+    <p>Bovenaan staat het oordeel: een woord in de stoplichtkleur, de resterende levensduur, een prognose en een advies. Achter <strong>Meer info over de prognose</strong> wordt uitgelegd waarop de prognose berust.</p>
+    <p>Daaronder staan de waarden in drie kolommen. <strong>Schijf</strong>: model, fabrikant, controlenummer, firmware, interface en capaciteit. <strong>Toestand</strong>: SMART-status, levensduur, reserveblokken, bedrijfsuren, temperatuur en geschreven hoeveelheid gegevens. <strong>Foutentellers</strong>: omgewisselde sectoren, zwevende sectoren, niet-corrigeerbare sectoren, gemelde leesfouten, mediafouten, CRC-fouten en de cyclustellers. Wie wil weten of er een defect is, kijkt in de derde kolom.</p>
+    <h4>Het stoplicht</h4>
     <ul>
-      <li><strong>Schijf</strong> &ndash; model, fabrikant, serienummer,
-          firmware, interface, capaciteit</li>
-      <li><strong>Toestand</strong> &ndash; SMART-status, resterende
-          levensduur, reserveblokken, bedrijfsuren, temperatuur, geschreven
-          data, Windows-TRIM</li>
-      <li><strong>Fouttellers</strong> &ndash; omgewisselde sectoren, zwevende
-          sectoren, offline oncorrigeerbare sectoren, gemelde leesfouten,
-          mediafouten, CRC-fouten en de cyclustellers</li>
+      <li><span class="ampel" style="background:#27AE60;"></span><strong>Zeer goed</strong> – vanaf 95 % resterende levensduur: nauwelijks slijtage, geen fouten; onbeperkt bruikbaar</li>
+      <li><span class="ampel" style="background:#2ECC71;"></span><strong>Goed</strong> – 80 tot 94 % resterende levensduur: goed behouden, geen fouten; eveneens onbeperkt bruikbaar</li>
+      <li><span class="ampel" style="background:#F1C40F;"></span><strong>Nog goed</strong> – merkbaar gebruikt, maar zonder fouten; geschikt voor dagelijks gebruik</li>
+      <li><span class="ampel" style="background:#E67E22;"></span><strong>Voorzichtig</strong> – sterk gebruikt of met een opvallend punt dat nog niet is bevestigd; de schijf werkt, een actuele back-up wordt belangrijk</li>
+      <li><span class="ampel" style="background:#E74C3C;"></span><strong>Vervangen!</strong> – er is bewijs voor een defect, of de flashvoorraad is aantoonbaar opgebruikt; vervangen</li>
+      <li><span class="ampel" style="background:#7F8C8D;"></span><strong>Geen toestandsbeoordeling mogelijk</strong> – er zijn geen SMART-waarden beschikbaar; het programma geeft dan geen oordeel</li>
+      <li><span class="ampel" style="background:#E74C3C;"></span><strong>Vervalst</strong> – de capaciteitscontrole heeft aangetoond dat er minder opslag aanwezig is dan opgegeven</li>
     </ul>
-    <p>Wie wil weten &bdquo;is dit ding stuk?&rdquo;, kijkt in de derde kolom.
-       Waarden boven 0 staan daar rood.</p>
-
-    <h3>&#128295; SMART-details</h3>
-    <p>De uitgelezen SMART-waarden in detail, precies zoals de schijf ze meldt
-       &ndash; om na te kijken en voor vakmensen.</p>
-
-    <h3>&#128161; Toestand &amp; advies</h3>
-    <p>Het oordeel in gewone taal, met de onderbouwing, de dragende
-       meetwaarden en een aanbeveling. De beoordeling betekent:</p>
-    <ul>
-      <li><span class="ampel" style="background:#27AE60;"></span><strong>Zeer goed</strong>
-          &ndash; vanaf 95&nbsp;% resterende levensduur: nauwelijks slijtage,
-          geen fouten; zonder beperking bruikbaar</li>
-      <li><span class="ampel" style="background:#2ECC71;"></span><strong>Goed</strong>
-          &ndash; 80 tot 94&nbsp;% resterende levensduur: goed bewaard
-          gebleven, geen fouten; eveneens zonder beperking bruikbaar. De tekst
-          noemt het al verbruikte deel &ndash; dat hoort bij een tweedehands
-          aankoop in de prijs mee te tellen</li>
-      <li><span class="ampel" style="background:#F1C40F;"></span><strong>Nog goed</strong>
-          &ndash; merkbaar gebruikt, maar zonder fouten; prima voor dagelijks
-          werk</li>
-      <li><span class="ampel" style="background:#E67E22;"></span><strong>Voorzichtig</strong>
-          &ndash; duidelijk versleten; alleen nog voor niet-kritieke
-          gegevens</li>
-      <li><span class="ampel" style="background:#E74C3C;"></span><strong>Vervangen!</strong>
-          &ndash; aangetoond defect of levensduur op; vervangen</li>
-      <li><span class="ampel" style="background:#95A5A6;"></span><strong>Geen gegevens</strong>
-          &ndash; de schijf levert geen SMART-waarden; geen oordeel
-          mogelijk</li>
-    </ul>
+    <p>Bij harde schijven luiden de woorden <strong>SMART o.k.</strong>, <strong>SMART o.k. – in de gaten houden</strong> en <strong>Fouten – controleren</strong>, omdat daar andere maatstaven gelden (zie hoofdstuk 4).</p>
+    <p><strong>Zeer goed</strong> en <strong>Goed</strong> zijn beide groen en beide onbeperkt geschikt. Het verschil zegt alleen hoeveel levensduur al is verbruikt; bij een tweedehands aankoop hoort dat in de prijsbepaling. Geel en oranje heten in het schijvenoverzicht allebei „In de gaten houden“.</p>
+    <h4>De ⓘ en het gele cijfer</h4>
     <div class="info">
-      <strong>Zeer goed</strong> en <strong>Goed</strong> zijn allebei groen en
-      allebei zonder beperking geschikt &ndash; <em>Goed</em> in een iets
-      lichtere tint, zodat de twee stappen ook in &eacute;&eacute;n oogopslag te
-      onderscheiden zijn. Het verschil zegt alleen hoeveel levensduur al
-      verbruikt is. Een gezonde SSD vervangen vanwege <em>Goed</em> zou
-      onzinnig zijn.
+      <p><strong>ⓘ</strong> naast een benaming legt de waarde in het algemeen uit. Het staat er altijd, ongeacht de gecontroleerde schijf.</p>
+      <p><span class="ziffer">1</span> achter een waarde meldt een bevinding bij precies deze schijf. Het cijfer verschijnt alleen als er iets te melden is; de bijbehorende uitleg staat onder de drie kolommen in een vak met hetzelfde cijfer.</p>
     </div>
-    <p>Bij harde schijven luidt het &bdquo;SMART o.k.&rdquo; of &bdquo;SMART
-       o.k. &ndash; in de gaten houden&rdquo;, omdat daar andere maatstaven
-       gelden (zie <a href="#strategie">hoofdstuk 4</a>).</p>
-
-    <h3>&#128270; Echtheid</h3>
-    <p>Controleert of de gemelde waarden bij elkaar passen &ndash; zie
-       <a href="#echtheid">hoofdstuk 6</a>.</p>
-
-    <h3>&#9889; Snelheid</h3>
-    <p>Schrijft een testbestand naar de schijf en leest het terug: lezen met
-       cache, lezen zonder cache, sequentieel schrijven. &bdquo;Zonder
-       cache&rdquo; is de realistische waarde, schrijven de betrouwbaarste.</p>
-    <p>Harde schijven worden met een eigen maatstaf beoordeeld &ndash; een
-       gezonde oudere SSD of harde schijf is naar moderne maatstaven gewoon
-       trager, zonder dat er iets stuk is. Via USB liggen de waarden van nature
-       lager dan bij een directe aansluiting.</p>
-    <div class="tip">
-      Onder <span class="btn-demo" style="background:#5D6D7E;">&#9881; Instellingen</span>
-      kunt u de test zo instellen dat hij na elke controle automatisch meeloopt
-      (<em>&#9889; Automatische snelheidstest</em>).
-    </div>
-
-    <h3>&#128200; Geschiedenis</h3>
-    <p>Toont hoe de waarden van deze schijf zich over eerdere controles hebben
-       ontwikkeld &ndash; bovenaan een oordeel over de hele periode, daaronder
-       de waarden met hun verandering, onderaan een diagram. Het tabblad is bij
-       de eerste start leeg en vult zich met elke controle; bestaande rapporten
-       en DIAG-archieven kunt u inlezen.</p>
-    <p>Uitvoerig beschreven in <a href="#geschiedenis">hoofdstuk 7</a>.</p>
+    <h4>Serienummer en controlenummer</h4>
+    <p>Het <strong>controlenummer</strong> wordt berekend uit model en serienummer. Het duidt dezelfde schijf bij elke controle op dezelfde manier aan, maar het serienummer is er niet uit af te leiden. Of daarnaast het serienummer wordt getoond, bepaalt u onder <span class="k">Instellingen</span>. Ingeschakeld is het nodig wanneer een rapport als bewijs naar een handelaar gaat; uitgeschakeld staat overal alleen het controlenummer.</p>
   </div>
 
-  <!-- STRATEGIE -->
-  <h2 id="strategie">4. Hoe het programma beoordeelt &ndash; de strategie</h2>
-  <div class="box">
-    <p>Vijf uitgangspunten bepalen wat het programma zegt. Ze staan hier, zodat
-       elk oordeel te begrijpen &ndash; en te bevragen &ndash; is.</p>
-
-    <div class="grundsatz">
-      <strong>Uitgangspunt 1: Slijtage en defect zijn twee verschillende dingen</strong>
-      <p>De resterende levensduur geeft alleen het rekenkundig resterende
-         flashleven aan &ndash; hoeveel er over is van de schrijfhoeveelheid
-         waarvoor de fabrikant de schijf ontworpen heeft. Hij zegt niets over de
-         vraag of de schijf op dit moment sectoren verliest. Een schijf kan
-         100&nbsp;% melden en toch defect zijn. Daarom tellen de fouttellers los
-         van de slijtagewaarde: wijzen zij op een defect, dan is het oordeel
-         rood, hoe goed de slijtagewaarde er ook uitziet.</p>
-    </div>
-
-    <div class="grundsatz">
-      <strong>Uitgangspunt 2: Rood alleen met bewijs</strong>
-      <p>Een rood oordeel vraagt hard bewijs: omgewisselde sectoren, zwevende
-         sectoren, oncorrigeerbare sectoren, gemelde leesfouten, mediafouten,
-         een mislukte SMART-zelftest of reserveblokken onder de fabrieksdrempel.
-         Een enkel lage slijtagewaarde volstaat niet. Dat is met opzet zo: een
-         vals alarm kost een werkende schijf.</p>
-    </div>
-
-    <div class="grundsatz">
-      <strong>Uitgangspunt 3: Onwaarschijnlijke waarden worden verworpen, niet beweerd</strong>
-      <p>Schijven melden soms onzin &ndash; een hoeveelheid geschreven data die
-         in de gegeven bedrijfstijd onmogelijk is, een temperatuur van
-         &minus;128&nbsp;&deg;C, een omgekeerd gemelde slijtagewaarde. Zulke
-         waarden worden verworpen en met reden als &bdquo;n.v.t.&rdquo; getoond,
-         in plaats van als getal doorgegeven. Een eerlijke leemte is beter dan
-         een zelfverzekerd verkeerd getal.</p>
-    </div>
-
-    <div class="grundsatz">
-      <strong>Uitgangspunt 4: SSD en harde schijf worden anders beoordeeld</strong>
-      <p>Harde schijven hebben geen flashslijtage, dus is er voor hen geen
-         resterende levensduur in procenten. Beoordeeld wordt de werkelijke
-         fouttoestand &ndash; SMART-status en sectorwaarden. Een hoge
-         bedrijfstijd leidt tot een geel oordeel, omdat back-ups vanaf dan
-         belangrijker worden; op zichzelf leidt hij nooit tot rood.</p>
-    </div>
-
-    <div class="grundsatz">
-      <strong>Uitgangspunt 5: Leemten in de gegevens worden benoemd</strong>
-      <p>Niet elke schijf meldt elke waarde, en niet elke adapter geeft alles
-         door. Waar iets ontbreekt, staat dat er &ndash; inclusief de reden. De
-         beoordeling steunt dan op wat er wel is, en dat wordt gezegd.</p>
+  <h2 id="strategie">4. Hoe het programma beoordeelt</h2>
+  <p>Dit hoofdstuk legt uit <em>waarom</em> het programma tot zijn oordeel komt. U moet het kunnen volgen en niet zomaar hoeven te geloven.</p>
+  <div class="grundsatz">
+    <h3>Principe 1: Slijtage en defect zijn twee verschillende dingen</h3>
+    <ul>
+      <li><strong>Slijtage</strong> beantwoordt: hoeveel flashvoorraad is er rekenkundig nog over? Dat staat in de resterende levensduur en de geschreven hoeveelheid gegevens.</li>
+      <li><strong>Defect</strong> beantwoordt: gaan er op deze schijf <em>nu</em> gegevens verloren? Dat staat in de foutentellers.</li>
+    </ul>
+    <div class="danger">
+      <p>Die twee staan los van elkaar. Voor een SSD kan 100 % resterende levensduur worden gemeld terwijl er tegelijk sectoren onleesbaar zijn. Daarom geldt: <strong>Een aangetoond defect gaat vóór elke goede slijtagewaarde.</strong></p>
     </div>
   </div>
+  <div class="grundsatz">
+    <h3>Principe 2: Rood alleen met bewijs</h3>
+    <p>Een rood oordeel maakt een schijf waardeloos. Zolang een schijf foutloos werkt, wordt ze daarom hoogstens geel of oranje – hoe oud ze ook is en hoe hoog afzonderlijke waarden ook zijn. Rood geeft het programma alleen als ten minste één van deze <strong>bewijzen</strong> aanwezig is:</p>
+    <ul>
+      <li>De SMART-zelftest wordt als niet geslaagd gemeld</li>
+      <li>Zwevende sectoren – gebieden die niet betrouwbaar konden worden gelezen</li>
+      <li>Offline niet-corrigeerbare sectoren – de gegevens daarin zijn verloren</li>
+      <li>Mediafouten (bij NVMe-SSD's)</li>
+      <li>Tien of meer omgewisselde sectoren</li>
+      <li>Tien of meer gemelde leesfouten</li>
+      <li>Reserveblokken onder de drempel van de fabrikant</li>
+    </ul>
+    <p>Daarbij komt één geval zonder defect: tonen resterende levensduur en geschreven hoeveelheid samen aan dat de flashvoorraad van een SSD bijna is opgebruikt en dat ze binnenkort alleen nog kan worden gelezen, dan wordt ook rood gegeven. Wordt alleen een kritieke resterende levensduur gemeld zonder dat een andere meetwaarde dat bevestigt, dan blijft het bij oranje, met de opmerking dat de waarde onbevestigd is.</p>
+    <p><strong>Een uitzondering bij zwevende sectoren:</strong> Bij SSD's van enkele fabrikanten springt deze teller, zoals bekend, kort naar een kleine waarde en valt weer terug naar 0 zonder dat er een defect is. Wordt daar voor het eerst een waarde boven 0 gelezen, dan luidt het oordeel daarom eerst „In de gaten houden“. Bewijs wordt het pas als de waarde bij een latere controle, op zijn vroegst de volgende dag, nog steeds aanwezig is. Daarvoor moet de geschiedenis zijn ingeschakeld.</p>
+  </div>
+  <div class="grundsatz">
+    <h3>Principe 3: Ongeloofwaardige waarden worden verworpen</h3>
+    <p>Gemelde waarden zijn soms onjuist. Wordt voor een SSD na vier jaar gebruik een geschreven hoeveelheid van 0,3 GB gemeld, dan wordt voor de gecontroleerde SSD geen bijzonderheid vastgesteld, maar meldt de teller een onbruikbare waarde.</p>
+    <p>Zulke waarden controleert het programma op plausibiliteit. Wat de controle niet doorstaat, wordt <strong>verworpen</strong> en telt niet mee in de beoordeling. In de weergave staat dan <code>n.b.</code>, en het gele cijfer noemt de reden.</p>
+    <div class="info">
+      <p>Om dezelfde reden staat bij een niet-gemelde waarde <code>n.b.</code> en niet <code>0</code>. Een nul zou een meting beweren die er niet is.</p>
+    </div>
+  </div>
+  <div class="grundsatz">
+    <h3>Principe 4: SSD en harde schijf worden verschillend beoordeeld</h3>
+    <p>Een <strong>SSD</strong> slijt door schrijven. Bedrijfsuren zeggen bijna niets over haar toestand – een SSD kan jarenlang draaien en daarbij nauwelijks versleten zijn.</p>
+    <p>Een <strong>harde schijf</strong> heeft geen flashslijtage, maar mechaniek. Beoordeeld wordt daarom haar werkelijke foutentoestand. De bedrijfsuren tellen aanvullend mee: volgens langetermijngegevens uit grote datacenters stijgt de uitvalkans na ongeveer vijf jaar continu gebruik statistisch merkbaar. Vanaf ongeveer 50.000 uur zet het programma een foutloze harde schijf daarom op geel – niet omdat er een defect zou zijn, maar omdat de back-up dan belangrijker wordt. Een hoge looptijd alleen leidt niet tot rood.</p>
+  </div>
+  <div class="grundsatz">
+    <h3>Principe 5: Ontbrekende gegevens worden getoond</h3>
+    <p>Kon een waarde niet worden gelezen of moest ze worden verworpen, dan staat dat op de plaats van de waarde zelf en in het rapport. U moet kunnen zien waarop een oordeel berust en waarop niet.</p>
+    <p>Daarom bestaat ook de kleur <strong>grijs</strong>. Die betekent niet „slecht“, maar „hiervoor zijn geen waarden beschikbaar“. Een oordeel zonder basis geeft het programma niet.</p>
+  </div>
+  <div class="danger">
+      <p><strong>De grens van elke controle:</strong> Het programma zegt wat meetbaar is, niet wat er zal gebeuren. Ook een groen beoordeelde schijf kan morgen uitvallen – bijvoorbeeld door een defect in de elektronica dat geen enkele SMART-waarde aankondigt. Omgekeerd kan een rood beoordeelde schijf nog maanden werken. <strong>Een controle vervangt geen back-up.</strong></p>
+  </div>
 
-  <!-- WAARDEN -->
-  <h2 id="waarden">5. De belangrijkste waarden uitgelegd</h2>
+  <h2 id="werte">5. De belangrijkste waarden uitgelegd</h2>
   <div class="box">
     <table>
-      <tr><th style="width:210px">Waarde</th><th>Wat het betekent</th></tr>
-      <tr><td><strong>Resterende levensduur</strong></td>
-          <td>Bij SSD's het kerngetal. Verwijst naar de schrijfhoeveelheid
-              waarvoor de fabrikant de schijf ontworpen heeft. 100&nbsp;%
-              betekent: praktisch ongebruikt.</td></tr>
-      <tr><td><strong>Verbruikte levensduur</strong></td>
-          <td>De tegenhanger, door veel schijven rechtstreeks gemeld.</td></tr>
-      <tr><td><strong>Geschreven data</strong></td>
-          <td>Totale hoeveelheid die over het leven van de schijf is
-              weggeschreven. Alleen zinvol in verhouding tot de capaciteit:
-              10&nbsp;TB is op een 256&nbsp;GB SSD heel veel en op een
-              4&nbsp;TB SSD bijna niets.</td></tr>
-      <tr><td><strong>Bedrijfsuren</strong></td>
-          <td>Bij SSD's geen maat voor slijtage &ndash; een schijf kan jaren
-              draaien zonder versleten te zijn. Bij harde schijven stijgt het
-              uitvalpercentage statistisch met de uren.</td></tr>
-      <tr><td><strong>Omgewisselde sectoren</strong></td>
-          <td>Gebieden die de schijf uit zijn reserve heeft vervangen. Bij een
-              gezonde schijf 0.</td></tr>
-      <tr><td><strong>Zwevende sectoren</strong></td>
-          <td>Gebieden die de schijf niet betrouwbaar kon lezen en heeft
-              gemarkeerd. Boven 0 betekent: er zijn gegevens die de schijf op
-              dit moment niet betrouwbaar kan lezen.</td></tr>
-      <tr><td><strong>Offline oncorrigeerbaar</strong></td>
-          <td>Gebieden die zelfs met alle correctiemethoden niet te redden
-              waren. De gegevens daarin zijn al verloren.</td></tr>
-      <tr><td><strong>Gemelde leesfouten</strong></td>
-          <td>Hoe vaak de schijf gevraagd is een gebied te lezen en dat niet
-              kon leveren. Deze teller vult een leemte: een schijf kan een slecht
-              gebied pas <em>vervangen</em> als er weer naartoe wordt
-              <em>geschreven</em> &ndash; bij gegevens die alleen gelezen worden,
-              blijft de teller van omgewisselde sectoren op 0 staan, terwijl de
-              schijf allang bepaalde gebieden niet meer uitlevert.</td></tr>
-      <tr><td><strong>CRC-fouten</strong></td>
-          <td>Overdrachtsfouten op de verbinding, niet op de schijf zelf. De
-              teller is cumulatief en wordt nooit gereset, dus hij reist met de
-              schijf mee. Alleen een <em>stijgende</em> waarde wijst op een
-              actueel probleem &ndash; controleer dan kabel, adapter of
-              poort.</td></tr>
-      <tr><td><strong>Laad-/parkeercycli</strong></td>
-          <td>Alleen bij harde schijven: hoe vaak de koppen geparkeerd zijn.
-              Ongewoon vaak parkeren slijt de mechaniek; het telt niet mee in de
-              beoordeling.</td></tr>
-      <tr><td><strong>Temperatuur</strong></td>
-          <td>Normale bedrijfswaarden zijn 30 tot 50&nbsp;&deg;C. Boven
-              65&nbsp;&deg;C verschijnt een waarschuwing.</td></tr>
+      <tr><th style="width:200px">Waarde</th><th>Betekenis</th></tr>
+      <tr><td><strong>SMART-status</strong></td><td>De zelfbeoordeling die voor de schijf wordt gemeld. <code>PASSED</code> betekent: geslaagd – een grove uitspraak; ook voor schijven met defecten wordt vaak <code>PASSED</code> gemeld. <code>n.b.</code> betekent: er wordt geen beoordeling gemeld. Dat is iets anders dan een niet-geslaagde test.</td></tr>
+      <tr><td><strong>Resterende levensduur</strong></td><td>Bij SSD's de resterende flashvoorraad (100 % = als nieuw). Daalt met de geschreven hoeveelheid gegevens. Zegt niets over fouten die er al zijn.</td></tr>
+      <tr><td><strong>Reserveblokken</strong></td><td>Vervangende capaciteit voor uitgevallen gebieden. Daalt de waarde onder de drempel van de fabrikant, dan is dat bewijs voor een defect.</td></tr>
+      <tr><td><strong>Tot nu toe geschreven (TBW)</strong></td><td>De totale hoeveelheid gegevens die naar de SSD is geschreven – de maat voor de slijtage. Zeggingskracht krijgt ze pas in verhouding tot de capaciteit: 10 TB is op een SSD van 256 GB heel veel en op een van 4 TB bijna niets.</td></tr>
+      <tr><td><strong>Bedrijfsuren</strong></td><td>Zuivere inschakeltijd. <code>0 uur</code> staat voor een fabrieksnieuwe schijf, <code>n.b.</code> alleen als de waarde niet wordt gemeld. Bij SSD's geen maat voor de slijtage, bij harde schijven een statistische risicofactor.</td></tr>
+      <tr><td><strong>Temperatuur</strong></td><td>De actuele temperatuur van de schijf. Vanaf welke waarde het programma waarschuwt, hangt af van het type; een NVMe-SSD wordt tijdens gebruik warmer dan een harde schijf.</td></tr>
+      <tr><td><strong>Omgewisselde sectoren</strong></td><td>Gebieden die al door reserve zijn vervangen. Enkele zijn onkritiek, vanaf tien geldt het als bewijs voor een defect.</td></tr>
+      <tr><td><strong>Zwevende sectoren</strong></td><td>Gebieden die bij het lezen niet betrouwbaar konden worden ontcijferd en voor controle zijn gemarkeerd. Een waarde boven 0 is bewijs voor een defect (voor de uitzondering zie hoofdstuk 4, principe 2).</td></tr>
+      <tr><td><strong>Offline oncorrigeerbaar</strong></td><td>Gebieden die ook met alle correctiemethoden niet meer leesbaar waren – de gegevens daarin zijn verloren. Elke waarde boven 0 is bewijs voor een defect.</td></tr>
+      <tr><td><strong>Gemelde leesfouten</strong></td><td>Gebieden die gelezen moesten worden en niet konden worden geleverd – de computer kreeg daarbij een leesfout. De teller is nodig omdat een niet meer leesbaar gebied pas kan worden vervangen wanneer er weer naar wordt <em>geschreven</em>: bij gegevens die alleen worden gelezen – foto's, archieven, oude back-ups – blijven de omgewisselde sectoren op 0. Vanaf tien geldt het als bewijs voor een defect; afzonderlijke voorvallen in kleiner aantal kunnen komen van een los contact of een stroomuitval tijdens het lezen.</td></tr>
+      <tr><td><strong>Mediafouten</strong></td><td>De overeenkomstige opgave bij NVMe-SSD's. Boven 0 is bewijs voor een defect.</td></tr>
+      <tr><td><strong>CRC-fouten</strong></td><td>Overdrachtsfouten op de <em>verbinding</em> – kabel, stekker of USB-brug –, niet op de schijf zelf. De teller wordt nooit teruggezet: een gelijkblijvende waarde betekent geen nieuwe fouten, alleen een stijgende wijst op een actueel probleem. Het leidt niet tot een lagere beoordeling als er hoge oudere waarden zijn.</td></tr>
+      <tr><td><strong>Laad-/parkeercycli</strong></td><td>Alleen bij harde schijven: hoe vaak de koppen zijn geparkeerd. De gebruikelijke ontwerpwaarde ligt rond 300.000. Duidelijk meer wijst op veelvuldig parkeren van de koppen – mechanische slijtage, maar geen defect en geen lagere beoordeling.</td></tr>
+      <tr><td><strong>Start/stop-cycli</strong></td><td>Aanloopbewegingen van de mechaniek van een harde schijf.</td></tr>
+      <tr><td><strong>Inschakelcycli</strong></td><td>Hoe vaak de schijf is ingeschakeld. Worden daarnaast stroomuitvallen gemeld, dan noemt het gele cijfer het aandeel en de betekenis ervan.</td></tr>
+      <tr><td><strong>Windows-TRIM</strong></td><td>Een instelling van Windows voor alle SSD's, geen eigenschap van de afzonderlijke schijf.</td></tr>
+      <tr><td><strong>Controlenummer</strong></td><td>Door het programma berekend uit model en serienummer; duidt de schijf aan zonder het serienummer prijs te geven.</td></tr>
     </table>
-
-    <h3>Het gele cijfer en de &#9432;</h3>
-    <p>Waar een waarde uitleg nodig heeft, markeert het programma dat: een
-       <span class="ziffer">1</span> achter een getal opent een beoordeling in
-       gewone taal van juist die waarde. De <span class="badge">&#9432;</span>
-       naast een aanduiding opent de algemene uitleg. Geen van beide verandert
-       het oordeel &ndash; ze verklaren het.</p>
   </div>
 
-  <!-- ECHTHEID -->
-  <h2 id="echtheid">6. Echtheidscontrole</h2>
+  <h2 id="echtheit">6. Echtheid: plausibiliteit en capaciteit</h2>
+  <p>De pagina <span class="k">Echtheid</span> stelt twee vragen die bij elkaar horen: kloppen de waarden die voor de schijf worden gemeld – en klopt de opgegeven capaciteit? De eerste vraag beantwoorden de gemelde waarden zelf, de tweede alleen een meting. Daarom worden daar twee controles aangeboden.</p>
   <div class="box">
-    <p>Deze controle vergelijkt de gemelde waarden met elkaar. Pas een paar uur
-       bedrijfstijd, maar al sectoren vervangen? Nauwelijks gedraaid, maar
-       terabytes geschreven? Zulke tegenstrijdigheden wijzen op gereset tellers
-       &ndash; gebruikte schijven die als nieuw worden verkocht.</p>
+    <h3>Plausibiliteitscontrole – Zijn de waarden onvervalst?</h3>
+    <p>Deze controle zoekt in de SMART-waarden naar innerlijke tegenstrijdigheden en herkent daarmee de meest voorkomende truc bij tweedehands waar: teruggezette tellers, oftewel een als „nieuw“ verkochte, in werkelijkheid gebruikte schijf. Vergeleken worden looptijd, slijtage, geschreven hoeveelheid en foutentellers. Staan er eerdere metingen in de geschiedenis, dan worden die meegenomen: een teller die kleiner is geworden, valt daarbij op.</p>
+    <p>Ze wordt gestart met <span class="k">Waarden controleren</span>; het resultaat staat er meteen. Ze leest uitsluitend. Achter de ⓘ staat wat er precies wordt vergeleken.</p>
+    <p>De drempels zijn bewust terughoudend gekozen, zodat schijven in nieuwstaat niet als opvallend worden gemeld. Een groen resultaat betekent: geen aanwijzingen voor gewijzigde waarden gevonden.</p>
+    <div class="info">
+      <p><strong>Wat deze controle niet kan beantwoorden:</strong> of de opgegeven capaciteit werkelijk aanwezig is. Een controller die „2 TB“ meldt, doet dat ook als er maar 32 GB aanwezig is. Uit de gemelde waarden is dan geen tegenstrijdigheid af te leiden. Pas de capaciteitscontrole brengt de afwijking aan het licht en herkent de gegevensdrager als vervalsing.</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>Capaciteitscontrole – Is de opgegeven capaciteit echt?</h3>
+    <p>Deze controle stelt vast of de gegevensdrager de opgegeven capaciteit werkelijk heeft. Hier meet het programma zelf na en gaat het verder dan het lezen van gemelde waarden.</p>
+    <p>Ze kan zinvol zijn bij elke gegevensdrager uit onbekende bron: markt- en veilingwaar, opvallend goedkope USB-sticks en geheugenkaarten, harde schijven en SSD's uit tweedehands gekochte computers. Bij een schijf die u zelf nieuw bij de handelaar hebt gekocht, is ze niet nodig.</p>
+    <p>Ze wordt gestart met <span class="k">Capaciteit meten</span> en duurt ongeveer een halve minuut. Vooraf noemt een venster de gegevensdrager, de opgegeven capaciteit en het verloop.</p>
+    <h4>Hoe er wordt gemeten</h4>
+    <p>Het programma schrijft op ongeveer 500 plaatsen, verdeeld over het hele adresbereik, een testpatroon en leest het terug. Elk patroon bevat het adres waarnaar het is geschreven. Komt op een plaats het patroon van een <em>ander</em> adres terug, dan is daarmee aangetoond dat er op het gevraagde adres geen eigen opslag ligt.</p>
+    <p>Gemeten wordt de <strong>hele gegevensdrager</strong>: over alle partities heen en ook over de ruimte die bij geen enkele partitie hoort. Omdat er alleen steekproeven worden geschreven, duurt dat ook bij meerdere terabytes niet langer.</p>
+    <p>Tijdens de meting zijn alle stations van deze gegevensdrager vergrendeld en in de Verkenner niet bereikbaar. Daarvoor moeten alle bestanden erop gesloten zijn; open Verkenner-vensters sluit het programma na een vraag zelf.</p>
+    <h4>Wat er met de aanwezige gegevens gebeurt</h4>
+    <p>De inhoud van elke testplaats wordt vooraf gelezen en achteraf ongewijzigd teruggeschreven. De eerste en de laatste megabyte blijven onaangeroerd – daar liggen de partitietabel en haar reservekopie. Er worden daarbij enkele megabytes verplaatst, niet de inhoud van de hele gegevensdrager.</p>
+    <p><strong>Technisch is het zo:</strong> Bij een vervalste gegevensdrager kan de inhoud niet volledig behouden blijven. Daarop is minder opslag aanwezig dan opgegeven. Wat voorbij de aanwezige opslag wordt geschreven, komt weer aan het begin terecht en overschrijft de gegevens die daar staan. Dat gebeurt bij zo'n gegevensdrager al bij normaal gebruik, en precies dat toont de meting aan. Van aanwezige gegevens hoort daarom vóór de meting een back-up te zijn gemaakt.</p>
+    <h4>Het resultaat</h4>
+    <table>
+      <tr><th style="width:230px">Resultaat</th><th>Betekenis</th></tr>
+      <tr><td><strong>Capaciteit bevestigd</strong></td><td>Op alle plaatsen over de opgegeven capaciteit is geschreven en ongewijzigd teruggelezen. De capaciteit is aangetoond.</td></tr>
+      <tr><td><strong>Capaciteit vervalst</strong></td><td>Voorbij een bepaalde grens komen vreemde inhoud, nullen of fouten terug. De gevonden grens staat in het resultaat. Deze vondst gaat <strong>vóór alle overige waarden</strong> en staat in het rapport in de kop. Zo'n gegevensdrager zou naar de verkoper teruggestuurd moeten worden.</td></tr>
+      <tr><td><strong>Slechts gedeeltelijk getest</strong></td><td>Bereikbaar was slechts een deel van het adresbereik; dat deel is aangetoond. Over de rest zegt het resultaat niets. Meestal helpt het om alle bestanden en Verkenner-vensters op de gegevensdrager te sluiten en opnieuw te meten.</td></tr>
+      <tr><td><strong>Leesfouten – geen vervalsing</strong></td><td>Afzonderlijke plaatsen kwamen niet ongewijzigd terug, plaatsen daarachter echter foutloos. Een vervalste capaciteit houdt niet in het midden op – dit wijst op onleesbare gebieden en niet op een vervalsing.</td></tr>
+      <tr><td><strong>Geen beoordeling mogelijk</strong></td><td>Er kon niet worden geschreven. Dat is een uitspraak over deze computer en niet over de gegevensdrager (zie hieronder).</td></tr>
+    </table>
+    <div class="info">
+      <p>Een plaats waar Windows de toegang heeft geweigerd, noteert het programma als <strong>niet getest</strong> – nooit als aanwijzing voor een vervalsing.</p>
+    </div>
+    <h4>De weergave</h4>
+    <p>Tijdens de meting tekent een venster mee. De <strong>ring</strong> toont de verhouding tussen opgegeven en aantoonbaar bruikbare capaciteit, met het aandeel als getal in het midden. De <strong>band</strong> toont de ligging op de gegevensdrager: links het begin, rechts het einde, daarop de testplaatsen.</p>
+    <p>De kleuren: groen aantoonbaar bruikbaar, rood aantoonbaar niet aanwezig, lichtgrijs niet getest, donkergrijs getest maar niet leesbaar. Bij een vervalsing is direct te zien dat er alleen in het eerste stuk van de opgegeven capaciteit opslag is.</p>
+    <h4>Als een beveiligingsprogramma de meting verhindert</h4>
+    <p>Dit geval komt vaak voor, en het programma meldt het duidelijk: <strong>„Geen schrijftoegang mogelijk“</strong>. Bovendien noemt het de beveiligingsprogramma's die op deze computer actief zijn.</p>
+    <p><strong>Technisch is het zo:</strong> Programma's ter bescherming tegen versleutelingstrojans verhinderen schrijftoegang tot gegevensdragers, omdat zo'n trojan hetzelfde doet als deze meting – hij schrijft over de hele gegevensdrager. De bescherming werkt ook met beheerdersrechten en meldt zich daarbij niet altijd.</p>
+    <p>Zo wordt de meting mogelijk: de bescherming van het betreffende programma voor de duur van de meting pauzeren en daarna weer inschakelen. De instelling heet, afhankelijk van het programma, <em>Active Protection</em>, <em>Ransomware-bescherming</em> of <em>Gecontroleerde maptoegang</em> en zit daar waar het programma zijn realtime bescherming beheert. Ze zit ook in back-upprogramma's, niet alleen in virusscanners.</p>
     <div class="warn">
-      <strong>Wat deze controle niet kan:</strong> Een voorgewende capaciteit
-      &ndash; een gemanipuleerde controller die meer ruimte meldt dan de chip
-      bevat &ndash; is zo niet aan te tonen. Daarvoor is een volledige
-      schrijf- en leestest van de hele schijf nodig.
+      <p><strong>Goed om te weten:</strong> Een update kan een uitgeschakelde bescherming weer inschakelen zonder dat te melden. Verschijnt de melding opnieuw terwijl de bescherming uitgeschakeld was, open dan het beveiligingsprogramma en kijk daar nogmaals na.</p>
+    </div>
+    <h4>Welke gegevensdragers worden gemeten</h4>
+    <p>Gemeten worden gegevensdragers aan een USB-aansluiting en vast ingebouwde, mits al hun stations kunnen worden vergrendeld. <strong>Uitgezonderd zijn het systeem- en het opstartstation</strong>; daar is de knop geblokkeerd en staat de reden ernaast: de aanwezige inhoud blijft alleen behouden zolang tijdens de meting niemand anders naar de gegevensdrager schrijft, en de schijf waarvan Windows draait, kan niet worden vergrendeld. Een systeemschijf wordt daarom aan een andere computer gemeten, aangesloten via een adapter.</p>
+  </div>
+
+  <h2 id="tempo">7. Snelheid</h2>
+  <div class="box">
+    <p>De pagina <span class="k">Snelheid</span> meet op verzoek hoe snel de geselecteerde schijf leest en schrijft. Daarvoor wordt een testbestand van 256 MB aangemaakt en na de meting weer verwijderd; de aanwezige gegevens blijven ongewijzigd. Er wordt in drie doorlopen gemeten. De eerste dient als opwarming; getoond wordt het gemiddelde van de twee volgende.</p>
+    <p>Het resultaat staat in tegels:</p>
+    <table>
+      <tr><th style="width:180px">Tegel</th><th>Wat ze toont</th></tr>
+      <tr><td><strong>Lezen</strong></td><td>De leessnelheid in MB/s, met daaronder een balk met het bereik dat voor deze aansluiting gebruikelijk is.</td></tr>
+      <tr><td><strong>Schrijven</strong></td><td>De schrijfsnelheid, op dezelfde manier ingedeeld.</td></tr>
+      <tr><td><strong>Aansluiting</strong></td><td>Via welke aansluiting de schijf op deze computer werkt. Die bepaalt welke snelheid überhaupt haalbaar is.</td></tr>
+      <tr><td><strong>Lezen met cache</strong></td><td>Deze waarde komt niet van de schijf, maar uit het werkgeheugen: Windows houdt het testbestand nog vast en geeft het terug zonder de schijf te vragen. Ze telt in geen enkele beoordeling mee en staat er alleen omdat andere programma's haar als piekwaarde tonen.</td></tr>
+    </table>
+    <p>Onder <strong>Ter vergelijking</strong> staan richtwaarden per aansluiting, met een markering bij de gemeten waarde. De snelheid wordt los van de toestand beoordeeld en naar de maatstaf van het type: een foutloze oudere SSD of harde schijf is naar huidige maatstaven langzamer zonder dat er een defect is. Via USB liggen de waarden lager dan bij een rechtstreekse aansluiting, en USB-sticks worden met USB-sticks vergeleken.</p>
+    <p>Duurt een meting langer dan 90 seconden, dan wordt ze beëindigd en wordt het resultaat overeenkomstig gemarkeerd. Heeft een gegevensdrager geen vrije ruimte of geen beschrijfbaar bestandssysteem, dan biedt het programma <span class="k">Alleen lezen meten</span> aan. Dan wordt alleen de leessnelheid bepaald.</p>
+    <div class="tip">
+      <p><strong>Tip:</strong> Met <span class="k">Opnieuw meten</span> kan de meting worden herhaald. Voor een bruikbaar resultaat horen er intussen geen andere programma's toegang tot de schijf te hebben.</p>
     </div>
   </div>
 
-  <!-- GESCHIEDENIS -->
-  <h2 id="geschiedenis">7. Metinggeschiedenis</h2>
+  <h2 id="verlauf">8. Geschiedenis</h2>
   <div class="box">
-    <p>E&eacute;n enkele controle is een momentopname. Meerdere controles vormen
-       een geschiedenis &ndash; en die beantwoordt vragen die een momentopname
-       niet kan beantwoorden.</p>
-    <p>Dat is geen bijzaak, maar vult een leemte: op meerdere plaatsen zegt dit
-       programma in feite &bdquo;let op de stijging&rdquo; &ndash; bij
-       CRC-fouten, bij omgewisselde sectoren, bij zwevende sectoren. Zien kon
-       het die stijging tot nu toe niet.</p>
-
+    <p>Eén enkele controle is een momentopname. Meerdere controles vormen een <strong>geschiedenis</strong> – en die beantwoordt vragen die een momentopname niet kan beantwoorden: stijgt een foutenteller, of staat hij al maanden stil?</p>
     <h3>Vastleggen</h3>
-    <p>Standaard legt het programma bij elke controle de kerngetallen vast.
-       Uitschakelen kan onder
-       <span class="btn-demo" style="background:#5D6D7E;">&#9881; Instellingen</span>
-       &rarr; <em>Metinggeschiedenis</em>. Wie het vastleggen niet doorlopend
-       wil, kan daar met <em>Deze meting nu opslaan</em> losse standen gericht
-       bewaren.</p>
-
-    <h3>Het tabblad &bdquo;Geschiedenis&rdquo;</h3>
+    <p>Standaard legt het programma bij elke controle de kerncijfers van de schijf vast als meetpunt. Uitschakelen kan onder <span class="k">Instellingen</span> in het gedeelte Geschiedenis. De meetpunten staan in de map <code>S-IT-Verlauf</code> en blijven op deze computer.</p>
+    <h3>De pagina „Geschiedenis“</h3>
     <table>
-      <tr><th style="width:180px">Onderdeel</th><th>Wat er staat</th></tr>
-      <tr><td><strong>Oordeel bovenaan</strong></td>
-          <td>De kernuitspraak over alle metingen heen, met periode en aantal
-              &ndash; bijvoorbeeld &bdquo;Niets opvallends over 47
-              metingen&rdquo;.</td></tr>
-      <tr><td><strong>Waardenlijst</strong></td>
-          <td>Per kerngetal de eerste en de huidige waarde, de verandering en
-              &ndash; in de laatste kolom &ndash; wat dat betekent. Getoond
-              wordt alleen wat de schijf ook levert.</td></tr>
-      <tr><td><strong>Diagram</strong></td>
-          <td>Tekent het verloop van de regel waarop u klikt.</td></tr>
+      <tr><th style="width:180px">Gedeelte</th><th>Wat daar staat</th></tr>
+      <tr><td><strong>Oordeel bovenaan</strong></td><td>De kernuitspraak over alle metingen heen, met de periode – bijvoorbeeld „Stabiel gedurende zeven maanden“.</td></tr>
+      <tr><td><strong>Waardenlijst</strong></td><td>Per kerncijfer de eerste en de laatste waarde met datum, de verandering en – in de laatste kolom – de duiding. Getoond wordt alleen wat voor de schijf ook wordt gemeld.</td></tr>
+      <tr><td><strong>Grafiek</strong></td><td>Tekent het verloop van de aangeklikte regel.</td></tr>
     </table>
     <div class="tip">
-      <strong>De laatste kolom is de eigenlijke winst.</strong> Twee getallen
-      zeggen weinig; pas de beoordeling maakt er een uitspraak van &ndash;
-      bijvoorbeeld &bdquo;52 per dag, nu op 28&nbsp;% van de ontwerpwaarde, nog
-      ongeveer 11 jaar&rdquo; of &bdquo;al 95 dagen geen nieuwe CRC-fout &ndash;
-      de verbinding is in orde&rdquo;.
+      <p>De kolom <strong>Duiding</strong> is de eigenlijke winst. Een getallenpaar zegt weinig; pas de duiding maakt er een uitspraak van – bijvoorbeeld „sinds 95 dagen geen nieuwe CRC-fout – de verbinding is in orde“.</p>
     </div>
-
-    <h3>Drie soorten diagram</h3>
-    <p>De vorm volgt de waarde, want de waarden beantwoorden verschillende
-       vragen. Het programma kiest zelf.</p>
+    <h3>Drie soorten grafiek</h3>
+    <p>De vorm hangt af van de waarde, want de waarden beantwoorden verschillende vragen. Het programma kiest haar zelf.</p>
     <table>
-      <tr><th style="width:150px">Vorm</th><th>Waarvoor</th><th>Wat u ziet</th></tr>
-      <tr><td><strong>Lijn met balk</strong></td>
-          <td>Waarden die onvermijdelijk oplopen: bedrijfsuren, geschreven
-              data, slijtage, cycli</td>
-          <td>De lijn toont hoe gelijkmatig het gaat; de balk ernaast hoe ver
-              het nog is tot een grens</td></tr>
-      <tr><td><strong>Tijdbalk</strong></td>
-          <td>Waarden die nul horen te blijven: CRC, sectoren, leesfouten</td>
-          <td>E&eacute;n punt per meting. Is er iets gebeurd, dan verkleurt de
-              balk vanaf dat moment &ndash; zo ziet u meteen of een voorval
-              vers is of allang achter de rug</td></tr>
-      <tr><td><strong>Spreidingsband</strong></td>
-          <td>Waarden die schommelen: temperatuur</td>
-          <td>Het bereik waarin de waarde zich beweegt, tegen de
-              waarschuwingsdrempels van het programma</td></tr>
+      <tr><th style="width:160px">Vorm</th><th>Waarvoor</th><th>Wat u ziet</th></tr>
+      <tr><td><strong>Curve met balk</strong></td><td>Waarden die onvermijdelijk stijgen: bedrijfsuren, geschreven hoeveelheid, slijtage, cycli</td><td>De curve toont hoe gelijkmatig het gaat; de balk ernaast hoe ver het nog is tot een grens</td></tr>
+      <tr><td><strong>Tijdlijn</strong></td><td>Waarden die nul moeten blijven: CRC-fouten, sectoren, leesfouten</td><td>Eén punt per meting. Is er iets voorgevallen, dan kleurt de lijn vanaf die plaats – zo is meteen te zien of een voorval recent is of lang geleden</td></tr>
+      <tr><td><strong>Bereikband</strong></td><td>Waarden die schommelen: temperatuur</td><td>Het bereik waarin de waarde zich beweegt, tegen de achtergrond van de waarschuwingsdrempels van het programma</td></tr>
     </table>
-    <p>Waar een lijn een grens heeft, staat achter de kop een
-       <span class="badge">&#9432;</span>. Daarachter is uitgelegd waar de grens
-       vandaan komt &ndash; en dat het een <em>waarschuwingsdrempel</em> is en
-       geen uitvalgrens.</p>
-
+    <p>Bij een curve met grens staat achter de kop een ⓘ. Daar wordt uitgelegd waar de markering vandaan komt – en dat ze een waarschuwingsdrempel is en geen uitvalgrens.</p>
     <h3>Eerdere metingen inlezen</h3>
-    <p>Wie het programma al langer gebruikt, heeft rapporten en DIAG-archieven
-       op de schijf staan &ndash; elk bestand is een meting. Via <em>Oude rapporten en DIAG-archieven inlezen</em> kiest u een map; submappen gaan
-       mee.</p>
-    <p>Waarden die niet bij de meetreeks passen, laat het programma weg. Een
-       teller kan niet kleiner worden, een resterende levensduur niet stijgen
-       &ndash; zulke sprongen komen uit correcties in oudere programmaversies en
-       zeggen niets over de schijf. Aan het eind staat wat is overgeslagen en
-       waarom.</p>
-
-    <h3>Reservekopie</h3>
-    <p>De geschiedenis is het enige wat dit programma maakt en wat
-       <em>niet</em> opnieuw te verkrijgen is: een rapport kunt u altijd opnieuw
-       afdrukken, een meting van drie maanden geleden niet.</p>
-    <p><em>Geschiedenis nu veiligstellen</em> plaatst een kopie in de map
-       <code>_Backups</code> naast de programma's, genoemd naar programma en
-       tijdstip. Vindt het programma later een lege geschiedenis terwijl daar
-       een reservekopie klaarstaat &ndash; de situatie na een herinstallatie
-       &ndash; dan biedt het uit zichzelf aan die terug te halen. Daarbij wordt
-       alleen aangevuld, nooit overschreven.</p>
+    <p>Wie het programma al langer gebruikt, heeft rapporten en diagnosearchieven op de schijf staan – elk bestand is een meting. Ze kunnen onder <span class="k">Instellingen</span> in het onderdeel Import worden ingelezen; daarvoor wordt een map gekozen, submappen gaan mee. Elke meting wordt toegewezen aan de schijf waartoe ze hoort en eerst in de <strong>voorraad</strong> gezet – ook voor schijven die op dit moment niet zijn aangesloten. Op de pagina <span class="k">Geschiedenis</span> van een schijf verschijnt dan een kader met het aantal en de periode; een klik op de knop daarin neemt de metingen over in de geschiedenis.</p>
+    <p>Waarden die niet in de meetreeks passen, laat het programma daarbij weg. Een teller kan niet kleiner worden, een resterende levensduur niet stijgen – zulke sprongen komen voort uit correcties van de evaluatie in eerdere programmaversies en zeggen niets over de schijf. Aan het eind staat wat is overgeslagen en waarom.</p>
+    <h3>Back-up</h3>
+    <p>De geschiedenis is het enige wat dit programma aanmaakt en wat <strong>niet opnieuw te verkrijgen</strong> is: een rapport kan op elk moment opnieuw worden gemaakt, een meting van drie maanden geleden niet.</p>
+    <p>De back-up plaatst een kopie in de map <code>_Backups</code>, genoemd naar programma en tijdstip. Deze map staat één niveau boven de map met <code>s-it-ssd-start.exe</code>; na een installatie met de setup is dat <code>C:\S-IT-Tools\_Backups</code>. Vindt het programma later een lege geschiedenis terwijl daar een back-up staat – de situatie na een herinstallatie –, dan biedt het uit zichzelf aan die terug te halen. Daarbij wordt alleen aangevuld, nooit overschreven.</p>
+    <p>Een back-up wordt gemaakt onder <span class="k">Instellingen</span> in het onderdeel Back-up met <span class="k">Nu back-up maken</span>; de voorraad gaat mee. <span class="k">Terugzetten …</span> vult de geschiedenis aan uit een gekozen back-up.</p>
     <div class="tip">
-      <strong>Over het serienummer:</strong> De geschiedenisbestanden bevatten
-      het serienummer van de schijf &ndash; alleen dat wijst een meting
-      ondubbelzinnig aan hetzelfde apparaat toe; model en grootte volstaan niet
-      zodra er twee gelijke apparaten in gebruik zijn. De bestanden blijven op
-      uw computer. In DIAG-bestanden die u ons toestuurt, wordt het nummer zoals
-      altijd verwijderd.
+      <p><strong>Over het serienummer:</strong> De geschiedenisbestanden bevatten het serienummer van de schijf – alleen dat koppelt een meting zonder twijfel aan hetzelfde apparaat. De bestanden blijven op uw computer. Diagnosebestanden die u instuurt, bevatten alleen het controlenummer.</p>
     </div>
   </div>
 
-  <!-- AANSLUITING -->
-  <h2 id="aansluiting">8. Aansluiting &amp; uitleesbaarheid</h2>
+  <h2 id="berichte">9. Rapporten</h2>
   <div class="box">
-    <p>Niet elke aansluiting geeft SMART-opdrachten door. Wat werkt:</p>
+    <p>Rechtsonder staan twee knoppen. Beide maken een rapport voor de geselecteerde schijf als HTML-bestand dat in de browser kan worden geopend, afgedrukt en doorgegeven – bijvoorbeeld als bewijs bij de verkoop van een gebruikte schijf of bij een klacht.</p>
     <table>
-      <tr><th style="width:220px">Aansluiting</th><th>SMART leesbaar?</th></tr>
-      <tr><td>SATA, rechtstreeks op het moederbord</td><td>Ja, volledig</td></tr>
-      <tr><td>NVMe (M.2-slot)</td><td>Ja, volledig</td></tr>
-      <tr><td>USB-adapter met SMART-doorgifte</td>
-          <td>Meestal wel (bijv. JMicron-, ASMedia-chips)</td></tr>
-      <tr><td>Eenvoudige USB-behuizingen en dockingstations</td>
-          <td>Vaak niet &ndash; de adapter slikt de opdrachten in</td></tr>
-      <tr><td>USB-sticks en geheugenkaarten</td>
-          <td>Nee, die hebben helemaal geen SMART</td></tr>
-      <tr><td>RAID / Intel RST-modus</td>
-          <td>Alleen beperkte gegevens via de Windows-interface</td></tr>
+      <tr><th style="width:180px">Rapport</th><th>Inhoud</th></tr>
+      <tr><td><strong>Kort rapport</strong></td><td>Oordeel, advies en de belangrijkste gegevens op één blad.</td></tr>
+      <tr><td><strong>Volledig rapport</strong></td><td>Daarnaast alle afzonderlijke waarden, de resultaten van echtheid en snelheid en de toelichtingen daarbij.</td></tr>
     </table>
-    <p>Verschijnt &bdquo;Geen gegevens&rdquo;, dan loont het een andere adapter
-       te proberen of de schijf rechtstreeks via SATA aan te sluiten. Een
-       snelheidstest levert dan nog steeds bruikbare waarden op.</p>
+    <p><strong>Vragen vóór het rapport:</strong> Is de capaciteitscontrole mogelijk maar niet uitgevoerd, dan vraagt het programma dat vooraf – een rapport zonder deze opgave kan een vervalste gegevensdrager als gecontroleerd laten overkomen. Bij ingebouwde schijven herinnert het bovendien aan de snelheidsmeting; die herinnering kan worden uitgeschakeld. In beide gevallen kan het rapport ook zonder de opgave worden gemaakt. Een niet-uitgevoerde controle wordt in het rapport als zodanig genoemd en is geen gebrek van de schijf.</p>
+    <p><strong>Serienummer:</strong> In het rapport staat altijd het controlenummer. Het serienummer staat er alleen bij als het onder <span class="k">Instellingen</span> is ingeschakeld.</p>
+    <p><strong>Afdrukken:</strong> Het rapport is ingericht voor A4 staand op 100 %. Past de inhoud niet op één blad, dan wordt op een zinvolle plaats afgebroken; een gedeelte wordt daarbij niet gesplitst. Als PDF kan het via het afdrukvenster van de browser (CTRL + P) worden opgeslagen.</p>
+    <p>Ook voor een gegevensdrager zonder SMART-waarden is er een rapport. Het legt vast wat bekend is en of de capaciteit is nagemeten.</p>
   </div>
 
-  <!-- BESTANDEN -->
-  <h2 id="bestanden">9. DIAG, rapport &amp; bestanden</h2>
+  <h2 id="anschluss">10. Aansluiting en uitleesbaarheid</h2>
   <div class="box">
-    <h3>Rapport</h3>
-    <p>Met <span class="btn-demo btn-dark">&#128196; Rapport</span> slaat u het
-       resultaat op als HTML-bestand. Het opent in elke browser, is opgemaakt
-       voor A4 en wordt met Ctrl+P (bestemming &bdquo;Opslaan als PDF&rdquo;)
-       een PDF.</p>
-
-    <h3>DIAG (diagnose op afstand)</h3>
-    <p>Het DIAG-menu is bedoeld voor testers en voor de doorontwikkeling van dit
-       programma. Diagnosegegevens worden uitsluitend op uw uitdrukkelijke
-       verzoek aangemaakt &ndash; er worden geen bestanden automatisch
-       gemaakt.</p>
-    <p>Het resultaat is precies &eacute;&eacute;n versleuteld .7z-bestand. Stuur
-       dat ene bestand naar <code>tool-entwicklung@sattler-it.de</code>. Om uw
-       eigen gegevens in te zien: DIAG-menu &rarr; <em>DIAG-archief
-       uitpakken</em>. De versleuteling dient alleen voor veilig transport.</p>
+    <p>Hoeveel er kan worden gelezen, hangt af van de aansluiting.</p>
+    <table>
+      <tr><th style="width:300px">Aansluiting</th><th>Wat u kunt verwachten</th></tr>
+      <tr><td><strong>Ingebouwd (SATA, M.2/NVMe)</strong></td><td>De volledige waarden. Dit is de betrouwbaarste weg.</td></tr>
+      <tr><td><strong>USB-adapter of USB-behuizing voor SATA/NVMe</strong></td><td>In de regel de volledige waarden, mits de brug in de adapter SMART doorgeeft. Sommige bruggen en dockingstations geven afzonderlijke waarden niet door.</td></tr>
+      <tr><td><strong>USB-sticks, geheugenkaarten, kaartlezers</strong></td><td>Geen SMART-waarden – voor verwisselbare media van dit soort worden geen bedrijfswaarden bijgehouden, d.w.z. er valt niets uit te lezen. Snelheidsmeting en capaciteitscontrole zijn toch mogelijk.</td></tr>
+      <tr><td><strong>RAID- of Intel-RST-gebruik</strong></td><td>De SMART-waarden zijn vaak niet uitleesbaar, omdat het stuurprogramma de rechtstreekse toegang niet doorgeeft. Het programma meldt dat en geeft geen oordeel. Is de controle nodig en moet ze worden uitgevoerd, dan moet de schijf voor een volledige controle worden uitgebouwd. Sluit haar daarna via een USB-adapter of USB-behuizing aan en controleer haar.</td></tr>
+      <tr><td><strong>Netwerkstations, cloudstations</strong></td><td>Niet controleerbaar: daarachter staat geen gegevensdrager van deze computer.</td></tr>
+    </table>
     <div class="info">
-      De SMART-dump bevat het serienummer en wordt daarom uitsluitend
-      versleuteld opgeslagen. Daarvoor is <code>7z.exe</code> in de programmamap
-      nodig. In het DIAG-bestand zelf wordt het serienummer verwijderd.
+      <p><strong>Verschillende resultaten afhankelijk van behuizing of adapter:</strong> Voor dezelfde schijf kan aan twee verschillende aansluitingen een verschillend aantal waarden worden gelezen. Staat bij een waarde <code>n.b.</code> terwijl u haar verwacht: een andere adapter proberen of de schijf rechtstreeks aansluiten.</p>
     </div>
-
-    <h3>Bestanden in de programmamap</h3>
-    <table>
-      <tr><th style="width:250px">Bestand</th><th>Inhoud</th></tr>
-      <tr><td><code>S-IT-SSD-Check.exe</code></td><td>Hoofdprogramma</td></tr>
-      <tr><td><code>smartctl.exe</code></td>
-          <td>Uitleesprogramma (smartmontools, GPLv2) &ndash; strikt
-              noodzakelijk</td></tr>
-      <tr><td><code>drivedb.h</code></td>
-          <td>Schijvendatabase van smartctl &ndash; zorgt voor sprekende
-              attribuutnamen</td></tr>
-      <tr><td><code>7z.exe</code></td>
-          <td>Wordt gebruikt om de versleutelde diagnosebestanden van het
-              DIAG-menu te maken. Moet de opdrachtregelversie zijn; 7zG.exe
-              (venster) en 7zr.exe (miniversie) begrijpen de benodigde
-              opdrachten niet.</td></tr>
-      <tr><td><code>S-IT-SSD-Check-Help-nl.html</code></td>
-          <td>Dit helpbestand</td></tr>
-      <tr><td><code>S-IT-SSD-Check-Hilfe.html</code><br>
-              <code>S-IT-SSD-Check-Help.html</code></td>
-          <td>Dezelfde help in het Duits en het Engels</td></tr>
-      <tr><td><code>sit_ssdtexte_*.scl</code></td>
-          <td>Taalpakketten. Versleuteld meegeleverd &ndash; dat dient de
-              consistentie van de teksten, niet de geheimhouding: teksten die
-              niet meer bij de waarden passen, leiden tot vragen over fouten die
-              er geen zijn. Duits zit vast in het programma en heeft geen
-              bestand nodig.</td></tr>
-      <tr><td><code>S-IT-Verlauf\</code></td>
-          <td>Map met de vastgelegde metingen, per schijf &eacute;&eacute;n
-              bestand. Bevat kerngetallen, datum en serienummer. Wissen kan door
-              de map of losse bestanden te verwijderen.</td></tr>
-      <tr><td><code>..\_Backups\</code></td>
-          <td>Ligt een niveau hoger, gemeenschappelijk voor alle S-IT-tools: de
-              reservekopie&euml;n van de metinggeschiedenis, genoemd naar
-              programma en tijdstip.</td></tr>
-      <tr><td><code>Disclaimer.txt</code></td>
-          <td><a href="Disclaimer.txt">Uitsluiting van aansprakelijkheid</a>
-              &ndash; leest u die a.u.b. voor gebruik</td></tr>
-      <tr><td><code>Licenses.txt</code></td>
-          <td>Licenties van dit programma en van de gebruikte programma's van
-              derden</td></tr>
-    </table>
+    <div class="warn">
+      <p><strong>Zonder SMART-waarden is er geen oordeel.</strong> Het programma toont dan „Geen toestandsbeoordeling mogelijk“ en noemt de reden. Een schatting op deze plaats zou een bewering zonder basis zijn.</p>
+    </div>
   </div>
 
-  <!-- FAQ -->
-  <h2 id="faq">10. Veelgestelde vragen</h2>
+  <h2 id="einstellungen">11. Instellingen, Weergave, Expertmodus en DIAG</h2>
   <div class="box">
-    <h3>SmartScreen of het antivirusprogramma blokkeert het bestand</h3>
-    <p>Het programma is niet digitaal ondertekend &ndash; een certificaat kost
-       enkele honderden euro's per jaar, wat voor gratis software niet in
-       verhouding staat. Bij SmartScreen: <em>Meer informatie</em> &rarr;
-       <em>Toch uitvoeren</em>. Het programma vraagt bovendien
-       beheerdersrechten, wat sommige scanners op zichzelf al verdacht vinden;
-       zonder die rechten zijn de SMART-waarden niet uit te lezen.</p>
+    <h3>Instellingen</h3>
+    <table>
+      <tr><th style="width:280px">Instelling</th><th>Werking</th></tr>
+      <tr><td><strong>Expertmodus</strong></td><td>Toont in de linkerbalk de groep „Expertmodus“ met de pagina's SMART-details en Ruwe waarden. Aan de beoordeling en het rapport verandert niets.</td></tr>
+      <tr><td><strong>DIAG-menu tonen (testers)</strong></td><td>Toont onderaan in de balk het item DIAG. Voor normaal gebruik is het niet nodig; de standaard is „uit“. De optie is bedoeld voor programmatesters en als apparaatfeedback voor de ontwikkeling en de uitbreiding van de interne database.</td></tr>
+      <tr><td><strong>Bij het starten alle schijven controleren</strong></td><td>Na het inlezen worden de bedrijfswaarden van alle gevonden schijven gelezen en beoordeeld. Staat de instelling uit, dan wordt pas met een druk op de knop gecontroleerd.</td></tr>
+      <tr><td><strong>Serienummer tonen</strong></td><td>Ingeschakeld staat het serienummer in de schijfdetails en in de rapporten, uitgeschakeld alleen het controlenummer.</td></tr>
+      <tr><td><strong>Aan de snelheidsmeting herinneren</strong></td><td>Vóór het rapport voor een ingebouwde schijf verschijnt een venster dat de meting aanbiedt als ze nog ontbreekt.</td></tr>
+      <tr><td><strong>Bij elke controle vastleggen</strong></td><td>Legt bij elke controle een meetpunt voor de geschiedenis vast (zie hoofdstuk 8).</td></tr>
+      <tr><td><strong>Import</strong></td><td>Leest eerdere rapporten en diagnosearchieven uit een gekozen map in de voorraad (zie hoofdstuk 8).</td></tr>
+      <tr><td><strong>Back-up</strong></td><td><span class="k">Nu back-up maken</span> zet een kopie van geschiedenis en voorraad in <code>_Backups</code>, <span class="k">Terugzetten …</span> vult ontbrekende metingen aan uit een back-up (zie hoofdstuk 8).</td></tr>
+    </table>
+    <h3>Weergave</h3>
+    <table>
+      <tr><th style="width:280px">Instelling</th><th>Werking</th></tr>
+      <tr><td><strong>Kleuren</strong></td><td>Zes kleurmodi van donker tot licht. De wijziging is meteen te zien. De stoplichtkleuren blijven in alle kleurmodi gelijk.</td></tr>
+      <tr><td><strong>Taal</strong></td><td>Deutsch, English, Nederlands, Español, Français, Italiano, Polski, Hrvatski, Čeština. Na het wisselen vraagt het programma of het opnieuw moet starten.</td></tr>
+      <tr><td><strong>Schaal</strong></td><td>Bepaalt de grootte van venster en tekst: 80 % tot 200 % of „Automatisch“. „Automatisch“ volgt de Windows-instelling voor zover het venster op het scherm past. De wijziging werkt na een herstart van het programma.</td></tr>
+      <tr><td><strong>Venstergrootte</strong></td><td><span class="k">Huidige grootte onthouden</span> legt de huidige venstergrootte vast voor de volgende start, <span class="k">Opgeslagen grootte verwerpen</span> herstelt de standaard.</td></tr>
+    </table>
+  </div>
+  <div class="box">
+    <h3>Expertmodus: SMART-details en Ruwe waarden</h3>
+    <p><strong>SMART-details</strong> toont alle gemelde afzonderlijke waarden in een tabel: het nummer, de benaming met de gemelde naam, de actuele waarde, de drempel en een uitleg in gewone taal. Een teken in elke regel toont welke waarden in de beoordeling meetellen. Daarboven staat uit welke bronnen de waarden komen.</p>
+    <p><strong>Ruwe waarden</strong> toont de gegevens zoals ze zijn uitgelezen, ter controle en voor vakmensen. Met <span class="k">Ruwe waarden opslaan</span> in de voetregel kunnen ze als bestand worden bewaard; in plaats van het serienummer staat daarin het controlenummer.</p>
+  </div>
+  <div class="box">
+    <h3>DIAG – diagnosegegevens voor de verdere ontwikkeling</h3>
+    <p>De pagina <span class="k">DIAG</span> is bedoeld voor programmatesters en als feedback voor de ontwikkeling, en is standaard verborgen. Diagnosegegevens ontstaan alleen op uw verzoek; er wordt automatisch geen bestand gemaakt en niets verzonden.</p>
+    <ul>
+      <li><strong>Enkele diag</strong> – de diagnosegegevens van de geselecteerde schijf</li>
+      <li><strong>Diag-All</strong> – leest één voor één alle gevonden schijven</li>
+      <li><strong>Diag-All als leesbare tekst</strong> – hetzelfde met leesbare bestanden: per schijf de ruwe SMART-gegevens, het rapport en de Windows-schijvenlijst</li>
+      <li><strong>Diags lezen</strong> – opent een gemaakt archief, zodat u uw eigen gegevens kunt inzien</li>
+    </ul>
+    <p>In elk geval ontstaat precies één bestand (<code>.zip</code>) in de map <code>S-IT-Diagnose</code>. Het kan ongewijzigd naar <code>tool-entwicklung@sattler-it.de</code> worden gestuurd. Ingezonden gegevens dienen uitsluitend om de beoordelingsregels en de schijvendatabase van het programma te verbeteren; ze worden niet doorgegeven. DIAG werkt ook bij schijven die niet kunnen worden beoordeeld – juist die gevallen helpen bij de verdere ontwikkeling.</p>
+    <div class="tip">
+      <p><strong>Privacy:</strong> Diagnosebestanden bevatten geen serienummer, alleen het controlenummer. Het programma verstuurt uit zichzelf niets: geen telemetrie, geen verbinding naar buiten, geen registratie.</p>
+    </div>
+  </div>
 
-    <h3>Er verschijnt &bdquo;SMART niet beschikbaar&rdquo;</h3>
-    <p>De aansluiting geeft de opdrachten niet door &ndash; zie
-       <a href="#aansluiting">hoofdstuk 8</a>. Een andere adapter of een directe
-       SATA-aansluiting helpt meestal.</p>
+  <h2 id="dateien">12. Mappen en bestanden</h2>
+  <div class="box">
+    <table>
+      <tr><th style="width:240px">Map / bestand</th><th>Inhoud</th></tr>
+      <tr><td><code>s-it-ssd-start.exe</code></td><td>Start het programma</td></tr>
+      <tr><td><code>sit-ssd_program\</code></td><td>Het programma en de bestanden die het voor de controle nodig heeft</td></tr>
+      <tr><td style="padding-left:30px"><code>smartctl.exe</code></td><td>Leest de SMART-waarden uit (smartmontools, GPL v2) – absoluut vereist</td></tr>
+      <tr><td style="padding-left:30px"><code>drivedb.h</code></td><td>Schijvendatabase van smartctl – zorgt voor de juiste namen van de waarden</td></tr>
+      <tr><td style="padding-left:30px"><code>LANG\</code></td><td>Taalpakketten (<code>sit_ssdtexte_*.scl</code>). Duits is ingebouwd en heeft geen bestand nodig.</td></tr>
+      <tr><td style="padding-left:30px"><code>SSD-Check-werte.sin</code></td><td>Meet- en vergelijkingswaarden van het programma. Het bestand is ondertekend; het programma gebruikt het alleen als de handtekening klopt. Ontbreekt het, dan gelden de in het programma ingebouwde waarden. Daarmee kunnen vergelijkingswaarden worden bijgewerkt zonder het programma opnieuw te installeren.</td></tr>
+      <tr><td><code>Help\</code></td><td>Deze hulp in negen talen. Het item „Help“ opent de hulp in de ingestelde taal.</td></tr>
+      <tr><td><code>Manual-DE_EN\</code></td><td>De handleiding als pdf, in het Duits en Engels</td></tr>
+      <tr><td><code>Config\</code></td><td>De instellingen (<code>SSD-Check-config.ini</code>) – wordt zo nodig vanzelf aangemaakt</td></tr>
+      <tr><td><code>S-IT-Verlauf\</code></td><td>De vastgelegde meetpunten, per schijf één bestand. Bevat kerncijfers, datum en serienummer. Om te wissen volstaat het de map of afzonderlijke bestanden te verwijderen.</td></tr>
+      <tr><td><code>S-IT-Diagnose\</code></td><td>De op de pagina DIAG gemaakte archieven</td></tr>
+      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="../Lizenz-Disclaimer/Disclaimer.txt">Disclaimer</a> (<code>Disclaimer.txt</code>) – graag vóór gebruik lezen. Daarnaast de licentievoorwaarden van het programma en van smartctl.</td></tr>
+      <tr><td><code>..\_Backups\</code></td><td>Staat één niveau hoger. Het wordt gezamenlijk gebruikt door alle met een setup geïnstalleerde S-IT-tools: de back-ups van de geschiedenis</td></tr>
+    </table>
+    <div class="info">
+      <p>De setup installeert het programma onder <code>C:\S-IT-Tools</code>. Het programma is bovendien portable: het kan zonder installatie worden gestart, ook vanaf een USB-stick. Kopieer daarvoor de hele map met alle submappen; de namen van de submappen mogen niet worden gewijzigd.</p>
+    </div>
+  </div>
 
-    <h3>Bij &bdquo;Bedrijfsuren&rdquo; staat 0 &ndash; is dat een fout?</h3>
-    <p>Niet per se. Sommige schijven melden de teller helemaal niet, bij andere
-       is hij gereset. Ziet de waarde er naast de overige getallen
-       onwaarschijnlijk uit, dan zegt het tabblad Echtheid dat.</p>
-
-    <h3>Waarom staat er bij een waarde &bdquo;n.v.t.&rdquo; in plaats van een getal?</h3>
-    <p>Of de schijf meldt hem niet, of de gemelde waarde was onwaarschijnlijk en
-       is daarom verworpen (zie uitgangspunt 3 in
-       <a href="#strategie">hoofdstuk 4</a>). De reden staat er altijd bij.</p>
-
-    <h3>De resterende levensduur is hoog, het oordeel toch &bdquo;Vervangen!&rdquo; &ndash; een tegenspraak?</h3>
-    <p>Nee, en dit is het belangrijkste punt van de hele beoordeling: de
-       slijtagewaarde zegt alleen hoeveel flashleven er rekenkundig over is. Over
-       sectorfouten zegt hij niets. Verliest een schijf sectoren, dan is hij
-       defect &ndash; hoe goed de slijtagewaarde er ook uitziet. In dat geval
-       wordt de waarde in het scherm als vervallen gemarkeerd, met uitleg.</p>
-
-    <h3>CrystalDiskInfo toont iets anders &ndash; wie heeft gelijk?</h3>
-    <p>Beide lezen dezelfde ruwe waarden; ze wegen die anders. Dit programma
-       volgt uitgangspunt&nbsp;1: een aangetoond defect weegt zwaarder dan een
-       goede slijtagewaarde. Welke waarde het oordeel draagt, staat in het
-       tabblad <em>Toestand &amp; advies</em>.</p>
-
-    <h3>Ik heb het programma opnieuw ge&iuml;nstalleerd &ndash; zijn mijn metingen weg?</h3>
-    <p>Alleen als er geen reservekopie is. Vindt het programma bij de start een
-       lege geschiedenis terwijl in de map <code>_Backups</code> een
-       reservekopie staat, dan biedt het uit zichzelf aan die terug te halen.
-       Het kan ook later, via
-       <span class="btn-demo" style="background:#5D6D7E;">&#9881; Instellingen</span>
-       &rarr; <em>Geschiedenis uit een reservekopie halen</em>. Daarbij wordt
-       alleen aangevuld, nooit overschreven.</p>
-
-    <h3>Het tabblad &bdquo;Geschiedenis&rdquo; is leeg &ndash; wat ontbreekt er?</h3>
-    <p>Waarschijnlijk niets. Een geschiedenis ontstaat door te controleren: het
-       eerste meetpunt wordt bij de eerste controle vastgelegd, vergelijken
-       vraagt er minstens twee. Het tabblad zegt zelf wat er te doen is. Sneller
-       gaat het met bestaande rapporten of DIAG-archieven &ndash; die kunt u
-       inlezen, dan begint de geschiedenis niet bij nul.</p>
-
-    <h3>Waarom slaat het programma het serienummer op?</h3>
-    <p>Omdat alleen dat een meting ondubbelzinnig aan hetzelfde apparaat
-       toewijst. Model en grootte volstaan niet zodra er twee gelijke schijven in
-       gebruik zijn &ndash; hun metingen zouden anders in &eacute;&eacute;n
-       bestand samenlopen en de geschiedenis zou waardeloos zijn. De bestanden
-       blijven op uw computer; het programma verstuurt niets. In DIAG-bestanden
-       die u ons toestuurt, wordt het nummer zoals altijd verwijderd.</p>
-
-    <h3>Het programma lijkt op mijn scherm te klein of te groot</h3>
-    <p>Stel de weergavegrootte met de hand in via
-       <span class="btn-demo" style="background:#5D6D7E;">&#128421; Weergave</span>.
-       De instelling wordt onthouden.</p>
-
+  <h2 id="faq">13. Veelgestelde vragen</h2>
+  <div class="box">
+    <h3>Windows SmartScreen of een beveiligingsprogramma houdt het bestand tegen</h3>
+    <p>Programma's van kleine makers zijn bij Windows SmartScreen en beveiligingsprogramma's aanvankelijk onbekend en worden daarom uit voorzorg tegengehouden. De indeling berust op de geringe verspreiding van het bestand, niet op de inhoud ervan. Neem het programma in dat geval in uw beveiligingssoftware op als <strong>vertrouwd</strong> of als <strong>uitzondering</strong>.</p>
+    <h3>Waarom heeft het programma beheerdersrechten nodig?</h3>
+    <p>SMART-waarden liggen onder het bestandssysteem. Windows staat de toegang daartoe alleen met beheerdersrechten toe. Daarbij wordt uitsluitend gelezen; geschreven wordt alleen bij de snelheidsmeting en de capaciteitscontrole, en alleen met een druk op de knop.</p>
+    <h3>Melding toont: „Geen SMART-waarden“ of „Geen toestandsbeoordeling mogelijk“</h3>
+    <p>Voor deze schijf zijn geen bedrijfswaarden beschikbaar. Bij USB-sticks en geheugenkaarten is dat het normale geval. Een ingebouwde schijf werkt dan vermoedelijk in een RAID- of Intel-RST-opstelling; bij een schijf in een USB-behuizing geeft de brug de waarden niet door. De reden staat in de schijfdetails, de oplossing in hoofdstuk 10.</p>
+    <h3>De capaciteitscontrole meldt „Geen schrijftoegang mogelijk“</h3>
+    <p>Een beveiligingsprogramma verhindert schrijftoegang tot de gegevensdrager – dat is het meest voorkomende geval en geen fout van de schijf. De bescherming voor de duur van de meting pauzeren en daarna weer inschakelen. Details in hoofdstuk 6.</p>
+    <h3>De knop „Capaciteit meten“ is geblokkeerd</h3>
+    <p>Dan is de geselecteerde schijf het systeem- of opstartstation. Dat kan niet worden vergrendeld, en zonder vergrendeling blijft de aanwezige inhoud niet betrouwbaar behouden. De reden staat naast de knop en uitvoerig in hoofdstuk 6.</p>
+    <h3>De gegevensdrager is kleiner dan opgegeven – kan ik hem toch gebruiken?</h3>
+    <p>Als opslag niet. Windows en de partitietabel gaan verder uit van de opgegeven capaciteit en plaatsen gegevens ook daar waar geen opslag is. Wat daar aankomt, gaat verloren of overschrijft gegevens verder vooraan. Zo'n gegevensdrager zou naar de verkoper teruggestuurd moeten worden; het rapport is daarvoor het bewijs.</p>
+    <h3>Bij „Bedrijfsuren“ staat 0 – is dat een fout?</h3>
+    <p>Nee. <code>0 uur</code> betekent dat de schijf nog geen bedrijfstijd heeft, dus fabrieksnieuw is. Alleen als de waarde niet wordt gemeld, staat er <code>n.b.</code></p>
+    <h3>Waarom staat bij een waarde „n.b.“ in plaats van een getal?</h3>
+    <p>Daarvoor zijn drie mogelijke redenen: de waarde wordt voor deze schijf niet gemeld, de aansluiting geeft haar niet door, of de gemelde waarde was ongeloofwaardig en is verworpen (zie hoofdstuk 4, principe 3). Bij verworpen waarden noemt het gele cijfer de reden.</p>
+    <h3>De resterende levensduur is hoog, het oordeel toch „Vervangen!“ – een tegenstrijdigheid?</h3>
+    <p>Nee, dat is een belangrijke beslissing: het oordeel berust op een bewijs voor een defect, en dat bewijs gaat vóór de waarde van de resterende levensduur. De slijtagewaarde zegt hoeveel flashvoorraad er rekenkundig over is. Ze zegt niets over de vraag of er nu sectoren onleesbaar worden (zie hoofdstuk 4, principe 1). Welke meetwaarde tot het oordeel heeft geleid, staat in de schijfdetails.</p>
+    <h3>Een oude schijf met hoge waarden wordt alleen geel – waarom niet rood?</h3>
+    <p>Omdat hoge waarden geen defect zijn. Zolang een schijf foutloos werkt, luidt het oordeel hoogstens „In de gaten houden“, samen met het advies voor een actuele back-up te zorgen. Rood geeft het programma alleen met bewijs (zie hoofdstuk 4, principe 2).</p>
+    <h3>Een ander controleprogramma toont iets anders – wie heeft gelijk?</h3>
+    <p>Meestal beide; de waarden komen uit dezelfde bron. Verschillen ontstaan door de <em>uitleg</em>: sommige programma's rekenen fabrikantafhankelijke ruwe waarden om in percentages die zo niet bedoeld zijn. Dit programma gebruikt alleen waarden die eenduidig worden gemeld. Ook het tijdstip speelt een rol – twee metingen met een uur ertussen tonen verschillende temperaturen en bedrijfsuren.</p>
+    <h3>Venster en tekst zijn te klein of te groot</h3>
+    <p>Onder <span class="k">Weergave</span> een andere schaal kiezen (80 % tot 200 %). „Automatisch“ herstelt de automatische aanpassing. De instelling werkt na een herstart van het programma en blijft behouden.</p>
     <h3>Kan ik het programma vanaf een USB-stick gebruiken?</h3>
-    <p>Ja. Het programma hoeft niet ge&iuml;nstalleerd te worden. Houd
-       <code>smartctl.exe</code> en <code>drivedb.h</code> ernaast; voor het
-       DIAG-menu ook <code>7z.exe</code>. De metinggeschiedenis wordt dan naast
-       het programma weggeschreven en reist met de stick mee.</p>
-
-    <h3>De schijf is oud maar &bdquo;gezond&rdquo; &ndash; kan ik daarop vertrouwen?</h3>
-    <p>Op de meting wel, op de toekomst niet. Elke beoordeling is een
-       momentopname op basis van wat de schijf over zichzelf meldt. Een schijf
-       kan ondanks goede waarden op elk moment uitvallen. Back-ups blijven
-       onmisbaar &ndash; en juist hier helpt de metinggeschiedenis: die laat zien
-       of waarden in beweging zijn, en in welke richting.</p>
+    <p>Ja, het programma is portable. Kopieer de hele map met alle submappen naar de USB-stick. Instellingen en geschiedenis staan in de submappen <code>Config</code> en <code>S-IT-Verlauf</code> en worden meegekopieerd.</p>
+    <h3>De schijf is oud, maar zonder fouten – kan ik erop vertrouwen?</h3>
+    <p>Een goed resultaat betekent „op dit moment geen waarschuwingssignalen“ – niet „gegarandeerd veilig“. Een deel van de uitvallen kondigt zich in de SMART-waarden niet aan.</p>
+    <div class="danger">
+      <p><strong>Belangrijk: een controle vervangt geen back-up.</strong> Betrouwbaar tegen gegevensverlies beschermt alleen een actuele back-up – ongeacht leeftijd, stoplichtkleur of controleresultaat.</p>
+    </div>
   </div>
 
-  <!-- LICENTIES -->
-  <h2 id="licenties">11. Programma's van derden &amp; licenties</h2>
+  <h2 id="lizenzen">14. Programma's van derden en licenties</h2>
   <div class="box">
-    <p>S-IT SSD-Check is freeware. Gratis gebruik en verspreiding van het
-       ongewijzigde pakket is toegestaan; de broncode is niet openbaar.</p>
+    <p>S-IT SSD-Check gebruikt één opensourceprogramma van derden. Het wordt ongewijzigd meegeleverd; de volledige licentietekst staat in de map <code>Lizenz-Disclaimer</code>.</p>
     <table>
-      <tr><th style="width:190px">Programma</th><th>Doel</th><th>Licentie</th></tr>
-      <tr><td><strong>smartctl.exe</strong><br>(smartmontools)</td>
-          <td>Leest de SMART-waarden van de schijven uit &ndash; de basis van
-              elke beoordeling</td>
-          <td>GNU GPL v2<br><small>www.smartmontools.org</small></td></tr>
-      <tr><td><strong>7z.exe</strong><br>(7-Zip)</td>
-          <td>Maakt de versleutelde diagnosebestanden van het DIAG-menu. Delen
-              van het 7-Zip-programma van Igor Pavlov.</td>
-          <td>GNU LGPL<br><small>www.7-zip.org</small></td></tr>
+      <tr><th style="width:190px">Programma</th><th>Gebruik en licentie</th></tr>
+      <tr><td><code>smartctl.exe</code><br>(smartmontools)</td><td>Leest de SMART-waarden van de schijven uit. Gelicentieerd onder de GNU GPL v2. Broncode en project: <a href="https://www.smartmontools.org">www.smartmontools.org</a></td></tr>
     </table>
-    <p>Beide worden ongewijzigd meegeleverd en behouden hun eigen licentie. De
-       volledige licentieteksten staan in de map
-       <code>3rd-Party-Licenses</code>.</p>
-    <p class="sub" style="margin-top:18px">
-      &copy; 2026 Sattler IT-Service, Greifenstein &nbsp;&bull;&nbsp;
-      Hans Udo Sattler &nbsp;&bull;&nbsp;
-      <code>tool-entwicklung@sattler-it.de</code></p>
+    <p>Diagnosearchieven maakt het programma zelf in ZIP-formaat; een inpakprogramma is daarvoor niet nodig.</p>
+    <div class="info">
+      <p>S-IT SSD-Check zelf is <strong>freeware</strong> van Sattler IT-Service. Het programma van derden behoudt zijn licentie; het wordt verspreid volgens de voorwaarden van de GPL.</p>
+    </div>
+  </div>
+
+  <div class="box" style="background:#EBF5FB; text-align:center; padding:24px;">
+    <p style="font-size:15px; font-weight:600; color:#2C3E50; margin-bottom:8px;">Heeft dit programma u geholpen?</p>
+    <p style="color:#7F8C8D; margin-bottom:16px;">S-IT SSD-Check wordt gratis ontwikkeld en onderhouden. Een kleine donatie helpt om het programma verder te ontwikkelen. Hartelijk dank! 🙏</p>
+    <a href="https://www.paypal.com/donate/?business=tool-entwicklung%40sattler-it.de&currency_code=EUR" target="_blank"
+       style="display:inline-block; background:#009CDE; color:#fff; font-weight:700;
+              font-size:15px; padding:10px 28px; border-radius:6px; text-decoration:none;">☕ Doneren via PayPal</a>
+    <p style="margin-top:10px; font-size:11px; color:#95A5A6;">tool-entwicklung@sattler-it.de</p>
   </div>
 
 </div>
+
+<footer>
+  <p style="margin-bottom:6px">Alle gegevens onder voorbehoud – de beoordeling is een momentopname en geen garantie over de toestand van een schijf.
+    <a href="../Lizenz-Disclaimer/Disclaimer.txt" style="color:#BDC3C7">Volledige disclaimer</a></p>
+  S-IT SSD-Check &nbsp;•&nbsp; © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Auteur: Hans Udo Sattler
+</footer>
 </body>
 </html>

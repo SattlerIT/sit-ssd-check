@@ -12,20 +12,21 @@
   header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
   header p  { font-size: 12px; color: #BDC3C7; }
   nav { background: #34495E; padding: 0 36px; display: flex; flex-wrap: wrap; gap: 2px; }
-  nav a { color: #BDC3C7; text-decoration: none; padding: 10px 16px;
+  nav a { color: #BDC3C7; text-decoration: none; padding: 10px 14px;
           font-size: 13px; display: block; }
   nav a:hover { background: #2C3E50; color: #fff; }
   .container { max-width: 920px; margin: 28px auto; padding: 0 20px 60px 20px; }
   h2 { font-size: 20px; color: #2C3E50; border-bottom: 3px solid #3498DB;
        padding-bottom: 6px; margin: 36px 0 16px 0; }
   h3 { font-size: 15px; color: #2980B9; margin: 20px 0 8px 0; }
-  h4 { font-size: 13px; color: #7F8C8D; margin: 14px 0 6px 0;
+  h4 { font-size: 13px; color: #7F8C8D; margin: 16px 0 6px 0;
        text-transform: uppercase; letter-spacing: .06em; }
   p  { margin-bottom: 10px; }
   ul, ol { padding-left: 22px; margin-bottom: 12px; }
   li { margin-bottom: 5px; }
   .box { background: #fff; border-radius: 8px; padding: 18px 22px;
          box-shadow: 0 2px 6px rgba(0,0,0,.07); margin-bottom: 16px; }
+  .box > h3:first-child { margin-top: 0; }
   .info  { background: #EBF5FB; border-left: 4px solid #3498DB;
            padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
   .warn  { background: #FEF9E7; border-left: 4px solid #F39C12;
@@ -34,27 +35,23 @@
            padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
   .danger{ background: #FDEDEC; border-left: 4px solid #E74C3C;
            padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .info p:last-child, .warn p:last-child, .tip p:last-child,
+  .danger p:last-child { margin-bottom: 0; }
   code   { background: #ECF0F1; padding: 2px 6px; border-radius: 3px;
            font-family: Consolas, monospace; font-size: 12px; }
   table  { width: 100%; border-collapse: collapse; margin: 12px 0; }
   th     { background: #2C3E50; color: #fff; padding: 8px 12px; text-align: left; }
   td     { padding: 7px 12px; border-bottom: 1px solid #ECF0F1; vertical-align: top; }
   tr:nth-child(even) td { background: #F8F9FA; }
-  .btn-demo { display: inline-block; padding: 4px 12px; border-radius: 4px;
-              font-size: 12px; font-weight: 600; color: #fff; margin: 2px;
-              white-space: nowrap; }
-  .btn-green  { background: #27AE60; }
-  .btn-blue   { background: #3498DB; }
-  .btn-orange { background: #E67E22; }
-  .btn-dark   { background: #2C3E50; }
-  .btn-red    { background: #E74C3C; }
-  .btn-grey   { background: #7F8C8D; }
+  .k { display: inline-block; padding: 1px 9px; border-radius: 4px;
+       font-size: 12px; font-weight: 600; color: #fff; background: #34495E;
+       white-space: nowrap; }
   footer { background: #2C3E50; color: #95A5A6; text-align: center;
            padding: 14px; font-size: 11px; margin-top: 40px; }
   .toc { background: #fff; border-radius: 8px; padding: 16px 22px;
          box-shadow: 0 2px 6px rgba(0,0,0,.07); margin-bottom: 28px; }
-  .toc h3 { color: #2C3E50; margin-bottom: 10px; }
-  .toc ol { padding-left: 20px; }
+  .toc h3 { color: #2C3E50; margin: 0 0 10px 0; }
+  .toc ol { padding-left: 20px; columns: 2; }
   .toc li { margin: 4px 0; }
   .toc a  { color: #3498DB; text-decoration: none; }
   .toc a:hover { text-decoration: underline; }
@@ -67,589 +64,479 @@
   .grundsatz { background:#fff; border-left:5px solid #2980B9; border-radius:0 6px 6px 0;
                padding:14px 20px; margin:14px 0; box-shadow:0 2px 6px rgba(0,0,0,.07); }
   .grundsatz h3 { margin-top:0; }
+  @media print { nav { display:none; } body { background:#fff; }
+                 .box, .grundsatz, .toc { box-shadow:none; border:1px solid #D5DBDB; } }
 </style>
 </head>
 <body>
-<div class="container">
+<header>
+  <h1>📖 S-IT SSD-Check – Help</h1>
+  <p>Version 2.0 &nbsp;•&nbsp; © 2026 Hans Udo Sattler &nbsp;•&nbsp; Sattler IT-Service, Greifenstein</p>
+</header>
 
-  <h1>📖 S-IT SSD-Check &ndash; Help</h1>
-  <p class="sub">Version 1.7 &nbsp;&bull;&nbsp; &copy; 2026 Hans Udo Sattler &nbsp;&bull;&nbsp;
-     Sattler IT-Service, Greifenstein</p>
+<nav>
+  <a href="#schnellstart">Quick start</a>
+  <a href="#fenster">Window</a>
+  <a href="#seiten">Drives</a>
+  <a href="#strategie">Assessment</a>
+  <a href="#werte">Values</a>
+  <a href="#echtheit">Authenticity</a>
+  <a href="#tempo">Speed</a>
+  <a href="#verlauf">History</a>
+  <a href="#berichte">Reports</a>
+  <a href="#anschluss">Connection</a>
+  <a href="#einstellungen">Settings</a>
+  <a href="#dateien">Files</a>
+  <a href="#faq">FAQ</a>
+  <a href="#lizenzen">Licences</a>
+</nav>
+
+<div class="container">
 
   <div class="toc">
     <h3>Contents</h3>
     <ol>
-      <li><a href="#quickstart">Quick start</a></li>
-      <li><a href="#interface">The program window at a glance</a></li>
-      <li><a href="#tabs">The tabs in detail</a></li>
-      <li><a href="#strategy">How the tool rates &ndash; the strategy</a></li>
-      <li><a href="#values">The most important values explained</a></li>
-      <li><a href="#authenticity">Authenticity check</a></li>
-      <li><a href="#history">Measurement history</a></li>
-      <li><a href="#connection">Connection &amp; readability</a></li>
-      <li><a href="#files">DIAG, report &amp; files</a></li>
+      <li><a href="#schnellstart">Quick start</a></li>
+      <li><a href="#fenster">The window at a glance</a></li>
+      <li><a href="#seiten">Drive overview and Drive details</a></li>
+      <li><a href="#strategie">How the program assesses a drive</a></li>
+      <li><a href="#werte">The most important values explained</a></li>
+      <li><a href="#echtheit">Authenticity: plausibility and capacity</a></li>
+      <li><a href="#tempo">Speed</a></li>
+      <li><a href="#verlauf">History</a></li>
+      <li><a href="#berichte">Reports</a></li>
+      <li><a href="#anschluss">Connection and readability</a></li>
+      <li><a href="#einstellungen">Settings, View, Expert mode and DIAG</a></li>
+      <li><a href="#dateien">Folders and files</a></li>
       <li><a href="#faq">Frequently asked questions</a></li>
-      <li><a href="#licences">Third-party programs &amp; licences</a></li>
+      <li><a href="#lizenzen">Third-party software and licences</a></li>
     </ol>
   </div>
 
-  <!-- QUICK START -->
-  <h2 id="quickstart">1. Quick start</h2>
+  <h2 id="schnellstart">1. Quick start</h2>
   <div class="box">
-    <h3>Checking a drive in 3 steps</h3>
+    <h3>Checking a drive in three steps</h3>
     <ol>
-      <li><strong>Start the program</strong> &ndash; double-click
-          <code>S-IT-SSD-Check.exe</code>. Administrator rights are requested
-          automatically (they are needed for reading the values).</li>
-      <li><strong>Select a drive</strong> &ndash; choose the drive to be checked
-          in the box at the top (connection, size, drive letter and model are
-          shown).</li>
-      <li><strong>Check</strong> &ndash; click
-          <span class="btn-demo btn-green">&#9654; Check now</span>. The tabs
-          then fill with the results.</li>
+      <li><strong>Start the program</strong> – double-click <code>s-it-ssd-start.exe</code>. Windows asks for administrator rights; they are needed to read the drives.</li>
+      <li><strong>Wait</strong> – The program detects all drives and checks them one after the other. This takes a few seconds per drive, and nothing is changed in the process. Afterwards the <span class="k">Drive overview</span> shows the condition next to each drive.</li>
+      <li><strong>Click a drive</strong> – A click on a row selects the drive. <span class="k">Drive details</span> on the left then shows the verdict, the reasons and a recommendation.</li>
     </ol>
     <div class="tip">
-      <strong>Tip:</strong> For second-hand drives it is worth looking at the
-      <span class="btn-demo btn-blue">&#128270; Authenticity</span> tab after
-      the check &ndash; it detects the usual second-hand tricks such as reset
-      counters.
+      <p><strong>Tip:</strong> For a drive bought second-hand or a strikingly cheap USB storage device, the <span class="k">Authenticity</span> page is worth a visit afterwards. It checks whether the reported values fit together and whether the stated capacity really exists.</p>
+    </div>
+    <p>The result can be saved at the bottom right as a <span class="k">Short report</span> or <span class="k">Full report</span>, for printing or passing on.</p>
+  </div>
+
+  <h2 id="fenster">2. The window at a glance</h2>
+  <div class="box">
+    <p>The window has three parts: the sidebar with the pages on the left, the selected page in the middle, and the footer with the status of the check and the reports at the bottom.</p>
+    <h3>The sidebar</h3>
+    <table>
+      <tr><th style="width:230px">Entry</th><th>What you find there</th></tr>
+      <tr><td><strong>Drive overview</strong></td><td>All drives of this computer with their condition, the storage band and the assigned drive letters. This is where you select and check.</td></tr>
+      <tr><td><strong>Drive details</strong></td><td>Verdict, reasons and recommendation for the selected drive, with all values in three columns below.</td></tr>
+      <tr><td><strong>Authenticity</strong></td><td>Two additional checks: whether the reported values fit together and whether the stated capacity exists.</td></tr>
+      <tr><td><strong>Speed</strong></td><td>Measures on request how fast the drive reads and writes, and rates the result by the type of connection.</td></tr>
+      <tr><td><strong>History</strong></td><td>Shows how the values of a drive have developed over several checks.</td></tr>
+      <tr><td><strong>SMART details, Raw values</strong></td><td>Visible in expert mode only: all reported individual values and the data exactly as it was read.</td></tr>
+      <tr><td><strong>Settings</strong></td><td>How the program behaves: check at start-up, serial number, history, expert mode.</td></tr>
+      <tr><td><strong>View</strong></td><td>How it looks: colours, language, scaling and window size.</td></tr>
+      <tr><td><strong>Help, Manual, DIAG</strong></td><td>This help and the manual as a PDF, in German or English. DIAG only appears when it is switched on under Settings, and is intended for program testers and as feedback for development.</td></tr>
+    </table>
+    <h3>The “Selected” box</h3>
+    <p>On every page that refers to a single drive you will find the <strong>Selected</strong> box with manufacturer, capacity and type, the device path, the drive letters and the serial number. This way it is always clear which drive the page belongs to. To change the drive, go to the <span class="k">Drive overview</span>.</p>
+    <h3>The footer</h3>
+    <p>On the left you see what the program is doing or has done last. Next to it a flag with an abbreviation shows the selected language. On the right are the buttons <span class="k">Short report</span> and <span class="k">Full report</span>; they always apply to the selected drive.</p>
+    <div class="info">
+      <p><strong>Colours and size:</strong> Under <span class="k">View</span> you can choose between six colour modes from dark to light. The traffic-light colours are the same in all colour modes. You can also change the scaling there if window and text appear too small or too large.</p>
     </div>
   </div>
 
-  <!-- INTERFACE -->
-  <h2 id="interface">2. The program window at a glance</h2>
+  <h2 id="seiten">3. Drive overview and Drive details</h2>
   <div class="box">
-    <h3>Buttons below the drive selection</h3>
+    <h3>Drive overview</h3>
+    <p>For each drive the list shows type, connection, device, capacity, drive letters, model and condition. The <strong>Condition</strong> column contains only a short word; the reasons are on the <span class="k">Drive details</span> page.</p>
     <table>
-      <tr><th style="width:220px">Button</th><th>Function</th></tr>
-      <tr><td><span class="btn-demo btn-blue">&#8635; Refresh</span></td>
-          <td>Reads the list of connected drives again</td></tr>
-      <tr><td><span class="btn-demo btn-green">&#9654; Check now</span></td>
-          <td>Starts reading and rating the selected drive. The display fills
-              within a few seconds.</td></tr>
-      <tr><td><span class="btn-demo btn-dark">&#128196; Report</span></td>
-          <td>Saves the result as an HTML file &ndash; for keeping, printing or
-              passing on. The report is laid out for A4; Ctrl+P in the browser
-              with the destination &ldquo;Save as PDF&rdquo; produces a clean
-              PDF.</td></tr>
+      <tr><th style="width:250px">Condition</th><th>Meaning</th></tr>
+      <tr><td><strong>Very good, Good, SMART o.k.</strong></td><td>Checked and in order. For hard disks the wording is “SMART o.k.” (see section 4).</td></tr>
+      <tr><td><strong>Watch</strong></td><td>Checked, with something that stands out. The drive works; what was noticed and what follows from it is explained in the drive details.</td></tr>
+      <tr><td><strong>Replace!, Errors – check</strong></td><td>There is evidence of a defect.</td></tr>
+      <tr><td><strong>Capacity counterfeit</strong></td><td>The capacity check has proven that less storage exists than stated. This finding takes precedence over all other values.</td></tr>
+      <tr><td><strong>No SMART values</strong></td><td>The drive was checked, but no operating values are available. For USB flash drives and memory cards this is the normal case and not a fault.</td></tr>
+      <tr><td><strong>not yet checked</strong></td><td>Nothing has been read for this drive yet.</td></tr>
     </table>
-
-    <h3>Buttons in the header (always visible)</h3>
-    <table>
-      <tr><th style="width:220px">Button</th><th>Function</th></tr>
-      <tr><td><span class="btn-demo" style="background:#5D6D7E;">&#9881; Settings</span></td>
-          <td>Everything concerning the <em>behaviour</em> of the program:
-              language (Deutsch, English, Nederlands), automatic speed test,
-              DIAG menu and the measurement history. Each area has an
-              <span class="badge">&#9432;</span> with an explanation. After
-              changing the language the program restarts.</td></tr>
-      <tr><td><span class="btn-demo" style="background:#5D6D7E;">&#128421; View</span></td>
-          <td>Everything concerning the <em>window</em>: display size
-              (80&nbsp;%&ndash;200&nbsp;% or <em>&#8635; Automatic</em>) and
-              saving the window size. After changing the size the program
-              restarts.</td></tr>
-      <tr><td><span class="btn-demo" style="background:#1A5276;">? Help</span></td>
-          <td>Opens this help</td></tr>
-    </table>
-    <p>Press <strong>ESC</strong> to close the program.</p>
-
+    <p><span class="k">Re-scan</span> looks for the connected drives again, for example after plugging in a USB storage device. <span class="k">Check now</span> reads the selected drive; the button is only active as long as the drive has not been checked. If several drives are unchecked, a notice box offers <span class="k">Check all</span>.</p>
+    <h4>Storage of this computer</h4>
+    <p>The band below the list shows all drives in proportion to their capacity. The colour of each block gives the status: checked and in order, checked with something that stands out, finding, no SMART values available, or not yet checked. The legend is below it.</p>
+    <h4>Assigned drive letters</h4>
+    <p>Below that, every drive letter appears as a tile with its label and usage. Network drives and drives provided by a program (a cloud storage, for example) are marked “not checkable”: there is no storage device of this computer behind them.</p>
     <div class="info">
-      <strong>On the display size:</strong> The program chooses it at first
-      start so that the window fits on the screen with room to work beside it.
-      The background: the window has a fixed layout, and on a small notebook
-      screen at 100&nbsp;% it would be cut off at the bottom. If everything
-      looks too small or too large, set the size by hand in the
-      <span class="btn-demo" style="background:#5D6D7E;">&#128421; View</span>
-      menu &ndash; the setting is remembered.
-    </div>
-
-    <div class="info">
-      <strong>On the language:</strong> German is built into the program and
-      needs no additional file. English and Dutch come as language packs next
-      to the program. The code with the flag at the bottom right shows which
-      language is running.
+      <p><strong>About capacity figures:</strong> The program states the capacity the way it is printed on the packaging – in steps of one thousand (1 TB = 1000 GB). Windows calculates in steps of 1024 and therefore shows a smaller number for the same drive, for example 931 GB for a 1 TB drive. Both figures mean the same amount.</p>
     </div>
   </div>
-
-  <!-- TABS -->
-  <h2 id="tabs">3. The tabs in detail</h2>
   <div class="box">
-    <h3>&#128202; Overview</h3>
-    <p>All measured values at a glance, arranged in three columns:</p>
+    <h3>Drive details</h3>
+    <p>At the top is the verdict: a word in the traffic-light colour, the remaining life, a forecast and a recommendation. <strong>More about the forecast</strong> explains what the forecast is based on.</p>
+    <p>Below are the values in three columns. <strong>Drive</strong>: model, manufacturer, check number, firmware, interface and capacity. <strong>Condition</strong>: SMART status, service life, spare blocks, power-on hours, temperature and amount of data written. <strong>Error counters</strong>: reallocated sectors, pending sectors, uncorrectable sectors, reported read errors, media errors, CRC errors and the cycle counters. If you want to know whether there is a defect, look at the third column.</p>
+    <h4>The traffic light</h4>
     <ul>
-      <li><strong>Drive</strong> &ndash; model, manufacturer, serial number,
-          firmware, interface, capacity</li>
-      <li><strong>Condition</strong> &ndash; SMART status, remaining life, spare
-          blocks, power-on hours, temperature, data written, Windows TRIM</li>
-      <li><strong>Error counters</strong> &ndash; reallocated sectors, pending
-          sectors, offline uncorrectable sectors, reported read errors, media
-          errors, CRC errors and the cycle counters</li>
+      <li><span class="ampel" style="background:#27AE60;"></span><strong>Very good</strong> – 95 % remaining life or more: hardly any wear, no errors; fit for unrestricted use</li>
+      <li><span class="ampel" style="background:#2ECC71;"></span><strong>Good</strong> – 80 to 94 % remaining life: well preserved, no errors; also fit for unrestricted use</li>
+      <li><span class="ampel" style="background:#F1C40F;"></span><strong>Still good</strong> – noticeably used, but without errors; fine for everyday use</li>
+      <li><span class="ampel" style="background:#E67E22;"></span><strong>Caution</strong> – heavily used, or with an irregularity that is not yet confirmed; the drive works, an up-to-date backup becomes important</li>
+      <li><span class="ampel" style="background:#E74C3C;"></span><strong>Replace!</strong> – there is evidence of a defect, or the flash reserve is demonstrably used up; replace</li>
+      <li><span class="ampel" style="background:#7F8C8D;"></span><strong>No condition assessment possible</strong> – no SMART values are available; the program then gives no verdict</li>
+      <li><span class="ampel" style="background:#E74C3C;"></span><strong>Counterfeit</strong> – the capacity check has proven that less storage exists than stated</li>
     </ul>
-    <p>Anyone who wants to know &ldquo;is this thing broken?&rdquo; looks at the
-       third column. Values above 0 appear in red there.</p>
-
-    <h3>&#128295; SMART details</h3>
-    <p>The SMART values in detail, exactly as the drive reports them &ndash; for
-       checking and for specialists.</p>
-
-    <h3>&#128161; Condition &amp; advice</h3>
-    <p>The verdict in plain words, with its reasoning, the values it rests on
-       and a recommendation. The rating means:</p>
-    <ul>
-      <li><span class="ampel" style="background:#27AE60;"></span><strong>Very good</strong>
-          &ndash; from 95&nbsp;% remaining life: hardly any wear, no errors;
-          usable without limits</li>
-      <li><span class="ampel" style="background:#2ECC71;"></span><strong>Good</strong>
-          &ndash; 80 to 94&nbsp;% remaining life: well preserved, no errors;
-          likewise usable without limits. The text names the share already used
-          up &ndash; that belongs in the price when buying second-hand</li>
-      <li><span class="ampel" style="background:#F1C40F;"></span><strong>Still good</strong>
-          &ndash; noticeably used, but without errors; fine for everyday use</li>
-      <li><span class="ampel" style="background:#E67E22;"></span><strong>Caution</strong>
-          &ndash; clearly worn; only for non-critical data</li>
-      <li><span class="ampel" style="background:#E74C3C;"></span><strong>Replace!</strong>
-          &ndash; proven defect or life used up; replace it</li>
-      <li><span class="ampel" style="background:#95A5A6;"></span><strong>No data</strong>
-          &ndash; the drive supplies no SMART values; no verdict possible</li>
-    </ul>
+    <p>For hard disks the words are <strong>SMART o.k.</strong>, <strong>SMART o.k. – watch</strong> and <strong>Errors – check</strong>, because different criteria apply there (see section 4).</p>
+    <p><strong>Very good</strong> and <strong>Good</strong> are both green and both fit for unrestricted use. The difference only tells you how much of the service life has already been used; when buying second-hand, that belongs in the price. Yellow and orange are both called “Watch” in the drive overview.</p>
+    <h4>The ⓘ and the yellow number</h4>
     <div class="info">
-      <strong>Very good</strong> and <strong>Good</strong> are both green and
-      both suitable without limits &ndash; <em>Good</em> in a slightly lighter
-      shade so the two steps can be told apart at a glance. The distinction only
-      says how much life has already been used. Removing a healthy SSD because
-      of <em>Good</em> would make no sense.
+      <p><strong>ⓘ</strong> next to a label explains the value in general. It is always there, regardless of the drive being checked.</p>
+      <p><span class="ziffer">1</span> after a value reports a finding on exactly this drive. The number only appears when there is something to report; the explanation is in a box with the same number below the three columns.</p>
     </div>
-    <p>For hard disks the wording is &ldquo;SMART o.k.&rdquo; or &ldquo;SMART
-       o.k. &ndash; watch&rdquo;, because different standards apply there (see
-       <a href="#strategy">section 4</a>).</p>
-
-    <h3>&#128270; Authenticity</h3>
-    <p>Checks whether the reported values fit together &ndash; see
-       <a href="#authenticity">section 6</a>.</p>
-
-    <h3>&#9889; Speed</h3>
-    <p>Writes a test file to the drive and reads it back: reading with cache,
-       reading without cache, sequential writing. &ldquo;Without cache&rdquo; is
-       the realistic figure, writing the most reliable one.</p>
-    <p>Hard disks are rated by their own standard &ndash; a healthy older SSD or
-       hard disk is simply slower by modern measures without anything being
-       wrong. Over USB the figures are naturally lower than with a direct
-       connection.</p>
-    <div class="tip">
-      Under <span class="btn-demo" style="background:#5D6D7E;">&#9881; Settings</span>
-      the test can be set to run automatically after every check
-      (<em>&#9889; Auto speed test</em>).
-    </div>
-
-    <h3>&#128200; History</h3>
-    <p>Shows how this drive's values have developed across earlier checks
-       &ndash; a verdict for the whole period at the top, the values with their
-       change below, a chart at the bottom. The tab is empty at first start and
-       fills with every check; existing reports and DIAG archives can be
-       imported.</p>
-    <p>Described in detail in <a href="#history">section 7</a>.</p>
+    <h4>Serial number and check number</h4>
+    <p>The <strong>check number</strong> is calculated from model and serial number. It identifies the same drive in the same way at every check, but the serial number cannot be derived from it. Whether the serial number is shown as well is up to you under <span class="k">Settings</span>. Switched on, it is needed when a report goes to a dealer as evidence; switched off, only the check number appears everywhere.</p>
   </div>
 
-  <!-- STRATEGY -->
-  <h2 id="strategy">4. How the tool rates &ndash; the strategy</h2>
-  <div class="box">
-    <p>Five principles decide what the tool says. They are disclosed here so
-       that every verdict can be understood &ndash; and questioned.</p>
-
-    <div class="grundsatz">
-      <strong>Principle 1: Wear and defect are two different things</strong>
-      <p>The remaining life quantifies only the arithmetically remaining flash
-         life &ndash; how much of the write budget the manufacturer designed for
-         is left. It says nothing about whether the drive is losing sectors
-         right now. A drive can report 100&nbsp;% and still be defective.
-         Therefore the error counters count independently of the wear value: if
-         they show a defect, the verdict is red no matter how good the wear
-         value looks.</p>
-    </div>
-
-    <div class="grundsatz">
-      <strong>Principle 2: Red only with proof</strong>
-      <p>A red verdict needs hard evidence: reallocated sectors, pending
-         sectors, uncorrectable sectors, reported read errors, media errors, a
-         failed SMART self-test or spare blocks below the manufacturer's
-         threshold. A merely low wear value does not suffice. This is
-         deliberate: a false alarm costs a working drive.</p>
-    </div>
-
-    <div class="grundsatz">
-      <strong>Principle 3: Implausible values are discarded, not asserted</strong>
-      <p>Drives sometimes report nonsense &ndash; a write volume that is
-         impossible in the given running time, a temperature of &minus;128&nbsp;&deg;C,
-         a wear value reported the wrong way round. Such values are rejected and
-         shown as &ldquo;n/a&rdquo; with the reason, instead of being passed on
-         as a figure. An honest gap is better than a confident wrong number.</p>
-    </div>
-
-    <div class="grundsatz">
-      <strong>Principle 4: SSD and hard disk are rated differently</strong>
-      <p>Hard disks have no flash wear, so there is no remaining life in percent
-         for them. What is rated is the actual error state &ndash; SMART status
-         and sector values. A high running time leads to a yellow verdict,
-         because backups matter more from then on; it never leads to red on its
-         own.</p>
-    </div>
-
-    <div class="grundsatz">
-      <strong>Principle 5: Gaps in the data are disclosed</strong>
-      <p>Not every drive reports every value, and not every adapter passes
-         everything through. Where something is missing, it says so &ndash;
-         including why. The rating then rests on what is available, and that is
-         stated.</p>
+  <h2 id="strategie">4. How the program assesses a drive</h2>
+  <p>This section explains <em>why</em> the program arrives at its verdict. You should be able to follow it rather than simply having to believe it.</p>
+  <div class="grundsatz">
+    <h3>Principle 1: Wear and defect are two different things</h3>
+    <ul>
+      <li><strong>Wear</strong> answers: how much flash reserve is arithmetically left? This is found in the remaining life and the amount of data written.</li>
+      <li><strong>Defect</strong> answers: is data being lost on this drive <em>right now</em>? This is found in the error counters.</li>
+    </ul>
+    <div class="danger">
+      <p>The two are independent of each other. An SSD can be reported with 100 % remaining life while sectors are unreadable at the same time. Therefore: <strong>A proven defect takes precedence over any good wear value.</strong></p>
     </div>
   </div>
+  <div class="grundsatz">
+    <h3>Principle 2: Red only with evidence</h3>
+    <p>A red verdict devalues a drive. As long as a drive works flawlessly, it is therefore rated yellow or orange at most – no matter how old it is and how high individual values are. The program only gives red if at least one of these pieces of <strong>evidence</strong> is present:</p>
+    <ul>
+      <li>The SMART self-assessment is reported as failed</li>
+      <li>Pending sectors – areas that could not be read reliably</li>
+      <li>Offline uncorrectable sectors – the data in them is lost</li>
+      <li>Media errors (on NVMe SSDs)</li>
+      <li>Ten or more reallocated sectors</li>
+      <li>Ten or more reported read errors</li>
+      <li>Spare blocks below the manufacturer's threshold</li>
+    </ul>
+    <p>There is one more case without a defect: if remaining life and amount written together show that the flash reserve of an SSD is almost used up and it will soon be readable only, red is given as well. If only a critical remaining life is reported without any other measured value confirming it, the verdict stays orange, with a note that the value is unconfirmed.</p>
+    <p><strong>An exception for pending sectors:</strong> On SSDs of certain manufacturers this counter is known to jump briefly to a small value and fall back to 0 without any defect. If a value above 0 is read there for the first time, the verdict is therefore “Watch” at first. It only becomes evidence if it is still present at a later check, on the following day at the earliest. The history must be switched on for this.</p>
+  </div>
+  <div class="grundsatz">
+    <h3>Principle 3: Implausible values are discarded</h3>
+    <p>Reported values are occasionally wrong. If an SSD is reported with 0.3 GB written after four years of operation, then nothing special is found about the SSD checked; instead, the counter is reporting an unusable value.</p>
+    <p>The program checks such values for plausibility. Whatever fails the check is <strong>discarded</strong> and is not used in the assessment. The display then shows <code>n/a</code>, and the yellow number gives the reason.</p>
+    <div class="info">
+      <p>For the same reason a value that is not reported is shown as <code>n/a</code> and not as <code>0</code>. A zero would claim a measurement that does not exist.</p>
+    </div>
+  </div>
+  <div class="grundsatz">
+    <h3>Principle 4: SSDs and hard disks are assessed differently</h3>
+    <p>An <strong>SSD</strong> wears through writing. Power-on hours say almost nothing about its condition – an SSD can run for years and hardly be worn.</p>
+    <p>A <strong>hard disk</strong> has no flash wear, but mechanics. What is assessed is therefore its actual error state. Power-on hours are taken into account in addition: according to long-term data from large data centres, the failure rate rises noticeably after about five years of continuous operation. From around 50,000 hours the program therefore sets an error-free hard disk to yellow – not because there is a defect, but because backups become more important. A long running time alone does not lead to red.</p>
+  </div>
+  <div class="grundsatz">
+    <h3>Principle 5: Gaps in the data are disclosed</h3>
+    <p>If a value could not be read or had to be discarded, this is stated at the place of the value itself and in the report. You should be able to see what a verdict is based on and what it is not based on.</p>
+    <p>That is also why the colour <strong>grey</strong> exists. It does not mean “bad”, it means “no values are available for this”. The program does not give a verdict without a basis.</p>
+  </div>
+  <div class="danger">
+      <p><strong>The limit of every check:</strong> The program states what can be measured, not what will happen. Even a drive rated green can fail tomorrow – for example through an electronics defect that no SMART value announces. Conversely, a drive rated red can still run for months. <strong>A check is no substitute for a backup.</strong></p>
+  </div>
 
-  <!-- VALUES -->
-  <h2 id="values">5. The most important values explained</h2>
+  <h2 id="werte">5. The most important values explained</h2>
   <div class="box">
     <table>
-      <tr><th style="width:210px">Value</th><th>What it means</th></tr>
-      <tr><td><strong>Remaining life</strong></td>
-          <td>For SSDs the key figure. Refers to the write volume the
-              manufacturer designed for. 100&nbsp;% means: practically unused.</td></tr>
-      <tr><td><strong>Life used</strong></td>
-          <td>The counterpart, reported by many drives directly.</td></tr>
-      <tr><td><strong>Data written</strong></td>
-          <td>Total amount written over the drive's life. Only meaningful in
-              relation to capacity: 10&nbsp;TB is a great deal on a 256&nbsp;GB
-              SSD and almost nothing on a 4&nbsp;TB one.</td></tr>
-      <tr><td><strong>Power-on hours</strong></td>
-          <td>For SSDs no measure of wear &ndash; a drive can run for years
-              without being worn. For hard disks the failure rate rises
-              statistically with the hours.</td></tr>
-      <tr><td><strong>Reallocated sectors</strong></td>
-          <td>Areas the drive has replaced from its reserve. 0 on a healthy
-              drive.</td></tr>
-      <tr><td><strong>Pending sectors</strong></td>
-          <td>Areas the drive could not read reliably and has marked. Above 0
-              means: there is data the drive cannot currently read reliably.</td></tr>
-      <tr><td><strong>Offline uncorrectable</strong></td>
-          <td>Areas that could not be saved even with all correction methods.
-              The data in them is already lost.</td></tr>
-      <tr><td><strong>Reported read errors</strong></td>
-          <td>How often the drive was asked to read an area and could not
-              deliver it. This counter closes a gap: a drive can only
-              <em>replace</em> a bad area when it is <em>written to</em> again
-              &ndash; with data that is only ever read, the reallocated count
-              stays at 0 although areas have long stopped being delivered.</td></tr>
-      <tr><td><strong>CRC errors</strong></td>
-          <td>Transmission errors on the connection, not on the drive itself.
-              The counter is cumulative and never reset, so it travels with the
-              drive. Only a <em>rising</em> value indicates a current problem
-              &ndash; then check cable, adapter or port.</td></tr>
-      <tr><td><strong>Load/unload cycles</strong></td>
-          <td>Hard disks only: how often the heads have been parked. Unusually
-              frequent parking wears the mechanics; it does not enter the
-              rating.</td></tr>
-      <tr><td><strong>Temperature</strong></td>
-          <td>Normal operating values are 30 to 50&nbsp;&deg;C. A warning
-              appears above 65&nbsp;&deg;C.</td></tr>
+      <tr><th style="width:200px">Value</th><th>Meaning</th></tr>
+      <tr><td><strong>SMART status</strong></td><td>The self-assessment reported for the drive. <code>PASSED</code> means passed – a rough statement; <code>PASSED</code> is frequently reported for drives with defects, too. <code>n/a</code> means no assessment is reported. That is something different from a failed test.</td></tr>
+      <tr><td><strong>Remaining life</strong></td><td>On SSDs the remaining flash reserve (100 % = as new). Decreases with the amount of data written. Says nothing about errors that already exist.</td></tr>
+      <tr><td><strong>Spare blocks</strong></td><td>Replacement capacity for failed areas. If the value drops below the manufacturer's threshold, this is evidence of a defect.</td></tr>
+      <tr><td><strong>Written so far (TBW)</strong></td><td>The total amount of data written to the SSD – the measure of wear. It only becomes meaningful in relation to the capacity: 10 TB is a great deal on a 256 GB SSD and almost nothing on a 4 TB one.</td></tr>
+      <tr><td><strong>Power-on hours</strong></td><td>Pure switched-on time. <code>0 h</code> stands for a brand-new drive, <code>n/a</code> only if the value is not reported. Not a measure of wear on SSDs, a statistical risk factor on hard disks.</td></tr>
+      <tr><td><strong>Temperature</strong></td><td>The current temperature of the drive. The value from which the program warns depends on the type; an NVMe SSD gets warmer in operation than a hard disk.</td></tr>
+      <tr><td><strong>Reallocated sectors</strong></td><td>Areas that have already been replaced by spare capacity. A few are uncritical; from ten on it counts as evidence of a defect.</td></tr>
+      <tr><td><strong>Pending sectors</strong></td><td>Areas that could not be read reliably and are flagged for checking. A value above 0 is evidence of a defect (for the exception see section 4, principle 2).</td></tr>
+      <tr><td><strong>Offline uncorrectable</strong></td><td>Areas that were no longer readable even with all correction methods – the data in them is lost. Any value above 0 is evidence of a defect.</td></tr>
+      <tr><td><strong>Reported read errors</strong></td><td>Areas that were to be read and could not be delivered – the computer received a read error. This counter is necessary because an area that is no longer readable can only be replaced when it is <em>written</em> to again: with data that is only read – photos, archives, old backups – the reallocated sectors stay at 0. From ten on it counts as evidence of a defect; a smaller number of individual incidents can stem from a loose contact or a power failure during reading.</td></tr>
+      <tr><td><strong>Media errors</strong></td><td>The corresponding figure on NVMe SSDs. Above 0 is evidence of a defect.</td></tr>
+      <tr><td><strong>CRC errors</strong></td><td>Transmission errors on the <em>connection</em> – cable, plug or USB bridge – not on the drive itself. The counter is never reset: a constant value means no new errors, only a rising one points to a current problem. High older values do not lead to a lower rating.</td></tr>
+      <tr><td><strong>Load/unload cycles</strong></td><td>Hard disks only: how often the heads were parked. The usual design figure is around 300,000. Considerably more indicates frequent head parking – mechanical wear, but no defect and no lower rating.</td></tr>
+      <tr><td><strong>Start/stop cycles</strong></td><td>Spin-ups of a hard disk's mechanics.</td></tr>
+      <tr><td><strong>Power cycles</strong></td><td>How often the drive was switched on. If power losses are reported as well, the yellow number gives their share and what it means.</td></tr>
+      <tr><td><strong>Windows TRIM</strong></td><td>A Windows setting for all SSDs, not a property of the individual drive.</td></tr>
+      <tr><td><strong>Check number</strong></td><td>Calculated by the program from model and serial number; identifies the drive without revealing the serial number.</td></tr>
     </table>
-
-    <h3>The yellow figure and the &#9432;</h3>
-    <p>Where a value needs explaining, the tool marks it: a
-       <span class="ziffer">1</span> behind a figure opens a plain-language
-       assessment of exactly that value. The <span class="badge">&#9432;</span>
-       next to a label opens the general explanation. Neither changes the
-       verdict &ndash; they explain it.</p>
   </div>
 
-  <!-- AUTHENTICITY -->
-  <h2 id="authenticity">6. Authenticity check</h2>
+  <h2 id="echtheit">6. Authenticity: plausibility and capacity</h2>
+  <p>The <span class="k">Authenticity</span> page asks two questions that belong together: are the values reported for the drive correct – and is the stated capacity correct? The first question is answered by the reported values themselves, the second only by a measurement. That is why two checks are offered there.</p>
   <div class="box">
-    <p>This check compares the reported values against each other. Only a few
-       hours of running time but sectors already replaced? Barely any operating
-       time but terabytes written? Such contradictions point to reset counters
-       &ndash; used drives sold as new.</p>
+    <h3>Plausibility check – Are the values unaltered?</h3>
+    <p>This check looks for internal contradictions in the SMART values and thereby detects the most common trick with second-hand goods: reset counters, or a drive sold as “new” that has in fact been used. Running time, wear, amount written and error counters are compared. If earlier measurements exist in the history, they are included: a counter that has become smaller stands out.</p>
+    <p>It is started with <span class="k">Check values</span>; the result is there immediately. It only reads. The ⓘ explains what exactly is compared.</p>
+    <p>The thresholds are deliberately cautious so that drives in as-new condition are not reported as conspicuous. A green result means: no indications of altered values found.</p>
+    <div class="info">
+      <p><strong>What this check cannot answer:</strong> whether the stated capacity really exists. A controller that reports “2 TB” does so even if only 32 GB are actually present behind it. No contradiction can then be derived from the reported values. Only the capacity check uncovers the discrepancy and identifies the storage device as a counterfeit.</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>Capacity check – Is the stated capacity genuine?</h3>
+    <p>This check establishes whether the storage device really has the stated capacity. Here the program measures for itself and goes beyond reading reported values.</p>
+    <p>It can be useful for every storage device from an unknown source: market and auction goods, strikingly cheap USB flash drives and memory cards, hard disks and SSDs from computers bought second-hand. For a drive you bought new from a dealer yourself, it is not necessary.</p>
+    <p>It is started with <span class="k">Measure capacity</span> and takes about half a minute. Beforehand a window names the storage device, its stated capacity and the procedure.</p>
+    <h4>How the measurement works</h4>
+    <p>The program writes a test pattern at around 500 places distributed over the entire address range and reads it back. Each pattern contains the address it was written to. If the pattern of a <em>different</em> address comes back at one place, this proves that there is no separate storage at the requested address.</p>
+    <p>The <strong>entire storage device</strong> is measured: across all partitions and also across the space that belongs to no partition. Because only samples are written, this does not take longer even with several terabytes.</p>
+    <p>During the measurement all drives of this storage device are locked and not accessible in Explorer. All files on it must be closed for this; the program closes open Explorer windows itself after asking.</p>
+    <h4>What happens to the existing data</h4>
+    <p>The content of each sample place is read beforehand and written back unchanged afterwards. The first and the last megabyte remain untouched – the partition table and its backup copy are located there. A few megabytes are moved in the process, not the content of the whole storage device.</p>
+    <p><strong>For technical reasons:</strong> On a counterfeit storage device the content cannot be preserved completely. Less storage is present on it than stated. Whatever is written beyond the storage actually present lands at the beginning again and overwrites the data stored there. On such a device this already happens in normal use, and that is exactly what the measurement proves. Existing data should therefore be backed up before the measurement.</p>
+    <h4>The result</h4>
+    <table>
+      <tr><th style="width:230px">Result</th><th>Meaning</th></tr>
+      <tr><td><strong>Capacity confirmed</strong></td><td>At all places across the stated capacity, data was written and read back unchanged. The capacity is proven.</td></tr>
+      <tr><td><strong>Capacity counterfeit</strong></td><td>Beyond a certain limit, foreign content, zeros or errors come back. The limit found is given in the result. This finding takes <strong>precedence over all other values</strong> and appears in the heading of the report. Such a storage device should be sent back to the seller.</td></tr>
+      <tr><td><strong>Only partly tested</strong></td><td>Only part of the address range could be reached; this part is proven. The result says nothing about the rest. It usually helps to close all files and Explorer windows on the storage device and measure again.</td></tr>
+      <tr><td><strong>Read errors – not a counterfeit</strong></td><td>Individual places did not come back unchanged, but places behind them did so flawlessly. A counterfeit capacity does not stop in the middle – this points to unreadable areas and not to a counterfeit.</td></tr>
+      <tr><td><strong>No assessment possible</strong></td><td>Writing was not possible. This is a statement about this computer and not about the storage device (see below).</td></tr>
+    </table>
+    <div class="info">
+      <p>A place where Windows refused access is recorded by the program as <strong>untested</strong> – never as an indication of a counterfeit.</p>
+    </div>
+    <h4>The display</h4>
+    <p>During the measurement a window draws along. The <strong>ring</strong> shows the ratio of stated capacity to capacity proven usable, with the share as a number in the middle. The <strong>band</strong> shows the position on the storage device: the beginning on the left, the end on the right, with the test places on it.</p>
+    <p>The colours: green proven usable, red proven not to exist, light grey not tested, dark grey tested but not readable. With a counterfeit you can see at once that storage only exists in the first part of the stated capacity.</p>
+    <h4>When a security program prevents the measurement</h4>
+    <p>This case is frequent, and the program reports it clearly: <strong>“No write access possible”</strong>. It also names the security programs running on this computer.</p>
+    <p><strong>For technical reasons:</strong> Programs that protect from encryption trojans prevent write access to storage devices, because such a trojan does the same thing as this measurement – it writes across the entire device. The protection also applies with administrator rights and does not always announce itself.</p>
+    <p>This is how the measurement becomes possible: pause the protection of the program concerned for the duration of the measurement and switch it on again afterwards. Depending on the program the setting is called <em>Active Protection</em>, <em>Ransomware protection</em> or <em>Controlled folder access</em> and is found where the program manages its real-time protection. It is also part of backup programs, not only of virus scanners.</p>
     <div class="warn">
-      <strong>What this check cannot do:</strong> A faked capacity &ndash; a
-      manipulated controller reporting more space than the chip holds &ndash;
-      cannot be detected this way. That needs a full write and read test across
-      the whole drive.
+      <p><strong>Good to know:</strong> An update can switch a disabled protection back on without saying so. If the message appears again although the protection was switched off, you should open the security program and check there once more.</p>
+    </div>
+    <h4>Which storage devices are measured</h4>
+    <p>Storage devices on a USB port and built-in ones are measured, provided all their drives can be locked. <strong>The system and boot drive are excluded</strong>; the button is disabled there, and the reason is given next to it: the existing content is only preserved as long as nobody else writes to the device during the measurement, and the drive Windows runs from cannot be locked. A system drive is therefore measured on another computer, connected via an adapter.</p>
+  </div>
+
+  <h2 id="tempo">7. Speed</h2>
+  <div class="box">
+    <p>The <span class="k">Speed</span> page measures on request how fast the selected drive reads and writes. For this a test file of 256 MB is created and removed again after the measurement; the existing data remains unchanged. The measurement runs in three passes. The first one serves as a warm-up; the mean of the two following ones is displayed.</p>
+    <p>The result is shown in tiles:</p>
+    <table>
+      <tr><th style="width:180px">Tile</th><th>What it shows</th></tr>
+      <tr><td><strong>Read</strong></td><td>The read speed in MB/s, with a bar below showing the range that is usual for this connection.</td></tr>
+      <tr><td><strong>Write</strong></td><td>The write speed, rated in the same way.</td></tr>
+      <tr><td><strong>Connection</strong></td><td>The connection through which the drive runs on this computer. It determines which speed can be reached at all.</td></tr>
+      <tr><td><strong>Read with cache</strong></td><td>This value does not come from the drive but from the main memory: Windows still holds the test file and returns it without asking the drive. It is not used in any rating and is only shown because other programs display it as a peak value.</td></tr>
+    </table>
+    <p>Under <strong>For comparison</strong> you find reference values per connection, with a mark at the measured value. Speed is rated separately from condition and by the standard of the drive type: an error-free older SSD or hard disk is slower by today's standards without there being a defect. Over USB the values are lower than with a direct connection, and USB flash drives are compared with USB flash drives.</p>
+    <p>If a measurement takes longer than 90 seconds, it is ended and the result is marked accordingly. If a storage device has no free space or no writable file system, the program offers <span class="k">Measure reading only</span>. Then only the read speed is determined.</p>
+    <div class="tip">
+      <p><strong>Tip:</strong> With <span class="k">Measure again</span> the measurement can be repeated. For a meaningful result no other programs should access the drive in the meantime.</p>
     </div>
   </div>
 
-  <!-- HISTORY -->
-  <h2 id="history">7. Measurement history</h2>
+  <h2 id="verlauf">8. History</h2>
   <div class="box">
-    <p>A single check is a snapshot. Several checks make a history &ndash; and
-       that answers questions a snapshot cannot.</p>
-    <p>This is not decoration; it closes a gap. In several places this program
-       says in effect &ldquo;watch for the rise&rdquo; &ndash; with CRC errors,
-       with reallocated sectors, with pending sectors. Until now it could not
-       see the rise itself.</p>
-
+    <p>A single check is a snapshot. Several checks make a <strong>history</strong> – and it answers questions a snapshot cannot answer: is an error counter rising, or has it been standing still for months?</p>
     <h3>Recording</h3>
-    <p>By default the program records the key figures with every check. It can
-       be switched off under
-       <span class="btn-demo" style="background:#5D6D7E;">&#9881; Settings</span>
-       &rarr; <em>Measurement history</em>. If you do not want continuous
-       recording, use <em>Save this measurement now</em> there to capture
-       individual readings.</p>
-
-    <h3>The &ldquo;History&rdquo; tab</h3>
+    <p>By default the program records the key figures of the drive as a measuring point at every check. This can be switched off under <span class="k">Settings</span> in the History section. The measuring points are stored in the <code>S-IT-Verlauf</code> folder and stay on this computer.</p>
+    <h3>The “History” page</h3>
     <table>
-      <tr><th style="width:180px">Area</th><th>What it shows</th></tr>
-      <tr><td><strong>Verdict at the top</strong></td>
-          <td>The key statement across all measurements, with period and count
-              &ndash; for instance &ldquo;Unremarkable across 47
-              readings&rdquo;.</td></tr>
-      <tr><td><strong>Value list</strong></td>
-          <td>For each figure the first and the current value, the change, and
-              &ndash; in the last column &ndash; what that means. Only what the
-              drive actually supplies is shown.</td></tr>
-      <tr><td><strong>Chart</strong></td>
-          <td>Draws the history of the row you click.</td></tr>
+      <tr><th style="width:180px">Area</th><th>What you find there</th></tr>
+      <tr><td><strong>Verdict at the top</strong></td><td>The core statement across all measurements, with the period – for example “Stable over seven months”.</td></tr>
+      <tr><td><strong>List of values</strong></td><td>For each key figure the first and the last value with date, the change and – in the last column – the classification. Only what is actually reported for the drive is shown.</td></tr>
+      <tr><td><strong>Chart</strong></td><td>Draws the history of the row you clicked.</td></tr>
     </table>
     <div class="tip">
-      <strong>The last column is the real gain.</strong> A pair of numbers says
-      little; only the assessment turns it into a statement &ndash; such as
-      &ldquo;52 a day, now at 28&nbsp;% of the design limit, about 11 years to
-      go&rdquo; or &ldquo;no new CRC error for 95 days &ndash; the connection is
-      sound&rdquo;.
+      <p>The <strong>Classification</strong> column is the real benefit. A pair of numbers says little; only the classification turns it into a statement – for example “no new CRC error for 95 days – the connection is fine”.</p>
     </div>
-
     <h3>Three kinds of chart</h3>
-    <p>The form follows the value, because the values answer different
-       questions. The program picks it itself.</p>
+    <p>The form depends on the value, because the values answer different questions. The program chooses it by itself.</p>
     <table>
-      <tr><th style="width:150px">Form</th><th>For what</th><th>What you see</th></tr>
-      <tr><td><strong>Curve with bar</strong></td>
-          <td>Values that inevitably run: power-on hours, data written, wear,
-              cycles</td>
-          <td>The curve shows how steadily it goes; the bar beside it, how far
-              it still is to a limit</td></tr>
-      <tr><td><strong>Timeline</strong></td>
-          <td>Values that should stay at zero: CRC, sectors, read errors</td>
-          <td>One dot per reading. If something happened, the bar changes colour
-              from that point &ndash; so you see at once whether an incident is
-              fresh or long past</td></tr>
-      <tr><td><strong>Range band</strong></td>
-          <td>Values that fluctuate: temperature</td>
-          <td>The range the value moves in, against the program's warning
-              thresholds</td></tr>
+      <tr><th style="width:160px">Form</th><th>For what</th><th>What you see</th></tr>
+      <tr><td><strong>Curve with bar</strong></td><td>Values that inevitably rise: power-on hours, amount written, wear, cycles</td><td>The curve shows how evenly things progress; the bar next to it shows how far it still is to a limit</td></tr>
+      <tr><td><strong>Timeline</strong></td><td>Values that should stay at zero: CRC errors, sectors, read errors</td><td>One dot per measurement. If something has happened, the line changes colour from that point on – so you can see at once whether an incident is recent or long past</td></tr>
+      <tr><td><strong>Range band</strong></td><td>Values that fluctuate: temperature</td><td>The range in which the value moves, in front of the program's warning thresholds</td></tr>
     </table>
-    <p>Where a curve has a limit, an <span class="badge">&#9432;</span> follows
-       the heading. Behind it is explained where the mark comes from &ndash; and
-       that it is a <em>warning threshold</em>, not a failure limit.</p>
-
+    <p>For a curve with a limit there is an ⓘ after the heading. It explains where the mark comes from – and that it is a warning threshold, not a failure limit.</p>
     <h3>Importing earlier measurements</h3>
-    <p>Anyone who has used the program for a while has reports and DIAG archives
-       on disk &ndash; every file is a measurement. Under <em>Import old reports
-       and DIAG archives</em> you choose a folder; subfolders are included.</p>
-    <p>Values that do not fit the series are left out. A counter cannot get
-       smaller, a remaining life cannot rise &ndash; such jumps come from
-       corrections to the evaluation in earlier program versions and say nothing
-       about the drive. At the end you are told what was skipped and why.</p>
-
+    <p>Anyone who has used the program for some time has reports and diagnostic archives on disk – every file is a measurement. They can be read in under <span class="k">Settings</span> in the Import section; you choose a folder, and subfolders are included. Each measurement is assigned to the drive it belongs to and first placed in the <strong>pool</strong> – also for drives that are not connected at the moment. On the <span class="k">History</span> page of a drive, a box then shows the number and the period; a click on the button in it adds the measurements to the history.</p>
+    <p>Values that do not fit the series are left out by the program. A counter cannot become smaller, a remaining life cannot rise – such jumps stem from corrections to the evaluation in earlier program versions and say nothing about the drive. At the end you are told what was skipped and why.</p>
     <h3>Backup</h3>
-    <p>The history is the only thing this program produces that <em>cannot</em>
-       be obtained again: a report can be printed anew at any time, a
-       measurement from three months ago cannot.</p>
-    <p><em>Back up history now</em> places a copy in the folder
-       <code>_Backups</code> next to the programs, named after tool and time.
-       If the program later finds an empty history although a backup is waiting
-       there &ndash; the situation after a reinstallation &ndash; it offers to
-       restore it by itself. Restoring only adds; it never overwrites.</p>
+    <p>The history is the only thing this program creates that <strong>cannot be recovered</strong>: a report can be created again at any time, a measurement from three months ago cannot.</p>
+    <p>The backup places a copy in the <code>_Backups</code> folder, named after program and time. This folder is one level above the folder containing <code>s-it-ssd-start.exe</code>; after an installation with the setup it is <code>C:\S-IT-Tools\_Backups</code>. If the program later finds an empty history although a backup exists there – the situation after a reinstallation – it offers to restore it by itself. Data is only added, never overwritten.</p>
+    <p>A backup is made under <span class="k">Settings</span> in the Backup section with <span class="k">Back up now</span>; the pool is included. <span class="k">Restore …</span> adds to the history from a selected backup.</p>
     <div class="tip">
-      <strong>On the serial number:</strong> The history files contain the
-      drive's serial number &ndash; only that assigns a measurement
-      unambiguously to the same device; model and size do not suffice as soon as
-      two identical devices are in use. The files stay on your computer. In DIAG
-      files you send to us, the number is removed as before.
+      <p><strong>About the serial number:</strong> The history files contain the serial number of the drive – only it assigns a measurement to the same device beyond doubt. The files stay on your computer. Diagnostic files that you send in contain only the check number.</p>
     </div>
   </div>
 
-  <!-- CONNECTION -->
-  <h2 id="connection">8. Connection &amp; readability</h2>
+  <h2 id="berichte">9. Reports</h2>
   <div class="box">
-    <p>Not every connection passes SMART commands through. What works:</p>
+    <p>There are two buttons at the bottom right. Both create a report for the selected drive as an HTML file that can be opened in the browser, printed and passed on – for example as evidence when selling a used drive or for a complaint.</p>
     <table>
-      <tr><th style="width:220px">Connection</th><th>SMART readable?</th></tr>
-      <tr><td>SATA, directly on the mainboard</td><td>Yes, completely</td></tr>
-      <tr><td>NVMe (M.2 slot)</td><td>Yes, completely</td></tr>
-      <tr><td>USB adapter with SMART pass-through</td>
-          <td>Usually yes (e.g. JMicron, ASMedia chips)</td></tr>
-      <tr><td>Simple USB enclosures and docking stations</td>
-          <td>Often not &ndash; the adapter swallows the commands</td></tr>
-      <tr><td>USB sticks and memory cards</td>
-          <td>No, they have no SMART at all</td></tr>
-      <tr><td>RAID / Intel RST mode</td>
-          <td>Only limited data through the Windows interface</td></tr>
+      <tr><th style="width:180px">Report</th><th>Content</th></tr>
+      <tr><td><strong>Short report</strong></td><td>Verdict, recommendation and the most important details on one page.</td></tr>
+      <tr><td><strong>Full report</strong></td><td>In addition all individual values, the results of authenticity and speed, and the explanations for them.</td></tr>
     </table>
-    <p>If &ldquo;No data&rdquo; appears, it is worth trying another adapter or
-       connecting the drive directly via SATA. A speed test still yields useful
-       figures.</p>
+    <p><strong>Questions before the report:</strong> If the capacity check is possible but has not been carried out, the program asks beforehand – a report without this information can make a counterfeit storage device appear checked. For built-in drives it also reminds you of the speed measurement; this reminder can be switched off. In both cases the report can also be created without the information. A check that was not carried out is named as such in the report and is not a fault of the drive.</p>
+    <p><strong>Serial number:</strong> The report always contains the check number. The serial number is only added if it is switched on under <span class="k">Settings</span>.</p>
+    <p><strong>Printing:</strong> The report is set up for A4 portrait at 100 %. If the content does not fit on one sheet, the page break is made at a sensible place; a section is not split. It can be saved as a PDF via the print dialog of the browser (CTRL + P).</p>
+    <p>There is also a report for a storage device without SMART values. It records what is known and whether the capacity was measured.</p>
   </div>
 
-  <!-- FILES -->
-  <h2 id="files">9. DIAG, report &amp; files</h2>
+  <h2 id="anschluss">10. Connection and readability</h2>
   <div class="box">
-    <h3>Report</h3>
-    <p>The <span class="btn-demo btn-dark">&#128196; Report</span> button saves
-       the result as an HTML file. It opens in any browser, is laid out for A4
-       and can be turned into a PDF with Ctrl+P (destination &ldquo;Save as
-       PDF&rdquo;).</p>
-
-    <h3>DIAG (remote diagnosis)</h3>
-    <p>The DIAG menu is meant for testers and for the further development of
-       this program. Diagnostic data is only ever created at your explicit
-       request &ndash; no files are made automatically.</p>
-    <p>The result is exactly one encrypted .7z file. Send that one file to
-       <code>tool-entwicklung@sattler-it.de</code>. To view your own data:
-       DIAG menu &rarr; <em>Extract DIAG archive</em>. The encryption serves
-       safe transport only.</p>
+    <p>How much can be read depends on the connection.</p>
+    <table>
+      <tr><th style="width:300px">Connection</th><th>What to expect</th></tr>
+      <tr><td><strong>Built-in (SATA, M.2/NVMe)</strong></td><td>The complete values. This is the most reliable way.</td></tr>
+      <tr><td><strong>USB adapter or USB enclosure for SATA/NVMe</strong></td><td>As a rule the complete values, provided the bridge in the adapter passes SMART through. Some bridges and docking stations do not pass individual values through.</td></tr>
+      <tr><td><strong>USB flash drives, memory cards, card readers</strong></td><td>No SMART values – removable media of this kind do not keep operating values, i.e. there is nothing to read out. Speed measurement and capacity check are possible nevertheless.</td></tr>
+      <tr><td><strong>RAID or Intel RST operation</strong></td><td>The SMART values often cannot be read because the driver does not pass on direct access. The program reports this and gives no verdict. If the check is necessary and is to be carried out, the drive has to be removed for a complete check. Then connect it via a USB adapter or USB enclosure and check it.</td></tr>
+      <tr><td><strong>Network drives, cloud drives</strong></td><td>Not checkable: there is no storage device of this computer behind them.</td></tr>
+    </table>
     <div class="info">
-      The SMART dump contains the serial number and is therefore stored
-      encrypted only. This requires <code>7z.exe</code> in the program folder.
-      In the DIAG file itself the serial number is removed.
+      <p><strong>Different results depending on enclosure or adapter:</strong> For the same drive, a different number of values can be read on two different connections. If a value shows <code>n/a</code> although you expect it: try another adapter or connect the drive directly.</p>
     </div>
-
-    <h3>Files in the program folder</h3>
-    <table>
-      <tr><th style="width:250px">File</th><th>Content</th></tr>
-      <tr><td><code>S-IT-SSD-Check.exe</code></td><td>Main program</td></tr>
-      <tr><td><code>smartctl.exe</code></td>
-          <td>Reading program (smartmontools, GPLv2) &ndash; strictly
-              required</td></tr>
-      <tr><td><code>drivedb.h</code></td>
-          <td>Drive database of smartctl &ndash; provides meaningful attribute
-              names</td></tr>
-      <tr><td><code>7z.exe</code></td>
-          <td>Used to create the encrypted diagnostic files of the DIAG menu.
-              Must be the command-line version; 7zG.exe (interface) and 7zr.exe
-              (mini version) do not understand the required commands.</td></tr>
-      <tr><td><code>S-IT-SSD-Check-Help.html</code></td><td>This help file</td></tr>
-      <tr><td><code>S-IT-SSD-Check-Hilfe.html</code></td>
-          <td>The same help in German</td></tr>
-      <tr><td><code>sit_ssdtexte_*.scl</code></td>
-          <td>Language packs. Shipped encrypted &ndash; this serves text
-              consistency, not secrecy: texts that no longer match the values
-              cause queries about faults that are none. German is built in and
-              needs no file.</td></tr>
-      <tr><td><code>S-IT-Verlauf\</code></td>
-          <td>Folder with the recorded measurements, one file per drive. Holds
-              key figures, date and serial number. To delete, simply remove the
-              folder or single files.</td></tr>
-      <tr><td><code>..\_Backups\</code></td>
-          <td>One level up, shared by all S-IT tools: the backups of the
-              measurement history, named after tool and time.</td></tr>
-      <tr><td><code>Disclaimer.txt</code></td>
-          <td><a href="Disclaimer.txt">Disclaimer</a> &ndash; please read before
-              use</td></tr>
-      <tr><td><code>Licenses.txt</code></td>
-          <td>Licences of this program and the third-party programs used</td></tr>
-    </table>
+    <div class="warn">
+      <p><strong>Without SMART values there is no verdict.</strong> The program then shows “No condition assessment possible” and gives the reason. An estimate at this point would be a claim without a basis.</p>
+    </div>
   </div>
 
-  <!-- FAQ -->
-  <h2 id="faq">10. Frequently asked questions</h2>
+  <h2 id="einstellungen">11. Settings, View, Expert mode and DIAG</h2>
   <div class="box">
-    <h3>SmartScreen or the antivirus program blocks the file</h3>
-    <p>The program is not digitally signed &ndash; a certificate costs several
-       hundred euros a year, which is out of proportion for free software. With
-       SmartScreen: <em>More info</em> &rarr; <em>Run anyway</em>. The tool also
-       requests administrator rights, which some scanners find suspicious in
-       itself; without them the SMART values cannot be read.</p>
-
-    <h3>It says &ldquo;SMART not available&rdquo;</h3>
-    <p>The connection does not pass the commands through &ndash; see
-       <a href="#connection">section 8</a>. Another adapter or a direct SATA
-       connection usually helps.</p>
-
-    <h3>&ldquo;Power-on hours&rdquo; shows 0 &ndash; is that an error?</h3>
-    <p>Not necessarily. Some drives do not report the counter at all, others
-       have had it reset. If the value looks implausible next to the other
-       figures, the Authenticity tab says so.</p>
-
-    <h3>Why does a value show &ldquo;n/a&rdquo; instead of a figure?</h3>
-    <p>Either the drive does not report it, or the reported value was
-       implausible and was therefore discarded (see principle 3 in
-       <a href="#strategy">section 4</a>). The reason is always given.</p>
-
-    <h3>Remaining life is high, the verdict is still &ldquo;Replace!&rdquo; &ndash; a contradiction?</h3>
-    <p>No, and this is the most important point of the whole rating: the wear
-       value only says how much flash life is left arithmetically. It says
-       nothing about sector errors. If a drive is losing sectors, it is
-       defective &ndash; regardless of how good the wear value looks. In that
-       case the value is marked as void in the display, with an
-       explanation.</p>
-
-    <h3>CrystalDiskInfo shows something different &ndash; who is right?</h3>
-    <p>Both read the same raw values; they weight them differently. This program
-       follows principle&nbsp;1: a proven defect outweighs a good wear value.
-       Which value carries the verdict is stated in the
-       <em>Condition &amp; advice</em> tab.</p>
-
-    <h3>I reinstalled the program &ndash; are my measurements gone?</h3>
-    <p>Only if there is no backup. If the program finds an empty history at
-       start although a backup is waiting in the <code>_Backups</code> folder,
-       it offers to restore it by itself. It can also be done later under
-       <span class="btn-demo" style="background:#5D6D7E;">&#9881; Settings</span>
-       &rarr; <em>Restore history from a backup</em>. Restoring only adds; it
-       never overwrites.</p>
-
-    <h3>The &ldquo;History&rdquo; tab is empty &ndash; what is missing?</h3>
-    <p>Probably nothing. A history comes from checking: the first measurement is
-       recorded at the first check, a comparison needs at least two. The tab
-       itself says what to do. It is quicker with existing reports or DIAG
-       archives &ndash; those can be imported, and then the history does not
-       start from zero.</p>
-
-    <h3>Why does the program store the serial number?</h3>
-    <p>Because only it assigns a measurement unambiguously to the same device.
-       Model and size do not suffice as soon as two identical drives are in use
-       &ndash; their measurements would end up in one file and the history would
-       be worthless. The files stay on your computer; the program sends nothing.
-       In DIAG files you send to us, the number is removed as before.</p>
-
-    <h3>The program looks too small or too large on my screen</h3>
-    <p>Set the display size by hand in the
-       <span class="btn-demo" style="background:#5D6D7E;">&#128421; View</span>
-       menu. The setting is remembered.</p>
-
-    <h3>Can I run the tool from a USB stick?</h3>
-    <p>Yes. The program needs no installation. Keep <code>smartctl.exe</code>
-       and <code>drivedb.h</code> next to it; for the DIAG menu also
-       <code>7z.exe</code>. The measurement history is then written next to the
-       program and travels with the stick.</p>
-
-    <h3>The drive is old but &ldquo;healthy&rdquo; &ndash; can I rely on that?</h3>
-    <p>On the measurement, yes; on the future, no. Every rating is a snapshot
-       based on what the drive reports about itself. A drive can fail at any
-       time despite good values. Backups remain essential &ndash; this is
-       exactly where the measurement history helps: it shows whether values are
-       moving, and in which direction.</p>
+    <h3>Settings</h3>
+    <table>
+      <tr><th style="width:280px">Setting</th><th>Effect</th></tr>
+      <tr><td><strong>Expert mode</strong></td><td>Shows the group “Expert mode” with the pages SMART details and Raw values in the sidebar. Nothing changes in the assessment or the report.</td></tr>
+      <tr><td><strong>Show DIAG menu (testers)</strong></td><td>Shows the entry DIAG at the bottom of the sidebar. It is not needed for normal use; the default is “off”. The option is intended for program testers and as device feedback for development and for extending the internal database.</td></tr>
+      <tr><td><strong>Check all drives at start-up</strong></td><td>After detection, the operating values of all drives found are read and assessed. If the setting is off, checking only starts at the push of a button.</td></tr>
+      <tr><td><strong>Show serial number</strong></td><td>Switched on, the serial number appears in the drive details and in the reports; switched off, only the check number does.</td></tr>
+      <tr><td><strong>Remind me of the speed measurement</strong></td><td>Before the report for a built-in drive a window appears that offers the measurement if it is still missing.</td></tr>
+      <tr><td><strong>Record at every check</strong></td><td>Records a measuring point for the history at every check (see section 8).</td></tr>
+      <tr><td><strong>Import</strong></td><td>Reads earlier reports and diagnostic archives from a selected folder into the pool (see section 8).</td></tr>
+      <tr><td><strong>Backup</strong></td><td><span class="k">Back up now</span> places a copy of the history and the pool in <code>_Backups</code>, <span class="k">Restore …</span> adds missing measurements from a backup (see section 8).</td></tr>
+    </table>
+    <h3>View</h3>
+    <table>
+      <tr><th style="width:280px">Setting</th><th>Effect</th></tr>
+      <tr><td><strong>Colours</strong></td><td>Six colour modes from dark to light. The change is visible immediately. The traffic-light colours stay the same in all colour modes.</td></tr>
+      <tr><td><strong>Language</strong></td><td>Deutsch, English, Nederlands, Español, Français, Italiano, Polski, Hrvatski, Čeština. After a change the program asks whether it should restart.</td></tr>
+      <tr><td><strong>Scaling</strong></td><td>Determines the size of window and text: 80 % to 200 % or “Automatic”. “Automatic” follows the Windows setting as far as the window fits on the screen. The change takes effect after the program is restarted.</td></tr>
+      <tr><td><strong>Window size</strong></td><td><span class="k">Remember current size</span> keeps the current window size for the next start, <span class="k">Discard saved size</span> restores the default.</td></tr>
+    </table>
+  </div>
+  <div class="box">
+    <h3>Expert mode: SMART details and Raw values</h3>
+    <p><strong>SMART details</strong> shows all reported individual values in a table: the number, the plain name with the reported name, the current value, the threshold and an explanation in plain language. A mark in each row shows which values are used in the assessment. Above the table you can see which sources the values come from.</p>
+    <p><strong>Raw values</strong> shows the data exactly as it was read, for verification and for specialists. With <span class="k">Save raw values</span> in the footer it can be stored as a file; the check number appears in it in place of the serial number.</p>
+  </div>
+  <div class="box">
+    <h3>DIAG – diagnostic data for further development</h3>
+    <p>The <span class="k">DIAG</span> page is intended for program testers and as feedback for development, and is hidden by default. Diagnostic data is only created at your request; no file is created automatically and nothing is sent.</p>
+    <ul>
+      <li><strong>Single diag</strong> – the diagnostic data of the selected drive</li>
+      <li><strong>Diag-All</strong> – reads all drives found, one after the other</li>
+      <li><strong>Diag-All as plain text</strong> – the same with readable files: for each drive the SMART raw data, the report and the Windows drive list</li>
+      <li><strong>Read diags</strong> – opens an archive that was created, so that you can look at your own data</li>
+    </ul>
+    <p>In every case exactly one file (<code>.zip</code>) is created in the <code>S-IT-Diagnose</code> folder. It can be sent unchanged to <code>tool-entwicklung@sattler-it.de</code>. Data sent in is used exclusively to improve the assessment rules and the drive database of the program; it is not passed on. DIAG also works for drives that cannot be assessed – precisely these cases help with further development.</p>
+    <div class="tip">
+      <p><strong>Privacy:</strong> Diagnostic files contain no serial number, only the check number. The program sends nothing on its own: no telemetry, no outbound connection, no registration.</p>
+    </div>
   </div>
 
-  <!-- LICENCES -->
-  <h2 id="licences">11. Third-party programs &amp; licences</h2>
+  <h2 id="dateien">12. Folders and files</h2>
   <div class="box">
-    <p>S-IT SSD-Check is freeware. Free use and distribution of the unchanged
-       package is permitted; the source code is not public.</p>
     <table>
-      <tr><th style="width:190px">Program</th><th>Purpose</th><th>Licence</th></tr>
-      <tr><td><strong>smartctl.exe</strong><br>(smartmontools)</td>
-          <td>Reads the drives' SMART values &ndash; the basis of every
-              rating</td>
-          <td>GNU GPL v2<br><small>www.smartmontools.org</small></td></tr>
-      <tr><td><strong>7z.exe</strong><br>(7-Zip)</td>
-          <td>Creates the encrypted diagnostic files of the DIAG menu. Parts of
-              the 7-Zip program by Igor Pavlov.</td>
-          <td>GNU LGPL<br><small>www.7-zip.org</small></td></tr>
+      <tr><th style="width:240px">Folder / file</th><th>Content</th></tr>
+      <tr><td><code>s-it-ssd-start.exe</code></td><td>Starts the program</td></tr>
+      <tr><td><code>sit-ssd_program\</code></td><td>The program and the files it needs for checking</td></tr>
+      <tr><td style="padding-left:30px"><code>smartctl.exe</code></td><td>Reads the SMART values (smartmontools, GPL v2) – absolutely required</td></tr>
+      <tr><td style="padding-left:30px"><code>drivedb.h</code></td><td>Drive database of smartctl – provides the correct names of the values</td></tr>
+      <tr><td style="padding-left:30px"><code>LANG\</code></td><td>Language packs (<code>sit_ssdtexte_*.scl</code>). German is built in and needs no file.</td></tr>
+      <tr><td style="padding-left:30px"><code>SSD-Check-werte.sin</code></td><td>Measurement and reference values of the program. The file is signed; the program only uses it if the signature is valid. If it is missing, the values built into the program apply. This allows reference values to be updated without reinstalling the program.</td></tr>
+      <tr><td><code>Help\</code></td><td>This help in nine languages. The “Help” entry opens the help in the selected language.</td></tr>
+      <tr><td><code>Manual-DE_EN\</code></td><td>The manual as PDF, in German and English</td></tr>
+      <tr><td><code>Config\</code></td><td>The settings (<code>SSD-Check-config.ini</code>) – created automatically when needed</td></tr>
+      <tr><td><code>S-IT-Verlauf\</code></td><td>The recorded measuring points, one file per drive. Contains key figures, date and serial number. To delete, simply remove the folder or individual files.</td></tr>
+      <tr><td><code>S-IT-Diagnose\</code></td><td>The archives created on the DIAG page</td></tr>
+      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="../Lizenz-Disclaimer/Disclaimer.txt">Disclaimer</a> (<code>Disclaimer.txt</code>) – please read before use. Also the licence terms of the program and of smartctl.</td></tr>
+      <tr><td><code>..\_Backups\</code></td><td>One level up. It is shared by all S-IT tools installed with a setup: the backups of the history</td></tr>
     </table>
-    <p>Both are shipped unchanged and keep their respective licence. The full
-       licence texts are in the folder <code>3rd-Party-Licenses</code>.</p>
-    <p class="sub" style="margin-top:18px">
-      &copy; 2026 Sattler IT-Service, Greifenstein &nbsp;&bull;&nbsp;
-      Hans Udo Sattler &nbsp;&bull;&nbsp;
-      <code>tool-entwicklung@sattler-it.de</code></p>
+    <div class="info">
+      <p>The setup installs the program under <code>C:\S-IT-Tools</code>. The program is also portable: it can be started without installation, even from a USB flash drive. To do so, copy the whole folder with all subfolders; the names of the subfolders must not be changed.</p>
+    </div>
+  </div>
+
+  <h2 id="faq">13. Frequently asked questions</h2>
+  <div class="box">
+    <h3>Windows SmartScreen or a security program holds the file back</h3>
+    <p>Programs from small developers are initially unknown to Windows SmartScreen and security programs and are therefore held back as a precaution. The classification is based on how rarely the file is in circulation, not on its content. In this case add the program to your security software as <strong>trusted</strong> or as an <strong>exception</strong>.</p>
+    <h3>Why does the program need administrator rights?</h3>
+    <p>SMART values lie below the file system. Windows only allows access to them with administrator rights. This access is read-only; writing only takes place during the speed measurement and the capacity check, and only at the push of a button.</p>
+    <h3>Message shows: “No SMART values” or “No condition assessment possible”</h3>
+    <p>No operating values are available for this drive. For USB flash drives and memory cards this is the normal case. A built-in drive is then probably running in a RAID or Intel RST array; for a drive in a USB enclosure the bridge does not pass the values through. The reason is given in the drive details, the remedy in section 10.</p>
+    <h3>The capacity check reports “No write access possible”</h3>
+    <p>A security program is preventing write access to the storage device – this is the most frequent case and not a fault of the drive. Pause the protection for the duration of the measurement and switch it on again afterwards. Details in section 6.</p>
+    <h3>The “Measure capacity” button is disabled</h3>
+    <p>Then the selected drive is the system or boot drive. It cannot be locked, and without a lock the existing content cannot be preserved reliably. The reason is given next to the button and in detail in section 6.</p>
+    <h3>The storage device is smaller than stated – can I still use it?</h3>
+    <p>Not as storage. Windows and the partition table continue to assume the stated capacity and also place data where there is no storage. Whatever arrives there is lost or overwrites data further forward. Such a storage device should be sent back to the seller; the report is the evidence for this.</p>
+    <h3>“Power-on hours” shows 0 – is that an error?</h3>
+    <p>No. <code>0 h</code> means that the drive has no operating time yet, that is, it is brand new. Only if the value is not reported does it show <code>n/a</code>.</p>
+    <h3>Why does a value show “n/a” instead of a number?</h3>
+    <p>There are three possible reasons: the value is not reported for this drive, the connection does not pass it through, or the reported value was implausible and was discarded (see section 4, principle 3). For discarded values the yellow number gives the reason.</p>
+    <h3>The remaining life is high, yet the verdict is “Replace!” – a contradiction?</h3>
+    <p>No, that is an important decision: the verdict is based on evidence of a defect, and this evidence takes precedence over the remaining-life value. The wear value says how much flash reserve is arithmetically left. It says nothing about whether sectors are becoming unreadable right now (see section 4, principle 1). Which measured value led to the verdict is stated in the drive details.</p>
+    <h3>An old drive with high values is only rated yellow – why not red?</h3>
+    <p>Because high values are not a defect. As long as a drive works without errors, the verdict is “Watch” at most, combined with the advice to keep an up-to-date backup. The program only gives red with evidence (see section 4, principle 2).</p>
+    <h3>Another checking program shows something different – who is right?</h3>
+    <p>Usually both; the values come from the same source. Differences arise from the <em>interpretation</em>: some programs convert manufacturer-specific raw values into percentages that are not meant that way. This program only uses values that are reported unambiguously. The point in time also plays a part – two measurements an hour apart show different temperatures and power-on hours.</p>
+    <h3>Window and text are too small or too large</h3>
+    <p>Choose a different scaling under <span class="k">View</span> (80 % to 200 %). “Automatic” restores the automatic adjustment. The setting takes effect after the program is restarted and is kept.</p>
+    <h3>Can I use the program from a USB flash drive?</h3>
+    <p>Yes, the program is portable. Copy the whole folder with all subfolders to the USB flash drive. Settings and history are stored in the subfolders <code>Config</code> and <code>S-IT-Verlauf</code> and are copied along.</p>
+    <h3>The drive is old but without errors – can I rely on it?</h3>
+    <p>A good result means “no warning signs at present” – not “guaranteed safe”. Some failures are not announced in the SMART values.</p>
+    <div class="danger">
+      <p><strong>Important: a check is no substitute for a backup.</strong> Only an up-to-date backup reliably protects you from data loss – regardless of age, traffic-light colour or check result.</p>
+    </div>
+  </div>
+
+  <h2 id="lizenzen">14. Third-party software and licences</h2>
+  <div class="box">
+    <p>S-IT SSD-Check uses one open-source third-party program. It is supplied unchanged; the complete licence text is in the <code>Lizenz-Disclaimer</code> folder.</p>
+    <table>
+      <tr><th style="width:190px">Program</th><th>Use and licence</th></tr>
+      <tr><td><code>smartctl.exe</code><br>(smartmontools)</td><td>Reads the SMART values of the drives. Licensed under the GNU GPL v2. Source code and project: <a href="https://www.smartmontools.org">www.smartmontools.org</a></td></tr>
+    </table>
+    <p>The program creates diagnostic archives itself in ZIP format; no archiving program is needed for this.</p>
+    <div class="info">
+      <p>S-IT SSD-Check itself is <strong>freeware</strong> by Sattler IT-Service. The third-party program retains its licence; it is distributed under the terms of the GPL.</p>
+    </div>
+  </div>
+
+  <div class="box" style="background:#EBF5FB; text-align:center; padding:24px;">
+    <p style="font-size:15px; font-weight:600; color:#2C3E50; margin-bottom:8px;">Did this program help you?</p>
+    <p style="color:#7F8C8D; margin-bottom:16px;">S-IT SSD-Check is developed and maintained free of charge. A small donation helps to develop the program further. Thank you very much! 🙏</p>
+    <a href="https://www.paypal.com/donate/?business=tool-entwicklung%40sattler-it.de&currency_code=EUR" target="_blank"
+       style="display:inline-block; background:#009CDE; color:#fff; font-weight:700;
+              font-size:15px; padding:10px 28px; border-radius:6px; text-decoration:none;">☕ Donate via PayPal</a>
+    <p style="margin-top:10px; font-size:11px; color:#95A5A6;">tool-entwicklung@sattler-it.de</p>
   </div>
 
 </div>
+
+<footer>
+  <p style="margin-bottom:6px">All information without guarantee – the assessment is a snapshot and no assurance about the condition of a drive.
+    <a href="../Lizenz-Disclaimer/Disclaimer.txt" style="color:#BDC3C7">Full disclaimer</a></p>
+  S-IT SSD-Check &nbsp;•&nbsp; © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Author: Hans Udo Sattler
+</footer>
 </body>
 </html>

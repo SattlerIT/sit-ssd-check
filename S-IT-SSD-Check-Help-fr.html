@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-IT SSD-Check – Aide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #F5F5F5;
+         color: #2C3E50; font-size: 14px; line-height: 1.6; }
+  header { background: #2C3E50; color: #fff; padding: 24px 36px 18px 36px; }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p  { font-size: 12px; color: #BDC3C7; }
+  nav { background: #34495E; padding: 0 36px; display: flex; flex-wrap: wrap; gap: 2px; }
+  nav a { color: #BDC3C7; text-decoration: none; padding: 10px 14px;
+          font-size: 13px; display: block; }
+  nav a:hover { background: #2C3E50; color: #fff; }
+  .container { max-width: 920px; margin: 28px auto; padding: 0 20px 60px 20px; }
+  h2 { font-size: 20px; color: #2C3E50; border-bottom: 3px solid #3498DB;
+       padding-bottom: 6px; margin: 36px 0 16px 0; }
+  h3 { font-size: 15px; color: #2980B9; margin: 20px 0 8px 0; }
+  h4 { font-size: 13px; color: #7F8C8D; margin: 16px 0 6px 0;
+       text-transform: uppercase; letter-spacing: .06em; }
+  p  { margin-bottom: 10px; }
+  ul, ol { padding-left: 22px; margin-bottom: 12px; }
+  li { margin-bottom: 5px; }
+  .box { background: #fff; border-radius: 8px; padding: 18px 22px;
+         box-shadow: 0 2px 6px rgba(0,0,0,.07); margin-bottom: 16px; }
+  .box > h3:first-child { margin-top: 0; }
+  .info  { background: #EBF5FB; border-left: 4px solid #3498DB;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .warn  { background: #FEF9E7; border-left: 4px solid #F39C12;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .tip   { background: #EAFAF1; border-left: 4px solid #27AE60;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .danger{ background: #FDEDEC; border-left: 4px solid #E74C3C;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .info p:last-child, .warn p:last-child, .tip p:last-child,
+  .danger p:last-child { margin-bottom: 0; }
+  code   { background: #ECF0F1; padding: 2px 6px; border-radius: 3px;
+           font-family: Consolas, monospace; font-size: 12px; }
+  table  { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th     { background: #2C3E50; color: #fff; padding: 8px 12px; text-align: left; }
+  td     { padding: 7px 12px; border-bottom: 1px solid #ECF0F1; vertical-align: top; }
+  tr:nth-child(even) td { background: #F8F9FA; }
+  .k { display: inline-block; padding: 1px 9px; border-radius: 4px;
+       font-size: 12px; font-weight: 600; color: #fff; background: #34495E;
+       white-space: nowrap; }
+  footer { background: #2C3E50; color: #95A5A6; text-align: center;
+           padding: 14px; font-size: 11px; margin-top: 40px; }
+  .toc { background: #fff; border-radius: 8px; padding: 16px 22px;
+         box-shadow: 0 2px 6px rgba(0,0,0,.07); margin-bottom: 28px; }
+  .toc h3 { color: #2C3E50; margin: 0 0 10px 0; }
+  .toc ol { padding-left: 20px; columns: 2; }
+  .toc li { margin: 4px 0; }
+  .toc a  { color: #3498DB; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .ampel { display:inline-block; width:13px; height:13px; border-radius:50%;
+           vertical-align:middle; margin-right:6px; }
+  .ziffer { display:inline-block; min-width:17px; height:17px; border-radius:50%;
+            background:#F1C40F; color:#2C3E50; border:1px solid #B7950B;
+            text-align:center; font-size:11px; font-weight:bold; line-height:15px;
+            padding:0 2px; vertical-align:-3px; }
+  .grundsatz { background:#fff; border-left:5px solid #2980B9; border-radius:0 6px 6px 0;
+               padding:14px 20px; margin:14px 0; box-shadow:0 2px 6px rgba(0,0,0,.07); }
+  .grundsatz h3 { margin-top:0; }
+  @media print { nav { display:none; } body { background:#fff; }
+                 .box, .grundsatz, .toc { box-shadow:none; border:1px solid #D5DBDB; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>📖 S-IT SSD-Check – Aide</h1>
+  <p>Version 2.0 &nbsp;•&nbsp; © 2026 Hans Udo Sattler &nbsp;•&nbsp; Sattler IT-Service, Greifenstein</p>
+</header>
+
+<nav>
+  <a href="#schnellstart">Démarrage rapide</a>
+  <a href="#fenster">Fenêtre</a>
+  <a href="#seiten">Lecteurs</a>
+  <a href="#strategie">Évaluation</a>
+  <a href="#werte">Valeurs</a>
+  <a href="#echtheit">Authenticité</a>
+  <a href="#tempo">Vitesse</a>
+  <a href="#verlauf">Historique</a>
+  <a href="#berichte">Rapports</a>
+  <a href="#anschluss">Connexion</a>
+  <a href="#einstellungen">Paramètres</a>
+  <a href="#dateien">Fichiers</a>
+  <a href="#faq">Questions</a>
+  <a href="#lizenzen">Licences</a>
+</nav>
+
+<div class="container">
+
+  <div class="info">
+      <p><strong>À propos de cette traduction :</strong> Nous nous sommes efforcés de proposer une bonne traduction de cette aide, mais nous ne sommes pas des traducteurs professionnels. En cas de doute, la version allemande fait foi.</p>
+  </div>
+  <div class="toc">
+    <h3>Sommaire</h3>
+    <ol>
+      <li><a href="#schnellstart">Démarrage rapide</a></li>
+      <li><a href="#fenster">La fenêtre en un coup d'œil</a></li>
+      <li><a href="#seiten">Vue d'ensemble des lecteurs et Détails du lecteur</a></li>
+      <li><a href="#strategie">Comment le programme évalue</a></li>
+      <li><a href="#werte">Les valeurs les plus importantes, expliquées</a></li>
+      <li><a href="#echtheit">Authenticité : plausibilité et capacité</a></li>
+      <li><a href="#tempo">Vitesse</a></li>
+      <li><a href="#verlauf">Historique</a></li>
+      <li><a href="#berichte">Rapports</a></li>
+      <li><a href="#anschluss">Connexion et lisibilité</a></li>
+      <li><a href="#einstellungen">Paramètres, Affichage, Mode expert et DIAG</a></li>
+      <li><a href="#dateien">Dossiers et fichiers</a></li>
+      <li><a href="#faq">Questions fréquentes</a></li>
+      <li><a href="#lizenzen">Programmes tiers et licences</a></li>
+    </ol>
+  </div>
+
+  <h2 id="schnellstart">1. Démarrage rapide</h2>
+  <div class="box">
+    <h3>Vérifier un lecteur en trois étapes</h3>
+    <ol>
+      <li><strong>Lancer le programme</strong> – double-cliquez sur <code>s-it-ssd-start.exe</code>. Windows demande les droits d'administrateur ; ils sont nécessaires pour lire les lecteurs.</li>
+      <li><strong>Patienter</strong> – Le programme détecte tous les lecteurs et les vérifie l'un après l'autre. Cela prend quelques secondes par lecteur, et rien n'est modifié. Ensuite, la <span class="k">Vue d'ensemble des lecteurs</span> indique l'état en regard de chaque lecteur.</li>
+      <li><strong>Cliquer sur un lecteur</strong> – Un clic sur une ligne sélectionne le lecteur. À gauche, <span class="k">Détails du lecteur</span> affiche alors le verdict, la justification et une recommandation.</li>
+    </ol>
+    <div class="tip">
+      <p><strong>Conseil :</strong> Pour un lecteur acheté d'occasion ou un support USB étonnamment bon marché, la page <span class="k">Authenticité</span> mérite ensuite une visite. Elle vérifie si les valeurs signalées concordent et si la capacité indiquée existe réellement.</p>
+    </div>
+    <p>Le résultat peut être enregistré en bas à droite sous forme de <span class="k">Rapport court</span> ou de <span class="k">Rapport complet</span>, pour l'imprimer ou le transmettre.</p>
+  </div>
+
+  <h2 id="fenster">2. La fenêtre en un coup d'œil</h2>
+  <div class="box">
+    <p>La fenêtre comporte trois parties : à gauche la barre avec les pages, au centre la page choisie, en bas le pied de fenêtre avec l'état de la vérification et les rapports.</p>
+    <h3>La barre de gauche</h3>
+    <table>
+      <tr><th style="width:230px">Entrée</th><th>Ce qu'on y trouve</th></tr>
+      <tr><td><strong>Vue d'ensemble des lecteurs</strong></td><td>Tous les lecteurs de cet ordinateur avec leur état, la bande de stockage et les lettres de lecteur attribuées. C'est ici que l'on sélectionne et que l'on vérifie.</td></tr>
+      <tr><td><strong>Détails du lecteur</strong></td><td>Verdict, justification et recommandation pour le lecteur sélectionné, puis toutes les valeurs en trois colonnes.</td></tr>
+      <tr><td><strong>Authenticité</strong></td><td>Deux contrôles supplémentaires : les valeurs signalées concordent-elles, et la capacité indiquée existe-t-elle ?</td></tr>
+      <tr><td><strong>Vitesse</strong></td><td>Mesure sur demande la vitesse de lecture et d'écriture du lecteur et situe le résultat en fonction de la connexion.</td></tr>
+      <tr><td><strong>Historique</strong></td><td>Montre comment les valeurs d'un lecteur ont évolué au fil de plusieurs vérifications.</td></tr>
+      <tr><td><strong>Détails SMART, Valeurs brutes</strong></td><td>Visibles uniquement en mode expert : toutes les valeurs individuelles signalées et les données telles qu'elles ont été lues.</td></tr>
+      <tr><td><strong>Paramètres</strong></td><td>Le comportement du programme : vérification au démarrage, numéro de série, historique, mode expert.</td></tr>
+      <tr><td><strong>Affichage</strong></td><td>L'apparence : couleurs, langue, échelle et taille de la fenêtre.</td></tr>
+      <tr><td><strong>Aide, Manuel, DIAG</strong></td><td>Cette aide et le manuel au format PDF, en allemand ou en anglais. DIAG n'apparaît que s'il est activé dans Paramètres ; il est destiné aux testeurs du programme et sert de retour d'information pour le développement.</td></tr>
+    </table>
+    <h3>L'encadré « Sélectionné »</h3>
+    <p>Sur toutes les pages qui concernent un seul lecteur figure l'encadré <strong>Sélectionné</strong> avec le fabricant, la capacité et le type, le chemin du périphérique, les lettres de lecteur et le numéro de série. On voit ainsi à tout moment à quel lecteur la page se rapporte. On change de lecteur dans la <span class="k">Vue d'ensemble des lecteurs</span>.</p>
+    <h3>Le pied de fenêtre</h3>
+    <p>À gauche figure ce que le programme est en train de faire ou a fait en dernier. À côté, un drapeau avec une abréviation indique la langue choisie. À droite se trouvent les boutons <span class="k">Rapport court</span> et <span class="k">Rapport complet</span> ; ils concernent toujours le lecteur sélectionné.</p>
+    <div class="info">
+      <p><strong>Couleurs et taille :</strong> Sous <span class="k">Affichage</span>, six modes de couleur sont proposés, du sombre au clair. Les couleurs du feu tricolore sont les mêmes dans tous les modes de couleur. On peut aussi y modifier l'échelle si la fenêtre et le texte paraissent trop petits ou trop grands.</p>
+    </div>
+  </div>
+
+  <h2 id="seiten">3. Vue d'ensemble des lecteurs et Détails du lecteur</h2>
+  <div class="box">
+    <h3>Vue d'ensemble des lecteurs</h3>
+    <p>La liste indique pour chaque lecteur le type, la connexion, le périphérique, la capacité, les lettres de lecteur, le modèle et l'état. La colonne <strong>État</strong> ne contient qu'un mot bref ; la justification se trouve sur la page <span class="k">Détails du lecteur</span>.</p>
+    <table>
+      <tr><th style="width:250px">État</th><th>Signification</th></tr>
+      <tr><td><strong>Très bon, Bon, SMART o.k.</strong></td><td>Vérifié et en ordre. Pour les disques durs, la mention est « SMART o.k. » (voir la section 4).</td></tr>
+      <tr><td><strong>À surveiller</strong></td><td>Vérifié, avec une particularité. Le lecteur fonctionne ; ce qui a été remarqué et ce qui en découle figure dans les détails du lecteur.</td></tr>
+      <tr><td><strong>À remplacer !, Erreurs – à vérifier</strong></td><td>Il existe une preuve d'un défaut.</td></tr>
+      <tr><td><strong>Capacité contrefaite</strong></td><td>Le contrôle de capacité a démontré qu'il existe moins de stockage qu'indiqué. Ce constat prime sur toutes les autres valeurs.</td></tr>
+      <tr><td><strong>Pas de valeurs SMART</strong></td><td>Le lecteur a été vérifié, mais aucune valeur de fonctionnement n'est disponible. Pour les clés USB et les cartes mémoire, c'est le cas normal et non un défaut.</td></tr>
+      <tr><td><strong>pas encore vérifié</strong></td><td>Rien n'a encore été lu pour ce lecteur.</td></tr>
+    </table>
+    <p><span class="k">Relire</span> recherche à nouveau les lecteurs connectés, par exemple après le branchement d'un support USB. <span class="k">Vérifier maintenant</span> lit le lecteur sélectionné ; le bouton n'est actif que tant que le lecteur n'a pas été vérifié. Si plusieurs lecteurs ne sont pas vérifiés, un encadré propose <span class="k">Tout vérifier</span>.</p>
+    <h4>Stockage de cet ordinateur</h4>
+    <p>La bande située sous la liste montre tous les lecteurs en proportion de leur capacité. La couleur de chaque bloc indique la situation : vérifié et en ordre, vérifié avec une particularité, constat, pas de valeurs SMART disponibles ou pas encore vérifié. La légende se trouve en dessous.</p>
+    <h4>Lettres de lecteur attribuées</h4>
+    <p>En dessous, chaque lettre de lecteur apparaît sous forme de vignette avec son nom et son occupation. Les lecteurs réseau et ceux qu'un programme met à disposition (un stockage en nuage, par exemple) sont marqués « non vérifiable » : aucun support de données de cet ordinateur ne se trouve derrière eux.</p>
+    <div class="info">
+      <p><strong>À propos de la capacité indiquée :</strong> Le programme donne la capacité telle qu'elle figure sur l'emballage – par pas de mille (1 To = 1000 Go). Windows calcule par pas de 1024 et affiche donc un nombre plus petit pour le même lecteur, par exemple 931 Go pour un lecteur de 1 To. Les deux indications désignent la même quantité.</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>Détails du lecteur</h3>
+    <p>En haut figure le verdict : un mot dans la couleur du feu tricolore, la durée de vie restante, un pronostic et une recommandation. <strong>Plus d'infos sur le pronostic</strong> explique sur quoi repose le pronostic.</p>
+    <p>En dessous, les valeurs sont réparties en trois colonnes. <strong>Lecteur</strong> : modèle, fabricant, numéro de contrôle, micrologiciel, interface et capacité. <strong>État</strong> : état SMART, durée de vie, blocs de réserve, heures de fonctionnement, température et quantité de données écrites. <strong>Compteurs d'erreurs</strong> : secteurs réalloués, secteurs en attente, secteurs non corrigibles, erreurs de lecture signalées, erreurs de support, erreurs CRC et compteurs de cycles. Pour savoir s'il existe un défaut, regardez la troisième colonne.</p>
+    <h4>Le feu tricolore</h4>
+    <ul>
+      <li><span class="ampel" style="background:#27AE60;"></span><strong>Très bon</strong> – à partir de 95 % de durée de vie restante : presque pas d'usure, aucune erreur ; utilisable sans restriction</li>
+      <li><span class="ampel" style="background:#2ECC71;"></span><strong>Bon</strong> – de 80 à 94 % de durée de vie restante : bien conservé, aucune erreur ; également utilisable sans restriction</li>
+      <li><span class="ampel" style="background:#F1C40F;"></span><strong>Encore bon</strong> – utilisation sensible, mais sans erreur ; convient à l'usage quotidien</li>
+      <li><span class="ampel" style="background:#E67E22;"></span><strong>Prudence</strong> – fortement utilisé ou présentant une particularité pas encore confirmée ; le lecteur fonctionne, une sauvegarde à jour devient importante</li>
+      <li><span class="ampel" style="background:#E74C3C;"></span><strong>À remplacer !</strong> – il existe une preuve d'un défaut, ou la réserve de mémoire flash est manifestement épuisée ; remplacer</li>
+      <li><span class="ampel" style="background:#7F8C8D;"></span><strong>Évaluation de l'état impossible</strong> – aucune valeur SMART n'est disponible ; le programme ne rend alors aucun verdict</li>
+      <li><span class="ampel" style="background:#E74C3C;"></span><strong>Contrefait</strong> – le contrôle de capacité a démontré qu'il existe moins de stockage qu'indiqué</li>
+    </ul>
+    <p>Pour les disques durs, les mentions sont <strong>SMART o.k.</strong>, <strong>SMART o.k. – à surveiller</strong> et <strong>Erreurs – à vérifier</strong>, car d'autres critères s'y appliquent (voir la section 4).</p>
+    <p><strong>Très bon</strong> et <strong>Bon</strong> sont tous deux verts et tous deux adaptés sans restriction. La différence indique seulement quelle part de la durée de vie est déjà consommée ; lors d'un achat d'occasion, cela entre dans le prix. Le jaune et l'orange s'appellent tous deux « À surveiller » dans la vue d'ensemble des lecteurs.</p>
+    <h4>Le ⓘ et le chiffre jaune</h4>
+    <div class="info">
+      <p><strong>ⓘ</strong> à côté d'un libellé explique la valeur de manière générale. Il est toujours présent, quel que soit le lecteur vérifié.</p>
+      <p><span class="ziffer">1</span> derrière une valeur signale un constat sur ce lecteur précis. Le chiffre n'apparaît que s'il y a quelque chose à signaler ; l'explication correspondante se trouve sous les trois colonnes, dans un encadré portant le même chiffre.</p>
+    </div>
+    <h4>Numéro de série et numéro de contrôle</h4>
+    <p>Le <strong>numéro de contrôle</strong> est calculé à partir du modèle et du numéro de série. Il désigne le même lecteur de la même façon à chaque vérification, mais ne permet pas de retrouver le numéro de série. C'est vous qui décidez sous <span class="k">Paramètres</span> si le numéro de série est affiché en plus. Activé, il est utile lorsqu'un rapport est remis à un vendeur comme justificatif ; désactivé, seul le numéro de contrôle figure partout.</p>
+  </div>
+
+  <h2 id="strategie">4. Comment le programme évalue</h2>
+  <p>Cette section explique <em>pourquoi</em> le programme parvient à son verdict. Vous devez pouvoir le suivre, et non simplement le croire.</p>
+  <div class="grundsatz">
+    <h3>Principe 1 : usure et défaut sont deux choses différentes</h3>
+    <ul>
+      <li><strong>L'usure</strong> répond à la question : quelle réserve de mémoire flash reste-t-il par le calcul ? Cela figure dans la durée de vie restante et la quantité de données écrites.</li>
+      <li><strong>Le défaut</strong> répond à la question : des données se perdent-elles sur ce lecteur <em>maintenant</em> ? Cela figure dans les compteurs d'erreurs.</li>
+    </ul>
+    <div class="danger">
+      <p>Les deux sont indépendants. Un SSD peut être signalé avec 100 % de durée de vie restante alors que des secteurs sont en même temps illisibles. D'où la règle : <strong>Un défaut démontré prime sur toute bonne valeur d'usure.</strong></p>
+    </div>
+  </div>
+  <div class="grundsatz">
+    <h3>Principe 2 : le rouge uniquement avec preuve</h3>
+    <p>Un verdict rouge dévalorise un lecteur. Tant qu'un lecteur fonctionne parfaitement, il est donc classé au plus en jaune ou en orange – quel que soit son âge et quelle que soit la hauteur de certaines valeurs. Le programme n'attribue le rouge que si au moins une de ces <strong>preuves</strong> existe :</p>
+    <ul>
+      <li>L'auto-évaluation SMART est signalée comme non réussie</li>
+      <li>Secteurs en attente – zones qui n'ont pas pu être lues de façon sûre</li>
+      <li>Secteurs non corrigibles hors ligne – les données qu'ils contiennent sont perdues</li>
+      <li>Erreurs de support (sur les SSD NVMe)</li>
+      <li>Dix secteurs réalloués ou plus</li>
+      <li>Dix erreurs de lecture signalées ou plus</li>
+      <li>Blocs de réserve en dessous du seuil du fabricant</li>
+    </ul>
+    <p>S'y ajoute un cas sans défaut : si la durée de vie restante et la quantité écrite montrent ensemble que la réserve de mémoire flash d'un SSD est presque épuisée et qu'il ne pourra bientôt plus qu'être lu, le rouge est également attribué. Si seule une durée de vie restante critique est signalée sans qu'une autre valeur mesurée la confirme, le verdict reste orange, avec la mention que la valeur n'est pas confirmée.</p>
+    <p><strong>Une exception pour les secteurs en attente :</strong> Sur les SSD de certains fabricants, ce compteur est connu pour passer brièvement à une petite valeur puis retomber à 0 sans qu'il y ait de défaut. Si une valeur supérieure à 0 y est lue pour la première fois, le verdict est donc d'abord « À surveiller ». Elle ne devient une preuve que si elle est toujours présente lors d'une vérification ultérieure, au plus tôt le lendemain. L'historique doit être activé pour cela.</p>
+  </div>
+  <div class="grundsatz">
+    <h3>Principe 3 : les valeurs non crédibles sont écartées</h3>
+    <p>Les valeurs signalées sont parfois fausses. Si, pour un SSD, une quantité écrite de 0,3 Go est signalée après quatre ans de fonctionnement, aucune particularité n'est constatée pour le SSD vérifié : c'est le compteur qui signale une valeur inutilisable.</p>
+    <p>Le programme vérifie la plausibilité de telles valeurs. Ce qui ne passe pas le contrôle est <strong>écarté</strong> et n'entre pas dans l'évaluation. L'affichage indique alors <code>n/d</code>, et le chiffre jaune en donne la raison.</p>
+    <div class="info">
+      <p>Pour la même raison, une valeur non signalée est affichée <code>n/d</code> et non <code>0</code>. Un zéro reviendrait à affirmer une mesure qui n'existe pas.</p>
+    </div>
+  </div>
+  <div class="grundsatz">
+    <h3>Principe 4 : SSD et disque dur sont évalués différemment</h3>
+    <p>Un <strong>SSD</strong> s'use par l'écriture. Les heures de fonctionnement ne disent presque rien de son état – un SSD peut fonctionner des années en étant à peine usé.</p>
+    <p>Un <strong>disque dur</strong> n'a pas d'usure de mémoire flash, mais une mécanique. On évalue donc son état d'erreur réel. Les heures de fonctionnement sont prises en compte en complément : d'après des données à long terme de grands centres de données, le taux de panne augmente de façon statistiquement sensible à partir d'environ cinq ans de fonctionnement continu. À partir d'environ 50 000 heures, le programme place donc un disque dur sans erreur en jaune – non parce qu'il y aurait un défaut, mais parce que la sauvegarde devient alors plus importante. Une longue durée de fonctionnement à elle seule ne conduit pas au rouge.</p>
+  </div>
+  <div class="grundsatz">
+    <h3>Principe 5 : les lacunes dans les données sont indiquées</h3>
+    <p>Si une valeur n'a pas pu être lue ou a dû être écartée, cela est indiqué à l'emplacement de la valeur elle-même et dans le rapport. Vous devez pouvoir voir sur quoi repose un verdict et sur quoi il ne repose pas.</p>
+    <p>C'est aussi pourquoi la couleur <strong>grise</strong> existe. Elle ne signifie pas « mauvais », mais « aucune valeur n'est disponible à ce sujet ». Le programme ne rend pas de verdict sans fondement.</p>
+  </div>
+  <div class="danger">
+      <p><strong>La limite de toute vérification :</strong> Le programme dit ce qui est mesurable, pas ce qui va se produire. Même un lecteur classé vert peut tomber en panne demain – par exemple à cause d'un défaut de l'électronique qu'aucune valeur SMART n'annonce. Inversement, un lecteur classé rouge peut encore fonctionner des mois. <strong>Une vérification ne remplace pas une sauvegarde.</strong></p>
+  </div>
+
+  <h2 id="werte">5. Les valeurs les plus importantes, expliquées</h2>
+  <div class="box">
+    <table>
+      <tr><th style="width:200px">Valeur</th><th>Signification</th></tr>
+      <tr><td><strong>État SMART</strong></td><td>L'auto-évaluation signalée pour le lecteur. <code>PASSED</code> signifie réussi – une indication approximative ; <code>PASSED</code> est souvent signalé aussi pour des lecteurs présentant des défauts. <code>n/d</code> signifie qu'aucune évaluation n'est signalée. C'est autre chose qu'un test non réussi.</td></tr>
+      <tr><td><strong>Durée de vie restante</strong></td><td>Pour les SSD, la réserve de mémoire flash restante (100 % = comme neuf). Diminue avec la quantité de données écrites. Ne dit rien des erreurs déjà présentes.</td></tr>
+      <tr><td><strong>Blocs de réserve</strong></td><td>Capacité de remplacement pour les zones défaillantes. Si la valeur passe sous le seuil du fabricant, c'est la preuve d'un défaut.</td></tr>
+      <tr><td><strong>Écrit jusqu'ici (TBW)</strong></td><td>La quantité totale de données écrites sur le SSD – la mesure de l'usure. Elle ne devient parlante que rapportée à la capacité : 10 To, c'est énorme sur un SSD de 256 Go et presque rien sur un SSD de 4 To.</td></tr>
+      <tr><td><strong>Heures de fonctionnement</strong></td><td>Durée de mise sous tension pure. <code>0 h</code> correspond à un lecteur sortant d'usine, <code>n/d</code> uniquement si la valeur n'est pas signalée. Pour les SSD, ce n'est pas une mesure de l'usure ; pour les disques durs, un facteur de risque statistique.</td></tr>
+      <tr><td><strong>Température</strong></td><td>La température actuelle du lecteur. La valeur à partir de laquelle le programme avertit dépend du type ; un SSD NVMe chauffe davantage en fonctionnement qu'un disque dur.</td></tr>
+      <tr><td><strong>Secteurs réalloués</strong></td><td>Zones déjà remplacées par de la réserve. Quelques-unes sont sans gravité ; à partir de dix, cela vaut preuve d'un défaut.</td></tr>
+      <tr><td><strong>Secteurs en attente</strong></td><td>Zones qui n'ont pas pu être déchiffrées de façon sûre à la lecture et qui sont marquées pour contrôle. Une valeur supérieure à 0 est la preuve d'un défaut (pour l'exception, voir la section 4, principe 2).</td></tr>
+      <tr><td><strong>Non corrigibles hors ligne</strong></td><td>Zones qui n'étaient plus lisibles même avec toutes les méthodes de correction – les données qu'elles contiennent sont perdues. Toute valeur supérieure à 0 est la preuve d'un défaut.</td></tr>
+      <tr><td><strong>Erreurs de lecture signalées</strong></td><td>Zones qui devaient être lues et n'ont pas pu être fournies – l'ordinateur a reçu une erreur de lecture. Ce compteur est nécessaire, car une zone devenue illisible ne peut être remplacée que lorsqu'on y <em>écrit</em> de nouveau : pour des données qui ne sont que lues – photos, archives, anciennes sauvegardes –, les secteurs réalloués restent à 0. À partir de dix, cela vaut preuve d'un défaut ; quelques incidents isolés peuvent provenir d'un faux contact ou d'une coupure de courant pendant la lecture.</td></tr>
+      <tr><td><strong>Erreurs de support</strong></td><td>L'indication équivalente pour les SSD NVMe. Au-dessus de 0, c'est la preuve d'un défaut.</td></tr>
+      <tr><td><strong>Erreurs CRC</strong></td><td>Erreurs de transmission sur la <em>liaison</em> – câble, connecteur ou pont USB –, et non sur le lecteur lui-même. Le compteur n'est jamais remis à zéro : une valeur constante signifie qu'il n'y a pas de nouvelles erreurs, seule une valeur croissante indique un problème actuel. Des valeurs anciennes élevées n'entraînent pas de dévalorisation.</td></tr>
+      <tr><td><strong>Cycles de chargement/parcage</strong></td><td>Uniquement pour les disques durs : combien de fois les têtes ont été parquées. La valeur de conception habituelle est d'environ 300 000. Nettement plus indique un parcage fréquent des têtes – usure mécanique, mais ni défaut ni dévalorisation.</td></tr>
+      <tr><td><strong>Cycles marche/arrêt</strong></td><td>Démarrages de la mécanique d'un disque dur.</td></tr>
+      <tr><td><strong>Cycles de mise sous tension</strong></td><td>Combien de fois le lecteur a été mis sous tension. Si des coupures de courant sont signalées en plus, le chiffre jaune en indique la part et la portée.</td></tr>
+      <tr><td><strong>TRIM Windows</strong></td><td>Un réglage de Windows pour tous les SSD, pas une propriété du lecteur lui-même.</td></tr>
+      <tr><td><strong>Numéro de contrôle</strong></td><td>Calculé par le programme à partir du modèle et du numéro de série ; désigne le lecteur sans révéler le numéro de série.</td></tr>
+    </table>
+  </div>
+
+  <h2 id="echtheit">6. Authenticité : plausibilité et capacité</h2>
+  <p>La page <span class="k">Authenticité</span> pose deux questions qui vont ensemble : les valeurs signalées pour le lecteur sont-elles exactes – et la capacité indiquée est-elle exacte ? Les valeurs signalées répondent elles-mêmes à la première question ; seule une mesure répond à la seconde. C'est pourquoi deux contrôles y sont proposés.</p>
+  <div class="box">
+    <h3>Contrôle de plausibilité – Les valeurs sont-elles intactes ?</h3>
+    <p>Ce contrôle recherche des contradictions internes dans les valeurs SMART et détecte ainsi la tromperie la plus fréquente sur le marché de l'occasion : des compteurs remis à zéro, autrement dit un lecteur vendu comme « neuf » alors qu'il a déjà servi. Sont comparés la durée de fonctionnement, l'usure, la quantité écrite et les compteurs d'erreurs. Si des mesures antérieures figurent dans l'historique, elles sont prises en compte : un compteur qui a diminué se remarque.</p>
+    <p>Il se lance avec <span class="k">Vérifier les valeurs</span> ; le résultat s'affiche immédiatement. Il ne fait que lire. Le ⓘ indique ce qui est comparé en détail.</p>
+    <p>Les seuils sont volontairement prudents, afin que des lecteurs à l'état neuf ne soient pas signalés comme suspects. Un résultat vert signifie : aucun indice de valeurs modifiées n'a été trouvé.</p>
+    <div class="info">
+      <p><strong>Ce que ce contrôle ne peut pas dire :</strong> si la capacité indiquée existe réellement. Un contrôleur qui signale « 2 To » le fait aussi lorsqu'il n'y a que 32 Go réellement présents derrière. Aucune contradiction ne peut alors être déduite des valeurs signalées. Seul le contrôle de capacité révèle l'écart et identifie le support de données comme une contrefaçon.</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>Contrôle de capacité – La capacité indiquée est-elle réelle ?</h3>
+    <p>Ce contrôle établit si le support de données possède réellement la capacité indiquée. Ici, le programme mesure lui-même et va au-delà de la lecture des valeurs signalées.</p>
+    <p>Il peut être utile pour tout support de données d'origine inconnue : articles de marché et d'enchères, clés USB et cartes mémoire étonnamment bon marché, disques durs et SSD provenant d'ordinateurs achetés d'occasion. Pour un lecteur que vous avez acheté neuf vous-même chez un revendeur, il n'est pas nécessaire.</p>
+    <p>Il se lance avec <span class="k">Mesurer la capacité</span> et dure environ une demi-minute. Auparavant, une fenêtre indique le support de données, sa capacité indiquée et le déroulement.</p>
+    <h4>Comment la mesure se déroule</h4>
+    <p>Le programme écrit un motif de test à environ 500 emplacements répartis sur toute la plage d'adresses et le relit. Chaque motif contient l'adresse à laquelle il a été écrit. Si, à un emplacement, c'est le motif d'une <em>autre</em> adresse qui revient, il est ainsi démontré qu'aucun stockage propre ne se trouve à l'adresse demandée.</p>
+    <p>C'est <strong>tout le support de données</strong> qui est mesuré : sur l'ensemble des partitions et aussi sur l'espace qui n'appartient à aucune partition. Comme seuls des échantillons sont écrits, cela ne prend pas plus de temps, même avec plusieurs téraoctets.</p>
+    <p>Pendant la mesure, tous les lecteurs de ce support de données sont verrouillés et inaccessibles dans l'Explorateur. Tous les fichiers qui s'y trouvent doivent être fermés pour cela ; le programme ferme lui-même, après confirmation, les fenêtres de l'Explorateur ouvertes.</p>
+    <h4>Ce qu'il advient des données présentes</h4>
+    <p>Le contenu de chaque emplacement de test est lu au préalable puis réécrit tel quel. Le premier et le dernier mégaoctet restent intacts – la table de partitions et sa copie de sauvegarde s'y trouvent. Quelques mégaoctets sont déplacés, pas le contenu de tout le support de données.</p>
+    <p><strong>Pour des raisons techniques :</strong> Sur un support de données contrefait, le contenu ne peut pas être entièrement conservé. Il dispose de moins de mémoire qu'indiqué. Ce qui est écrit au-delà de la mémoire réellement présente retombe au début et écrase les données qui s'y trouvent. Sur un tel support, cela se produit déjà en usage normal, et c'est précisément ce que la mesure démontre. Les données présentes devraient donc être sauvegardées avant la mesure.</p>
+    <h4>Le résultat</h4>
+    <table>
+      <tr><th style="width:230px">Résultat</th><th>Signification</th></tr>
+      <tr><td><strong>Capacité confirmée</strong></td><td>À tous les emplacements sur la capacité indiquée, les données ont été écrites puis relues sans modification. La capacité est démontrée.</td></tr>
+      <tr><td><strong>Capacité contrefaite</strong></td><td>Au-delà d'une certaine limite, ce sont des contenus étrangers, des zéros ou des erreurs qui reviennent. La limite trouvée figure dans le résultat. Ce constat <strong>prime sur toutes les autres valeurs</strong> et apparaît dans le titre du rapport. Un tel support de données devrait être renvoyé au vendeur.</td></tr>
+      <tr><td><strong>Vérifiée en partie seulement</strong></td><td>Seule une partie de la plage d'adresses a pu être atteinte ; cette partie est démontrée. Le résultat ne dit rien du reste. Le plus souvent, il suffit de fermer tous les fichiers et toutes les fenêtres de l'Explorateur sur le support de données et de mesurer à nouveau.</td></tr>
+      <tr><td><strong>Erreurs de lecture – pas une contrefaçon</strong></td><td>Certains emplacements ne sont pas revenus intacts, mais des emplacements situés derrière l'ont été parfaitement. Une capacité contrefaite ne s'arrête pas au milieu – cela indique des zones illisibles et non une contrefaçon.</td></tr>
+      <tr><td><strong>Évaluation impossible</strong></td><td>L'écriture n'a pas été possible. C'est une indication sur cet ordinateur et non sur le support de données (voir ci-dessous).</td></tr>
+    </table>
+    <div class="info">
+      <p>Un emplacement où Windows a refusé l'accès est consigné par le programme comme <strong>non vérifié</strong> – jamais comme l'indice d'une contrefaçon.</p>
+    </div>
+    <h4>La représentation</h4>
+    <p>Pendant la mesure, une fenêtre dessine au fur et à mesure. L'<strong>anneau</strong> montre le rapport entre la capacité indiquée et la capacité démontrée utilisable, avec la part sous forme de nombre au centre. La <strong>bande</strong> montre la position sur le support de données : le début à gauche, la fin à droite, avec les emplacements de test.</p>
+    <p>Les couleurs : vert, démontré utilisable ; rouge, démontré inexistant ; gris clair, non vérifié ; gris foncé, vérifié mais illisible. En cas de contrefaçon, on voit immédiatement que le stockage n'existe que dans la première partie de la capacité indiquée.</p>
+    <h4>Quand un programme de protection empêche la mesure</h4>
+    <p>Ce cas est fréquent, et le programme le signale clairement : <strong>« Aucun accès en écriture possible »</strong>. Il indique en outre les programmes de protection actifs sur cet ordinateur.</p>
+    <p><strong>Pour des raisons techniques :</strong> Les programmes de protection contre les chevaux de Troie chiffrants empêchent les accès en écriture aux supports de données, car un tel cheval de Troie fait la même chose que cette mesure – il écrit sur tout le support. La protection s'applique aussi avec les droits d'administrateur et ne se manifeste pas toujours.</p>
+    <p>Voici comment rendre la mesure possible : suspendre la protection du programme concerné pendant la durée de la mesure, puis la réactiver. Selon le programme, le réglage s'appelle <em>Active Protection</em>, <em>Protection contre les ransomwares</em> ou <em>Dispositif d'accès contrôlé aux dossiers</em>, et se trouve là où le programme gère sa protection en temps réel. Il existe aussi dans des programmes de sauvegarde, pas seulement dans les antivirus.</p>
+    <div class="warn">
+      <p><strong>Bon à savoir :</strong> Une mise à jour peut réactiver une protection désactivée sans le signaler. Si le message réapparaît alors que la protection était désactivée, il convient d'ouvrir le programme de protection et d'y vérifier à nouveau.</p>
+    </div>
+    <h4>Quels supports de données sont mesurés</h4>
+    <p>Sont mesurés les supports de données connectés en USB et ceux installés à demeure, à condition que tous leurs lecteurs puissent être verrouillés. <strong>Le lecteur système et le lecteur de démarrage sont exclus</strong> ; le bouton y est verrouillé et la raison figure à côté : le contenu présent n'est conservé que tant que personne d'autre n'écrit sur le support pendant la mesure, et le lecteur à partir duquel Windows fonctionne ne peut pas être verrouillé. Un lecteur système se mesure donc sur un autre ordinateur, connecté par un adaptateur.</p>
+  </div>
+
+  <h2 id="tempo">7. Vitesse</h2>
+  <div class="box">
+    <p>La page <span class="k">Vitesse</span> mesure sur demande la vitesse de lecture et d'écriture du lecteur sélectionné. Un fichier de test de 256 Mo est créé à cet effet puis supprimé après la mesure ; les données présentes restent inchangées. La mesure se fait en trois passes. La première sert de mise en température ; c'est la moyenne des deux suivantes qui est affichée.</p>
+    <p>Le résultat s'affiche dans des vignettes :</p>
+    <table>
+      <tr><th style="width:180px">Vignette</th><th>Ce qu'elle montre</th></tr>
+      <tr><td><strong>Lecture</strong></td><td>La vitesse de lecture en Mo/s, avec en dessous une barre indiquant la plage habituelle pour cette connexion.</td></tr>
+      <tr><td><strong>Écriture</strong></td><td>La vitesse d'écriture, située de la même manière.</td></tr>
+      <tr><td><strong>Connexion</strong></td><td>Par quelle connexion le lecteur fonctionne sur cet ordinateur. Elle détermine la vitesse qu'il est possible d'atteindre.</td></tr>
+      <tr><td><strong>Lecture avec cache</strong></td><td>Cette valeur ne provient pas du lecteur, mais de la mémoire vive : Windows conserve encore le fichier de test et le renvoie sans interroger le lecteur. Elle n'entre dans aucune évaluation et ne figure que parce que d'autres programmes l'affichent comme valeur de pointe.</td></tr>
+    </table>
+    <p>Sous <strong>À titre de comparaison</strong> figurent des valeurs indicatives par connexion, avec un repère à la valeur mesurée. La vitesse est évaluée séparément de l'état et selon le critère du type de lecteur : un SSD ou un disque dur ancien sans erreur est plus lent selon les critères actuels sans qu'il y ait de défaut. En USB, les valeurs sont plus basses qu'en connexion directe, et les clés USB sont comparées à des clés USB.</p>
+    <p>Si une mesure dure plus de 90 secondes, elle est arrêtée et le résultat est marqué en conséquence. Si un support de données n'a pas d'espace libre ou pas de système de fichiers inscriptible, le programme propose <span class="k">Mesurer la lecture seule</span>. Seule la vitesse de lecture est alors déterminée.</p>
+    <div class="tip">
+      <p><strong>Conseil :</strong> <span class="k">Mesurer à nouveau</span> permet de répéter la mesure. Pour un résultat parlant, aucun autre programme ne devrait accéder au lecteur pendant ce temps.</p>
+    </div>
+  </div>
+
+  <h2 id="verlauf">8. Historique</h2>
+  <div class="box">
+    <p>Une vérification isolée est un instantané. Plusieurs vérifications forment un <strong>historique</strong> – et celui-ci répond à des questions auxquelles un instantané ne peut pas répondre : un compteur d'erreurs augmente-t-il, ou est-il immobile depuis des mois ?</p>
+    <h3>Enregistrer</h3>
+    <p>Par défaut, le programme consigne à chaque vérification les chiffres clés du lecteur sous forme de point de mesure. Cela se désactive sous <span class="k">Paramètres</span>, dans la rubrique Historique. Les points de mesure se trouvent dans le dossier <code>S-IT-Verlauf</code> et restent sur cet ordinateur.</p>
+    <h3>La page « Historique »</h3>
+    <table>
+      <tr><th style="width:180px">Zone</th><th>Ce qu'on y trouve</th></tr>
+      <tr><td><strong>Verdict en haut</strong></td><td>Le constat principal sur l'ensemble des mesures, avec la période – par exemple « Stable depuis sept mois ».</td></tr>
+      <tr><td><strong>Liste des valeurs</strong></td><td>Pour chaque chiffre clé, la première et la dernière valeur avec la date, la variation et – dans la dernière colonne – l'interprétation. Seul ce qui est effectivement signalé pour le lecteur est affiché.</td></tr>
+      <tr><td><strong>Graphique</strong></td><td>Trace l'évolution de la ligne sur laquelle on a cliqué.</td></tr>
+    </table>
+    <div class="tip">
+      <p>La colonne <strong>Interprétation</strong> est le véritable apport. Une paire de nombres dit peu de chose ; seule l'interprétation en fait un constat – par exemple « aucune nouvelle erreur CRC depuis 95 jours – la liaison est en ordre ».</p>
+    </div>
+    <h3>Trois types de graphique</h3>
+    <p>La forme dépend de la valeur, car les valeurs répondent à des questions différentes. Le programme la choisit lui-même.</p>
+    <table>
+      <tr><th style="width:160px">Forme</th><th>Pour quoi</th><th>Ce que l'on voit</th></tr>
+      <tr><td><strong>Courbe avec barre</strong></td><td>Valeurs qui augmentent forcément : heures de fonctionnement, quantité écrite, usure, cycles</td><td>La courbe montre la régularité de la progression ; la barre à côté, la distance qui reste jusqu'à une limite</td></tr>
+      <tr><td><strong>Frise chronologique</strong></td><td>Valeurs qui doivent rester à zéro : erreurs CRC, secteurs, erreurs de lecture</td><td>Un point par mesure. S'il s'est passé quelque chose, la frise change de couleur à partir de cet endroit – on voit ainsi tout de suite si un incident est récent ou ancien</td></tr>
+      <tr><td><strong>Bande d'amplitude</strong></td><td>Valeurs qui fluctuent : température</td><td>La plage dans laquelle la valeur évolue, sur fond des seuils d'avertissement du programme</td></tr>
+    </table>
+    <p>Pour une courbe avec limite, un ⓘ figure derrière le titre. Il explique d'où vient le repère – et qu'il s'agit d'un seuil d'avertissement et non d'une limite de panne.</p>
+    <h3>Importer des mesures antérieures</h3>
+    <p>Qui utilise le programme depuis longtemps possède des rapports et des archives de diagnostic sur son disque – chaque fichier est une mesure. Ils peuvent être lus sous <span class="k">Paramètres</span>, section Importation ; on choisit un dossier, les sous-dossiers sont inclus. Chaque mesure est attribuée au lecteur auquel elle appartient et placée d'abord dans la <strong>réserve</strong> – également pour les lecteurs qui ne sont pas raccordés en ce moment. Sur la page <span class="k">Historique</span> d'un lecteur apparaît alors un encadré avec le nombre et la période ; un clic sur le bouton qu'il contient reprend les mesures dans l'historique.</p>
+    <p>Le programme laisse de côté les valeurs qui ne s'accordent pas avec la série de mesures. Un compteur ne peut pas diminuer, une durée de vie restante ne peut pas augmenter – de tels sauts proviennent de corrections de l'analyse dans des versions antérieures du programme et ne disent rien du lecteur. À la fin, il est indiqué ce qui a été ignoré et pourquoi.</p>
+    <h3>Sauvegarde</h3>
+    <p>L'historique est la seule chose que ce programme produit et qui <strong>ne peut pas être reconstituée</strong> : un rapport peut être recréé à tout moment, pas une mesure datant de trois mois.</p>
+    <p>La sauvegarde place une copie dans le dossier <code>_Backups</code>, nommée d'après le programme et la date. Ce dossier se trouve un niveau au-dessus du dossier contenant <code>s-it-ssd-start.exe</code> ; après une installation avec le programme d'installation, il s'agit de <code>C:\S-IT-Tools\_Backups</code>. Si le programme trouve plus tard un historique vide alors qu'une sauvegarde s'y trouve – la situation après une réinstallation –, il propose de lui-même de la restaurer. Les données sont seulement complétées, jamais écrasées.</p>
+    <p>La sauvegarde se fait sous <span class="k">Paramètres</span>, section Sauvegarde, avec <span class="k">Sauvegarder maintenant</span> ; la réserve est incluse. <span class="k">Restaurer …</span> complète l'historique à partir d'une sauvegarde choisie.</p>
+    <div class="tip">
+      <p><strong>À propos du numéro de série :</strong> Les fichiers de l'historique contiennent le numéro de série du lecteur – lui seul rattache sans doute possible une mesure au même appareil. Les fichiers restent sur votre ordinateur. Les fichiers de diagnostic que vous envoyez ne contiennent que le numéro de contrôle.</p>
+    </div>
+  </div>
+
+  <h2 id="berichte">9. Rapports</h2>
+  <div class="box">
+    <p>Deux boutons se trouvent en bas à droite. Tous deux créent un rapport pour le lecteur sélectionné sous forme de fichier HTML qui peut être ouvert dans le navigateur, imprimé et transmis – par exemple comme justificatif lors de la vente d'un lecteur d'occasion ou d'une réclamation.</p>
+    <table>
+      <tr><th style="width:180px">Rapport</th><th>Contenu</th></tr>
+      <tr><td><strong>Rapport court</strong></td><td>Verdict, recommandation et principales indications sur une seule feuille.</td></tr>
+      <tr><td><strong>Rapport complet</strong></td><td>En plus, toutes les valeurs individuelles, les résultats de l'authenticité et de la vitesse, et les explications correspondantes.</td></tr>
+    </table>
+    <p><strong>Questions avant le rapport :</strong> Si le contrôle de capacité est possible mais n'a pas été effectué, le programme pose la question au préalable – un rapport sans cette indication peut faire passer un support de données contrefait pour vérifié. Pour les lecteurs internes, il rappelle en outre la mesure de vitesse ; ce rappel peut être désactivé. Dans les deux cas, le rapport peut aussi être créé sans l'indication. Un contrôle non effectué est mentionné comme tel dans le rapport et n'est pas un défaut du lecteur.</p>
+    <p><strong>Numéro de série :</strong> Le rapport contient toujours le numéro de contrôle. Le numéro de série n'y figure en plus que s'il est activé sous <span class="k">Paramètres</span>.</p>
+    <p><strong>Impression :</strong> Le rapport est prévu pour le format A4 portrait à 100 %. Si le contenu ne tient pas sur une feuille, le saut de page se fait à un endroit judicieux ; une rubrique n'est pas coupée. Il peut être enregistré en PDF via la boîte de dialogue d'impression du navigateur (CTRL + P).</p>
+    <p>Un rapport existe aussi pour un support de données sans valeurs SMART. Il consigne ce qui est connu et si la capacité a été mesurée.</p>
+  </div>
+
+  <h2 id="anschluss">10. Connexion et lisibilité</h2>
+  <div class="box">
+    <p>Ce qui peut être lu dépend de la connexion.</p>
+    <table>
+      <tr><th style="width:300px">Connexion</th><th>À quoi s'attendre</th></tr>
+      <tr><td><strong>Interne (SATA, M.2/NVMe)</strong></td><td>Les valeurs complètes. C'est la voie la plus fiable.</td></tr>
+      <tr><td><strong>Adaptateur USB ou boîtier USB pour SATA/NVMe</strong></td><td>En règle générale les valeurs complètes, à condition que le pont de l'adaptateur transmette SMART. Certains ponts et stations d'accueil ne transmettent pas certaines valeurs.</td></tr>
+      <tr><td><strong>Clés USB, cartes mémoire, lecteurs de cartes</strong></td><td>Pas de valeurs SMART – aucune valeur de fonctionnement n'est tenue pour les supports amovibles de ce type, c'est-à-dire qu'il n'y a rien à lire. La mesure de vitesse et le contrôle de capacité restent possibles.</td></tr>
+      <tr><td><strong>Fonctionnement en RAID ou Intel RST</strong></td><td>Les valeurs SMART sont souvent illisibles, car le pilote ne transmet pas l'accès direct. Le programme le signale et ne rend pas de verdict. Si la vérification est nécessaire et doit être effectuée, il faut démonter le lecteur pour une vérification complète. Le connecter ensuite par un adaptateur USB ou un boîtier USB et le vérifier.</td></tr>
+      <tr><td><strong>Lecteurs réseau, lecteurs en nuage</strong></td><td>Non vérifiables : aucun support de données de cet ordinateur ne se trouve derrière.</td></tr>
+    </table>
+    <div class="info">
+      <p><strong>Résultats différents selon le boîtier ou l'adaptateur :</strong> Pour le même lecteur, un nombre différent de valeurs peut être lu sur deux connexions différentes. Si une valeur affiche <code>n/d</code> alors que vous l'attendez : essayez un autre adaptateur ou connectez directement le lecteur.</p>
+    </div>
+    <div class="warn">
+      <p><strong>Sans valeurs SMART, pas de verdict.</strong> Le programme affiche alors « Évaluation de l'état impossible » et en donne la raison. Une estimation à cet endroit serait une affirmation sans fondement.</p>
+    </div>
+  </div>
+
+  <h2 id="einstellungen">11. Paramètres, Affichage, Mode expert et DIAG</h2>
+  <div class="box">
+    <h3>Paramètres</h3>
+    <table>
+      <tr><th style="width:280px">Réglage</th><th>Effet</th></tr>
+      <tr><td><strong>Mode expert</strong></td><td>Affiche dans la barre de gauche le groupe « Mode expert » avec les pages Détails SMART et Valeurs brutes. Rien ne change dans l'évaluation ni dans le rapport.</td></tr>
+      <tr><td><strong>Afficher le menu DIAG (testeurs)</strong></td><td>Affiche en bas de la barre l'entrée DIAG. Elle n'est pas nécessaire pour l'usage normal ; le réglage par défaut est « désactivé ». Cette option est destinée aux testeurs du programme et sert de retour d'information sur les appareils pour le développement et l'enrichissement de la base de données interne.</td></tr>
+      <tr><td><strong>Vérifier tous les lecteurs au démarrage</strong></td><td>Après la détection, les valeurs de fonctionnement de tous les lecteurs trouvés sont lues et évaluées. Si le réglage est désactivé, la vérification ne se fait que sur pression du bouton.</td></tr>
+      <tr><td><strong>Afficher le numéro de série</strong></td><td>Activé, le numéro de série figure dans les détails du lecteur et dans les rapports ; désactivé, seulement le numéro de contrôle.</td></tr>
+      <tr><td><strong>Rappeler la mesure de vitesse</strong></td><td>Avant le rapport d'un lecteur interne, une fenêtre propose la mesure si elle manque encore.</td></tr>
+      <tr><td><strong>Enregistrer à chaque vérification</strong></td><td>Consigne à chaque vérification un point de mesure pour l'historique (voir la section 8).</td></tr>
+      <tr><td><strong>Importation</strong></td><td>Lit les rapports et archives de diagnostic antérieurs d'un dossier choisi et les place dans la réserve (voir la section 8).</td></tr>
+      <tr><td><strong>Sauvegarde</strong></td><td><span class="k">Sauvegarder maintenant</span> place une copie de l'historique et de la réserve dans <code>_Backups</code> ; <span class="k">Restaurer …</span> ajoute les mesures manquantes à partir d'une sauvegarde (voir la section 8).</td></tr>
+    </table>
+    <h3>Affichage</h3>
+    <table>
+      <tr><th style="width:280px">Réglage</th><th>Effet</th></tr>
+      <tr><td><strong>Couleurs</strong></td><td>Six modes de couleur, du sombre au clair. Le changement est visible immédiatement. Les couleurs du feu tricolore restent les mêmes dans tous les modes de couleur.</td></tr>
+      <tr><td><strong>Langue</strong></td><td>Deutsch, English, Nederlands, Español, Français, Italiano, Polski, Hrvatski, Čeština. Après le changement, le programme demande s'il doit redémarrer.</td></tr>
+      <tr><td><strong>Échelle</strong></td><td>Détermine la taille de la fenêtre et du texte : de 80 % à 200 % ou « Automatique ». « Automatique » suit le réglage de Windows dans la mesure où la fenêtre tient à l'écran. Le changement prend effet après un redémarrage du programme.</td></tr>
+      <tr><td><strong>Taille de la fenêtre</strong></td><td><span class="k">Mémoriser la taille actuelle</span> conserve la taille actuelle de la fenêtre pour le prochain démarrage, <span class="k">Abandonner la taille enregistrée</span> rétablit la valeur par défaut.</td></tr>
+    </table>
+  </div>
+  <div class="box">
+    <h3>Mode expert : Détails SMART et Valeurs brutes</h3>
+    <p><strong>Détails SMART</strong> affiche toutes les valeurs individuelles signalées dans un tableau : le numéro, le libellé avec le nom signalé, la valeur actuelle, le seuil et une explication en clair. Un signe sur chaque ligne indique quelles valeurs entrent dans l'évaluation. Au-dessus figure l'origine des valeurs.</p>
+    <p><strong>Valeurs brutes</strong> affiche les données telles qu'elles ont été lues, pour vérification et pour les spécialistes. <span class="k">Enregistrer les valeurs brutes</span>, dans le pied de fenêtre, permet de les conserver dans un fichier ; le numéro de contrôle y remplace le numéro de série.</p>
+  </div>
+  <div class="box">
+    <h3>DIAG – données de diagnostic pour le développement</h3>
+    <p>La page <span class="k">DIAG</span> est destinée aux testeurs du programme et sert de retour d'information pour le développement ; elle est masquée par défaut. Les données de diagnostic ne sont produites qu'à votre demande ; aucun fichier n'est créé automatiquement et rien n'est envoyé.</p>
+    <ul>
+      <li><strong>Diag individuel</strong> – les données de diagnostic du lecteur sélectionné</li>
+      <li><strong>Diag-All</strong> – lit l'un après l'autre tous les lecteurs trouvés</li>
+      <li><strong>Diag-All en clair</strong> – la même chose avec des fichiers lisibles : pour chaque lecteur, les données SMART brutes, le rapport et la liste des lecteurs de Windows</li>
+      <li><strong>Lire les diags</strong> – ouvre une archive créée, afin que vous puissiez consulter vos propres données</li>
+    </ul>
+    <p>Dans tous les cas, un seul fichier (<code>.zip</code>) est créé dans le dossier <code>S-IT-Diagnose</code>. Il peut être envoyé tel quel à <code>tool-entwicklung@sattler-it.de</code>. Les données envoyées servent exclusivement à améliorer les règles d'évaluation et la base de données de lecteurs du programme ; elles ne sont pas transmises à des tiers. DIAG fonctionne aussi pour les lecteurs qui ne peuvent pas être évalués – ce sont justement ces cas qui aident au développement.</p>
+    <div class="tip">
+      <p><strong>Protection des données :</strong> Les fichiers de diagnostic ne contiennent pas de numéro de série, mais seulement le numéro de contrôle. Le programme n'envoie rien de lui-même : pas de télémétrie, pas de connexion vers l'extérieur, pas d'enregistrement.</p>
+    </div>
+  </div>
+
+  <h2 id="dateien">12. Dossiers et fichiers</h2>
+  <div class="box">
+    <table>
+      <tr><th style="width:240px">Dossier / fichier</th><th>Contenu</th></tr>
+      <tr><td><code>s-it-ssd-start.exe</code></td><td>Lance le programme</td></tr>
+      <tr><td><code>sit-ssd_program\</code></td><td>Le programme et les fichiers dont il a besoin pour la vérification</td></tr>
+      <tr><td style="padding-left:30px"><code>smartctl.exe</code></td><td>Lit les valeurs SMART (smartmontools, GPL v2) – indispensable</td></tr>
+      <tr><td style="padding-left:30px"><code>drivedb.h</code></td><td>Base de données de lecteurs de smartctl – fournit les noms exacts des valeurs</td></tr>
+      <tr><td style="padding-left:30px"><code>LANG\</code></td><td>Packs de langue (<code>sit_ssdtexte_*.scl</code>). L'allemand est intégré et n'a pas besoin de fichier.</td></tr>
+      <tr><td style="padding-left:30px"><code>SSD-Check-werte.sin</code></td><td>Valeurs de mesure et de comparaison du programme. Le fichier est signé ; le programme ne l'utilise que si la signature est correcte. S'il manque, les valeurs intégrées au programme s'appliquent. Les valeurs de comparaison peuvent ainsi être mises à jour sans réinstaller le programme.</td></tr>
+      <tr><td><code>Help\</code></td><td>Cette aide en neuf langues. L'entrée « Aide » ouvre l'aide dans la langue choisie.</td></tr>
+      <tr><td><code>Manual-DE_EN\</code></td><td>Le manuel en PDF, en allemand et en anglais</td></tr>
+      <tr><td><code>Config\</code></td><td>Les paramètres (<code>SSD-Check-config.ini</code>) – créé automatiquement au besoin</td></tr>
+      <tr><td><code>S-IT-Verlauf\</code></td><td>Les points de mesure enregistrés, un fichier par lecteur. Contient les chiffres clés, la date et le numéro de série. Pour effacer, il suffit de supprimer le dossier ou certains fichiers.</td></tr>
+      <tr><td><code>S-IT-Diagnose\</code></td><td>Les archives créées sur la page DIAG</td></tr>
+      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="../Lizenz-Disclaimer/Disclaimer.txt">Clause de non-responsabilité</a> (<code>Disclaimer.txt</code>) – à lire avant utilisation. S'y ajoutent les conditions de licence du programme et de smartctl.</td></tr>
+      <tr><td><code>..\_Backups\</code></td><td>Situé un niveau plus haut. Il est utilisé en commun par tous les outils S-IT installés avec un programme d'installation : les sauvegardes de l'historique</td></tr>
+    </table>
+    <div class="info">
+      <p>Le programme d'installation installe le programme sous <code>C:\S-IT-Tools</code>. Le programme est en outre portable : il peut être lancé sans installation, y compris depuis une clé USB. Il suffit pour cela de copier le dossier entier avec tous ses sous-dossiers ; les noms des sous-dossiers ne doivent pas être modifiés.</p>
+    </div>
+  </div>
+
+  <h2 id="faq">13. Questions fréquentes</h2>
+  <div class="box">
+    <h3>Windows SmartScreen ou un programme de protection retient le fichier</h3>
+    <p>Les programmes de petits éditeurs sont d'abord inconnus de Windows SmartScreen et des programmes de protection, et sont donc retenus par précaution. Ce classement repose sur la faible diffusion du fichier, non sur son contenu. Dans ce cas, ajoutez le programme dans votre logiciel de sécurité comme <strong>fiable</strong> ou comme <strong>exception</strong>.</p>
+    <h3>Pourquoi le programme a-t-il besoin des droits d'administrateur ?</h3>
+    <p>Les valeurs SMART se situent sous le système de fichiers. Windows n'en autorise l'accès qu'avec les droits d'administrateur. Il s'agit alors exclusivement de lecture ; l'écriture n'a lieu que pendant la mesure de vitesse et le contrôle de capacité, et uniquement sur pression du bouton.</p>
+    <h3>Le message affiche : « Pas de valeurs SMART » ou « Évaluation de l'état impossible »</h3>
+    <p>Aucune valeur de fonctionnement n'est disponible pour ce lecteur. Pour les clés USB et les cartes mémoire, c'est le cas normal. Un lecteur interne fonctionne alors probablement dans un ensemble RAID ou Intel RST ; pour un lecteur en boîtier USB, le pont ne transmet pas les valeurs. La raison figure dans les détails du lecteur, la solution dans la section 10.</p>
+    <h3>Le contrôle de capacité indique « Aucun accès en écriture possible »</h3>
+    <p>Un programme de protection empêche les accès en écriture au support de données – c'est le cas le plus fréquent et non une défaillance du lecteur. Suspendez la protection pendant la durée de la mesure, puis réactivez-la. Détails dans la section 6.</p>
+    <h3>Le bouton « Mesurer la capacité » est verrouillé</h3>
+    <p>Le lecteur sélectionné est alors le lecteur système ou de démarrage. Il ne peut pas être verrouillé, et sans verrouillage le contenu présent n'est pas conservé de façon fiable. La raison figure à côté du bouton et, en détail, dans la section 6.</p>
+    <h3>Le support de données est plus petit qu'indiqué – puis-je quand même l'utiliser ?</h3>
+    <p>Pas comme stockage. Windows et la table de partitions continuent de se fonder sur la capacité indiquée et placent des données là où il n'y a pas de stockage. Ce qui y arrive est perdu ou écrase des données situées plus en avant. Un tel support devrait être renvoyé au vendeur ; le rapport en est le justificatif.</p>
+    <h3>« Heures de fonctionnement » indique 0 – est-ce une erreur ?</h3>
+    <p>Non. <code>0 h</code> signifie que le lecteur n'a encore aucune durée de fonctionnement, donc qu'il sort d'usine. <code>n/d</code> n'apparaît que si la valeur n'est pas signalée.</p>
+    <h3>Pourquoi une valeur affiche-t-elle « n/d » au lieu d'un nombre ?</h3>
+    <p>Trois raisons sont possibles : la valeur n'est pas signalée pour ce lecteur, la connexion ne la transmet pas, ou la valeur signalée n'était pas crédible et a été écartée (voir la section 4, principe 3). Pour les valeurs écartées, le chiffre jaune indique la raison.</p>
+    <h3>La durée de vie restante est élevée, le verdict est pourtant « À remplacer ! » – une contradiction ?</h3>
+    <p>Non, c'est une décision importante : le verdict repose sur une preuve de défaut, et cette preuve prime sur la valeur de durée de vie restante. La valeur d'usure dit quelle réserve de mémoire flash reste par le calcul. Elle ne dit rien sur le fait que des secteurs deviennent illisibles en ce moment (voir la section 4, principe 1). La valeur mesurée qui a conduit au verdict figure dans les détails du lecteur.</p>
+    <h3>Un vieux lecteur aux valeurs élevées n'est classé qu'en jaune – pourquoi pas en rouge ?</h3>
+    <p>Parce que des valeurs élevées ne sont pas un défaut. Tant qu'un lecteur fonctionne sans erreur, le verdict est au plus « À surveiller », accompagné du conseil de disposer d'une sauvegarde à jour. Le programme n'attribue le rouge qu'avec preuve (voir la section 4, principe 2).</p>
+    <h3>Un autre programme de vérification affiche autre chose – qui a raison ?</h3>
+    <p>Le plus souvent les deux ; les valeurs proviennent de la même source. Les différences tiennent à l'<em>interprétation</em> : certains programmes convertissent des valeurs brutes propres au fabricant en pourcentages qui ne sont pas conçus ainsi. Ce programme n'utilise que des valeurs signalées sans ambiguïté. Le moment joue aussi un rôle – deux mesures à une heure d'intervalle montrent des températures et des heures de fonctionnement différentes.</p>
+    <h3>La fenêtre et le texte sont trop petits ou trop grands</h3>
+    <p>Choisissez une autre échelle sous <span class="k">Affichage</span> (de 80 % à 200 %). « Automatique » rétablit l'ajustement automatique. Le réglage prend effet après un redémarrage du programme et est conservé.</p>
+    <h3>Puis-je utiliser le programme depuis une clé USB ?</h3>
+    <p>Oui, le programme est portable. Copiez le dossier entier avec tous ses sous-dossiers sur la clé USB. Les paramètres et l'historique se trouvent dans les sous-dossiers <code>Config</code> et <code>S-IT-Verlauf</code> et sont copiés avec lui.</p>
+    <h3>Le lecteur est ancien mais sans erreur – puis-je m'y fier ?</h3>
+    <p>Un bon résultat signifie « aucun signe d'alerte pour l'instant » – pas « sûr à coup sûr ». Une partie des pannes ne s'annonce pas dans les valeurs SMART.</p>
+    <div class="danger">
+      <p><strong>Important : une vérification ne remplace pas une sauvegarde.</strong> Seule une sauvegarde à jour protège de manière fiable contre la perte de données – quels que soient l'âge, la couleur du feu ou le résultat de la vérification.</p>
+    </div>
+  </div>
+
+  <h2 id="lizenzen">14. Programmes tiers et licences</h2>
+  <div class="box">
+    <p>S-IT SSD-Check utilise un programme tiers à code source ouvert. Il est fourni sans modification ; le texte complet de la licence se trouve dans le dossier <code>Lizenz-Disclaimer</code>.</p>
+    <table>
+      <tr><th style="width:190px">Programme</th><th>Utilisation et licence</th></tr>
+      <tr><td><code>smartctl.exe</code><br>(smartmontools)</td><td>Lit les valeurs SMART des lecteurs. Sous licence GNU GPL v2. Code source et projet : <a href="https://www.smartmontools.org">www.smartmontools.org</a></td></tr>
+    </table>
+    <p>Le programme crée lui-même les archives de diagnostic au format ZIP ; aucun programme de compression n'est nécessaire pour cela.</p>
+    <div class="info">
+      <p>S-IT SSD-Check lui-même est un <strong>freeware</strong> de Sattler IT-Service. Le programme tiers conserve sa licence ; il est distribué conformément à la GPL.</p>
+    </div>
+  </div>
+
+  <div class="box" style="background:#EBF5FB; text-align:center; padding:24px;">
+    <p style="font-size:15px; font-weight:600; color:#2C3E50; margin-bottom:8px;">Ce programme vous a-t-il aidé ?</p>
+    <p style="color:#7F8C8D; margin-bottom:16px;">S-IT SSD-Check est développé et maintenu gratuitement. Un petit don aide à poursuivre le développement du programme. Merci beaucoup ! 🙏</p>
+    <a href="https://www.paypal.com/donate/?business=tool-entwicklung%40sattler-it.de&currency_code=EUR" target="_blank"
+       style="display:inline-block; background:#009CDE; color:#fff; font-weight:700;
+              font-size:15px; padding:10px 28px; border-radius:6px; text-decoration:none;">☕ Faire un don via PayPal</a>
+    <p style="margin-top:10px; font-size:11px; color:#95A5A6;">tool-entwicklung@sattler-it.de</p>
+  </div>
+
+</div>
+
+<footer>
+  <p style="margin-bottom:6px">Toutes les indications sont fournies sans garantie – l'évaluation est un instantané et non une assurance sur l'état d'un lecteur.
+    <a href="../Lizenz-Disclaimer/Disclaimer.txt" style="color:#BDC3C7">Clause de non-responsabilité complète</a></p>
+  S-IT SSD-Check &nbsp;•&nbsp; © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Auteur : Hans Udo Sattler
+</footer>
+</body>
+</html>

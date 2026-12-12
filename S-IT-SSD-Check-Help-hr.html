@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-IT SSD-Check – Pomoć</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #F5F5F5;
+         color: #2C3E50; font-size: 14px; line-height: 1.6; }
+  header { background: #2C3E50; color: #fff; padding: 24px 36px 18px 36px; }
+  header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  header p  { font-size: 12px; color: #BDC3C7; }
+  nav { background: #34495E; padding: 0 36px; display: flex; flex-wrap: wrap; gap: 2px; }
+  nav a { color: #BDC3C7; text-decoration: none; padding: 10px 14px;
+          font-size: 13px; display: block; }
+  nav a:hover { background: #2C3E50; color: #fff; }
+  .container { max-width: 920px; margin: 28px auto; padding: 0 20px 60px 20px; }
+  h2 { font-size: 20px; color: #2C3E50; border-bottom: 3px solid #3498DB;
+       padding-bottom: 6px; margin: 36px 0 16px 0; }
+  h3 { font-size: 15px; color: #2980B9; margin: 20px 0 8px 0; }
+  h4 { font-size: 13px; color: #7F8C8D; margin: 16px 0 6px 0;
+       text-transform: uppercase; letter-spacing: .06em; }
+  p  { margin-bottom: 10px; }
+  ul, ol { padding-left: 22px; margin-bottom: 12px; }
+  li { margin-bottom: 5px; }
+  .box { background: #fff; border-radius: 8px; padding: 18px 22px;
+         box-shadow: 0 2px 6px rgba(0,0,0,.07); margin-bottom: 16px; }
+  .box > h3:first-child { margin-top: 0; }
+  .info  { background: #EBF5FB; border-left: 4px solid #3498DB;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .warn  { background: #FEF9E7; border-left: 4px solid #F39C12;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .tip   { background: #EAFAF1; border-left: 4px solid #27AE60;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .danger{ background: #FDEDEC; border-left: 4px solid #E74C3C;
+           padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .info p:last-child, .warn p:last-child, .tip p:last-child,
+  .danger p:last-child { margin-bottom: 0; }
+  code   { background: #ECF0F1; padding: 2px 6px; border-radius: 3px;
+           font-family: Consolas, monospace; font-size: 12px; }
+  table  { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th     { background: #2C3E50; color: #fff; padding: 8px 12px; text-align: left; }
+  td     { padding: 7px 12px; border-bottom: 1px solid #ECF0F1; vertical-align: top; }
+  tr:nth-child(even) td { background: #F8F9FA; }
+  .k { display: inline-block; padding: 1px 9px; border-radius: 4px;
+       font-size: 12px; font-weight: 600; color: #fff; background: #34495E;
+       white-space: nowrap; }
+  footer { background: #2C3E50; color: #95A5A6; text-align: center;
+           padding: 14px; font-size: 11px; margin-top: 40px; }
+  .toc { background: #fff; border-radius: 8px; padding: 16px 22px;
+         box-shadow: 0 2px 6px rgba(0,0,0,.07); margin-bottom: 28px; }
+  .toc h3 { color: #2C3E50; margin: 0 0 10px 0; }
+  .toc ol { padding-left: 20px; columns: 2; }
+  .toc li { margin: 4px 0; }
+  .toc a  { color: #3498DB; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .ampel { display:inline-block; width:13px; height:13px; border-radius:50%;
+           vertical-align:middle; margin-right:6px; }
+  .ziffer { display:inline-block; min-width:17px; height:17px; border-radius:50%;
+            background:#F1C40F; color:#2C3E50; border:1px solid #B7950B;
+            text-align:center; font-size:11px; font-weight:bold; line-height:15px;
+            padding:0 2px; vertical-align:-3px; }
+  .grundsatz { background:#fff; border-left:5px solid #2980B9; border-radius:0 6px 6px 0;
+               padding:14px 20px; margin:14px 0; box-shadow:0 2px 6px rgba(0,0,0,.07); }
+  .grundsatz h3 { margin-top:0; }
+  @media print { nav { display:none; } body { background:#fff; }
+                 .box, .grundsatz, .toc { box-shadow:none; border:1px solid #D5DBDB; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>📖 S-IT SSD-Check – Pomoć</h1>
+  <p>Verzija 2.0 &nbsp;•&nbsp; © 2026 Hans Udo Sattler &nbsp;•&nbsp; Sattler IT-Service, Greifenstein</p>
+</header>
+
+<nav>
+  <a href="#schnellstart">Brzi početak</a>
+  <a href="#fenster">Prozor</a>
+  <a href="#seiten">Diskovi</a>
+  <a href="#strategie">Ocjena</a>
+  <a href="#werte">Vrijednosti</a>
+  <a href="#echtheit">Autentičnost</a>
+  <a href="#tempo">Brzina</a>
+  <a href="#verlauf">Povijest</a>
+  <a href="#berichte">Izvješća</a>
+  <a href="#anschluss">Priključak</a>
+  <a href="#einstellungen">Postavke</a>
+  <a href="#dateien">Datoteke</a>
+  <a href="#faq">Pitanja</a>
+  <a href="#lizenzen">Licencije</a>
+</nav>
+
+<div class="container">
+
+  <div class="info">
+      <p><strong>O ovom prijevodu:</strong> Potrudili smo se da ova pomoć bude dobro prevedena, ali nismo profesionalni prevoditelji. U slučaju dvojbe vrijedi njemačka verzija.</p>
+  </div>
+  <div class="toc">
+    <h3>Sadržaj</h3>
+    <ol>
+      <li><a href="#schnellstart">Brzi početak</a></li>
+      <li><a href="#fenster">Prozor ukratko</a></li>
+      <li><a href="#seiten">Pregled diskova i Detalji diska</a></li>
+      <li><a href="#strategie">Kako program ocjenjuje</a></li>
+      <li><a href="#werte">Najvažnije vrijednosti – objašnjenje</a></li>
+      <li><a href="#echtheit">Autentičnost: vjerodostojnost i kapacitet</a></li>
+      <li><a href="#tempo">Brzina</a></li>
+      <li><a href="#verlauf">Povijest</a></li>
+      <li><a href="#berichte">Izvješća</a></li>
+      <li><a href="#anschluss">Priključak i čitljivost</a></li>
+      <li><a href="#einstellungen">Postavke, Prikaz, Napredni način i DIAG</a></li>
+      <li><a href="#dateien">Mape i datoteke</a></li>
+      <li><a href="#faq">Česta pitanja</a></li>
+      <li><a href="#lizenzen">Programi drugih proizvođača i licencije</a></li>
+    </ol>
+  </div>
+
+  <h2 id="schnellstart">1. Brzi početak</h2>
+  <div class="box">
+    <h3>Provjera diska u tri koraka</h3>
+    <ol>
+      <li><strong>Pokrenite program</strong> – dvaput kliknite <code>s-it-ssd-start.exe</code>. Windows traži administratorska prava; potrebna su za čitanje diskova.</li>
+      <li><strong>Pričekajte</strong> – Program pronalazi sve diskove i provjerava ih redom. To traje nekoliko sekundi po disku i pritom se ništa ne mijenja. Zatim u <span class="k">Pregledu diskova</span> uz svaki disk stoji njegovo stanje.</li>
+      <li><strong>Kliknite disk</strong> – Klik na redak odabire disk. Lijevo, pod <span class="k">Detalji diska</span>, tada stoje ocjena, obrazloženje i preporuka.</li>
+    </ol>
+    <div class="tip">
+      <p><strong>Savjet:</strong> Kod rabljenog diska ili upadljivo jeftinog USB medija isplati se zatim otvoriti stranicu <span class="k">Autentičnost</span>. Ondje se provjerava slažu li se prijavljene vrijednosti međusobno i postoji li navedeni kapacitet doista.</p>
+    </div>
+    <p>Rezultat se može spremiti dolje desno kao <span class="k">Kratko izvješće</span> ili <span class="k">Potpuno izvješće</span>, za ispis ili prosljeđivanje.</p>
+  </div>
+
+  <h2 id="fenster">2. Prozor ukratko</h2>
+  <div class="box">
+    <p>Prozor se sastoji od tri dijela: lijevo je traka sa stranicama, u sredini odabrana stranica, a dolje podnožje sa stanjem provjere i izvješćima.</p>
+    <h3>Lijeva traka</h3>
+    <table>
+      <tr><th style="width:230px">Stavka</th><th>Što se ondje nalazi</th></tr>
+      <tr><td><strong>Pregled diskova</strong></td><td>Svi diskovi ovog računala s njihovim stanjem, traka pohrane i dodijeljena slova pogona. Ovdje se odabire i provjerava.</td></tr>
+      <tr><td><strong>Detalji diska</strong></td><td>Ocjena, obrazloženje i preporuka za odabrani disk, a ispod toga sve vrijednosti u tri stupca.</td></tr>
+      <tr><td><strong>Autentičnost</strong></td><td>Dvije dodatne provjere: slažu li se prijavljene vrijednosti međusobno i postoji li navedeni kapacitet.</td></tr>
+      <tr><td><strong>Brzina</strong></td><td>Na zahtjev mjeri koliko brzo disk čita i zapisuje te rezultat svrstava prema priključku.</td></tr>
+      <tr><td><strong>Povijest</strong></td><td>Pokazuje kako su se vrijednosti diska mijenjale kroz više provjera.</td></tr>
+      <tr><td><strong>SMART detalji, Neobrađene vrijednosti</strong></td><td>Vidljivo samo u naprednom načinu: sve prijavljene pojedinačne vrijednosti i podaci onakvi kakvi su pročitani.</td></tr>
+      <tr><td><strong>Postavke</strong></td><td>Ponašanje programa: provjera pri pokretanju, serijski broj, povijest, napredni način.</td></tr>
+      <tr><td><strong>Prikaz</strong></td><td>Izgled: boje, jezik, skaliranje i veličina prozora.</td></tr>
+      <tr><td><strong>Pomoć, Priručnik, DIAG</strong></td><td>Ova pomoć i priručnik u PDF-u, na njemačkom ili engleskom. DIAG se pojavljuje samo ako je uključen u Postavkama, a namijenjen je testerima programa i kao povratna informacija za razvoj.</td></tr>
+    </table>
+    <h3>Okvir „Odabrano“</h3>
+    <p>Na svim stranicama koje se odnose na pojedini disk stoji okvir <strong>Odabrano</strong> s proizvođačem, kapacitetom i vrstom, putanjom uređaja, slovima pogona i serijskim brojem. Tako je u svakom trenutku jasno kojem disku stranica pripada. Disk se mijenja u <span class="k">Pregledu diskova</span>.</p>
+    <h3>Podnožje</h3>
+    <p>Lijevo stoji što program upravo radi ili što je posljednje učinio. Pokraj toga zastava s kraticom pokazuje postavljeni jezik. Desno su gumbi <span class="k">Kratko izvješće</span> i <span class="k">Potpuno izvješće</span>; uvijek se odnose na odabrani disk.</p>
+    <div class="info">
+      <p><strong>Boje i veličina:</strong> Pod <span class="k">Prikaz</span> na izbor je šest načina boja, od tamnog do svijetlog. Boje semafora iste su u svim načinima boja. Ondje se može promijeniti i skaliranje ako se prozor i tekst čine premalima ili prevelikima.</p>
+    </div>
+  </div>
+
+  <h2 id="seiten">3. Pregled diskova i Detalji diska</h2>
+  <div class="box">
+    <h3>Pregled diskova</h3>
+    <p>Popis za svaki disk prikazuje vrstu, priključak, uređaj, kapacitet, slova pogona, model i stanje. U stupcu <strong>Stanje</strong> stoji samo kratka riječ; obrazloženje je na stranici <span class="k">Detalji diska</span>.</p>
+    <table>
+      <tr><th style="width:250px">Stanje</th><th>Značenje</th></tr>
+      <tr><td><strong>Vrlo dobro, Dobro, SMART o.k.</strong></td><td>Provjereno i u redu. Kod tvrdih diskova piše „SMART o.k.“ (vidi odjeljak 4).</td></tr>
+      <tr><td><strong>Pratiti</strong></td><td>Provjereno, s nečim što odskače. Disk radi; što je uočeno i što iz toga slijedi stoji u detaljima diska.</td></tr>
+      <tr><td><strong>Zamijeniti!, Pogreške – provjeriti</strong></td><td>Postoji dokaz o kvaru.</td></tr>
+      <tr><td><strong>Kapacitet krivotvoren</strong></td><td>Provjera kapaciteta dokazala je da postoji manje prostora za pohranu nego što je navedeno. Taj nalaz ima prednost pred svim ostalim vrijednostima.</td></tr>
+      <tr><td><strong>Nema SMART vrijednosti</strong></td><td>Disk je provjeren, ali radne vrijednosti nisu dostupne. Kod USB memorija i memorijskih kartica to je uobičajeno i nije nedostatak.</td></tr>
+      <tr><td><strong>još nije provjereno</strong></td><td>Za ovaj disk još ništa nije pročitano.</td></tr>
+    </table>
+    <p><span class="k">Ponovno učitaj</span> ponovno traži priključene diskove, na primjer nakon priključivanja USB medija. <span class="k">Provjeri sada</span> čita odabrani disk; gumb je aktivan samo dok disk još nije provjeren. Ako više diskova nije provjereno, okvir s napomenom nudi <span class="k">Provjeri sve</span>.</p>
+    <h4>Pohrana ovog računala</h4>
+    <p>Traka ispod popisa prikazuje sve diskove razmjerno njihovu kapacitetu. Boja svakog bloka označava stanje: provjereno i u redu, provjereno s nečim što odskače, nalaz, nema SMART vrijednosti ili još nije provjereno. Legenda je ispod.</p>
+    <h4>Dodijeljena slova pogona</h4>
+    <p>Ispod toga svako slovo pogona ima svoju pločicu s nazivom i zauzećem. Mrežni pogoni i pogoni koje daje neki program (na primjer pohrana u oblaku) označeni su kao „ne može se provjeriti“: iza njih ne stoji nijedan medij za pohranu ovog računala.</p>
+    <div class="info">
+      <p><strong>O navođenju kapaciteta:</strong> Program navodi kapacitet onako kako piše na pakiranju – u koracima po tisuću (1 TB = 1000 GB). Windows računa u koracima po 1024 i zato za isti disk prikazuje manji broj, na primjer 931 GB kod diska od 1 TB. Oba podatka označavaju istu količinu.</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>Detalji diska</h3>
+    <p>Gore stoji ocjena: riječ u boji semafora, preostali vijek trajanja, prognoza i preporuka. <strong>Više informacija o prognozi</strong> objašnjava na čemu se prognoza temelji.</p>
+    <p>Ispod su vrijednosti u tri stupca. <strong>Disk</strong>: model, proizvođač, kontrolni broj, firmver, sučelje i kapacitet. <strong>Stanje</strong>: SMART status, vijek trajanja, rezervni blokovi, radni sati, temperatura i količina zapisanih podataka. <strong>Brojači pogrešaka</strong>: premješteni sektori, sektori na čekanju, neispravljivi sektori, prijavljene pogreške čitanja, pogreške medija, CRC pogreške i brojači ciklusa. Tko želi znati postoji li kvar, gleda treći stupac.</p>
+    <h4>Semafor</h4>
+    <ul>
+      <li><span class="ampel" style="background:#27AE60;"></span><strong>Vrlo dobro</strong> – od 95 % preostalog vijeka trajanja: gotovo bez trošenja, bez pogrešaka; upotrebljivo bez ograničenja</li>
+      <li><span class="ampel" style="background:#2ECC71;"></span><strong>Dobro</strong> – od 80 do 94 % preostalog vijeka trajanja: dobro očuvano, bez pogrešaka; također upotrebljivo bez ograničenja</li>
+      <li><span class="ampel" style="background:#F1C40F;"></span><strong>Još dobro</strong> – primjetno korišteno, ali bez pogrešaka; prikladno za svakodnevnu uporabu</li>
+      <li><span class="ampel" style="background:#E67E22;"></span><strong>Oprez</strong> – jako korišteno ili s nečim što odskače, a još nije potvrđeno; disk radi, aktualna sigurnosna kopija postaje važna</li>
+      <li><span class="ampel" style="background:#E74C3C;"></span><strong>Zamijeniti!</strong> – postoji dokaz o kvaru ili je zaliha flash memorije dokazano potrošena; zamijeniti</li>
+      <li><span class="ampel" style="background:#7F8C8D;"></span><strong>Ocjena stanja nije moguća</strong> – SMART vrijednosti nisu dostupne; program tada ne daje ocjenu</li>
+      <li><span class="ampel" style="background:#E74C3C;"></span><strong>Krivotvoreno</strong> – provjera kapaciteta dokazala je da postoji manje prostora za pohranu nego što je navedeno</li>
+    </ul>
+    <p>Kod tvrdih diskova riječi glase <strong>SMART o.k.</strong>, <strong>SMART o.k. – pratiti</strong> i <strong>Pogreške – provjeriti</strong>, jer ondje vrijede druga mjerila (vidi odjeljak 4).</p>
+    <p><strong>Vrlo dobro</strong> i <strong>Dobro</strong> oboje su zeleni i oboje prikladni bez ograničenja. Razlika govori samo koliko je vijeka trajanja već potrošeno; pri kupnji rabljene robe to ulazi u cijenu. Žuta i narančasta u pregledu diskova jednako se zovu „Pratiti“.</p>
+    <h4>Znak ⓘ i žuta znamenka</h4>
+    <div class="info">
+      <p><strong>ⓘ</strong> pokraj naziva općenito objašnjava vrijednost. Uvijek je ondje, bez obzira na provjeravani disk.</p>
+      <p><span class="ziffer">1</span> iza vrijednosti javlja nalaz upravo na ovom disku. Znamenka se pojavljuje samo kad ima nešto za javiti; pripadajuće objašnjenje stoji ispod tri stupca, u okviru s istom znamenkom.</p>
+    </div>
+    <h4>Serijski broj i kontrolni broj</h4>
+    <p><strong>Kontrolni broj</strong> izračunava se iz modela i serijskog broja. Pri svakoj provjeri isti disk označava jednako, ali iz njega se ne može izvesti serijski broj. Hoće li se uz njega prikazivati i serijski broj, odlučujete pod <span class="k">Postavke</span>. Uključen je potreban kad izvješće ide trgovcu kao dokaz; kad je isključen, svugdje stoji samo kontrolni broj.</p>
+  </div>
+
+  <h2 id="strategie">4. Kako program ocjenjuje</h2>
+  <p>Ovaj odjeljak objašnjava <em>zašto</em> program dolazi do svoje ocjene. Trebate je moći pratiti, a ne joj samo vjerovati.</p>
+  <div class="grundsatz">
+    <h3>Načelo 1: trošenje i kvar dvije su različite stvari</h3>
+    <ul>
+      <li><strong>Trošenje</strong> odgovara na pitanje: koliko je zalihe flash memorije računski još preostalo? To pokazuju preostali vijek trajanja i količina zapisanih podataka.</li>
+      <li><strong>Kvar</strong> odgovara na pitanje: gube li se na ovom disku podaci <em>sada</em>? To pokazuju brojači pogrešaka.</li>
+    </ul>
+    <div class="danger">
+      <p>Jedno o drugome ne ovisi. Za SSD se može prijavljivati 100 % preostalog vijeka trajanja dok su istodobno sektori nečitljivi. Zato vrijedi: <strong>Dokazani kvar ima prednost pred svakom dobrom vrijednošću trošenja.</strong></p>
+    </div>
+  </div>
+  <div class="grundsatz">
+    <h3>Načelo 2: crveno samo uz dokaz</h3>
+    <p>Crvena ocjena obezvređuje disk. Dok disk radi besprijekorno, zato dobiva najviše žutu ili narančastu – bez obzira na to koliko je star i koliko su visoke pojedine vrijednosti. Program daje crveno samo ako postoji barem jedan od ovih <strong>dokaza</strong>:</p>
+    <ul>
+      <li>SMART samoprocjena prijavljena je kao neuspješna</li>
+      <li>Sektori na čekanju – područja koja se nisu mogla pouzdano pročitati</li>
+      <li>Offline neispravljivi sektori – podaci u njima su izgubljeni</li>
+      <li>Pogreške medija (kod NVMe SSD-ova)</li>
+      <li>Deset ili više premještenih sektora</li>
+      <li>Deset ili više prijavljenih pogrešaka čitanja</li>
+      <li>Rezervni blokovi ispod praga proizvođača</li>
+    </ul>
+    <p>Tome se pridružuje jedan slučaj bez kvara: ako preostali vijek trajanja i zapisana količina zajedno pokazuju da je zaliha flash memorije SSD-a gotovo potrošena i da će se uskoro moći samo čitati, također se daje crveno. Ako je prijavljen samo kritičan preostali vijek trajanja, a nijedna druga izmjerena vrijednost to ne potvrđuje, ostaje narančasta, uz napomenu da vrijednost nije potvrđena.</p>
+    <p><strong>Iznimka kod sektora na čekanju:</strong> Kod SSD-ova pojedinih proizvođača ovaj brojač, kao što je poznato, nakratko skoči na malu vrijednost i vrati se na 0, a da kvara nema. Ako se ondje prvi put pročita vrijednost veća od 0, ocjena zato najprije glasi „Pratiti“. Dokazom postaje tek ako i pri kasnijoj provjeri, najranije sljedećeg dana, i dalje postoji. Za to povijest mora biti uključena.</p>
+  </div>
+  <div class="grundsatz">
+    <h3>Načelo 3: nevjerodostojne vrijednosti se odbacuju</h3>
+    <p>Prijavljene vrijednosti katkad su pogrešne. Ako se za SSD nakon četiri godine rada prijavljuje zapisana količina od 0,3 GB, za provjereni SSD ne utvrđuje se nikakva posebnost, nego brojač prijavljuje neupotrebljivu vrijednost.</p>
+    <p>Takve vrijednosti program provjerava na vjerodostojnost. Što ne prođe provjeru, <strong>odbacuje se</strong> i ne ulazi u ocjenu. U prikazu tada stoji <code>n.p.</code>, a žuta znamenka navodi razlog.</p>
+    <div class="info">
+      <p>Iz istog razloga kod neprijavljene vrijednosti stoji <code>n.p.</code>, a ne <code>0</code>. Nula bi značila tvrdnju o mjerenju kojeg nema.</p>
+    </div>
+  </div>
+  <div class="grundsatz">
+    <h3>Načelo 4: SSD i tvrdi disk ocjenjuju se različito</h3>
+    <p><strong>SSD</strong> se troši zapisivanjem. Radni sati o njegovu stanju ne govore gotovo ništa – SSD može raditi godinama i pritom biti jedva potrošen.</p>
+    <p><strong>Tvrdi disk</strong> nema trošenja flash memorije, nego mehaniku. Zato se ocjenjuje njegovo stvarno stanje pogrešaka. Radni sati uzimaju se u obzir dodatno: prema dugoročnim podacima iz velikih podatkovnih centara stopa otkazivanja statistički primjetno raste nakon otprilike pet godina neprekidnog rada. Od otprilike 50.000 sati program zato tvrdi disk bez pogrešaka stavlja na žuto – ne zato što postoji kvar, nego zato što sigurnosna kopija tada postaje važnija. Samo dugo vrijeme rada ne vodi do crvenog.</p>
+  </div>
+  <div class="grundsatz">
+    <h3>Načelo 5: praznine u podacima se pokazuju</h3>
+    <p>Ako se vrijednost nije mogla pročitati ili ju je trebalo odbaciti, to stoji na mjestu same vrijednosti i u izvješću. Trebate moći vidjeti na čemu se ocjena temelji, a na čemu ne.</p>
+    <p>Zato postoji i <strong>siva</strong> boja. Ona ne znači „loše“, nego „za ovo nema dostupnih vrijednosti“. Program ne daje ocjenu bez temelja.</p>
+  </div>
+  <div class="danger">
+      <p><strong>Granica svake provjere:</strong> Program govori što se može izmjeriti, a ne što će se dogoditi. I disk ocijenjen zeleno može sutra otkazati – na primjer zbog kvara elektronike koji ne najavljuje nijedna SMART vrijednost. Obrnuto, disk ocijenjen crveno može raditi još mjesecima. <strong>Provjera ne zamjenjuje sigurnosnu kopiju.</strong></p>
+  </div>
+
+  <h2 id="werte">5. Najvažnije vrijednosti – objašnjenje</h2>
+  <div class="box">
+    <table>
+      <tr><th style="width:200px">Vrijednost</th><th>Značenje</th></tr>
+      <tr><td><strong>SMART status</strong></td><td>Samoprocjena koja se prijavljuje za disk. <code>PASSED</code> znači: položeno – gruba informacija; <code>PASSED</code> se često prijavljuje i za diskove s kvarovima. <code>n.p.</code> znači: procjena se ne prijavljuje. To je nešto drugo od nepoloženog testa.</td></tr>
+      <tr><td><strong>Preostali vijek trajanja</strong></td><td>Kod SSD-ova preostala zaliha flash memorije (100 % = kao novo). Smanjuje se s količinom zapisanih podataka. Ne govori ništa o pogreškama koje već postoje.</td></tr>
+      <tr><td><strong>Rezervni blokovi</strong></td><td>Zamjenski kapacitet za područja koja su otkazala. Ako vrijednost padne ispod praga proizvođača, to je dokaz o kvaru.</td></tr>
+      <tr><td><strong>Dosad zapisano (TBW)</strong></td><td>Ukupna količina podataka zapisanih na SSD – mjera trošenja. Smisao dobiva tek u odnosu na kapacitet: 10 TB je vrlo mnogo na SSD-u od 256 GB, a gotovo ništa na onome od 4 TB.</td></tr>
+      <tr><td><strong>Radni sati</strong></td><td>Čisto vrijeme uključenosti. <code>0 h</code> označava tvornički nov disk, <code>n.p.</code> samo ako se vrijednost ne prijavljuje. Kod SSD-ova nije mjera trošenja, kod tvrdih diskova statistički je čimbenik rizika.</td></tr>
+      <tr><td><strong>Temperatura</strong></td><td>Trenutačna temperatura diska. Od koje vrijednosti program upozorava ovisi o vrsti diska; NVMe SSD se u radu zagrijava više od tvrdog diska.</td></tr>
+      <tr><td><strong>Premješteni sektori</strong></td><td>Područja koja su već zamijenjena rezervom. Pojedinačni nisu kritični; od deset naviše to se smatra dokazom o kvaru.</td></tr>
+      <tr><td><strong>Sektori na čekanju</strong></td><td>Područja koja se pri čitanju nisu mogla pouzdano odčitati i označena su za provjeru. Vrijednost veća od 0 dokaz je o kvaru (za iznimku vidi odjeljak 4, načelo 2).</td></tr>
+      <tr><td><strong>Offline neispravljivo</strong></td><td>Područja koja se ni svim postupcima ispravljanja više nisu mogla pročitati – podaci u njima su izgubljeni. Svaka vrijednost veća od 0 dokaz je o kvaru.</td></tr>
+      <tr><td><strong>Prijavljene pogreške čitanja</strong></td><td>Područja koja je trebalo pročitati, a nisu mogla biti isporučena – računalo je pritom dobilo pogrešku čitanja. Brojač je potreban jer se područje koje se više ne može pročitati može zamijeniti tek kad se u njega ponovno <em>zapisuje</em>: kod podataka koji se samo čitaju – fotografije, arhive, stare sigurnosne kopije – premješteni sektori ostaju na 0. Od deset naviše to se smatra dokazom o kvaru; pojedinačni slučajevi u manjem broju mogu potjecati od labavog kontakta ili nestanka struje tijekom čitanja.</td></tr>
+      <tr><td><strong>Pogreške medija</strong></td><td>Odgovarajući podatak kod NVMe SSD-ova. Iznad 0 dokaz je o kvaru.</td></tr>
+      <tr><td><strong>CRC pogreške</strong></td><td>Pogreške prijenosa na <em>vezi</em> – kabel, utikač ili USB most – a ne na samom disku. Brojač se nikad ne vraća na nulu: nepromijenjena vrijednost znači da nema novih pogrešaka, samo rastuća upućuje na trenutačni problem. Visoke starije vrijednosti ne dovode do snižavanja ocjene.</td></tr>
+      <tr><td><strong>Ciklusi učitavanja/parkiranja</strong></td><td>Samo kod tvrdih diskova: koliko su puta glave parkirane. Uobičajena projektna vrijednost iznosi oko 300.000. Znatno više upućuje na često parkiranje glava – mehaničko trošenje, ali ne kvar i bez snižavanja ocjene.</td></tr>
+      <tr><td><strong>Ciklusi pokretanja/zaustavljanja</strong></td><td>Zaleti mehanike tvrdog diska.</td></tr>
+      <tr><td><strong>Ciklusi uključivanja</strong></td><td>Koliko je puta disk uključen. Ako se dodatno prijavljuju nestanci struje, žuta znamenka navodi njihov udio i značenje.</td></tr>
+      <tr><td><strong>Windows TRIM</strong></td><td>Postavka sustava Windows za sve SSD-ove, a ne svojstvo pojedinog diska.</td></tr>
+      <tr><td><strong>Kontrolni broj</strong></td><td>Program ga izračunava iz modela i serijskog broja; označava disk ne otkrivajući serijski broj.</td></tr>
+    </table>
+  </div>
+
+  <h2 id="echtheit">6. Autentičnost: vjerodostojnost i kapacitet</h2>
+  <p>Stranica <span class="k">Autentičnost</span> postavlja dva pitanja koja idu zajedno: jesu li točne vrijednosti koje se prijavljuju za disk – i je li točan navedeni kapacitet? Na prvo pitanje odgovaraju same prijavljene vrijednosti, na drugo samo mjerenje. Zato se ondje nude dvije provjere.</p>
+  <div class="box">
+    <h3>Provjera vjerodostojnosti – Jesu li vrijednosti neizmijenjene?</h3>
+    <p>Ova provjera u SMART vrijednostima traži unutarnja proturječja i time prepoznaje najčešću prijevaru kod rabljene robe: vraćene brojače, odnosno disk koji se prodaje kao „nov“, a zapravo je rabljen. Uspoređuju se vrijeme rada, trošenje, zapisana količina i brojači pogrešaka. Ako u povijesti postoje ranija mjerenja, uzimaju se u obzir: brojač koji se smanjio pritom upada u oči.</p>
+    <p>Pokreće se gumbom <span class="k">Provjeri vrijednosti</span>; rezultat je odmah tu. Isključivo čita. Iza znaka ⓘ stoji što se točno uspoređuje.</p>
+    <p>Pragovi su namjerno odabrani oprezno kako se diskovi u stanju kao novi ne bi prijavljivali kao upadljivi. Zeleni rezultat znači: nisu pronađeni znakovi izmijenjenih vrijednosti.</p>
+    <div class="info">
+      <p><strong>Na što ova provjera ne može odgovoriti:</strong> postoji li navedeni kapacitet doista. Kontroler koji prijavljuje „2 TB“ prijavljuje to i onda kad iza toga stvarno postoji samo 32 GB. Iz prijavljenih vrijednosti tada se ne može izvesti proturječje. Tek provjera kapaciteta otkriva odstupanje i prepoznaje medij za pohranu kao krivotvorinu.</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>Provjera kapaciteta – Je li navedeni kapacitet stvaran?</h3>
+    <p>Ova provjera utvrđuje ima li medij za pohranu doista navedeni kapacitet. Na ovom mjestu program sam mjeri i ide dalje od čitanja prijavljenih vrijednosti.</p>
+    <p>Može biti korisna kod svakog medija za pohranu iz nepoznatog izvora: roba s tržnice i dražbi, upadljivo jeftine USB memorije i memorijske kartice, tvrdi diskovi i SSD-ovi iz rabljeno kupljenih računala. Kod diska koji ste sami kupili novog kod trgovca nije potrebna.</p>
+    <p>Pokreće se gumbom <span class="k">Izmjeri kapacitet</span> i traje oko pola minute. Prije toga prozor navodi medij za pohranu, njegov navedeni kapacitet i tijek.</p>
+    <h4>Kako se mjeri</h4>
+    <p>Program na otprilike 500 mjesta raspoređenih po cijelom adresnom području zapisuje ispitni uzorak i čita ga natrag. Svaki uzorak sadržava adresu na koju je zapisan. Ako se na nekom mjestu vrati uzorak <em>druge</em> adrese, time je dokazano da na traženoj adresi nema vlastitog prostora za pohranu.</p>
+    <p>Mjeri se <strong>cijeli medij za pohranu</strong>: preko svih particija i preko prostora koji ne pripada nijednoj particiji. Budući da se zapisuju samo uzorci, to ne traje dulje ni kod više terabajta.</p>
+    <p>Tijekom mjerenja svi su pogoni ovog medija za pohranu zaključani i nedostupni u Eksploreru. Za to sve datoteke na njemu moraju biti zatvorene; otvorene prozore Eksplorera program nakon upita zatvara sam.</p>
+    <h4>Što se događa s postojećim podacima</h4>
+    <p>Sadržaj svakog ispitnog mjesta prethodno se pročita, a poslije se nepromijenjen zapisuje natrag. Prvi i posljednji megabajt ostaju netaknuti – ondje su particijska tablica i njezina sigurnosna kopija. Pritom se premješta nekoliko megabajta, a ne sadržaj cijelog medija za pohranu.</p>
+    <p><strong>Tehnički je tako:</strong> Kod krivotvorenog medija za pohranu sadržaj se ne može u potpunosti sačuvati. Na njemu postoji manje memorije nego što je navedeno. Ono što se zapiše iznad stvarno postojeće memorije ponovno dospijeva na početak i prepisuje podatke koji se ondje nalaze. To se kod takvog medija događa već pri uobičajenoj uporabi, i upravo to mjerenje dokazuje. Zato bi postojeći podaci prije mjerenja trebali imati sigurnosnu kopiju.</p>
+    <h4>Rezultat</h4>
+    <table>
+      <tr><th style="width:230px">Rezultat</th><th>Značenje</th></tr>
+      <tr><td><strong>Kapacitet potvrđen</strong></td><td>Na svim mjestima preko navedenog kapaciteta zapisano je i nepromijenjeno pročitano natrag. Kapacitet je dokazan.</td></tr>
+      <tr><td><strong>Kapacitet krivotvoren</strong></td><td>Iza određene granice vraćaju se tuđi sadržaji, nule ili pogreške. Pronađena granica stoji u rezultatu. Taj nalaz ima <strong>prednost pred svim ostalim vrijednostima</strong> i stoji u naslovu izvješća. Takav medij za pohranu trebalo bi poslati natrag prodavatelju.</td></tr>
+      <tr><td><strong>Provjereno samo djelomično</strong></td><td>Dostupan je bio samo dio adresnog područja; taj je dio dokazan. O ostatku rezultat ne govori ništa. Najčešće pomaže zatvoriti sve datoteke i prozore Eksplorera na mediju za pohranu i izmjeriti ponovno.</td></tr>
+      <tr><td><strong>Pogreške čitanja – nije krivotvorina</strong></td><td>Pojedina mjesta nisu se vratila nepromijenjena, ali mjesta iza njih jesu, besprijekorno. Krivotvoreni kapacitet ne prestaje u sredini – to upućuje na nečitljiva područja, a ne na krivotvorinu.</td></tr>
+      <tr><td><strong>Ocjena nije moguća</strong></td><td>Nije se moglo zapisivati. To je podatak o ovom računalu, a ne o mediju za pohranu (vidi dolje).</td></tr>
+    </table>
+    <div class="info">
+      <p>Mjesto na kojem je Windows odbio pristup program vodi kao <strong>neprovjereno</strong> – nikad kao znak krivotvorine.</p>
+    </div>
+    <h4>Prikaz</h4>
+    <p>Tijekom mjerenja prozor usporedno crta. <strong>Prsten</strong> prikazuje omjer navedenog i dokazano upotrebljivog kapaciteta, s udjelom kao brojem u sredini. <strong>Traka</strong> prikazuje položaj na mediju za pohranu: lijevo početak, desno kraj, a na njoj ispitna mjesta.</p>
+    <p>Boje: zeleno dokazano upotrebljivo, crveno dokazano nepostojeće, svijetlosivo neprovjereno, tamnosivo provjereno, ali nečitljivo. Kod krivotvorine se odmah vidi da prostor za pohranu postoji samo u prvom dijelu navedenog kapaciteta.</p>
+    <h4>Kad zaštitni program onemogući mjerenje</h4>
+    <p>Ovaj je slučaj čest i program ga jasno javlja: <strong>„Pristup za zapisivanje nije moguć“</strong>. Uz to navodi zaštitne programe koji rade na ovom računalu.</p>
+    <p><strong>Tehnički je tako:</strong> Programi za zaštitu od trojanaca koji šifriraju podatke sprječavaju zapisivanje na medije za pohranu jer takav trojanac čini isto što i ovo mjerenje – zapisuje po cijelom mediju. Zaštita djeluje i uz administratorska prava i pritom se ne javlja uvijek.</p>
+    <p>Ovako mjerenje postaje moguće: zaštitu dotičnog programa pauzirati za vrijeme mjerenja i zatim je ponovno uključiti. Postavka se, ovisno o programu, zove <em>Active Protection</em>, <em>Zaštita od ransomwarea</em> ili <em>Kontrolirani pristup mapama</em> i nalazi se ondje gdje program upravlja zaštitom u stvarnom vremenu. Ima je i u programima za sigurnosno kopiranje, ne samo u antivirusnim programima.</p>
+    <div class="warn">
+      <p><strong>Dobro je znati:</strong> Ažuriranje može ponovno uključiti isključenu zaštitu, a da to ne javi. Ako se poruka ponovno pojavi iako je zaštita bila isključena, treba otvoriti zaštitni program i ondje ponovno provjeriti.</p>
+    </div>
+    <h4>Koji se mediji za pohranu mjere</h4>
+    <p>Mjere se mediji za pohranu na USB priključku i oni ugrađeni, pod uvjetom da se svi njihovi pogoni mogu zaključati. <strong>Izuzeti su sistemski i pokretački disk</strong>; ondje je gumb zaključan, a razlog stoji pokraj njega: postojeći sadržaj ostaje sačuvan samo dok tijekom mjerenja nitko drugi ne zapisuje na medij, a disk s kojeg radi Windows ne može se zaključati. Sistemski disk zato se mjeri na drugom računalu, priključen preko adaptera.</p>
+  </div>
+
+  <h2 id="tempo">7. Brzina</h2>
+  <div class="box">
+    <p>Stranica <span class="k">Brzina</span> na zahtjev mjeri koliko brzo odabrani disk čita i zapisuje. Za to se stvara ispitna datoteka od 256 MB koja se nakon mjerenja uklanja; postojeći podaci ostaju nepromijenjeni. Mjeri se u tri prolaza. Prvi služi zagrijavanju; prikazuje se srednja vrijednost dvaju sljedećih.</p>
+    <p>Rezultat stoji u pločicama:</p>
+    <table>
+      <tr><th style="width:180px">Pločica</th><th>Što prikazuje</th></tr>
+      <tr><td><strong>Čitanje</strong></td><td>Brzina čitanja u MB/s, a ispod traka s rasponom koji je uobičajen za ovaj priključak.</td></tr>
+      <tr><td><strong>Zapisivanje</strong></td><td>Brzina zapisivanja, svrstana na isti način.</td></tr>
+      <tr><td><strong>Priključak</strong></td><td>Preko kojeg priključka disk radi na ovom računalu. On određuje koja je brzina uopće dostižna.</td></tr>
+      <tr><td><strong>Čitanje s predmemorijom</strong></td><td>Ova vrijednost ne potječe s diska, nego iz radne memorije: Windows još drži ispitnu datoteku i vraća je ne pitajući disk. Ne ulazi ni u jednu ocjenu i navedena je samo zato što je drugi programi prikazuju kao vršnu vrijednost.</td></tr>
+    </table>
+    <p>Pod <strong>Za usporedbu</strong> stoje orijentacijske vrijednosti po priključku, s oznakom kod izmjerene vrijednosti. Brzina se ocjenjuje odvojeno od stanja i prema mjerilu vrste diska: stariji SSD ili tvrdi disk bez pogrešaka po današnjim je mjerilima sporiji, a da kvara nema. Preko USB-a vrijednosti su niže nego pri izravnom priključku, a USB memorije uspoređuju se s USB memorijama.</p>
+    <p>Ako mjerenje traje dulje od 90 sekundi, prekida se i rezultat se odgovarajuće označava. Ako medij za pohranu nema slobodnog prostora ili datotečnog sustava na koji se može zapisivati, program nudi <span class="k">Izmjeri samo čitanje</span>. Tada se utvrđuje samo brzina čitanja.</p>
+    <div class="tip">
+      <p><strong>Savjet:</strong> Gumbom <span class="k">Izmjeri ponovno</span> mjerenje se može ponoviti. Za smislen rezultat u međuvremenu drugi programi ne bi trebali pristupati disku.</p>
+    </div>
+  </div>
+
+  <h2 id="verlauf">8. Povijest</h2>
+  <div class="box">
+    <p>Pojedinačna provjera trenutačna je snimka. Više provjera daje <strong>povijest</strong> – a ona odgovara na pitanja na koja trenutačna snimka ne može odgovoriti: raste li brojač pogrešaka ili već mjesecima miruje?</p>
+    <h3>Bilježenje</h3>
+    <p>Tvornički program pri svakoj provjeri bilježi ključne vrijednosti diska kao mjernu točku. To se može isključiti pod <span class="k">Postavke</span>, u dijelu Povijest. Mjerne točke nalaze se u mapi <code>S-IT-Verlauf</code> i ostaju na ovom računalu.</p>
+    <h3>Stranica „Povijest“</h3>
+    <table>
+      <tr><th style="width:180px">Područje</th><th>Što se ondje nalazi</th></tr>
+      <tr><td><strong>Ocjena gore</strong></td><td>Glavni zaključak iz svih mjerenja, s razdobljem – na primjer „Stabilno sedam mjeseci“.</td></tr>
+      <tr><td><strong>Popis vrijednosti</strong></td><td>Za svaku ključnu vrijednost prva i posljednja vrijednost s datumom, promjena i – u posljednjem stupcu – tumačenje. Prikazuje se samo ono što se za disk doista prijavljuje.</td></tr>
+      <tr><td><strong>Grafikon</strong></td><td>Crta tijek kliknutog retka.</td></tr>
+    </table>
+    <div class="tip">
+      <p>Stupac <strong>Tumačenje</strong> prava je dobit. Par brojeva govori malo; tek tumačenje od njega čini zaključak – na primjer „već 95 dana nema nove CRC pogreške – veza je u redu“.</p>
+    </div>
+    <h3>Tri vrste grafikona</h3>
+    <p>Oblik ovisi o vrijednosti, jer vrijednosti odgovaraju na različita pitanja. Program ga bira sam.</p>
+    <table>
+      <tr><th style="width:160px">Oblik</th><th>Za što</th><th>Što se vidi</th></tr>
+      <tr><td><strong>Krivulja s trakom</strong></td><td>Vrijednosti koje neizbježno rastu: radni sati, zapisana količina, trošenje, ciklusi</td><td>Krivulja pokazuje koliko ravnomjerno to napreduje; traka pokraj nje koliko je još do granice</td></tr>
+      <tr><td><strong>Vremenska crta</strong></td><td>Vrijednosti koje trebaju ostati na nuli: CRC pogreške, sektori, pogreške čitanja</td><td>Jedna točka po mjerenju. Ako se nešto dogodilo, crta od tog mjesta mijenja boju – tako se odmah vidi je li događaj svjež ili davan</td></tr>
+      <tr><td><strong>Pojas raspona</strong></td><td>Vrijednosti koje se kolebaju: temperatura</td><td>Raspon u kojem se vrijednost kreće, na pozadini pragova upozorenja programa</td></tr>
+    </table>
+    <p>Kod krivulje s granicom iza naslova stoji znak ⓘ. Ondje je objašnjeno odakle potječe oznaka – i da je to prag upozorenja, a ne granica otkazivanja.</p>
+    <h3>Učitavanje ranijih mjerenja</h3>
+    <p>Tko program koristi dulje, ima na disku izvješća i dijagnostičke arhive – svaka je datoteka jedno mjerenje. Mogu se učitati pod <span class="k">Postavke</span>, u odjeljku Uvoz; pritom se odabire mapa, a podmape se uzimaju u obzir. Svako se mjerenje dodjeljuje disku kojem pripada i najprije sprema u <strong>spremište</strong> – i za diskove koji trenutačno nisu priključeni. Na stranici <span class="k">Povijest</span> diska tada se pojavljuje okvir s brojem mjerenja i razdobljem; klik na gumb u njemu preuzima mjerenja u povijest.</p>
+    <p>Vrijednosti koje ne pristaju nizu mjerenja program pritom izostavlja. Brojač se ne može smanjiti, preostali vijek trajanja ne može rasti – takvi skokovi potječu od ispravaka analize u ranijim verzijama programa i ne govore ništa o disku. Na kraju stoji što je preskočeno i zašto.</p>
+    <h3>Sigurnosna kopija</h3>
+    <p>Povijest je jedino što ovaj program stvara, a što se <strong>ne može ponovno pribaviti</strong>: izvješće se u svakom trenutku može izraditi iznova, mjerenje od prije tri mjeseca ne može.</p>
+    <p>Sigurnosna kopija sprema kopiju u mapu <code>_Backups</code>, nazvanu prema programu i vremenu. Ta se mapa nalazi jednu razinu iznad mape s datotekom <code>s-it-ssd-start.exe</code>; nakon instalacije instalacijskim programom to je <code>C:\S-IT-Tools\_Backups</code>. Ako program poslije zatekne praznu povijest iako se ondje nalazi sigurnosna kopija – stanje nakon ponovne instalacije – sam nudi njezino vraćanje. Pritom se samo dopunjuje, nikad ne prepisuje.</p>
+    <p>Sigurnosna kopija radi se pod <span class="k">Postavke</span>, u odjeljku Sigurnosna kopija, gumbom <span class="k">Napravi kopiju sada</span>; spremište je uključeno. <span class="k">Vrati …</span> dopunjuje povijest iz odabrane kopije.</p>
+    <div class="tip">
+      <p><strong>O serijskom broju:</strong> Datoteke povijesti sadržavaju serijski broj diska – samo on nedvojbeno pridružuje mjerenje istom uređaju. Datoteke ostaju na vašem računalu. Dijagnostičke datoteke koje šaljete sadržavaju samo kontrolni broj.</p>
+    </div>
+  </div>
+
+  <h2 id="berichte">9. Izvješća</h2>
+  <div class="box">
+    <p>Dolje desno nalaze se dva gumba. Oba izrađuju izvješće za odabrani disk kao HTML datoteku koja se može otvoriti u pregledniku, ispisati i proslijediti – na primjer kao dokaz pri prodaji rabljenog diska ili pri reklamaciji.</p>
+    <table>
+      <tr><th style="width:180px">Izvješće</th><th>Sadržaj</th></tr>
+      <tr><td><strong>Kratko izvješće</strong></td><td>Ocjena, preporuka i najvažniji podaci na jednom listu.</td></tr>
+      <tr><td><strong>Potpuno izvješće</strong></td><td>Dodatno sve pojedinačne vrijednosti, rezultati autentičnosti i brzine te objašnjenja uz njih.</td></tr>
+    </table>
+    <p><strong>Upiti prije izvješća:</strong> Ako je provjera kapaciteta moguća, ali nije provedena, program to prethodno pita – izvješće bez tog podatka može krivotvoreni medij za pohranu prikazati kao provjeren. Kod ugrađenih diskova usto podsjeća na mjerenje brzine; taj se podsjetnik može isključiti. U oba slučaja izvješće se može izraditi i bez tog podatka. Neprovedena provjera u izvješću je navedena kao takva i nije nedostatak diska.</p>
+    <p><strong>Serijski broj:</strong> U izvješću uvijek stoji kontrolni broj. Serijski broj stoji dodatno samo ako je uključen pod <span class="k">Postavke</span>.</p>
+    <p><strong>Ispis:</strong> Izvješće je pripremljeno za A4 uspravno pri 100 %. Ako sadržaj ne stane na jedan list, prijelom se radi na smislenom mjestu; odjeljak se pritom ne dijeli. Kao PDF može se spremiti putem dijaloga za ispis u pregledniku (CTRL + P).</p>
+    <p>Izvješće postoji i za medij za pohranu bez SMART vrijednosti. Ono bilježi što je poznato i je li kapacitet izmjeren.</p>
+  </div>
+
+  <h2 id="anschluss">10. Priključak i čitljivost</h2>
+  <div class="box">
+    <p>Koliko se može pročitati, ovisi o priključku.</p>
+    <table>
+      <tr><th style="width:300px">Priključak</th><th>Što očekivati</th></tr>
+      <tr><td><strong>Ugrađeno (SATA, M.2/NVMe)</strong></td><td>Potpune vrijednosti. To je najpouzdaniji put.</td></tr>
+      <tr><td><strong>USB adapter ili USB kućište za SATA/NVMe</strong></td><td>U pravilu potpune vrijednosti, ako most u adapteru propušta SMART. Neki mostovi i priključne stanice ne propuštaju pojedine vrijednosti.</td></tr>
+      <tr><td><strong>USB memorije, memorijske kartice, čitači kartica</strong></td><td>Nema SMART vrijednosti – za izmjenjive medije ove vrste radne se vrijednosti ne vode, tj. ništa se ne može očitati. Mjerenje brzine i provjera kapaciteta ipak su mogući.</td></tr>
+      <tr><td><strong>Rad u RAID ili Intel RST načinu</strong></td><td>SMART vrijednosti često se ne mogu pročitati jer upravljački program ne prosljeđuje izravan pristup. Program to javlja i ne daje ocjenu. Ako je provjera potrebna i treba je provesti, disk za potpunu provjeru treba izvaditi. Zatim ga priključite preko USB adaptera ili USB kućišta i provjerite.</td></tr>
+      <tr><td><strong>Mrežni pogoni, pogoni u oblaku</strong></td><td>Ne mogu se provjeriti: iza njih ne stoji nijedan medij za pohranu ovog računala.</td></tr>
+    </table>
+    <div class="info">
+      <p><strong>Različiti rezultati ovisno o kućištu ili adapteru:</strong> Za isti disk na dva različita priključka može se pročitati različit broj vrijednosti. Ako kod vrijednosti stoji <code>n.p.</code> iako je očekujete: isprobajte drugi adapter ili disk priključite izravno.</p>
+    </div>
+    <div class="warn">
+      <p><strong>Bez SMART vrijednosti nema ocjene.</strong> Program tada prikazuje „Ocjena stanja nije moguća“ i navodi razlog. Procjena na ovom mjestu bila bi tvrdnja bez temelja.</p>
+    </div>
+  </div>
+
+  <h2 id="einstellungen">11. Postavke, Prikaz, Napredni način i DIAG</h2>
+  <div class="box">
+    <h3>Postavke</h3>
+    <table>
+      <tr><th style="width:280px">Postavka</th><th>Učinak</th></tr>
+      <tr><td><strong>Napredni način</strong></td><td>U lijevoj traci prikazuje skupinu „Napredni način“ sa stranicama SMART detalji i Neobrađene vrijednosti. U ocjeni i izvješću ništa se ne mijenja.</td></tr>
+      <tr><td><strong>Prikaži izbornik DIAG (testeri)</strong></td><td>Dolje u traci prikazuje stavku DIAG. Za uobičajenu uporabu nije potrebna; zadana je postavka „isključeno“. Odabir je namijenjen testerima programa i kao povratna informacija o uređajima za razvoj i dopunu interne baze podataka.</td></tr>
+      <tr><td><strong>Pri pokretanju provjeri sve diskove</strong></td><td>Nakon pronalaženja čitaju se i ocjenjuju radne vrijednosti svih pronađenih diskova. Ako je postavka isključena, provjerava se tek pritiskom na gumb.</td></tr>
+      <tr><td><strong>Prikaži serijski broj</strong></td><td>Kad je uključeno, serijski broj stoji u detaljima diska i u izvješćima; kad je isključeno, samo kontrolni broj.</td></tr>
+      <tr><td><strong>Podsjeti na mjerenje brzine</strong></td><td>Prije izvješća za ugrađeni disk pojavljuje se prozor koji nudi mjerenje ako ono još nedostaje.</td></tr>
+      <tr><td><strong>Bilježi pri svakoj provjeri</strong></td><td>Pri svakoj provjeri bilježi mjernu točku za povijest (vidi odjeljak 8).</td></tr>
+      <tr><td><strong>Uvoz</strong></td><td>Učitava ranija izvješća i dijagnostičke arhive iz odabrane mape u spremište (vidi odjeljak 8).</td></tr>
+      <tr><td><strong>Sigurnosna kopija</strong></td><td><span class="k">Napravi kopiju sada</span> sprema kopiju povijesti i spremišta u <code>_Backups</code>, <span class="k">Vrati …</span> dodaje mjerenja koja nedostaju iz kopije (vidi odjeljak 8).</td></tr>
+    </table>
+    <h3>Prikaz</h3>
+    <table>
+      <tr><th style="width:280px">Postavka</th><th>Učinak</th></tr>
+      <tr><td><strong>Boje</strong></td><td>Šest načina boja, od tamnog do svijetlog. Promjena se vidi odmah. Boje semafora ostaju iste u svim načinima boja.</td></tr>
+      <tr><td><strong>Jezik</strong></td><td>Deutsch, English, Nederlands, Español, Français, Italiano, Polski, Hrvatski, Čeština. Nakon promjene program pita treba li se ponovno pokrenuti.</td></tr>
+      <tr><td><strong>Skaliranje</strong></td><td>Određuje veličinu prozora i teksta: od 80 % do 200 % ili „Automatski“. „Automatski“ slijedi postavku sustava Windows u mjeri u kojoj prozor stane na zaslon. Promjena djeluje nakon ponovnog pokretanja programa.</td></tr>
+      <tr><td><strong>Veličina prozora</strong></td><td><span class="k">Zapamti trenutačnu veličinu</span> čuva trenutačnu veličinu prozora za sljedeće pokretanje, <span class="k">Odbaci spremljenu veličinu</span> vraća zadanu vrijednost.</td></tr>
+    </table>
+  </div>
+  <div class="box">
+    <h3>Napredni način: SMART detalji i Neobrađene vrijednosti</h3>
+    <p><strong>SMART detalji</strong> prikazuju sve prijavljene pojedinačne vrijednosti u tablici: broj, naziv s prijavljenim imenom, trenutačnu vrijednost, prag i objašnjenje običnim jezikom. Znak u svakom retku pokazuje koje vrijednosti ulaze u ocjenu. Iznad toga stoji iz kojih izvora vrijednosti potječu.</p>
+    <p><strong>Neobrađene vrijednosti</strong> prikazuju podatke onakve kakvi su pročitani, za provjeru i za stručnjake. Gumbom <span class="k">Spremi neobrađene vrijednosti</span> u podnožju mogu se spremiti u datoteku; umjesto serijskog broja u njoj stoji kontrolni broj.</p>
+  </div>
+  <div class="box">
+    <h3>DIAG – dijagnostički podaci za daljnji razvoj</h3>
+    <p>Stranica <span class="k">DIAG</span> namijenjena je testerima programa i kao povratna informacija za razvoj, a tvornički je skrivena. Dijagnostički podaci nastaju samo na vaš zahtjev; nijedna se datoteka ne stvara automatski i ništa se ne šalje.</p>
+    <ul>
+      <li><strong>Pojedinačni diag</strong> – dijagnostički podaci odabranog diska</li>
+      <li><strong>Diag-All</strong> – redom čita sve pronađene diskove</li>
+      <li><strong>Diag-All kao čitljiv tekst</strong> – isto s čitljivim datotekama: za svaki disk neobrađeni SMART podaci, izvješće i popis diskova sustava Windows</li>
+      <li><strong>Čitanje diagova</strong> – otvara izrađenu arhivu kako biste mogli pregledati vlastite podatke</li>
+    </ul>
+    <p>U svakom slučaju nastaje točno jedna datoteka (<code>.zip</code>) u mapi <code>S-IT-Diagnose</code>. Može se nepromijenjena poslati na <code>tool-entwicklung@sattler-it.de</code>. Poslani podaci služe isključivo za poboljšanje pravila ocjenjivanja i baze diskova programa; ne prosljeđuju se dalje. DIAG radi i kod diskova koji se ne mogu ocijeniti – upravo ti slučajevi pomažu daljnjem razvoju.</p>
+    <div class="tip">
+      <p><strong>Zaštita podataka:</strong> Dijagnostičke datoteke ne sadržavaju serijski broj, nego samo kontrolni broj. Program sam od sebe ne šalje ništa: nema telemetrije, nema povezivanja prema van, nema registracije.</p>
+    </div>
+  </div>
+
+  <h2 id="dateien">12. Mape i datoteke</h2>
+  <div class="box">
+    <table>
+      <tr><th style="width:240px">Mapa / datoteka</th><th>Sadržaj</th></tr>
+      <tr><td><code>s-it-ssd-start.exe</code></td><td>Pokreće program</td></tr>
+      <tr><td><code>sit-ssd_program\</code></td><td>Program i datoteke koje su mu potrebne za provjeru</td></tr>
+      <tr><td style="padding-left:30px"><code>smartctl.exe</code></td><td>Čita SMART vrijednosti (smartmontools, GPL v2) – obvezno potreban</td></tr>
+      <tr><td style="padding-left:30px"><code>drivedb.h</code></td><td>Baza diskova programa smartctl – daje ispravne nazive vrijednosti</td></tr>
+      <tr><td style="padding-left:30px"><code>LANG\</code></td><td>Jezični paketi (<code>sit_ssdtexte_*.scl</code>). Njemački je ugrađen i ne treba datoteku.</td></tr>
+      <tr><td style="padding-left:30px"><code>SSD-Check-werte.sin</code></td><td>Mjerne i usporedne vrijednosti programa. Datoteka je potpisana; program je koristi samo ako je potpis ispravan. Ako nedostaje, vrijede vrijednosti ugrađene u program. Time se usporedne vrijednosti mogu ažurirati bez ponovne instalacije programa.</td></tr>
+      <tr><td><code>Help\</code></td><td>Ova pomoć na devet jezika. Stavka „Pomoć“ otvara pomoć na postavljenom jeziku.</td></tr>
+      <tr><td><code>Manual-DE_EN\</code></td><td>Priručnik u PDF-u, na njemačkom i engleskom</td></tr>
+      <tr><td><code>Config\</code></td><td>Postavke (<code>SSD-Check-config.ini</code>) – izrađuje se samostalno po potrebi</td></tr>
+      <tr><td><code>S-IT-Verlauf\</code></td><td>Zabilježene mjerne točke, jedna datoteka po disku. Sadržava ključne vrijednosti, datum i serijski broj. Za brisanje je dovoljno ukloniti mapu ili pojedine datoteke.</td></tr>
+      <tr><td><code>S-IT-Diagnose\</code></td><td>Arhive izrađene na stranici DIAG</td></tr>
+      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="../Lizenz-Disclaimer/Disclaimer.txt">Izjava o odricanju od odgovornosti</a> (<code>Disclaimer.txt</code>) – molimo pročitajte prije uporabe. Uz to licencni uvjeti programa i programa smartctl.</td></tr>
+      <tr><td><code>..\_Backups\</code></td><td>Nalazi se jednu razinu više. Zajednički je koriste svi alati S-IT instalirani instalacijskim programom: sigurnosne kopije povijesti</td></tr>
+    </table>
+    <div class="info">
+      <p>Instalacijski program instalira program pod <code>C:\S-IT-Tools</code>. Program je usto prenosiv: može se pokrenuti bez instalacije, i s USB memorije. Za to se kopira cijela mapa sa svim podmapama; nazivi podmapa ne smiju se mijenjati.</p>
+    </div>
+  </div>
+
+  <h2 id="faq">13. Česta pitanja</h2>
+  <div class="box">
+    <h3>Windows SmartScreen ili zaštitni program zadržava datoteku</h3>
+    <p>Programi malih proizvođača u početku su nepoznati funkciji Windows SmartScreen i zaštitnim programima te se zato iz opreza zadržavaju. Razvrstavanje se temelji na maloj raširenosti datoteke, a ne na njezinu sadržaju. U tom slučaju dodajte program u svojem sigurnosnom softveru kao <strong>pouzdan</strong> odnosno kao <strong>iznimku</strong>.</p>
+    <h3>Zašto program treba administratorska prava?</h3>
+    <p>SMART vrijednosti nalaze se ispod datotečnog sustava. Windows pristup njima dopušta samo uz administratorska prava. Pritom se isključivo čita; zapisuje se samo pri mjerenju brzine i provjeri kapaciteta, i samo na vaš pritisak gumba.</p>
+    <h3>Poruka prikazuje: „Nema SMART vrijednosti“ ili „Ocjena stanja nije moguća“</h3>
+    <p>Za ovaj disk radne vrijednosti nisu dostupne. Kod USB memorija i memorijskih kartica to je uobičajeno. Ugrađeni disk tada vjerojatno radi u RAID ili Intel RST sklopu; kod diska u USB kućištu most ne propušta vrijednosti. Razlog stoji u detaljima diska, a rješenje u odjeljku 10.</p>
+    <h3>Provjera kapaciteta javlja „Pristup za zapisivanje nije moguć“</h3>
+    <p>Zaštitni program sprječava zapisivanje na medij za pohranu – to je najčešći slučaj i nije pogreška diska. Zaštitu pauzirajte za vrijeme mjerenja i zatim je ponovno uključite. Pojedinosti u odjeljku 6.</p>
+    <h3>Gumb „Izmjeri kapacitet“ je zaključan</h3>
+    <p>Tada je odabrani disk sistemski ili pokretački. Ne može se zaključati, a bez zaključavanja postojeći sadržaj ne ostaje pouzdano sačuvan. Razlog stoji pokraj gumba, a opširno u odjeljku 6.</p>
+    <h3>Medij za pohranu manji je nego što je navedeno – mogu li ga ipak koristiti?</h3>
+    <p>Kao pohranu ne. Windows i particijska tablica i dalje polaze od navedenog kapaciteta i smještaju podatke i ondje gdje prostora za pohranu nema. Što onamo dospije, gubi se ili prepisuje podatke bliže početku. Takav medij trebalo bi poslati natrag prodavatelju; izvješće je za to dokaz.</p>
+    <h3>Kod „Radnih sati“ stoji 0 – je li to pogreška?</h3>
+    <p>Ne. <code>0 h</code> znači da disk još nema radnog vremena, dakle da je tvornički nov. <code>n.p.</code> stoji samo ako se vrijednost ne prijavljuje.</p>
+    <h3>Zašto kod vrijednosti stoji „n.p.“ umjesto broja?</h3>
+    <p>Tri su moguća razloga: vrijednost se za ovaj disk ne prijavljuje, priključak je ne propušta ili je prijavljena vrijednost bila nevjerodostojna pa je odbačena (vidi odjeljak 4, načelo 3). Kod odbačenih vrijednosti žuta znamenka navodi razlog.</p>
+    <h3>Preostali vijek trajanja je visok, a ocjena ipak „Zamijeniti!“ – proturječje?</h3>
+    <p>Ne, to je važna odluka: ocjena se temelji na dokazu o kvaru, a taj dokaz ima prednost pred vrijednošću preostalog vijeka trajanja. Vrijednost trošenja govori koliko je zalihe flash memorije računski preostalo. Ne govori ništa o tome postaju li upravo sada sektori nečitljivi (vidi odjeljak 4, načelo 1). Koja je izmjerena vrijednost dovela do ocjene, stoji u detaljima diska.</p>
+    <h3>Stari disk s visokim vrijednostima samo je žut – zašto ne crven?</h3>
+    <p>Zato što visoke vrijednosti nisu kvar. Dok disk radi bez pogrešaka, ocjena glasi najviše „Pratiti“, uz savjet da imate aktualnu sigurnosnu kopiju. Crveno program daje samo uz dokaz (vidi odjeljak 4, načelo 2).</p>
+    <h3>Drugi program za provjeru prikazuje nešto drugo – tko je u pravu?</h3>
+    <p>Najčešće oba; vrijednosti potječu iz istog izvora. Razlike nastaju zbog <em>tumačenja</em>: neki programi neobrađene vrijednosti ovisne o proizvođaču preračunavaju u postotke koji nisu tako zamišljeni. Ovaj program koristi samo vrijednosti koje se prijavljuju jednoznačno. Ulogu ima i trenutak – dva mjerenja u razmaku od sat vremena pokazuju različite temperature i radne sate.</p>
+    <h3>Prozor i tekst su premali ili preveliki</h3>
+    <p>Pod <span class="k">Prikaz</span> odaberite drugo skaliranje (od 80 % do 200 %). „Automatski“ vraća samostalno prilagođavanje. Postavka djeluje nakon ponovnog pokretanja programa i ostaje sačuvana.</p>
+    <h3>Mogu li program koristiti s USB memorije?</h3>
+    <p>Da, program je prenosiv. Kopirajte cijelu mapu sa svim podmapama na USB memoriju. Postavke i povijest nalaze se u podmapama <code>Config</code> i <code>S-IT-Verlauf</code> i kopiraju se zajedno s njom.</p>
+    <h3>Disk je star, ali bez pogrešaka – mogu li se na njega osloniti?</h3>
+    <p>Dobar rezultat znači „trenutačno nema znakova upozorenja“ – a ne „zajamčeno sigurno“. Dio otkazivanja ne najavljuje se u SMART vrijednostima.</p>
+    <div class="danger">
+      <p><strong>Važno: provjera ne zamjenjuje sigurnosnu kopiju.</strong> Od gubitka podataka pouzdano štiti samo aktualna sigurnosna kopija – bez obzira na starost, boju semafora ili rezultat provjere.</p>
+    </div>
+  </div>
+
+  <h2 id="lizenzen">14. Programi drugih proizvođača i licencije</h2>
+  <div class="box">
+    <p>S-IT SSD-Check koristi jedan program drugog proizvođača otvorenog koda. Isporučuje se nepromijenjen; potpuni tekst licencije nalazi se u mapi <code>Lizenz-Disclaimer</code>.</p>
+    <table>
+      <tr><th style="width:190px">Program</th><th>Uporaba i licencija</th></tr>
+      <tr><td><code>smartctl.exe</code><br>(smartmontools)</td><td>Čita SMART vrijednosti diskova. Licenciran pod GNU GPL v2. Izvorni kod i projekt: <a href="https://www.smartmontools.org">www.smartmontools.org</a></td></tr>
+    </table>
+    <p>Dijagnostičke arhive program izrađuje sam u ZIP formatu; program za pakiranje za to nije potreban.</p>
+    <div class="info">
+      <p>Sam S-IT SSD-Check je <strong>freeware</strong> tvrtke Sattler IT-Service. Program drugog proizvođača zadržava svoju licenciju; distribuira se prema uvjetima GPL-a.</p>
+    </div>
+  </div>
+
+  <div class="box" style="background:#EBF5FB; text-align:center; padding:24px;">
+    <p style="font-size:15px; font-weight:600; color:#2C3E50; margin-bottom:8px;">Je li vam ovaj program pomogao?</p>
+    <p style="color:#7F8C8D; margin-bottom:16px;">S-IT SSD-Check razvija se i održava besplatno. Mala donacija pomaže daljnjem razvoju programa. Srdačno hvala! 🙏</p>
+    <a href="https://www.paypal.com/donate/?business=tool-entwicklung%40sattler-it.de&currency_code=EUR" target="_blank"
+       style="display:inline-block; background:#009CDE; color:#fff; font-weight:700;
+              font-size:15px; padding:10px 28px; border-radius:6px; text-decoration:none;">☕ Donacija putem PayPala</a>
+    <p style="margin-top:10px; font-size:11px; color:#95A5A6;">tool-entwicklung@sattler-it.de</p>
+  </div>
+
+</div>
+
+<footer>
+  <p style="margin-bottom:6px">Svi podaci bez jamstva – ocjena je trenutačna snimka i nije jamstvo o stanju diska.
+    <a href="../Lizenz-Disclaimer/Disclaimer.txt" style="color:#BDC3C7">Potpuna izjava o odricanju od odgovornosti</a></p>
+  S-IT SSD-Check &nbsp;•&nbsp; © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Autor: Hans Udo Sattler
+</footer>
+</body>
+</html>

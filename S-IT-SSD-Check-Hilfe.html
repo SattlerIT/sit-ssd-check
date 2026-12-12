@@ -12,20 +12,21 @@
   header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
   header p  { font-size: 12px; color: #BDC3C7; }
   nav { background: #34495E; padding: 0 36px; display: flex; flex-wrap: wrap; gap: 2px; }
-  nav a { color: #BDC3C7; text-decoration: none; padding: 10px 16px;
+  nav a { color: #BDC3C7; text-decoration: none; padding: 10px 14px;
           font-size: 13px; display: block; }
   nav a:hover { background: #2C3E50; color: #fff; }
   .container { max-width: 920px; margin: 28px auto; padding: 0 20px 60px 20px; }
   h2 { font-size: 20px; color: #2C3E50; border-bottom: 3px solid #3498DB;
        padding-bottom: 6px; margin: 36px 0 16px 0; }
   h3 { font-size: 15px; color: #2980B9; margin: 20px 0 8px 0; }
-  h4 { font-size: 13px; color: #7F8C8D; margin: 14px 0 6px 0;
+  h4 { font-size: 13px; color: #7F8C8D; margin: 16px 0 6px 0;
        text-transform: uppercase; letter-spacing: .06em; }
   p  { margin-bottom: 10px; }
   ul, ol { padding-left: 22px; margin-bottom: 12px; }
   li { margin-bottom: 5px; }
   .box { background: #fff; border-radius: 8px; padding: 18px 22px;
          box-shadow: 0 2px 6px rgba(0,0,0,.07); margin-bottom: 16px; }
+  .box > h3:first-child { margin-top: 0; }
   .info  { background: #EBF5FB; border-left: 4px solid #3498DB;
            padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
   .warn  { background: #FEF9E7; border-left: 4px solid #F39C12;
@@ -34,27 +35,23 @@
            padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
   .danger{ background: #FDEDEC; border-left: 4px solid #E74C3C;
            padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .info p:last-child, .warn p:last-child, .tip p:last-child,
+  .danger p:last-child { margin-bottom: 0; }
   code   { background: #ECF0F1; padding: 2px 6px; border-radius: 3px;
            font-family: Consolas, monospace; font-size: 12px; }
   table  { width: 100%; border-collapse: collapse; margin: 12px 0; }
   th     { background: #2C3E50; color: #fff; padding: 8px 12px; text-align: left; }
   td     { padding: 7px 12px; border-bottom: 1px solid #ECF0F1; vertical-align: top; }
   tr:nth-child(even) td { background: #F8F9FA; }
-  .btn-demo { display: inline-block; padding: 4px 12px; border-radius: 4px;
-              font-size: 12px; font-weight: 600; color: #fff; margin: 2px;
-              white-space: nowrap; }
-  .btn-green  { background: #27AE60; }
-  .btn-blue   { background: #3498DB; }
-  .btn-orange { background: #E67E22; }
-  .btn-dark   { background: #2C3E50; }
-  .btn-red    { background: #E74C3C; }
-  .btn-grey   { background: #7F8C8D; }
+  .k { display: inline-block; padding: 1px 9px; border-radius: 4px;
+       font-size: 12px; font-weight: 600; color: #fff; background: #34495E;
+       white-space: nowrap; }
   footer { background: #2C3E50; color: #95A5A6; text-align: center;
            padding: 14px; font-size: 11px; margin-top: 40px; }
   .toc { background: #fff; border-radius: 8px; padding: 16px 22px;
          box-shadow: 0 2px 6px rgba(0,0,0,.07); margin-bottom: 28px; }
-  .toc h3 { color: #2C3E50; margin-bottom: 10px; }
-  .toc ol { padding-left: 20px; }
+  .toc h3 { color: #2C3E50; margin: 0 0 10px 0; }
+  .toc ol { padding-left: 20px; columns: 2; }
   .toc li { margin: 4px 0; }
   .toc a  { color: #3498DB; text-decoration: none; }
   .toc a:hover { text-decoration: underline; }
@@ -67,25 +64,30 @@
   .grundsatz { background:#fff; border-left:5px solid #2980B9; border-radius:0 6px 6px 0;
                padding:14px 20px; margin:14px 0; box-shadow:0 2px 6px rgba(0,0,0,.07); }
   .grundsatz h3 { margin-top:0; }
+  @media print { nav { display:none; } body { background:#fff; }
+                 .box, .grundsatz, .toc { box-shadow:none; border:1px solid #D5DBDB; } }
 </style>
 </head>
 <body>
 <header>
   <h1>📖 S-IT SSD-Check – Hilfe</h1>
-  <p>Version 1.7 &nbsp;•&nbsp; © 2026 Hans Udo Sattler &nbsp;•&nbsp;
-     Sattler IT-Service, Greifenstein</p>
+  <p>Version 2.0 &nbsp;•&nbsp; © 2026 Hans Udo Sattler &nbsp;•&nbsp; Sattler IT-Service, Greifenstein</p>
 </header>
 
 <nav>
   <a href="#schnellstart">Schnellstart</a>
-  <a href="#oberflaeche">Oberfläche</a>
-  <a href="#reiter">Die Reiter</a>
-  <a href="#strategie">Wie bewertet wird</a>
-  <a href="#werte">Die Werte</a>
+  <a href="#fenster">Fenster</a>
+  <a href="#seiten">Laufwerke</a>
+  <a href="#strategie">Bewertung</a>
+  <a href="#werte">Werte</a>
   <a href="#echtheit">Echtheit</a>
+  <a href="#tempo">Geschwindigkeit</a>
+  <a href="#verlauf">Verlauf</a>
+  <a href="#berichte">Berichte</a>
   <a href="#anschluss">Anschluss</a>
-  <a href="#dateien">Dateien &amp; Bericht</a>
-  <a href="#faq">Häufige Fragen</a>
+  <a href="#einstellungen">Einstellungen</a>
+  <a href="#dateien">Dateien</a>
+  <a href="#faq">Fragen</a>
   <a href="#lizenzen">Lizenzen</a>
 </nav>
 
@@ -95,656 +97,446 @@
     <h3>Inhaltsverzeichnis</h3>
     <ol>
       <li><a href="#schnellstart">Schnellstart</a></li>
-      <li><a href="#oberflaeche">Programmoberfläche im Überblick</a></li>
-      <li><a href="#reiter">Die Reiter im Detail</a></li>
-      <li><a href="#strategie">Wie das Tool bewertet – die Strategie</a></li>
+      <li><a href="#fenster">Das Fenster im Überblick</a></li>
+      <li><a href="#seiten">Laufwerksübersicht und Laufwerksdetails</a></li>
+      <li><a href="#strategie">Wie das Programm bewertet</a></li>
       <li><a href="#werte">Die wichtigsten Werte verständlich</a></li>
-      <li><a href="#echtheit">Echtheits-Prüfung</a></li>
-      <li><a href="#verlauf">Messungsverlauf</a></li>
-      <li><a href="#anschluss">Anschluss &amp; Auslesbarkeit</a></li>
-      <li><a href="#dateien">DIAG, Bericht &amp; Dateien</a></li>
-      <li><a href="#faq">Häufige Fragen (FAQ)</a></li>
-      <li><a href="#lizenzen">Verwendete Fremdprogramme &amp; Lizenzen</a></li>
+      <li><a href="#echtheit">Echtheit: Plausibilität und Größe</a></li>
+      <li><a href="#tempo">Geschwindigkeit</a></li>
+      <li><a href="#verlauf">Verlauf</a></li>
+      <li><a href="#berichte">Berichte</a></li>
+      <li><a href="#anschluss">Anschluss und Auslesbarkeit</a></li>
+      <li><a href="#einstellungen">Einstellungen, Ansicht, Expertenmodus und DIAG</a></li>
+      <li><a href="#dateien">Ordner und Dateien</a></li>
+      <li><a href="#faq">Häufige Fragen</a></li>
+      <li><a href="#lizenzen">Fremdprogramme und Lizenzen</a></li>
     </ol>
   </div>
 
-  <!-- SCHNELLSTART -->
   <h2 id="schnellstart">1. Schnellstart</h2>
   <div class="box">
-    <h3>Laufwerk prüfen in 3 Schritten</h3>
+    <h3>Laufwerk prüfen in drei Schritten</h3>
     <ol>
-      <li><strong>Programm starten</strong> – <code>S-IT-SSD-Check.exe</code> doppelklicken.
-          Administratorrechte werden automatisch angefordert (für das Auslesen nötig).</li>
-      <li><strong>Laufwerk wählen</strong> – Oben im Auswahlfeld das zu prüfende Laufwerk
-          auswählen (Anschluss, Größe, Laufwerksbuchstabe und Modell werden angezeigt).</li>
-      <li><strong>Prüfen</strong> – Auf <span class="btn-demo btn-green">▶ Jetzt prüfen</span>
-          klicken. Anschließend füllen sich die Reiter mit den Ergebnissen.</li>
+      <li><strong>Programm starten</strong> – <code>s-it-ssd-start.exe</code> doppelklicken. Windows fragt nach Administratorrechten; sie sind für das Auslesen der Laufwerke nötig.</li>
+      <li><strong>Abwarten</strong> – Das Programm liest alle Laufwerke ein und prüft sie der Reihe nach. Das dauert wenige Sekunden je Laufwerk, und es wird dabei nichts verändert. Danach steht in der <span class="k">Laufwerksübersicht</span> hinter jedem Laufwerk sein Zustand.</li>
+      <li><strong>Laufwerk anklicken</strong> – Ein Klick auf eine Zeile wählt das Laufwerk aus. Links unter <span class="k">Laufwerksdetails</span> stehen dann das Urteil, die Begründung und eine Empfehlung.</li>
     </ol>
     <div class="tip">
-      <strong>Tipp:</strong> Für gebrauchte Laufwerke lohnt sich nach der Prüfung ein Blick
-      in den Reiter <span class="btn-demo btn-blue">🔎 Echtheit</span> – er erkennt typischen
-      Gebraucht-Schwindel wie zurückgesetzte Zähler.
+      <p><strong>Tipp:</strong> Bei einem gebraucht gekauften Laufwerk oder einem auffallend günstigen USB-Datenträger lohnt sich danach die Seite <span class="k">Echtheit</span>. Dort wird geprüft, ob die gemeldeten Werte zusammenpassen und ob die angegebene Größe wirklich vorhanden ist.</p>
     </div>
+    <p>Das Ergebnis lässt sich unten rechts als <span class="k">Kurzbericht</span> oder <span class="k">Vollbericht</span> speichern, zum Drucken oder Weitergeben.</p>
   </div>
 
-  <!-- OBERFLÄCHE -->
-  <h2 id="oberflaeche">2. Programmoberfläche im Überblick</h2>
+  <h2 id="fenster">2. Das Fenster im Überblick</h2>
   <div class="box">
-    <h3>Schaltflächen unter der Laufwerksauswahl</h3>
+    <p>Das Fenster besteht aus drei Teilen: links die Leiste mit den Seiten, in der Mitte die gewählte Seite, unten die Fußzeile mit dem Stand der Prüfung und den Berichten.</p>
+    <h3>Die linke Leiste</h3>
     <table>
-      <tr><th style="width:220px">Schaltfläche</th><th>Funktion</th></tr>
-      <tr><td><span class="btn-demo btn-blue">↻ Aktualisieren</span></td>
-          <td>Liest die Liste der angeschlossenen Laufwerke neu ein</td></tr>
-      <tr><td><span class="btn-demo btn-green">▶ Jetzt prüfen</span></td>
-          <td>Startet das Auslesen und Bewerten des gewählten Laufwerks. Die Anzeige springt
-              dabei automatisch auf die Übersicht, damit keine Werte des zuvor geprüften
-              Laufwerks stehen bleiben.</td></tr>
-      <tr><td><span class="btn-demo btn-dark">📄 Bericht</span></td>
-          <td>Erstellt einen HTML-Prüfbericht zum Speichern, Drucken oder Weitergeben</td></tr>
+      <tr><th style="width:230px">Eintrag</th><th>Was dort steht</th></tr>
+      <tr><td><strong>Laufwerksübersicht</strong></td><td>Alle Laufwerke dieses Rechners mit ihrem Zustand, das Speicherband und die vergebenen Laufwerksbuchstaben. Hier wird ausgewählt und geprüft.</td></tr>
+      <tr><td><strong>Laufwerksdetails</strong></td><td>Urteil, Begründung und Empfehlung für das ausgewählte Laufwerk, darunter alle Werte in drei Spalten.</td></tr>
+      <tr><td><strong>Echtheit</strong></td><td>Zwei zusätzliche Prüfungen: ob die gemeldeten Werte zusammenpassen und ob die angegebene Größe vorhanden ist.</td></tr>
+      <tr><td><strong>Geschwindigkeit</strong></td><td>Misst auf Wunsch, wie schnell das Laufwerk liest und schreibt, und ordnet das Ergebnis nach dem Anschluss ein.</td></tr>
+      <tr><td><strong>Verlauf</strong></td><td>Zeigt, wie sich die Werte eines Laufwerks über mehrere Prüfungen entwickelt haben.</td></tr>
+      <tr><td><strong>SMART-Details, Rohwerte</strong></td><td>Nur im Expertenmodus sichtbar: alle gemeldeten Einzelwerte und die Daten, so wie sie ausgelesen wurden.</td></tr>
+      <tr><td><strong>Einstellungen</strong></td><td>Das Verhalten des Programms: Prüfung beim Start, Seriennummer, Verlauf, Expertenmodus.</td></tr>
+      <tr><td><strong>Ansicht</strong></td><td>Das Aussehen: Farben, Sprache, Skalierung und Fenstergröße.</td></tr>
+      <tr><td><strong>Hilfe, Handbuch, DIAG</strong></td><td>Diese Hilfe und das Handbuch als PDF, auf Deutsch oder Englisch. DIAG erscheint nur, wenn es unter Einstellungen eingeschaltet ist, und ist für Programm-Tester und Feedback für die Entwicklung gedacht.</td></tr>
     </table>
-
-    <h3>Buttons im Header (immer sichtbar)</h3>
-    <table>
-      <tr><th style="width:220px">Schaltfläche</th><th>Funktion</th></tr>
-      <tr><td><span class="btn-demo" style="background:#5D6D7E;">⚙ Einstellungen</span></td>
-          <td>Alles, was das <em>Verhalten</em> des Programms betrifft: Sprache
-              (Deutsch, English, Nederlands), automatischer Geschwindigkeitstest,
-              DIAG-Menü und der Messungsverlauf. Zu jedem Bereich gibt es ein
-              <span class="badge">ⓘ</span> mit Erklärung. Nach dem Wechsel der
-              Sprache startet das Programm neu.</td></tr>
-      <tr><td><span class="btn-demo" style="background:#5D6D7E;">🖵 Ansicht</span></td>
-          <td>Alles, was das <em>Fenster</em> betrifft: Darstellungsgröße
-              (80 %–200 % oder <em>↺ Automatisch</em>) und Fenstergröße speichern.
-              Nach dem Ändern der Größe startet das Programm neu.</td></tr>
-      <tr><td><span class="btn-demo" style="background:#1A5276;">? Hilfe</span></td>
-          <td>Öffnet diese Hilfe</td></tr>
-    </table>
-    <p>Mit <strong>ESC</strong> wird das Programm beendet.</p>
-
+    <h3>Der Kasten „Ausgewählt“</h3>
+    <p>Auf allen Seiten, die sich auf ein einzelnes Laufwerk beziehen, steht der Kasten <strong>Ausgewählt</strong> mit Hersteller, Größe und Bauart, dem Gerätepfad, den Laufwerksbuchstaben und der Seriennummer. So ist jederzeit erkennbar, zu welchem Laufwerk die Seite gehört. Gewechselt wird das Laufwerk in der <span class="k">Laufwerksübersicht</span>.</p>
+    <h3>Die Fußzeile</h3>
+    <p>Links steht, was das Programm gerade tut oder zuletzt getan hat. Daneben zeigt eine Flagge mit Kürzel die eingestellte Sprache. Rechts liegen die Knöpfe <span class="k">Kurzbericht</span> und <span class="k">Vollbericht</span>; sie gelten immer für das ausgewählte Laufwerk.</p>
     <div class="info">
-      <strong>Zur Darstellungsgröße:</strong> Das Programm wählt sie beim ersten Start selbst
-      so, dass das Fenster mit Arbeitsfläche daneben auf den Bildschirm passt. Der
-      Hintergrund: Die Windows-Skalierung ist ein Lesbarkeitswunsch <em>für Windows</em> –
-      das Fenster dieses Tools ist bereits auf einen Full-HD-Bildschirm ausgelegt. Würde die
-      Windows-Zahl zusätzlich angewendet, würde ein zweites Mal vergrößert und das Fenster
-      passte nicht mehr. Eine selbst gewählte Einstellung hat immer Vorrang und bleibt
-      dauerhaft erhalten.
+      <p><strong>Farben und Größe:</strong> Unter <span class="k">Ansicht</span> stehen sechs Farbmodi von dunkel bis hell zur Auswahl. Die Ampelfarben sind in allen Farbmodi dieselben. Dort lässt sich auch die Skalierung ändern, wenn Fenster und Schrift zu klein oder zu groß erscheinen.</p>
     </div>
   </div>
 
-  <!-- REITER -->
-  <h2 id="reiter">3. Die Reiter im Detail</h2>
+  <h2 id="seiten">3. Laufwerksübersicht und Laufwerksdetails</h2>
   <div class="box">
-    <h3>📊 Übersicht</h3>
-    <p>Alle Messwerte auf einen Blick, in drei Spalten geordnet:</p>
-    <ul>
-      <li><strong>Laufwerk</strong> – Modell, Hersteller, Seriennummer, Firmware,
-          Schnittstelle, Kapazität</li>
-      <li><strong>Zustand</strong> – SMART-Status, Restlebensdauer, Reserveblöcke,
-          Betriebsstunden, Temperatur, geschriebene Datenmenge, Windows-TRIM</li>
-      <li><strong>Fehlerzähler</strong> – umgesetzte Blöcke, schwebende Sektoren, offline
-          unkorrigierbare Sektoren, gemeldete Lesefehler, Medienfehler, CRC-Fehler und die
-          Zyklenzähler</li>
-    </ul>
-    <p>Wer wissen will „ist das Ding kaputt?", schaut in die dritte Spalte. Werte über 0
-    stehen dort rot.</p>
-
-    <h3>🔧 SMART-Details</h3>
-    <p>Die ausgelesenen SMART-Werte im Detail, so wie das Laufwerk sie meldet – zum
-    Nachprüfen und für Fachleute.</p>
-
-    <h3>💡 Zustand &amp; Empfehlung</h3>
-    <p>Das Urteil im Klartext samt Begründung, den tragenden Messwerten und einer Empfehlung.
-    Die Ampel bedeutet:</p>
-    <ul>
-      <li><span class="ampel" style="background:#27AE60;"></span><strong>Sehr gut</strong>
-          – ab 95 % Restlebensdauer: kaum Verschleiß, keine Fehler; uneingeschränkt nutzbar</li>
-      <li><span class="ampel" style="background:#2ECC71;"></span><strong>Gut</strong>
-          – 80 bis 94 % Restlebensdauer: gut erhalten, keine Fehler; ebenfalls uneingeschränkt
-          nutzbar. Der Text nennt den bereits verbrauchten Anteil – er gehört beim
-          Gebrauchtkauf in die Preisfindung</li>
-      <li><span class="ampel" style="background:#F1C40F;"></span><strong>Noch gut</strong>
-          – spürbar benutzt, aber ohne Fehler; alltagstauglich</li>
-      <li><span class="ampel" style="background:#E67E22;"></span><strong>Vorsicht</strong>
-          – deutlich abgenutzt; nur noch für unkritische Daten</li>
-      <li><span class="ampel" style="background:#E74C3C;"></span><strong>Tauschen!</strong>
-          – nachgewiesener Defekt oder verbrauchte Lebensdauer; ersetzen</li>
-      <li><span class="ampel" style="background:#7F8C8D;"></span><strong>Keine Daten</strong>
-          – das Laufwerk gibt keine SMART-Werte heraus; kein Urteil möglich</li>
-    </ul>
-    <p><em>Sehr gut</em> und <em>Gut</em> sind beide <strong>grün</strong> und beide
-    uneingeschränkt geeignet – <em>Gut</em> in einem etwas helleren Grünton, damit die
-    beiden Stufen auch auf einen Blick unterscheidbar sind. Die Unterscheidung sagt nur,
-    wie viel Lebensdauer bereits verbraucht ist. Eine gesunde SSD wegen <em>Gut</em>
-    auszubauen wäre unsinnig.</p>
-    <p>Bei Festplatten heißt es sinngemäß <em>„SMART o.k."</em> beziehungsweise
-    <em>„SMART o.k. – beobachten"</em>, weil dort andere Maßstäbe gelten
-    (siehe <a href="#strategie">Abschnitt&nbsp;4</a>).</p>
-
-    <h3>🔎 Echtheit</h3>
-    <p>Prüft die Werte auf Plausibilität und erkennt typischen Gebraucht-Schwindel
-    (siehe Abschnitt&nbsp;6).</p>
-
-    <h3>⚡ Geschwindigkeit</h3>
-    <p>Optionaler Lese-/Schreibtest. Das Tempo wird getrennt vom Gesundheitszustand und nach
-    bauartgerechtem Maßstab bewertet – eine gesunde ältere SSD oder HDD ist nach modernem
-    Maßstab einfach langsamer, ohne dass etwas defekt wäre. Über USB liegen die Werte
-    naturgemäß niedriger als bei direktem Anschluss.</p>
-    <div class="tip">
-      Im Menü <span class="btn-demo" style="background:#5D6D7E;">🖵 Ansicht</span> lässt sich
-      der Test so einstellen, dass er nach jeder Prüfung automatisch mitläuft
-      (<em>⚡ Auto-Speedtest</em>).
+    <h3>Laufwerksübersicht</h3>
+    <p>Die Liste zeigt je Laufwerk Art, Anschluss, Gerät, Größe, Laufwerksbuchstaben, Modell und Zustand. In der Spalte <strong>Zustand</strong> steht nur ein kurzes Wort; die Begründung steht auf der Seite <span class="k">Laufwerksdetails</span>.</p>
+    <table>
+      <tr><th style="width:250px">Zustand</th><th>Bedeutung</th></tr>
+      <tr><td><strong>Sehr gut, Gut, SMART o.k.</strong></td><td>Geprüft und in Ordnung. Bei Festplatten heißt es „SMART o.k.“ (siehe Abschnitt 4).</td></tr>
+      <tr><td><strong>Beobachten</strong></td><td>Geprüft, mit einer Auffälligkeit. Das Laufwerk funktioniert; was aufgefallen ist und was daraus folgt, steht in den Laufwerksdetails.</td></tr>
+      <tr><td><strong>Tauschen!, Fehler – prüfen</strong></td><td>Es liegt ein Beleg für einen Defekt vor.</td></tr>
+      <tr><td><strong>Kapazität gefälscht</strong></td><td>Die Größenprüfung hat nachgewiesen, dass weniger Speicher vorhanden ist als angegeben. Dieser Fund hat Vorrang vor allen anderen Werten.</td></tr>
+      <tr><td><strong>Keine SMART-Werte</strong></td><td>Das Laufwerk wurde geprüft, es liegen aber keine Betriebswerte vor. Bei USB-Sticks und Speicherkarten ist das der Normalfall und kein Mangel.</td></tr>
+      <tr><td><strong>noch nicht geprüft</strong></td><td>Für dieses Laufwerk wurde noch nichts gelesen.</td></tr>
+    </table>
+    <p><span class="k">Neu einlesen</span> sucht die angeschlossenen Laufwerke neu, zum Beispiel nach dem Anstecken eines USB-Datenträgers. <span class="k">Jetzt prüfen</span> liest das ausgewählte Laufwerk; der Knopf ist nur aktiv, solange es noch nicht geprüft ist. Sind mehrere Laufwerke ungeprüft, bietet ein Hinweiskasten <span class="k">Alle prüfen</span> an.</p>
+    <h4>Speicher dieses Rechners</h4>
+    <p>Das Band unter der Liste zeigt alle Laufwerke im Verhältnis ihrer Größe. Die Farbe jedes Blocks nennt den Stand: geprüft und in Ordnung, geprüft mit Auffälligkeit, Fund, keine SMART-Werte vorhanden oder noch nicht geprüft. Die Legende steht darunter.</p>
+    <h4>Vergebene Laufwerksbuchstaben</h4>
+    <p>Darunter steht jeder Laufwerksbuchstabe als Kachel mit Bezeichnung und Belegung. Netzlaufwerke und Laufwerke, die ein Programm bereitstellt (etwa ein Cloud-Speicher), sind als „nicht prüfbar“ gekennzeichnet: Hinter ihnen steht kein Datenträger dieses Rechners.</p>
+    <div class="info">
+      <p><strong>Zur Größenangabe:</strong> Das Programm nennt die Größe so, wie sie auf der Verpackung steht – in Tausenderschritten (1 TB = 1000 GB). Windows rechnet in 1024er-Schritten und zeigt deshalb für dasselbe Laufwerk eine kleinere Zahl, etwa 931 GB bei einem Laufwerk mit 1 TB. Beide Angaben meinen dieselbe Menge.</p>
     </div>
   </div>
+  <div class="box">
+    <h3>Laufwerksdetails</h3>
+    <p>Oben steht das Urteil: ein Wort in der Ampelfarbe, die Restlebensdauer, eine Prognose und eine Empfehlung. Hinter <strong>Mehr Info über die Prognose</strong> ist erklärt, worauf die Prognose beruht.</p>
+    <p>Darunter stehen die Werte in drei Spalten. <strong>Laufwerk</strong>: Modell, Hersteller, Prüfnummer, Firmware, Schnittstelle und Kapazität. <strong>Zustand</strong>: SMART-Status, Lebensdauer, Reserveblöcke, Betriebsstunden, Temperatur und geschriebene Datenmenge. <strong>Fehlerzähler</strong>: umgesetzte Blöcke, schwebende Sektoren, nicht korrigierbare Sektoren, gemeldete Lesefehler, Medienfehler, CRC-Fehler und die Zyklenzähler. Wer wissen möchte, ob ein Defekt vorliegt, sieht in die dritte Spalte.</p>
+    <h4>Die Ampel</h4>
+    <ul>
+      <li><span class="ampel" style="background:#27AE60;"></span><strong>Sehr gut</strong> – ab 95 % Restlebensdauer: kaum Verschleiß, keine Fehler; uneingeschränkt nutzbar</li>
+      <li><span class="ampel" style="background:#2ECC71;"></span><strong>Gut</strong> – 80 bis 94 % Restlebensdauer: gut erhalten, keine Fehler; ebenfalls uneingeschränkt nutzbar</li>
+      <li><span class="ampel" style="background:#F1C40F;"></span><strong>Noch gut</strong> – spürbar benutzt, aber ohne Fehler; alltagstauglich</li>
+      <li><span class="ampel" style="background:#E67E22;"></span><strong>Vorsicht</strong> – stark benutzt oder mit einer Auffälligkeit, die noch nicht bestätigt ist; das Laufwerk funktioniert, eine aktuelle Datensicherung wird wichtig</li>
+      <li><span class="ampel" style="background:#E74C3C;"></span><strong>Tauschen!</strong> – es liegt ein Beleg für einen Defekt vor, oder der Flash-Vorrat ist nachweislich aufgebraucht; ersetzen</li>
+      <li><span class="ampel" style="background:#7F8C8D;"></span><strong>Keine Zustandsbewertung möglich</strong> – es liegen keine SMART-Werte vor; das Programm gibt dann kein Urteil ab</li>
+      <li><span class="ampel" style="background:#E74C3C;"></span><strong>Gefälscht</strong> – die Größenprüfung hat nachgewiesen, dass weniger Speicher vorhanden ist als angegeben</li>
+    </ul>
+    <p>Bei Festplatten lauten die Wörter <strong>SMART o.k.</strong>, <strong>SMART o.k. – beobachten</strong> und <strong>Fehler – prüfen</strong>, weil dort andere Maßstäbe gelten (siehe Abschnitt 4).</p>
+    <p><strong>Sehr gut</strong> und <strong>Gut</strong> sind beide grün und beide uneingeschränkt geeignet. Der Unterschied sagt nur, wie viel Lebensdauer bereits verbraucht ist; beim Gebrauchtkauf gehört das in die Preisfindung. Gelb und Orange heißen in der Laufwerksübersicht einheitlich „Beobachten“.</p>
+    <h4>Das ⓘ und die gelbe Ziffer</h4>
+    <div class="info">
+      <p><strong>ⓘ</strong> neben einer Bezeichnung erklärt den Wert allgemein. Es steht immer da, unabhängig vom geprüften Laufwerk.</p>
+      <p><span class="ziffer">1</span> hinter einem Wert meldet einen Befund an genau diesem Laufwerk. Die Ziffer erscheint nur, wenn es etwas zu berichten gibt; die zugehörige Erklärung steht unter den drei Spalten in einem Kasten mit derselben Ziffer.</p>
+    </div>
+    <h4>Seriennummer und Prüfnummer</h4>
+    <p>Die <strong>Prüfnummer</strong> wird aus Modell und Seriennummer errechnet. Sie bezeichnet dasselbe Laufwerk bei jeder Prüfung gleich, lässt aber keinen Rückschluss auf die Seriennummer zu. Ob zusätzlich die Seriennummer angezeigt wird, entscheiden Sie unter <span class="k">Einstellungen</span>. Eingeschaltet wird sie gebraucht, wenn ein Bericht als Beleg an einen Händler geht; ausgeschaltet steht überall nur die Prüfnummer.</p>
+  </div>
 
-  <!-- STRATEGIE -->
-  <h2 id="strategie">4. Wie das Tool bewertet – die Strategie</h2>
-  <p>Dieser Abschnitt erklärt, <strong>warum</strong> das Tool zu seinem Urteil kommt. Sie
-  sollen es nachvollziehen können und nicht einfach glauben müssen.</p>
-
+  <h2 id="strategie">4. Wie das Programm bewertet</h2>
+  <p>Dieser Abschnitt erklärt, <em>warum</em> das Programm zu seinem Urteil kommt. Sie sollen es nachvollziehen können und nicht einfach glauben müssen.</p>
   <div class="grundsatz">
     <h3>Grundsatz 1: Verschleiß und Defekt sind zwei verschiedene Dinge</h3>
-    <p>Das ist der wichtigste Punkt – und der, der am häufigsten verwechselt wird.</p>
     <ul>
-      <li><strong>Verschleiß</strong> beantwortet: Wie viel Flash-Leben ist rechnerisch noch
-          übrig? Das steckt in der Restlebensdauer und der geschriebenen Datenmenge.</li>
-      <li><strong>Defekt</strong> beantwortet: Verliert das Laufwerk <em>jetzt gerade</em>
-          Daten? Das steckt in den Sektorzählern.</li>
+      <li><strong>Verschleiß</strong> beantwortet: Wie viel Flash-Vorrat ist rechnerisch noch übrig? Das steht in der Restlebensdauer und der geschriebenen Datenmenge.</li>
+      <li><strong>Defekt</strong> beantwortet: Gehen auf diesem Laufwerk <em>jetzt</em> Daten verloren? Das steht in den Fehlerzählern.</li>
     </ul>
     <div class="danger">
-      <strong>Beides ist voneinander unabhängig.</strong> Eine SSD kann 100 %
-      Restlebensdauer melden und trotzdem defekt sein – wenn sie gleichzeitig unlesbare
-      Sektoren hat. Deshalb gilt: <strong>Ein nachgewiesener Defekt schlägt jeden guten
-      Verschleißwert.</strong> Die Restlebensdauer wird dann gar nicht mehr gefragt.
+      <p>Beides ist voneinander unabhängig. Für eine SSD können 100 % Restlebensdauer gemeldet werden, während zugleich Sektoren unlesbar sind. Deshalb gilt: <strong>Ein nachgewiesener Defekt hat Vorrang vor jedem guten Verschleißwert.</strong></p>
     </div>
   </div>
-
   <div class="grundsatz">
-    <h3>Grundsatz 2: Rot gibt es nur mit Beweis</h3>
-    <p>Ein rotes Urteil entwertet ein Laufwerk. Deshalb vergibt das Tool Rot niemals wegen
-    eines einzelnen Zahlenwerts, sondern nur, wenn mindestens einer dieser
-    <strong>Defektbelege</strong> vorliegt:</p>
+    <h3>Grundsatz 2: Rot gibt es nur mit Beleg</h3>
+    <p>Ein rotes Urteil entwertet ein Laufwerk. Solange ein Laufwerk einwandfrei funktioniert, wird es deshalb höchstens gelb oder orange – gleich wie alt es ist und wie hoch einzelne Werte sind. Rot vergibt das Programm nur, wenn mindestens einer dieser <strong>Belege</strong> vorliegt:</p>
     <ul>
-      <li>Das Laufwerk meldet seinen SMART-Selbsttest als durchgefallen</li>
-      <li>Schwebende Sektoren – Bereiche, die nicht sicher gelesen werden können</li>
-      <li>Offline nicht korrigierbare Sektoren – Daten sind bereits verloren</li>
+      <li>Der SMART-Selbsttest wird als nicht bestanden gemeldet</li>
+      <li>Schwebende Sektoren – Bereiche, die nicht sicher gelesen werden konnten</li>
+      <li>Offline nicht korrigierbare Sektoren – die Daten darin sind verloren</li>
       <li>Medienfehler (bei NVMe-SSDs)</li>
       <li>Zehn oder mehr umgesetzte Blöcke</li>
-      <li>Zehn oder mehr gemeldete Lesefehler – Bereiche, die das Laufwerk nicht
-          herausrücken konnte</li>
+      <li>Zehn oder mehr gemeldete Lesefehler</li>
       <li>Reserveblöcke unter der Schwelle des Herstellers</li>
     </ul>
-    <p>Meldet ein Laufwerk dagegen nur eine kritische Restlebensdauer, ohne dass irgendein
-    anderer Messwert das bestätigt, wird es <em>nicht</em> rot – es wird orange, mit dem
-    offenen Hinweis, dass der Wert unbestätigt ist. Lieber eine ehrliche Unsicherheit als ein
-    falscher Todesstoß.</p>
+    <p>Hinzu kommt ein Fall ohne Defekt: Belegen Restlebensdauer und Schreibmenge gemeinsam, dass der Flash-Vorrat einer SSD nahezu aufgebraucht ist und sie bald nur noch gelesen werden kann, wird ebenfalls Rot vergeben. Wird nur eine kritische Restlebensdauer gemeldet, ohne dass ein anderer Messwert das bestätigt, bleibt es bei Orange mit dem Hinweis, dass der Wert unbestätigt ist.</p>
+    <p><strong>Eine Ausnahme bei schwebenden Sektoren:</strong> Bei SSDs einzelner Hersteller springt dieser Zähler bekanntermaßen kurz auf einen kleinen Wert und fällt wieder auf 0, ohne dass ein Defekt vorliegt. Wird dort erstmals ein Wert über 0 gelesen, lautet das Urteil deshalb zunächst „Beobachten“. Zum Beleg wird er erst, wenn er bei einer späteren Prüfung, frühestens am nächsten Tag, weiterhin besteht. Dafür muss der Verlauf eingeschaltet sein.</p>
   </div>
-
   <div class="grundsatz">
-    <h3>Grundsatz 3: Unglaubwürdige Werte werden verworfen, nicht behauptet</h3>
-    <p>Laufwerke melden gelegentlich Unsinn. Meldet eine SSD nach vier Jahren Betrieb eine
-    geschriebene Datenmenge von 0,3 GB, dann ist nicht die SSD ungewöhnlich – dann ist ihr
-    Zähler kaputt.</p>
-    <p>Solche Werte prüft das Tool auf Plausibilität. Was den Test nicht besteht, wird
-    verworfen und fließt <strong>nicht</strong> in die Bewertung ein. Die Anzeige sagt dann
-    ehrlich <code>k.A.</code> und nennt auf Klick den Grund.</p>
+    <h3>Grundsatz 3: Unglaubwürdige Werte werden verworfen</h3>
+    <p>Gemeldete Werte sind gelegentlich falsch. Wird für eine SSD nach vier Jahren Betrieb eine geschriebene Datenmenge von 0,3 GB gemeldet, dann wird für die geprüfte SSD keine Besonderheit festgestellt, sondern der Zähler meldet einen unbrauchbaren Wert.</p>
+    <p>Solche Werte prüft das Programm auf Plausibilität. Was die Prüfung nicht besteht, wird <strong>verworfen</strong> und fließt nicht in die Bewertung ein. In der Anzeige steht dann <code>k.A.</code>, und die gelbe Ziffer nennt den Grund.</p>
     <div class="info">
-      Aus demselben Grund steht bei einem nicht gemeldeten Wert <strong><code>k.A.</code> und
-      nicht <code>0</code></strong>. Eine Null wäre die Behauptung einer Messung, die es
-      nicht gibt.
+      <p>Aus demselben Grund steht bei einem nicht gemeldeten Wert <code>k.A.</code> und nicht <code>0</code>. Eine Null wäre die Behauptung einer Messung, die es nicht gibt.</p>
     </div>
   </div>
-
   <div class="grundsatz">
     <h3>Grundsatz 4: SSD und Festplatte werden unterschiedlich bewertet</h3>
-    <p>Eine SSD verschleißt durch <strong>Schreiben</strong>. Betriebsstunden sagen über ihren
-    Zustand fast nichts – eine SSD kann jahrelang laufen und dabei kaum abgenutzt sein.</p>
-    <p>Eine Festplatte hat keinen Flash-Verschleiß, sondern Mechanik. Bewertet wird deshalb
-    ihr tatsächlicher Fehlerzustand, nicht ein Verschleißwert. Die Betriebsstunden fließen
-    ergänzend ein: Nach Langzeitdaten aus großen Rechenzentren (Backblaze) steigt die
-    Ausfallrate ab etwa fünf Jahren Dauerbetrieb statistisch spürbar. Ab rund 50.000 Stunden
-    setzt das Tool eine fehlerfreie Platte deshalb auf Gelb – nicht weil sie kaputt wäre,
-    sondern weil Backups dann wichtiger werden.
-    <strong>Zu Rot führt hohe Laufzeit allein nie.</strong></p>
+    <p>Eine <strong>SSD</strong> verschleißt durch Schreiben. Betriebsstunden sagen über ihren Zustand fast nichts – eine SSD kann jahrelang laufen und dabei kaum abgenutzt sein.</p>
+    <p>Eine <strong>Festplatte</strong> hat keinen Flash-Verschleiß, sondern Mechanik. Bewertet wird deshalb ihr tatsächlicher Fehlerzustand. Die Betriebsstunden fließen ergänzend ein: Nach Langzeitdaten aus großen Rechenzentren steigt die Ausfallrate ab etwa fünf Jahren Dauerbetrieb statistisch spürbar. Ab rund 50.000 Stunden setzt das Programm eine fehlerfreie Festplatte deshalb auf Gelb – nicht weil ein Defekt vorläge, sondern weil die Datensicherung dann wichtiger wird. Eine hohe Laufzeit alleine führt nicht zu Rot.</p>
   </div>
-
   <div class="grundsatz">
     <h3>Grundsatz 5: Datenlücken werden offengelegt</h3>
-    <p>Konnte ein Wert nicht gelesen werden oder musste er verworfen werden, sagt das Tool
-    das – in der Warnzeile und an der Stelle des Werts selbst. Sie sollen sehen können,
-    worauf ein Urteil beruht und worauf nicht.</p>
-    <p>Deshalb gibt es auch die Ampelfarbe <strong>Grau</strong>. Sie bedeutet nicht
-    „schlecht", sondern <em>„ich weiß es nicht"</em>. Ein Werkzeug, das im Zweifel rät, wäre
-    wertlos.</p>
+    <p>Konnte ein Wert nicht gelesen werden oder musste er verworfen werden, steht das an der Stelle des Werts selbst und im Bericht. Sie sollen sehen können, worauf ein Urteil beruht und worauf nicht.</p>
+    <p>Deshalb gibt es auch die Farbe <strong>Grau</strong>. Sie bedeutet nicht „schlecht“, sondern „dazu liegen keine Werte vor“. Ein Urteil ohne Grundlage gibt das Programm nicht ab.</p>
   </div>
-
   <div class="danger">
-    <strong>Was das Tool nicht kann:</strong> Es kann keine Zukunft vorhersagen. Auch ein grün
-    bewertetes Laufwerk kann morgen ausfallen – etwa durch einen Elektronikdefekt, den kein
-    SMART-Wert ankündigt. Umgekehrt kann ein rot bewertetes Laufwerk noch monatelang laufen.
-    Das Tool sagt, was <em>messbar</em> ist, nicht was passieren wird.
-    <strong>Eine Prüfung ersetzt kein Backup.</strong>
+      <p><strong>Die Grenze jeder Prüfung:</strong> Das Programm sagt, was messbar ist, nicht was geschehen wird. Auch ein grün bewertetes Laufwerk kann morgen ausfallen – etwa durch einen Defekt der Elektronik, den kein SMART-Wert ankündigt. Umgekehrt kann ein rot bewertetes Laufwerk noch monatelang laufen. <strong>Eine Prüfung ersetzt keine Datensicherung.</strong></p>
   </div>
 
-  <!-- WERTE -->
   <h2 id="werte">5. Die wichtigsten Werte verständlich</h2>
   <div class="box">
     <table>
       <tr><th style="width:200px">Wert</th><th>Bedeutung</th></tr>
-      <tr><td>SMART-Status</td>
-          <td>Die Selbsteinschätzung des Laufwerks. <code>PASSED</code> heißt: Das Laufwerk
-              hält sich selbst für in Ordnung – eine grobe Aussage, viele defekte Laufwerke
-              melden trotzdem PASSED. <code>k.A. (nicht gemeldet)</code> heißt: Es gibt keine
-              Einschätzung ab. Das ist etwas anderes als ein durchgefallener Test.</td></tr>
-      <tr><td>Restlebensdauer</td>
-          <td>Bei SSDs der verbleibende Flash-Vorrat (100 % = neuwertig). Sinkt mit der
-              geschriebenen Datenmenge. Sagt nichts über bereits vorhandene Fehler.</td></tr>
-      <tr><td>Verbr. Lebensdauer</td>
-          <td>Die Gegenzahl, sofern das Laufwerk sie direkt meldet.</td></tr>
-      <tr><td>Reserveblöcke</td>
-          <td>Ersatzkapazität für ausgefallene Bereiche. Sinkt der Wert unter die
-              Herstellerschwelle, ist das ein Defektbeleg.</td></tr>
-      <tr><td>Bisher geschrieben (TBW)</td>
-          <td>Die gesamte auf die SSD geschriebene Datenmenge – das Maß für die Abnutzung.
-              Aussagekräftig wird sie erst im Verhältnis zur Kapazität: 10 TB sind auf einer
-              256-GB-SSD sehr viel und auf einer 4-TB-SSD fast nichts. Die
-              <span class="ziffer">1</span> rechnet das in volle Schreibdurchläufe um.</td></tr>
-      <tr><td>Betriebsstunden</td>
-          <td>Reine Einschaltzeit. <code>0 Std</code> steht für ein fabrikneues Laufwerk,
-              <code>k.A.</code> nur, wenn der Wert gar nicht gemeldet wird. Bei SSDs kein
-              Verschleißmaß, bei Festplatten ein statistischer Risikofaktor.</td></tr>
-      <tr><td>Temperatur</td>
-          <td>Aktuelle Laufwerkstemperatur. Dauerhaft über 65 °C ist ungünstig, über 75 °C
-              kritisch.</td></tr>
-      <tr><td>Umgesetzte Blöcke</td>
-          <td>Bereiche, die das Laufwerk bereits gegen Reserve ersetzt hat. Einzelne sind
-              unkritisch, ab zehn gilt es als Defektbeleg.</td></tr>
-      <tr><td>Schwebende Sektoren</td>
-          <td>Bereiche, die beim Lesen nicht sicher entziffert werden konnten und zur Prüfung
-              vorgemerkt sind. <strong>Jeder Wert über 0 ist ein Defektbeleg.</strong></td></tr>
-      <tr><td>Offline unkorrigierbar</td>
-          <td>Bereiche, die auch mit allen Korrekturverfahren nicht mehr zu retten waren – die
-              Daten darin sind verloren. <strong>Jeder Wert über 0 ist ein
-              Defektbeleg.</strong></td></tr>
-      <tr><td>Gemeldete Lesefehler</td>
-          <td>Bereiche, die das Laufwerk lesen sollte und nicht liefern konnte – der Rechner
-              hat dabei einen Lesefehler bekommen. Dieser Zähler ist nötig, weil ein Laufwerk
-              einen schadhaften Bereich erst dann <em>ersetzen</em> kann, wenn wieder darauf
-              <em>geschrieben</em> wird: Bei Daten, die nur gelesen werden – Fotos, Archive,
-              alte Sicherungen – bleiben die umgesetzten Blöcke auf 0, obwohl das Laufwerk
-              längst Bereiche nicht mehr herausrückt. Bei gesunden Laufwerken steht hier 0;
-              <strong>ab zehn gilt es als Defektbeleg</strong>. Einzelne Vorfälle darunter
-              können von einem Wackelkontakt oder einem Stromausfall während des Lesens
-              stammen und führen zu keiner Abwertung. Meldet ein Laufwerk diesen Wert nicht,
-              steht <code>k.A.</code> – das ist keine schlechte Nachricht, sondern eine
-              Datenlücke.</td></tr>
-      <tr><td>Medienfehler</td>
-          <td>Das Gegenstück bei NVMe-SSDs. Über 0 ist ein Defektbeleg.</td></tr>
-      <tr><td>CRC-Fehler</td>
-          <td>Übertragungsfehler auf der <em>Verbindung</em> – Kabel, Stecker oder USB-Brücke –,
-              <strong>nicht auf dem Laufwerk selbst</strong>. Der Zähler ist kumulativ und
-              wird nie zurückgesetzt: Ein gleichbleibender Wert bedeutet keine neuen Fehler,
-              nur ein steigender weist auf ein aktuelles Problem hin. Ein hoher Altbestand
-              führt deshalb zu keiner Abwertung.</td></tr>
-      <tr><td>Lade-/Parkzyklen</td>
-          <td>Nur bei Festplatten relevant: wie oft die Köpfe geparkt wurden. Übliche
-              Auslegung rund 300.000. Deutlich mehr deutet auf aggressives Kopfparken (idle3)
-              hin – mechanischer Verschleiß, aber kein Defekt und keine Abwertung. Vor
-              Dauerbetrieb (NAS) prüfenswert.</td></tr>
-      <tr><td>Start/Stopp-Zyklen</td>
-          <td>Anlaufvorgänge der Mechanik.</td></tr>
-      <tr><td>Einschaltzyklen</td>
-          <td>Wie oft das Laufwerk eingeschaltet wurde. Meldet es zusätzlich Stromausfälle,
-              erscheint die <span class="ziffer">1</span> mit dem Anteil und seiner
-              Einordnung.</td></tr>
-      <tr><td>Windows-TRIM</td>
-          <td>Systemweite Windows-Einstellung, keine Eigenschaft des Laufwerks. Nur für SSDs
-              relevant.</td></tr>
+      <tr><td><strong>SMART-Status</strong></td><td>Die Selbsteinschätzung, die für das Laufwerk gemeldet wird. <code>PASSED</code> heißt: bestanden – eine grobe Aussage; auch für Laufwerke mit Defekten wird häufig <code>PASSED</code> gemeldet. <code>k.A.</code> heißt: Es wird keine Einschätzung gemeldet. Das ist etwas anderes als ein nicht bestandener Test.</td></tr>
+      <tr><td><strong>Restlebensdauer</strong></td><td>Bei SSDs der verbleibende Flash-Vorrat (100 % = neuwertig). Sinkt mit der geschriebenen Datenmenge. Sagt nichts über bereits vorhandene Fehler.</td></tr>
+      <tr><td><strong>Reserveblöcke</strong></td><td>Ersatzkapazität für ausgefallene Bereiche. Sinkt der Wert unter die Schwelle des Herstellers, ist das ein Beleg für einen Defekt.</td></tr>
+      <tr><td><strong>Bisher geschrieben (TBW)</strong></td><td>Die gesamte auf die SSD geschriebene Datenmenge – das Maß für die Abnutzung. Aussagekräftig wird sie erst im Verhältnis zur Größe: 10 TB sind auf einer SSD mit 256 GB sehr viel und auf einer mit 4 TB fast nichts.</td></tr>
+      <tr><td><strong>Betriebsstunden</strong></td><td>Reine Einschaltzeit. <code>0 Std</code> steht für ein fabrikneues Laufwerk, <code>k.A.</code> nur, wenn der Wert nicht gemeldet wird. Bei SSDs kein Maß für den Verschleiß, bei Festplatten ein statistischer Risikofaktor.</td></tr>
+      <tr><td><strong>Temperatur</strong></td><td>Die aktuelle Temperatur des Laufwerks. Ab welchem Wert das Programm warnt, richtet sich nach der Bauart; eine NVMe-SSD wird im Betrieb wärmer als eine Festplatte.</td></tr>
+      <tr><td><strong>Umgesetzte Blöcke</strong></td><td>Bereiche, die bereits durch Reserve ersetzt wurden. Einzelne sind unkritisch, ab zehn gilt es als Beleg für einen Defekt.</td></tr>
+      <tr><td><strong>Schwebende Sektoren</strong></td><td>Bereiche, die beim Lesen nicht sicher entziffert werden konnten und zur Prüfung vorgemerkt sind. Ein Wert über 0 ist ein Beleg für einen Defekt (zur Ausnahme siehe Abschnitt 4, Grundsatz 2).</td></tr>
+      <tr><td><strong>Offline unkorrigierbar</strong></td><td>Bereiche, die auch mit allen Korrekturverfahren nicht mehr lesbar waren – die Daten darin sind verloren. Jeder Wert über 0 ist ein Beleg für einen Defekt.</td></tr>
+      <tr><td><strong>Gemeldete Lesefehler</strong></td><td>Bereiche, die gelesen werden sollten und nicht geliefert werden konnten – der Rechner hat dabei einen Lesefehler erhalten. Der Zähler ist nötig, weil ein nicht mehr lesbarer Bereich erst ersetzt werden kann, wenn wieder darauf <em>geschrieben</em> wird: Bei Daten, die nur gelesen werden – Fotos, Archive, alte Sicherungen –, bleiben die umgesetzten Blöcke auf 0. Ab zehn gilt es als Beleg für einen Defekt; einzelne Vorfälle in geringerer Anzahl können von einem Wackelkontakt oder einem Stromausfall während des Lesens stammen.</td></tr>
+      <tr><td><strong>Medienfehler</strong></td><td>Die entsprechende Angabe bei NVMe-SSDs. Über 0 ist ein Beleg für einen Defekt.</td></tr>
+      <tr><td><strong>CRC-Fehler</strong></td><td>Übertragungsfehler auf der <em>Verbindung</em> – Kabel, Stecker oder USB-Brücke –, nicht auf dem Laufwerk selbst. Der Zähler wird nie zurückgesetzt: Ein gleichbleibender Wert bedeutet keine neuen Fehler, nur ein steigender weist auf ein aktuelles Problem hin. Es führt nicht zu einer Abwertung, wenn es hohe ältere Werte gibt.</td></tr>
+      <tr><td><strong>Lade-/Parkzyklen</strong></td><td>Nur bei Festplatten: wie oft die Köpfe geparkt wurden. Die übliche Auslegung liegt bei rund 300.000. Deutlich mehr deutet auf häufiges Kopfparken hin – mechanischer Verschleiß, aber kein Defekt und keine Abwertung.</td></tr>
+      <tr><td><strong>Start/Stopp-Zyklen</strong></td><td>Anlaufvorgänge der Mechanik einer Festplatte.</td></tr>
+      <tr><td><strong>Einschaltzyklen</strong></td><td>Wie oft das Laufwerk eingeschaltet wurde. Werden zusätzlich Stromausfälle gemeldet, nennt die gelbe Ziffer den Anteil und seine Einordnung.</td></tr>
+      <tr><td><strong>Windows-TRIM</strong></td><td>Eine Einstellung von Windows für alle SSDs, keine Eigenschaft des einzelnen Laufwerks.</td></tr>
+      <tr><td><strong>Prüfnummer</strong></td><td>Vom Programm aus Modell und Seriennummer errechnet; bezeichnet das Laufwerk, ohne die Seriennummer preiszugeben.</td></tr>
     </table>
+  </div>
 
-    <h3>Die gelbe Ziffer und das ⓘ</h3>
-    <p>Zwei Zeichen mit zwei verschiedenen Bedeutungen:</p>
+  <h2 id="echtheit">6. Echtheit: Plausibilität und Größe</h2>
+  <p>Die Seite <span class="k">Echtheit</span> stellt zwei Fragen, die zusammengehören: Stimmen die Werte, die für das Laufwerk gemeldet werden – und stimmt die Größe, die angegeben wird? Die erste Frage beantworten die gemeldeten Werte selbst, die zweite nur eine Messung. Deshalb werden dort zwei Prüfungen angeboten.</p>
+  <div class="box">
+    <h3>Plausibilitätsprüfung – Sind die Werte unverfälscht?</h3>
+    <p>Diese Prüfung sucht in den SMART-Werten nach inneren Widersprüchen und erkennt damit den häufigsten Schwindel bei Gebrauchtware: zurückgesetzte Zähler beziehungsweise ein als „neu“ verkauftes, tatsächlich gebrauchtes Laufwerk. Verglichen werden Laufzeit, Verschleiß, Schreibmenge und Fehlerzähler. Liegen frühere Messungen im Verlauf vor, werden sie einbezogen: Ein Zähler, der kleiner geworden ist, fällt dabei auf.</p>
+    <p>Gestartet wird sie mit <span class="k">Werte prüfen</span>; das Ergebnis steht sofort da. Sie liest ausschließlich. Hinter dem ⓘ steht, was im Einzelnen verglichen wird.</p>
+    <p>Die Schwellen sind bewusst zurückhaltend gewählt, damit neuwertige Laufwerke nicht als auffällig gemeldet werden. Ein grünes Ergebnis bedeutet: keine Hinweise auf veränderte Werte gefunden.</p>
     <div class="info">
-      <p style="margin-bottom:8px"><strong>ⓘ neben einem Feldnamen</strong> erklärt den Wert
-      <em>allgemein</em>. Es steht immer da, unabhängig vom geprüften Laufwerk.</p>
-      <p style="margin-bottom:0"><span class="ziffer">1</span>
-      <strong>hinter einem Wert</strong> meldet einen <em>konkreten Befund an genau diesem
-      Laufwerk</em> – wie eine ungelesene Nachricht. Sie erscheint nur, wenn es wirklich etwas
-      zu berichten gibt; die Ziffer sagt, wie viele Angaben dahinterstecken. Anklicken.</p>
+      <p><strong>Was diese Prüfung nicht beantworten kann:</strong> ob die angegebene Größe wirklich vorhanden ist. Ein Controller, der „2 TB“ meldet, meldet das auch dann, wenn dahinter nur 32 GB vorhanden sind. Aus den gemeldeten Werten lässt sich dann kein Widerspruch ableiten. Erst die Größenprüfung deckt die Abweichung auf und erkennt den Datenträger als Fälschung.</p>
     </div>
   </div>
-
-  <!-- ECHTHEIT -->
-  <h2 id="echtheit">6. Echtheits-Prüfung</h2>
   <div class="box">
-    <p>Der Echtheits-Reiter prüft die SMART-Werte auf innere Widersprüche und erkennt damit
-    den häufigsten Gebraucht-Schwindel: <strong>zurückgesetzte Zähler</strong> bzw. ein als
-    „neu" verkauftes, tatsächlich gebrauchtes Laufwerk. Geprüft werden Widersprüche zwischen
-    Laufzeit, Verschleiß, Schreibmenge und Sektorfehlern.</p>
-    <p>Die Schwellen sind bewusst zurückhaltend gewählt, damit neuwertige Laufwerke nicht
-    fälschlich angeprangert werden. Eine grüne Bewertung bedeutet: keine Hinweise auf
-    manipulierte Werte gefunden.</p>
+    <h3>Größenprüfung – Ist die angegebene Größe echt?</h3>
+    <p>Diese Prüfung stellt fest, ob der Datenträger die angegebene Größe wirklich hat. An dieser Stelle misst das Programm selbst nach und geht über das Lesen gemeldeter Werte hinaus.</p>
+    <p>Sinnvoll kann sie bei jedem Datenträger aus unbekannter Quelle sein: Markt- und Auktionsware, auffallend günstige USB-Sticks und Speicherkarten, Festplatten und SSDs aus gebraucht gekauften Rechnern. Bei einem Laufwerk, das Sie selbst neu beim Händler gekauft haben, ist sie nicht nötig.</p>
+    <p>Gestartet wird sie mit <span class="k">Größe messen</span>. Sie dauert etwa eine halbe Minute. Vorher nennt ein Fenster den Datenträger, seine angegebene Größe und den Ablauf.</p>
+    <h4>Wie gemessen wird</h4>
+    <p>Das Programm schreibt an rund 500 über den gesamten Adressbereich verteilten Stellen ein Prüfmuster und liest es zurück. Jedes Muster enthält die Adresse, an die es geschrieben wurde. Kommt an einer Stelle das Muster einer <em>anderen</em> Adresse zurück, ist damit belegt, dass an der angefragten Adresse kein eigener Speicher liegt.</p>
+    <p>Gemessen wird der <strong>ganze Datenträger</strong>: über alle Partitionen hinweg und auch über den Platz, der zu keiner Partition gehört. Weil nur Stichproben geschrieben werden, dauert das auch bei mehreren Terabyte nicht länger.</p>
+    <p>Während der Messung sind alle Laufwerke dieses Datenträgers gesperrt und im Explorer nicht erreichbar. Dafür müssen alle Dateien darauf geschlossen sein; offene Explorer-Fenster schließt das Programm auf Rückfrage selbst.</p>
+    <h4>Was mit den vorhandenen Daten geschieht</h4>
+    <p>Der Inhalt jeder Probenstelle wird vorher gelesen und hinterher unverändert zurückgeschrieben. Das erste und das letzte Megabyte bleiben unberührt – dort liegen die Partitionstabelle und ihre Sicherungskopie. Bewegt werden dabei einige Megabyte, nicht der Inhalt des ganzen Datenträgers.</p>
+    <p><strong>Technisch bedingt ist es so:</strong> Bei einem gefälschten Datenträger lässt sich der Inhalt nicht vollständig erhalten. Auf ihm ist weniger Speicher vorhanden als angegeben. Was über den vorhandenen Speicher hinaus geschrieben wird, landet wieder am Anfang und überschreibt die Daten, die dort liegen. Das geschieht bei einem solchen Datenträger bereits im normalen Gebrauch, und genau das weist die Messung nach. Vorhandene Daten sollten deshalb vor der Messung gesichert sein.</p>
+    <h4>Das Ergebnis</h4>
+    <table>
+      <tr><th style="width:230px">Ergebnis</th><th>Bedeutung</th></tr>
+      <tr><td><strong>Kapazität bestätigt</strong></td><td>An allen Stellen über die angegebene Größe wurde geschrieben und unverändert zurückgelesen. Die Größe ist belegt.</td></tr>
+      <tr><td><strong>Kapazität gefälscht</strong></td><td>Jenseits einer bestimmten Grenze kommen fremde Inhalte, Nullen oder Fehler zurück. Die gefundene Grenze steht im Ergebnis. Dieser Fund hat <strong>Vorrang vor allen übrigen Werten</strong> und steht im Bericht in der Überschrift. Ein solcher Datenträger sollte dem Verkäufer zurückgesendet werden.</td></tr>
+      <tr><td><strong>Nur zum Teil geprüft</strong></td><td>Erreichbar war nur ein Teil des Adressbereichs; dieser Teil ist belegt. Über den Rest sagt das Ergebnis nichts. Meist hilft es, alle Dateien und Explorer-Fenster auf dem Datenträger zu schließen und erneut zu messen.</td></tr>
+      <tr><td><strong>Lesefehler – keine Fälschung</strong></td><td>Einzelne Stellen kamen nicht unverändert zurück, Stellen dahinter aber einwandfrei. Eine gefälschte Größe hört nicht in der Mitte auf – das spricht für unlesbare Bereiche und nicht für eine Fälschung.</td></tr>
+      <tr><td><strong>Nicht beurteilbar</strong></td><td>Es ließ sich nicht schreiben. Das ist eine Aussage über diesen Rechner und nicht über den Datenträger (siehe unten).</td></tr>
+    </table>
+    <div class="info">
+      <p>Eine Stelle, an der Windows den Zugriff abgewiesen hat, führt das Programm als <strong>ungeprüft</strong> – niemals als Hinweis auf eine Fälschung.</p>
+    </div>
+    <h4>Die Darstellung</h4>
+    <p>Während der Messung zeichnet ein Fenster mit. Der <strong>Ring</strong> zeigt das Verhältnis von angegebener zu nachgewiesen nutzbarer Größe, mit dem Anteil als Zahl in der Mitte. Das <strong>Band</strong> zeigt die Lage auf dem Datenträger: links der Anfang, rechts das Ende, darauf die Prüfstellen.</p>
+    <p>Die Farben: grün nachgewiesen nutzbar, rot nachgewiesen nicht vorhanden, hellgrau nicht geprüft, dunkelgrau geprüft, aber nicht lesbar. Bei einer Fälschung ist unmittelbar zu sehen, dass es Speicher nur im ersten Stück der angegebenen Größe gibt.</p>
+    <h4>Wenn ein Schutzprogramm die Messung unterbindet</h4>
+    <p>Dieser Fall ist häufig, und das Programm meldet ihn deutlich: <strong>„Kein Schreibzugriff möglich“</strong>. Zusätzlich nennt es die Schutzprogramme, die auf diesem Rechner laufen.</p>
+    <p><strong>Technisch bedingt ist es so:</strong> Programme zum Schutz vor Verschlüsselungstrojanern unterbinden Schreibzugriffe auf Datenträger, weil ein solcher Trojaner dasselbe tut wie diese Messung – er schreibt über den gesamten Datenträger. Der Schutz greift auch mit Administratorrechten und meldet sich dabei nicht immer.</p>
+    <p>So wird die Messung möglich: den Schutz des betreffenden Programms für die Dauer der Messung pausieren und danach wieder einschalten. Die Einstellung heißt je nach Programm <em>Active Protection</em>, <em>Ransomware-Schutz</em> oder <em>Überwachter Ordnerzugriff</em> und sitzt dort, wo das Programm seinen Echtzeitschutz verwaltet. Sie steckt auch in Sicherungsprogrammen, nicht nur in Virenscannern.</p>
     <div class="warn">
-      <strong>Grenze:</strong> Eine <strong>vorgetäuschte Kapazität</strong> (manipulierter
-      Controller, der z.&nbsp;B. „2&nbsp;TB" meldet, aber weniger hat) lässt sich auf diesem
-      Weg <strong>nicht</strong> nachweisen – das erfordert einen vollständigen
-      Schreib-/Lesetest des gesamten Laufwerks.
+      <p><strong>Man sollte wissen:</strong> Ein Update kann einen abgeschalteten Schutz wieder einschalten, ohne das zu melden. Erscheint die Meldung erneut, obwohl der Schutz ausgeschaltet war, sollte man das Schutzprogramm aufrufen und dort nochmals nachsehen.</p>
+    </div>
+    <h4>Welche Datenträger gemessen werden</h4>
+    <p>Gemessen werden Datenträger am USB-Anschluss und fest eingebaute, sofern sich alle ihre Laufwerke sperren lassen. <strong>Ausgenommen sind System- und Startlaufwerk</strong>; dort ist der Knopf gesperrt, und der Grund steht daneben: Der vorhandene Inhalt bleibt nur erhalten, solange während der Messung niemand sonst auf den Datenträger schreibt, und das Laufwerk, von dem Windows läuft, lässt sich nicht sperren. Ein Systemlaufwerk wird deshalb an einem anderen Rechner gemessen, per Adapter angeschlossen.</p>
+  </div>
+
+  <h2 id="tempo">7. Geschwindigkeit</h2>
+  <div class="box">
+    <p>Die Seite <span class="k">Geschwindigkeit</span> misst auf Wunsch, wie schnell das ausgewählte Laufwerk liest und schreibt. Dafür wird eine Testdatei von 256 MB angelegt und nach der Messung wieder entfernt; die vorhandenen Daten bleiben unverändert. Gemessen wird in drei Durchläufen. Der erste dient dem Aufwärmen, angezeigt wird der Mittelwert der beiden folgenden.</p>
+    <p>Das Ergebnis steht in Kacheln:</p>
+    <table>
+      <tr><th style="width:180px">Kachel</th><th>Was sie zeigt</th></tr>
+      <tr><td><strong>Lesen</strong></td><td>Die Lesegeschwindigkeit in MB/s, darunter ein Balken mit dem Bereich, der für diesen Anschluss üblich ist.</td></tr>
+      <tr><td><strong>Schreiben</strong></td><td>Die Schreibgeschwindigkeit, ebenso eingeordnet.</td></tr>
+      <tr><td><strong>Anschluss</strong></td><td>Über welchen Anschluss das Laufwerk an diesem Rechner läuft. Er bestimmt, welches Tempo überhaupt erreichbar ist.</td></tr>
+      <tr><td><strong>Lesen mit Cache</strong></td><td>Dieser Wert stammt nicht vom Laufwerk, sondern aus dem Arbeitsspeicher: Windows hält die Testdatei noch vor und gibt sie zurück, ohne das Laufwerk zu fragen. Er fließt in keine Bewertung ein und steht nur da, weil andere Programme ihn als Spitzenwert anzeigen.</td></tr>
+    </table>
+    <p>Unter <strong>Zum Vergleich</strong> stehen Richtwerte je Anschluss, mit einer Markierung beim gemessenen Wert. Das Tempo wird getrennt vom Zustand bewertet und nach dem Maßstab der Bauart: Eine fehlerfreie ältere SSD oder Festplatte ist nach heutigem Maßstab langsamer, ohne dass ein Defekt vorläge. Über USB liegen die Werte niedriger als bei direktem Anschluss, und USB-Sticks werden mit USB-Sticks verglichen.</p>
+    <p>Dauert eine Messung länger als 90 Sekunden, wird sie beendet und das Ergebnis entsprechend gekennzeichnet. Hat ein Datenträger keinen freien Platz oder kein beschreibbares Dateisystem, bietet das Programm <span class="k">Nur Lesen messen</span> an. Dann wird nur die Lesegeschwindigkeit ermittelt.</p>
+    <div class="tip">
+      <p><strong>Tipp:</strong> Mit <span class="k">Erneut messen</span> lässt sich die Messung wiederholen. Für ein aussagekräftiges Ergebnis sollten währenddessen keine anderen Programme auf das Laufwerk zugreifen.</p>
     </div>
   </div>
 
-
-  <!-- MESSUNGSVERLAUF -->
-  <h2 id="verlauf">7. Messungsverlauf</h2>
+  <h2 id="verlauf">8. Verlauf</h2>
   <div class="box">
-    <p>Eine einzelne Pr&uuml;fung ist eine Momentaufnahme. Mehrere Pr&uuml;fungen
-       ergeben einen Verlauf &ndash; und der beantwortet Fragen, die eine
-       Momentaufnahme nicht beantworten kann.</p>
-    <p>Das ist kein Beiwerk, sondern schlie&szlig;t eine L&uuml;cke: An mehreren
-       Stellen sagt dieses Programm sinngem&auml;&szlig; &bdquo;achte auf den
-       Anstieg&ldquo; &ndash; bei CRC-Fehlern, bei umgesetzten Bl&ouml;cken, bei
-       schwebenden Sektoren. Sehen konnte es den Anstieg bisher nicht.</p>
-
+    <p>Eine einzelne Prüfung ist eine Momentaufnahme. Mehrere Prüfungen ergeben einen <strong>Verlauf</strong> – und der beantwortet Fragen, die eine Momentaufnahme nicht beantworten kann: Steigt ein Fehlerzähler, oder steht er seit Monaten still?</p>
     <h3>Aufzeichnen</h3>
-    <p>Ab Werk h&auml;lt das Programm bei jeder Pr&uuml;fung die Kennzahlen fest.
-       Abschalten l&auml;sst sich das unter
-       <span class="btn-demo btn-blue">⚙ Einstellungen</span> &rarr;
-       <em>Messungsverlauf</em>. Wer die laufende Aufzeichnung nicht m&ouml;chte,
-       kann dort mit <em>Diese Messung jetzt sichern</em> einzelne St&auml;nde
-       gezielt festhalten.</p>
-
-    <h3>Der Reiter „Verlauf&ldquo;</h3>
+    <p>Ab Werk hält das Programm bei jeder Prüfung die Kennzahlen des Laufwerks als Messpunkt fest. Abschalten lässt sich das unter <span class="k">Einstellungen</span> im Abschnitt Verlauf. Die Messpunkte liegen im Ordner <code>S-IT-Verlauf</code> und bleiben auf diesem Rechner.</p>
+    <h3>Die Seite „Verlauf“</h3>
     <table>
       <tr><th style="width:180px">Bereich</th><th>Was dort steht</th></tr>
-      <tr><td><strong>Urteil oben</strong></td>
-          <td>Die Kernaussage &uuml;ber alle Messungen hinweg, mit Zeitraum und
-              Anzahl &ndash; etwa &bdquo;Unauff&auml;llig &uuml;ber 47 Messungen&ldquo;.</td></tr>
-      <tr><td><strong>Werteliste</strong></td>
-          <td>Je Kennzahl der erste und der aktuelle Wert, die Ver&auml;nderung
-              und &ndash; in der letzten Spalte &ndash; was das bedeutet. Angezeigt
-              wird nur, was das Laufwerk auch liefert.</td></tr>
-      <tr><td><strong>Diagramm</strong></td>
-          <td>Zeichnet den Verlauf der angeklickten Zeile.</td></tr>
+      <tr><td><strong>Urteil oben</strong></td><td>Die Kernaussage über alle Messungen hinweg, mit Zeitraum – etwa „Stabil über sieben Monate“.</td></tr>
+      <tr><td><strong>Werteliste</strong></td><td>Je Kennzahl der erste und der letzte Wert mit Datum, die Veränderung und – in der letzten Spalte – die Einordnung. Angezeigt wird nur, was für das Laufwerk auch gemeldet wird.</td></tr>
+      <tr><td><strong>Grafik</strong></td><td>Zeichnet den Verlauf der angeklickten Zeile.</td></tr>
     </table>
     <div class="tip">
-      <strong>Die letzte Spalte ist der eigentliche Gewinn.</strong> Ein Zahlenpaar
-      sagt wenig; erst die Einordnung macht daraus eine Aussage &ndash; etwa
-      &bdquo;52 am Tag, jetzt bei 28&nbsp;% der Auslegungsgrenze, noch rund
-      11 Jahre&ldquo; oder &bdquo;seit 95 Tagen kein neuer CRC-Fehler &ndash; die
-      Verbindung ist in Ordnung&ldquo;.
+      <p>Die Spalte <strong>Einordnung</strong> ist der eigentliche Gewinn. Ein Zahlenpaar sagt wenig; erst die Einordnung macht daraus eine Aussage – etwa „seit 95 Tagen kein neuer CRC-Fehler – die Verbindung ist in Ordnung“.</p>
     </div>
-
-    <h3>Drei Arten von Diagramm</h3>
-    <p>Die Form richtet sich nach dem Wert, denn die Werte beantworten
-       verschiedene Fragen. Das Programm w&auml;hlt sie selbst.</p>
+    <h3>Drei Arten von Grafik</h3>
+    <p>Die Form richtet sich nach dem Wert, denn die Werte beantworten verschiedene Fragen. Das Programm wählt sie selbst.</p>
     <table>
-      <tr><th style="width:150px">Form</th><th>Wof&uuml;r</th><th>Was man sieht</th></tr>
-      <tr><td><strong>Kurve mit Balken</strong></td>
-          <td>Werte, die zwangsl&auml;ufig laufen: Betriebsstunden,
-              Schreibmenge, Verschlei&szlig;, Zyklen</td>
-          <td>Die Kurve zeigt, wie gleichm&auml;&szlig;ig es geht; der Balken
-              daneben, wie weit es bis zu einer Grenze noch ist</td></tr>
-      <tr><td><strong>Zeitleiste</strong></td>
-          <td>Werte, die null bleiben sollen: CRC, Sektoren, Lesefehler</td>
-          <td>Ein Punkt je Messung. Ist etwas passiert, f&auml;rbt sich der
-              Balken ab dieser Stelle &ndash; so sieht man sofort, ob ein
-              Vorfall frisch ist oder l&auml;ngst zur&uuml;ckliegt</td></tr>
-      <tr><td><strong>Spannenband</strong></td>
-          <td>Werte, die schwanken: Temperatur</td>
-          <td>Der Bereich, in dem sich der Wert bewegt, vor den
-              Warnschwellen des Programms</td></tr>
+      <tr><th style="width:160px">Form</th><th>Wofür</th><th>Was man sieht</th></tr>
+      <tr><td><strong>Kurve mit Balken</strong></td><td>Werte, die zwangsläufig steigen: Betriebsstunden, Schreibmenge, Verschleiß, Zyklen</td><td>Die Kurve zeigt, wie gleichmäßig es vorangeht; der Balken daneben, wie weit es bis zu einer Grenze noch ist</td></tr>
+      <tr><td><strong>Zeitleiste</strong></td><td>Werte, die null bleiben sollen: CRC-Fehler, Sektoren, Lesefehler</td><td>Ein Punkt je Messung. Ist etwas vorgefallen, färbt sich die Leiste ab dieser Stelle – so ist sofort zu sehen, ob ein Vorfall frisch ist oder lange zurückliegt</td></tr>
+      <tr><td><strong>Spannenband</strong></td><td>Werte, die schwanken: Temperatur</td><td>Der Bereich, in dem sich der Wert bewegt, vor den Warnschwellen des Programms</td></tr>
     </table>
-    <p>Bei einer Kurve mit Grenze steht hinter der &Uuml;berschrift ein
-       ⓘ. Dahinter ist erkl&auml;rt, woher die Marke stammt &ndash; und dass sie
-       eine <em>Warnschwelle</em> ist und keine Ausfallgrenze.</p>
-
-    <h3>Fr&uuml;here Messungen einlesen</h3>
-    <p>Wer das Programm schon l&auml;nger benutzt, hat Berichte und
-       DIAG-Archive auf der Platte &ndash; jede Datei ist eine Messung. &Uuml;ber
-       <em>Alte Berichte und DIAG-Archive einlesen</em> wird ein Ordner
-       gew&auml;hlt; Unterordner werden mitgenommen.</p>
-    <p>Werte, die nicht zur Messreihe passen, l&auml;sst das Programm dabei
-       aus. Ein Z&auml;hler kann nicht kleiner werden, eine Restlebensdauer
-       nicht steigen &ndash; solche Spr&uuml;nge stammen aus Korrekturen der
-       Auswertung in fr&uuml;heren Programmfassungen und sagen nichts &uuml;ber
-       das Laufwerk. Am Ende steht, was &uuml;bersprungen wurde und warum.</p>
-
+    <p>Bei einer Kurve mit Grenze steht hinter der Überschrift ein ⓘ. Dort ist erklärt, woher die Marke stammt – und dass sie eine Warnschwelle ist und keine Ausfallgrenze.</p>
+    <h3>Frühere Messungen einlesen</h3>
+    <p>Wer das Programm schon länger benutzt, hat Berichte und Diagnose-Archive auf der Festplatte – jede Datei ist eine Messung. Sie lassen sich unter <span class="k">Einstellungen</span> im Abschnitt Import einlesen; dazu wird ein Ordner gewählt, Unterordner werden mitgenommen. Jede Messung wird dem Laufwerk zugeordnet, zu dem sie gehört, und zunächst im <strong>Bestand</strong> abgelegt – auch für Laufwerke, die gerade nicht angeschlossen sind. Auf der Seite <span class="k">Verlauf</span> eines Laufwerks erscheint dann ein Kasten mit Anzahl und Zeitraum; ein Klick auf den Knopf darin übernimmt die Messungen in den Verlauf.</p>
+    <p>Werte, die nicht zur Messreihe passen, lässt das Programm dabei aus. Ein Zähler kann nicht kleiner werden, eine Restlebensdauer nicht steigen – solche Sprünge stammen aus Korrekturen der Auswertung in früheren Programmfassungen und sagen nichts über das Laufwerk. Am Ende steht, was übersprungen wurde und warum.</p>
     <h3>Sicherung</h3>
-    <p>Der Verlauf ist das Einzige, was dieses Programm erzeugt und was sich
-       <em>nicht</em> wiederbeschaffen l&auml;sst: Ein Bericht kann jederzeit
-       neu gedruckt werden, eine Messung von vor drei Monaten nicht.</p>
-    <p><em>Verlauf jetzt sichern</em> legt eine Kopie im Verzeichnis
-       <code>_Backups</code> neben den Programmen ab, benannt nach Tool und
-       Zeitpunkt. Findet das Programm sp&auml;ter einen leeren Verlauf, obwohl
-       dort eine Sicherung liegt &ndash; die Lage nach einer Neuinstallation
-       &ndash;, bietet es die R&uuml;ckholung von selbst an. Dabei wird nur
-       erg&auml;nzt, nie &uuml;berschrieben.</p>
+    <p>Der Verlauf ist das Einzige, was dieses Programm erzeugt und was sich <strong>nicht wiederbeschaffen</strong> lässt: Ein Bericht kann jederzeit neu erstellt werden, eine Messung von vor drei Monaten nicht.</p>
+    <p>Die Sicherung legt eine Kopie im Ordner <code>_Backups</code> ab, benannt nach Programm und Zeitpunkt. Dieser Ordner liegt eine Ebene über dem Ordner mit <code>s-it-ssd-start.exe</code>, nach einer Installation mit Setup also unter <code>C:\S-IT-Tools\_Backups</code>. Findet das Programm später einen leeren Verlauf, obwohl dort eine Sicherung liegt – die Lage nach einer Neuinstallation –, bietet es die Rückholung von selbst an. Dabei wird nur ergänzt, nie überschrieben.</p>
+    <p>Gesichert wird unter <span class="k">Einstellungen</span> im Abschnitt Sicherung mit <span class="k">Jetzt sichern</span>; der Bestand wird mitgesichert. <span class="k">Zurückholen …</span> ergänzt den Verlauf aus einer gewählten Sicherung.</p>
     <div class="tip">
-      <strong>Zur Seriennummer:</strong> Die Verlaufsdateien enthalten die
-      Seriennummer des Laufwerks &ndash; nur sie ordnet eine Messung
-      zweifelsfrei demselben Ger&auml;t zu; Modell und Gr&ouml;&szlig;e gen&uuml;gen
-      nicht, sobald zwei gleiche Ger&auml;te im Einsatz sind. Die Dateien
-      bleiben auf Ihrem Rechner. In DIAG-Dateien, die Sie einsenden, wird die
-      Nummer wie bisher entfernt.
+      <p><strong>Zur Seriennummer:</strong> Die Verlaufsdateien enthalten die Seriennummer des Laufwerks – nur sie ordnet eine Messung zweifelsfrei demselben Gerät zu. Die Dateien bleiben auf Ihrem Rechner. Diagnose-Dateien, die Sie einsenden, enthalten nur die Prüfnummer.</p>
     </div>
   </div>
 
-  <!-- ANSCHLUSS -->
-  <h2 id="anschluss">8. Anschluss &amp; Auslesbarkeit</h2>
+  <h2 id="berichte">9. Berichte</h2>
   <div class="box">
-    <p>Die zuverlässigsten Ergebnisse liefern <strong>direkt</strong> (intern per SATA/M.2)
-    oder über einen <strong>USB-SATA-/USB-NVMe-Adapter mit SMART-Durchleitung</strong>
-    angeschlossene Laufwerke.</p>
+    <p>Unten rechts liegen zwei Knöpfe. Beide erstellen einen Bericht für das ausgewählte Laufwerk als HTML-Datei, die sich im Browser öffnen, drucken und weitergeben lässt – zum Beispiel als Beleg beim Verkauf eines gebrauchten Laufwerks oder bei einer Reklamation.</p>
+    <table>
+      <tr><th style="width:180px">Bericht</th><th>Inhalt</th></tr>
+      <tr><td><strong>Kurzbericht</strong></td><td>Urteil, Empfehlung und die wichtigsten Angaben auf einem Blatt.</td></tr>
+      <tr><td><strong>Vollbericht</strong></td><td>Zusätzlich alle Einzelwerte, die Ergebnisse von Echtheit und Geschwindigkeit und die Erläuterungen dazu.</td></tr>
+    </table>
+    <p><strong>Rückfragen vor dem Bericht:</strong> Ist die Größenprüfung möglich, aber nicht durchgeführt, fragt das Programm vorher nach – ein Bericht ohne diese Angabe kann einen gefälschten Datenträger als geprüft erscheinen lassen. Bei eingebauten Laufwerken erinnert es außerdem an die Geschwindigkeitsmessung; diese Erinnerung lässt sich abschalten. In beiden Fällen kann der Bericht auch ohne die Angabe erstellt werden. Eine nicht durchgeführte Prüfung ist im Bericht als solche benannt und kein Mangel des Laufwerks.</p>
+    <p><strong>Seriennummer:</strong> Im Bericht steht immer die Prüfnummer. Die Seriennummer steht nur dann zusätzlich da, wenn sie unter <span class="k">Einstellungen</span> eingeschaltet ist.</p>
+    <p><strong>Ausdruck:</strong> Der Bericht ist für A4 hochkant bei 100 % eingerichtet. Passt der Inhalt nicht auf ein Blatt, wird an einer sinnvollen Stelle umgebrochen; ein Abschnitt wird dabei nicht geteilt. Als PDF lässt er sich über den Druckdialog des Browsers (STRG + P) speichern.</p>
+    <p>Auch für einen Datenträger ohne SMART-Werte gibt es einen Bericht. Er hält fest, was bekannt ist und ob die Größe nachgemessen wurde.</p>
+  </div>
+
+  <h2 id="anschluss">10. Anschluss und Auslesbarkeit</h2>
+  <div class="box">
+    <p>Wie viel sich lesen lässt, hängt vom Anschluss ab.</p>
+    <table>
+      <tr><th style="width:300px">Anschluss</th><th>Was zu erwarten ist</th></tr>
+      <tr><td><strong>Eingebaut (SATA, M.2/NVMe)</strong></td><td>Die vollständigen Werte. Das ist der zuverlässigste Weg.</td></tr>
+      <tr><td><strong>USB-Adapter oder USB-Gehäuse für SATA/NVMe</strong></td><td>In der Regel die vollständigen Werte, sofern die Brücke im Adapter SMART durchleitet. Manche Brücken und Docking-Stationen reichen einzelne Werte nicht durch.</td></tr>
+      <tr><td><strong>USB-Sticks, Speicherkarten, Kartenleser</strong></td><td>Keine SMART-Werte – für Wechselmedien dieser Art werden keine Betriebswerte geführt, d. h. man kann nichts auslesen. Geschwindigkeitsmessung und Größenprüfung sind dennoch möglich.</td></tr>
+      <tr><td><strong>RAID- oder Intel-RST-Betrieb</strong></td><td>Die SMART-Werte sind oft nicht auslesbar, weil der Treiber den direkten Zugriff nicht weiterreicht. Das Programm meldet das und gibt kein Urteil ab. Wenn die Prüfung notwendig ist und ausgeführt werden soll, ist zum vollständigen Prüfen das Laufwerk auszubauen. Anschließend per USB-Adapter oder USB-Gehäuse anschließen und prüfen.</td></tr>
+      <tr><td><strong>Netzlaufwerke, Cloud-Laufwerke</strong></td><td>Nicht prüfbar: Dahinter steht kein Datenträger dieses Rechners.</td></tr>
+    </table>
     <div class="info">
-      Bei Laufwerken in einem <strong>RAID-/Intel-RST-System</strong> sind die SMART-Werte
-      herstellerbedingt oft nicht auslesbar. Das Programm zeigt dann offen
-      „SMART nicht verfügbar" und – soweit möglich – eine grobe Windows-Einschätzung, statt
-      einen Zustand vorzutäuschen. Zum vollständigen Prüfen das Laufwerk ausbauen und per
-      Adapter anschließen.
+      <p><strong>Unterschiedliche Ergebnisse je nach Gehäuse oder Adapter:</strong> Für dasselbe Laufwerk können an zwei verschiedenen Anschlüssen unterschiedlich viele Werte gelesen werden. Steht bei einem Wert <code>k.A.</code>, obwohl Sie ihn erwarten: einen anderen Adapter probieren oder das Laufwerk direkt anschließen.</p>
     </div>
     <div class="warn">
-      <strong>Das Gehäuse verändert das Ergebnis.</strong> Dasselbe Laufwerk kann an zwei
-      verschiedenen Anschlüssen unterschiedlich viele Werte liefern – manche Brücken und
-      Docking-Stationen reichen einzelne SMART-Seiten nicht durch. Steht bei einem Wert
-      <code>k.A.</code>, obwohl Sie ihn erwarten: anderen Anschluss oder direkt per SATA
-      probieren. Kartenleser und USB-Sticks haben gar kein SMART.
+      <p><strong>Ohne SMART-Werte gibt es kein Urteil.</strong> Das Programm zeigt dann „Keine Zustandsbewertung möglich“ und nennt den Grund. Eine Schätzung an dieser Stelle wäre eine Behauptung ohne Grundlage.</p>
     </div>
   </div>
 
-  <!-- DATEIEN -->
-  <h2 id="dateien">9. DIAG, Bericht &amp; Dateien</h2>
+  <h2 id="einstellungen">11. Einstellungen, Ansicht, Expertenmodus und DIAG</h2>
   <div class="box">
-    <h3>Bericht</h3>
-    <p><span class="btn-demo btn-dark">📄 Bericht</span> erstellt einen übersichtlichen
-    HTML-Prüfbericht zum Speichern, Drucken oder Weitergeben – ideal als Beleg beim
-    Gebrauchtverkauf. Er enthält die Seriennummer; wenn das nicht gewünscht ist, vor der
-    Weitergabe entfernen.</p>
-    <p><strong>Ausdruck:</strong> Der Bericht ist für A4 hochkant bei 100 % eingerichtet –
-    ein Verkleinern im Browser ist nicht nötig. Passt der Inhalt nicht auf ein Blatt, wird
-    an einer sinnvollen Stelle umgebrochen: Ein Abschnitt wird nie auseinandergerissen,
-    sondern wandert vollständig auf die nächste Seite.</p>
-
-    <h3>DIAG (Ferndiagnose)</h3>
-    <p>Das DIAG-Menü richtet sich an Tester und ist <strong>standardmäßig
-    ausgeblendet</strong>. Einschalten unter
-    <span class="btn-demo" style="background:#5D6D7E;">🖵 Ansicht</span> →
-    <em>DIAG-Menü anzeigen (Tester)</em>. Danach erscheint oben
-    <span class="btn-demo btn-grey">🔧 DIAG</span> mit:</p>
+    <h3>Einstellungen</h3>
+    <table>
+      <tr><th style="width:280px">Einstellung</th><th>Wirkung</th></tr>
+      <tr><td><strong>Expertenmodus</strong></td><td>Blendet in der linken Leiste die Gruppe „Expertenmodus“ mit den Seiten SMART-Details und Rohwerte ein. An der Bewertung und am Bericht ändert sich nichts.</td></tr>
+      <tr><td><strong>DIAG-Menü anzeigen (Tester)</strong></td><td>Blendet unten in der Leiste den Eintrag DIAG ein. Für den normalen Gebrauch wird er nicht benötigt; die Vorgabe ist „aus“. Die Auswahl ist gedacht für Programm-Tester und als Geräte-Feedback für die Entwicklung und Ergänzung der internen Datenbank.</td></tr>
+      <tr><td><strong>Beim Start alle Laufwerke prüfen</strong></td><td>Nach dem Einlesen werden die Betriebswerte aller gefundenen Laufwerke gelesen und bewertet. Ist die Einstellung aus, wird erst auf Knopfdruck geprüft.</td></tr>
+      <tr><td><strong>Seriennummer anzeigen</strong></td><td>Eingeschaltet steht die Seriennummer in den Laufwerksdetails und in den Berichten, ausgeschaltet nur die Prüfnummer.</td></tr>
+      <tr><td><strong>An die Geschwindigkeitsmessung erinnern</strong></td><td>Vor dem Bericht für ein eingebautes Laufwerk erscheint ein Fenster, das die Messung anbietet, falls sie noch fehlt.</td></tr>
+      <tr><td><strong>Bei jeder Prüfung aufzeichnen</strong></td><td>Hält bei jeder Prüfung einen Messpunkt für den Verlauf fest (siehe Abschnitt 8).</td></tr>
+      <tr><td><strong>Import</strong></td><td>Liest frühere Berichte und Diagnose-Archive aus einem gewählten Ordner in den Bestand (siehe Abschnitt 8).</td></tr>
+      <tr><td><strong>Sicherung</strong></td><td><span class="k">Jetzt sichern</span> legt eine Kopie von Verlauf und Bestand in <code>_Backups</code> ab, <span class="k">Zurückholen …</span> ergänzt fehlende Messungen aus einer Sicherung (siehe Abschnitt 8).</td></tr>
+    </table>
+    <h3>Ansicht</h3>
+    <table>
+      <tr><th style="width:280px">Einstellung</th><th>Wirkung</th></tr>
+      <tr><td><strong>Farben</strong></td><td>Sechs Farbmodi von dunkel bis hell. Die Änderung ist sofort zu sehen. Die Ampelfarben bleiben in allen Farbmodi gleich.</td></tr>
+      <tr><td><strong>Sprache</strong></td><td>Deutsch, English, Nederlands, Español, Français, Italiano, Polski, Hrvatski, Čeština. Nach dem Wechsel fragt das Programm, ob es neu starten soll.</td></tr>
+      <tr><td><strong>Skalierung</strong></td><td>Bestimmt die Größe von Fenster und Schrift: 80 % bis 200 % oder „Automatisch“. „Automatisch“ folgt der Windows-Einstellung, so weit das Fenster auf den Bildschirm passt. Die Änderung wirkt nach einem Neustart des Programms.</td></tr>
+      <tr><td><strong>Fenstergröße</strong></td><td><span class="k">Jetzige Größe merken</span> hält die aktuelle Fenstergröße für den nächsten Start fest, <span class="k">Gespeicherte Größe verwerfen</span> stellt die Vorgabe wieder her.</td></tr>
+    </table>
+  </div>
+  <div class="box">
+    <h3>Expertenmodus: SMART-Details und Rohwerte</h3>
+    <p><strong>SMART-Details</strong> zeigt alle gemeldeten Einzelwerte in einer Tabelle: die Nummer, die deutsche Bezeichnung mit dem gemeldeten Namen, den aktuellen Wert, die Schwelle und eine Erklärung im Klartext. Ein Zeichen in jeder Zeile zeigt, welche Werte in die Bewertung einfließen. Darüber steht, aus welchen Quellen die Werte stammen.</p>
+    <p><strong>Rohwerte</strong> zeigt die Daten so, wie sie ausgelesen wurden, zum Nachprüfen und für Fachleute. Mit <span class="k">Rohwerte speichern</span> in der Fußzeile lassen sie sich als Datei ablegen; anstelle der Seriennummer steht darin die Prüfnummer.</p>
+  </div>
+  <div class="box">
+    <h3>DIAG – Diagnosedaten für die Weiterentwicklung</h3>
+    <p>Die Seite <span class="k">DIAG</span> ist für Programm-Tester und als Feedback für die Entwicklung gedacht und ab Werk ausgeblendet. Diagnosedaten entstehen nur auf Ihren Aufruf; automatisch wird keine Datei erstellt und nichts versendet.</p>
     <ul>
-      <li><strong>Einzel-Diag</strong> – Diagnosedaten des gerade geprüften Laufwerks</li>
-      <li><strong>Diag-All</strong> – prüft alle gefundenen Laufwerke nacheinander</li>
-      <li><strong>Einzel-Diag lesen</strong> – zeigt eine erzeugte Datei im Editor an</li>
+      <li><strong>Einzel-Diag</strong> – die Diagnosedaten des ausgewählten Laufwerks</li>
+      <li><strong>Diag-All</strong> – liest der Reihe nach alle gefundenen Laufwerke</li>
+      <li><strong>Diag-All als Klartext</strong> – dasselbe mit lesbaren Dateien: je Laufwerk die SMART-Rohdaten, der Bericht und die Windows-Laufwerksliste</li>
+      <li><strong>Diags lesen</strong> – öffnet ein erstelltes Archiv, damit Sie die eigenen Daten einsehen können</li>
     </ul>
-    <p>In beiden Fällen entsteht <strong>genau eine</strong> verschlüsselte
-    <code>.7z</code>-Datei im Ordner <code>S-IT-Diagnose</code> neben dem Programm. Sie kann
-    zur Analyse an <code>tool-entwicklung@sattler-it.de</code> gesendet werden. DIAG
-    funktioniert auch bei Laufwerken, die sich nicht regulär bewerten lassen – dann enthält
-    die Datei die Fehlermeldung, was für die Ferndiagnose besonders wertvoll ist.</p>
+    <p>In jedem Fall entsteht genau eine Datei (<code>.zip</code>) im Ordner <code>S-IT-Diagnose</code>. Sie kann unverändert an <code>tool-entwicklung@sattler-it.de</code> gesendet werden. Eingesandte Daten dienen ausschließlich dazu, die Bewertungsregeln und die Laufwerksdatenbank des Programms zu verbessern; sie werden nicht weitergegeben. DIAG funktioniert auch bei Laufwerken, die sich nicht bewerten lassen – gerade diese Fälle helfen bei der Weiterentwicklung.</p>
     <div class="tip">
-      <strong>Datenschutz:</strong> Die DIAG-Datei enthält <strong>keine
-      Seriennummer</strong> – sie wird vor dem Schreiben entfernt. Der vollständige
-      SMART-Dump enthält sie und wird deshalb ausschließlich verschlüsselt gespeichert. Es
-      entsteht nichts automatisch und es wird nichts automatisch verschickt – nur auf Ihren
-      ausdrücklichen Aufruf hin. Das Programm sendet von sich aus nichts: keine Telemetrie,
-      kein Aufruf nach außen, keine Registrierung.
-    </div>
-
-    <h3>Dateien im Programmordner</h3>
-    <table>
-      <tr><th style="width:250px">Datei</th><th>Inhalt</th></tr>
-      <tr><td><code>S-IT-SSD-Check.exe</code></td><td>Hauptprogramm</td></tr>
-      <tr><td><code>smartctl.exe</code></td>
-          <td>Ausleseprogramm (smartmontools, GPLv2) – wird zwingend benötigt</td></tr>
-      <tr><td><code>drivedb.h</code></td>
-          <td>Laufwerks-Datenbank von smartctl – sorgt für sprechende Attributnamen</td></tr>
-      <tr><td><code>7z.exe</code></td>
-          <td>Wird für die Erstellung der verschlüsselten Diagnose-Dateien im
-              DIAG-Menü verwendet. Muss die <strong>Kommandozeilen-Version</strong> sein;
-              <code>7zG.exe</code> (Oberfläche) und <code>7zr.exe</code> (Mini-Version)
-              verstehen die nötigen Befehle nicht.</td></tr>
-      <tr><td><code>S-IT-SSD-Check-Hilfe.html</code></td><td>Diese Hilfe-Datei</td></tr>
-      <tr><td><code>S-IT-SSD-Check-Help.html</code><br>
-              <code>S-IT-SSD-Check-Help-nl.html</code></td>
-          <td>Dieselbe Hilfe auf Englisch und Niederländisch. Ist eine andere
-              Sprache eingestellt, öffnet der Hilfe-Knopf die passende
-              Fassung.</td></tr>
-      <tr><td><code>sit_ssdtexte_*.scl</code></td>
-          <td>Sprachpakete. Verschlüsselt ausgeliefert – das dient der
-              Textkonsistenz, nicht der Geheimhaltung: Texte, die nicht mehr
-              zu den Werten passen, erzeugen Rückfragen zu Fehlern, die keine
-              sind. Deutsch ist fest eingebaut und braucht keine Datei.</td></tr>
-      <tr><td><code>S-IT-Verlauf\</code></td>
-          <td>Ordner mit den aufgezeichneten Messungen, je Laufwerk eine
-              Datei. Enthält Kennzahlen, Datum und Seriennummer. Zum Löschen
-              genügt es, den Ordner oder einzelne Dateien zu entfernen.</td></tr>
-      <tr><td><code>..\_Backups\</code></td>
-          <td>Liegt eine Ebene höher, gemeinsam für alle S-IT-Tools: die
-              Sicherungen des Messungsverlaufs, benannt nach Tool und
-              Zeitpunkt.</td></tr>
-      <tr><td><code>Disclaimer.txt</code></td>
-          <td><a href="Disclaimer.txt">Haftungsausschluss</a> – bitte vor der Nutzung lesen</td></tr>
-      <tr><td><code>s-it-iconSSD.ico</code></td><td>Programmsymbol</td></tr>
-      <tr><td><code>SSD-Check-config.ini</code></td>
-          <td>Einstellungen – wird bei Bedarf selbst angelegt</td></tr>
-    </table>
-    <div class="info">
-      Alle Dateien gehören in <strong>denselben Ordner</strong>. Fehlt die Hilfe-Datei,
-      öffnet der Knopf <span class="btn-demo" style="background:#1A5276;">? Hilfe</span>
-      ersatzweise ein einfaches internes Fenster.
+      <p><strong>Datenschutz:</strong> Diagnose-Dateien enthalten keine Seriennummer, sondern nur die Prüfnummer. Das Programm sendet von sich aus nichts: keine Telemetrie, kein Aufruf nach außen, keine Registrierung.</p>
     </div>
   </div>
 
-  <!-- FAQ -->
-  <h2 id="faq">10. Häufige Fragen (FAQ)</h2>
+  <h2 id="dateien">12. Ordner und Dateien</h2>
   <div class="box">
-
-    <h3>SmartScreen oder das Antiviren-Programm blockiert die Datei</h3>
-    <p>Da es sich um ein unabhängig entwickeltes Windows-Tool handelt, kann es vorkommen,
-    dass Windows SmartScreen oder installierte Internet-Security-Programme die Datei zunächst
-    als unbekannt einstufen. Das Programm enthält keine Schadsoftware. In diesem Fall fügen
-    Sie das Programm bitte als <strong>vertrauenswürdig</strong> bzw. als
-    <strong>Ausnahme</strong> in Ihrer Sicherheitssoftware hinzu.</p>
-
-    <h3>Es erscheint „SMART nicht verfügbar"</h3>
-    <p>Das Laufwerk wird vermutlich intern in einem RAID-/Intel-RST-System betrieben, das den
-    direkten Zugriff blockiert (siehe Abschnitt&nbsp;7). Zum vollständigen Prüfen das Laufwerk
-    ausbauen und per SATA/USB-Adapter anschließen.</p>
-
-    <h3>Bei „Betriebsstunden" steht 0 – ist das ein Fehler?</h3>
-    <p>Nein. <code>0 Std</code> bedeutet, dass das Laufwerk tatsächlich noch keine
-    Betriebszeit hat – also fabrikneu ist. Nur wenn der Wert gar nicht gemeldet wird, steht
-    <code>k.A.</code></p>
-
-    <h3>Warum steht bei einem Wert „k.A." statt einer Zahl?</h3>
-    <p>Dafür gibt es drei mögliche Gründe, und der Bericht nennt sie einzeln: Entweder meldet
-    das Laufwerk den Wert nicht, oder der Anschluss reicht ihn nicht durch, oder der gemeldete
-    Wert war unglaubwürdig und wurde verworfen (siehe
-    <a href="#strategie">Grundsatz&nbsp;3</a>). Bei verworfenen Werten steht der Grund auf
-    Klick hinter der <span class="ziffer">1</span>.</p>
-
-    <h3>Die Restlebensdauer ist hoch, das Urteil trotzdem „Tauschen!" – ein Widerspruch?</h3>
-    <p>Nein, das ist Absicht und der Kern der Bewertung. Der Verschleißwert sagt, wie viel
-    Flash-Leben rechnerisch übrig ist. Er sagt nichts darüber, ob das Laufwerk gerade Sektoren
-    verliert. Siehe <a href="#strategie">Grundsatz&nbsp;1</a>. Welcher Messwert das Urteil
-    trägt, steht im Reiter <strong>Zustand &amp; Empfehlung</strong>.</p>
-
-    <h3>CrystalDiskInfo zeigt etwas anderes an – wer hat recht?</h3>
-    <p>Meist beide, die Werte stammen aus derselben Quelle. Unterschiede entstehen durch die
-    <em>Auslegung</em>: Manche Programme rechnen herstellerabhängige Rohwerte in Prozente um,
-    die so nicht gemeint sind. Dieses Tool verzichtet bewusst darauf und nutzt nur Werte, die
-    ein Laufwerk eindeutig meldet. Auch der Zeitpunkt spielt eine Rolle – zwei Messungen mit
-    einer Stunde Abstand zeigen unterschiedliche Temperaturen und Betriebsstunden.</p>
-
-    <h3>Das Programm wirkt auf meinem Bildschirm zu klein oder zu groß</h3>
-    <p>Öffnen Sie <span class="btn-demo" style="background:#5D6D7E;">🖵 Ansicht</span> und
-    wählen Sie eine andere Skalierung (80 % bis 200 %). <em>↺ Automatisch</em> stellt die
-    selbsttätige Anpassung wieder her. Das Programm startet nach dem Ändern automatisch neu,
-    die Einstellung bleibt erhalten. Die Fenstergröße selbst lässt sich im selben Menü mit
-    <em>Fenstergröße speichern</em> festhalten.</p>
-
-    <h3>Kann ich das Tool von einem USB-Stick verwenden?</h3>
-    <p>Ja, das Tool ist portabel. Kopieren Sie alle Dateien aus dem Programmordner auf den
-    USB-Stick. Die Einstellungen werden neben der EXE gespeichert.</p>
-
-    <h3>Das Laufwerk ist alt, aber „gesund" – kann ich mich darauf verlassen?</h3>
-    <p>Ein „gesundes" Ergebnis bedeutet „aktuell keine Warnzeichen" – nicht „garantiert
-    sicher". Ein Teil der Ausfälle kündigt sich in den SMART-Werten nicht vorher an.</p>
-    <div class="danger">
-      <strong>Wichtig:</strong> Eine Prüfung ersetzt kein Backup. Die einzige verlässliche
-      Sicherheit gegen Datenverlust ist ein aktuelles Backup – unabhängig von Alter,
-      Ampelfarbe oder Prüfergebnis.
+    <table>
+      <tr><th style="width:240px">Ordner / Datei</th><th>Inhalt</th></tr>
+      <tr><td><code>s-it-ssd-start.exe</code></td><td>Startet das Programm</td></tr>
+      <tr><td><code>sit-ssd_program\</code></td><td>Das Programm und die Dateien, die es zum Prüfen braucht</td></tr>
+      <tr><td style="padding-left:30px"><code>smartctl.exe</code></td><td>Liest die SMART-Werte aus (smartmontools, GPL v2) – wird zwingend benötigt</td></tr>
+      <tr><td style="padding-left:30px"><code>drivedb.h</code></td><td>Laufwerksdatenbank von smartctl – sorgt für zutreffende Namen der Werte</td></tr>
+      <tr><td style="padding-left:30px"><code>LANG\</code></td><td>Sprachpakete (<code>sit_ssdtexte_*.scl</code>). Deutsch ist fest eingebaut und braucht keine Datei.</td></tr>
+      <tr><td style="padding-left:30px"><code>SSD-Check-werte.sin</code></td><td>Mess- und Vergleichswerte des Programms. Die Datei ist signiert; das Programm verwendet sie nur, wenn die Signatur stimmt. Fehlt sie, gelten die im Programm eingebauten Werte. Damit lassen sich Vergleichswerte aktualisieren, ohne das Programm neu zu installieren.</td></tr>
+      <tr><td><code>Help\</code></td><td>Diese Hilfe in neun Sprachen. Der Eintrag „Hilfe“ öffnet die Hilfe in der eingestellten Sprache.</td></tr>
+      <tr><td><code>Manual-DE_EN\</code></td><td>Das Handbuch als PDF, auf Deutsch und Englisch</td></tr>
+      <tr><td><code>Config\</code></td><td>Die Einstellungen (<code>SSD-Check-config.ini</code>) – wird bei Bedarf selbst angelegt</td></tr>
+      <tr><td><code>S-IT-Verlauf\</code></td><td>Die aufgezeichneten Messpunkte, je Laufwerk eine Datei. Enthält Kennzahlen, Datum und Seriennummer. Zum Löschen genügt es, den Ordner oder einzelne Dateien zu entfernen.</td></tr>
+      <tr><td><code>S-IT-Diagnose\</code></td><td>Die auf der Seite DIAG erstellten Archive</td></tr>
+      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="../Lizenz-Disclaimer/Disclaimer.txt">Haftungsausschluss</a> (<code>Disclaimer.txt</code>) – bitte vor der Nutzung lesen. Dazu die Lizenzbedingungen des Programms und von smartctl.</td></tr>
+      <tr><td><code>..\_Backups\</code></td><td>Liegt eine Ebene höher. Es wird gemeinsam für alle mit Setup installierten S-IT-Tools genutzt: die Sicherungen des Verlaufs</td></tr>
+    </table>
+    <div class="info">
+      <p>Das Setup legt das Programm unter <code>C:\S-IT-Tools</code> an. Das Programm ist außerdem portabel: Es lässt sich ohne Installation starten, auch von einem USB-Stick. Dafür wird der ganze Ordner mit allen Unterordnern kopiert; die Namen der Unterordner dürfen nicht geändert werden.</p>
     </div>
   </div>
 
-  <h2 id="lizenzen">11. Verwendete Fremdprogramme &amp; Lizenzen</h2>
-  <div class="card">
-    <p>S-IT SSD-Check nutzt zwei quelloffene Fremdprogramme. Beide werden
-    unverändert mitgeliefert; ihre vollständigen Lizenztexte liegen im Ordner
-    <code>3rd-Party-Licenses</code> im Programmordner.</p>
+  <h2 id="faq">13. Häufige Fragen</h2>
+  <div class="box">
+    <h3>Windows SmartScreen oder ein Schutzprogramm hält die Datei zurück</h3>
+    <p>Programme kleiner Hersteller sind Windows SmartScreen und Schutzprogrammen zunächst unbekannt und werden deshalb vorsorglich zurückgehalten. Die Einstufung beruht auf der geringen Verbreitung der Datei, nicht auf ihrem Inhalt. In diesem Fall nehmen Sie das Programm in Ihrer Sicherheitssoftware als <strong>vertrauenswürdig</strong> beziehungsweise als <strong>Ausnahme</strong> auf.</p>
+    <h3>Warum braucht das Programm Administratorrechte?</h3>
+    <p>SMART-Werte liegen unterhalb des Dateisystems. Windows erlaubt den Zugriff darauf nur mit Administratorrechten. Es wird dabei ausschließlich gelesen; geschrieben wird nur bei der Geschwindigkeitsmessung und der Größenprüfung, und nur auf Ihren Knopfdruck.</p>
+    <h3>Meldung zeigt: „Keine SMART-Werte“ oder „Keine Zustandsbewertung möglich“</h3>
+    <p>Für dieses Laufwerk liegen keine Betriebswerte vor. Bei USB-Sticks und Speicherkarten ist das der Normalfall. Ein eingebautes Laufwerk läuft dann vermutlich in einem RAID- oder Intel-RST-Verbund; bei einem Laufwerk im USB-Gehäuse leitet die Brücke die Werte nicht durch. Der Grund steht in den Laufwerksdetails, Abhilfe in Abschnitt 10.</p>
+    <h3>Die Größenprüfung meldet „Kein Schreibzugriff möglich“</h3>
+    <p>Ein Schutzprogramm unterbindet Schreibzugriffe auf den Datenträger – das ist der häufigste Fall und kein Fehler des Laufwerks. Den Schutz für die Dauer der Messung pausieren und danach wieder einschalten. Einzelheiten in Abschnitt 6.</p>
+    <h3>Der Knopf „Größe messen“ ist gesperrt</h3>
+    <p>Dann ist das ausgewählte Laufwerk das System- oder Startlaufwerk. Es lässt sich nicht sperren, und ohne Sperre bleibt der vorhandene Inhalt nicht zuverlässig erhalten. Der Grund steht neben dem Knopf und ausführlich in Abschnitt 6.</p>
+    <h3>Der Datenträger ist kleiner als angegeben – kann ich ihn trotzdem benutzen?</h3>
+    <p>Als Speicher nicht. Windows und die Partitionstabelle gehen weiter von der angegebenen Größe aus und legen Daten auch dort ab, wo es keinen Speicher gibt. Was dort ankommt, geht verloren oder überschreibt Daten weiter vorn. Ein solcher Datenträger sollte dem Verkäufer zurückgesendet werden; der Bericht ist dafür der Beleg.</p>
+    <h3>Bei „Betriebsstunden“ steht 0 – ist das ein Fehler?</h3>
+    <p>Nein. <code>0 Std</code> bedeutet, dass das Laufwerk noch keine Betriebszeit hat, also fabrikneu ist. Nur wenn der Wert nicht gemeldet wird, steht <code>k.A.</code></p>
+    <h3>Warum steht bei einem Wert „k.A.“ statt einer Zahl?</h3>
+    <p>Dafür gibt es drei mögliche Gründe: Der Wert wird für dieses Laufwerk nicht gemeldet, der Anschluss reicht ihn nicht durch, oder der gemeldete Wert war unglaubwürdig und wurde verworfen (siehe Abschnitt 4, Grundsatz 3). Bei verworfenen Werten nennt die gelbe Ziffer den Grund.</p>
+    <h3>Die Restlebensdauer ist hoch, das Urteil trotzdem „Tauschen!“ – ein Widerspruch?</h3>
+    <p>Nein, das ist eine wichtige Entscheidung: Das Urteil beruht auf einem Beleg für einen Defekt, und dieser Beleg hat Vorrang vor dem Wert der Restlebensdauer. Der Verschleißwert sagt, wie viel Flash-Vorrat rechnerisch übrig ist. Er sagt nichts darüber, ob gerade Sektoren unlesbar werden (siehe Abschnitt 4, Grundsatz 1). Welcher Messwert zu dem Urteil geführt hat, steht in den Laufwerksdetails.</p>
+    <h3>Ein altes Laufwerk mit hohen Werten wird nur gelb – warum nicht rot?</h3>
+    <p>Weil hohe Werte kein Defekt sind. Solange ein Laufwerk fehlerfrei arbeitet, lautet das Urteil höchstens „Beobachten“, verbunden mit dem Rat zu einer aktuellen Datensicherung. Rot vergibt das Programm nur mit Beleg (siehe Abschnitt 4, Grundsatz 2).</p>
+    <h3>Ein anderes Prüfprogramm zeigt etwas anderes an – wer hat recht?</h3>
+    <p>Meist beide, die Werte stammen aus derselben Quelle. Unterschiede entstehen durch die <em>Auslegung</em>: Manche Programme rechnen herstellerabhängige Rohwerte in Prozente um, die so nicht gemeint sind. Dieses Programm verwendet nur Werte, die eindeutig gemeldet werden. Auch der Zeitpunkt spielt eine Rolle – zwei Messungen mit einer Stunde Abstand zeigen unterschiedliche Temperaturen und Betriebsstunden.</p>
+    <h3>Fenster und Schrift sind zu klein oder zu groß</h3>
+    <p>Unter <span class="k">Ansicht</span> eine andere Skalierung wählen (80 % bis 200 %). „Automatisch“ stellt die selbsttätige Anpassung wieder her. Die Einstellung wirkt nach einem Neustart des Programms und bleibt erhalten.</p>
+    <h3>Kann ich das Programm von einem USB-Stick verwenden?</h3>
+    <p>Ja, das Programm ist portabel. Kopieren Sie den ganzen Ordner mit allen Unterordnern auf den USB-Stick. Einstellungen und Verlauf liegen in den Unterordnern <code>Config</code> und <code>S-IT-Verlauf</code> und werden mitkopiert.</p>
+    <h3>Das Laufwerk ist alt, aber ohne Fehler – kann ich mich darauf verlassen?</h3>
+    <p>Ein gutes Ergebnis bedeutet „zurzeit keine Warnzeichen“ – nicht „garantiert sicher“. Ein Teil der Ausfälle kündigt sich in den SMART-Werten nicht an.</p>
+    <div class="danger">
+      <p><strong>Wichtig: Eine Prüfung ersetzt keine Datensicherung.</strong> Verlässlich vor Datenverlust bewahrt nur eine aktuelle Datensicherung – unabhängig von Alter, Ampelfarbe oder Prüfergebnis.</p>
+    </div>
+  </div>
+
+  <h2 id="lizenzen">14. Fremdprogramme und Lizenzen</h2>
+  <div class="box">
+    <p>S-IT SSD-Check nutzt ein quelloffenes Fremdprogramm. Es wird unverändert mitgeliefert; der vollständige Lizenztext liegt im Ordner <code>Lizenz-Disclaimer</code>.</p>
     <table>
-      <tr><th style="width:180px">Programm</th><th>Verwendung &amp; Lizenz</th></tr>
-      <tr><td><code>smartctl.exe</code><br>(smartmontools)</td>
-          <td>Liest die SMART-Werte der Laufwerke aus – die Grundlage jeder
-              Bewertung. Lizenziert unter der <strong>GNU GPL v2</strong>.
-              Quellcode und Projekt:
-              <a href="https://www.smartmontools.org">www.smartmontools.org</a></td></tr>
-      <tr><td><code>7z.exe</code><br>(7-Zip)</td>
-          <td>Wird für die Erstellung der verschlüsselten Diagnose-Dateien
-              (DIAG-Menü) verwendet. Teile des 7-Zip-Programms von Igor Pavlov,
-              lizenziert unter der <strong>GNU LGPL</strong>. Quellcode und Projekt:
-              <a href="https://www.7-zip.org">www.7-zip.org</a></td></tr>
+      <tr><th style="width:190px">Programm</th><th>Verwendung und Lizenz</th></tr>
+      <tr><td><code>smartctl.exe</code><br>(smartmontools)</td><td>Liest die SMART-Werte der Laufwerke aus. Lizenziert unter der GNU GPL v2. Quellcode und Projekt: <a href="https://www.smartmontools.org">www.smartmontools.org</a></td></tr>
     </table>
+    <p>Diagnose-Archive erstellt das Programm selbst im ZIP-Format; ein Packprogramm wird dafür nicht benötigt.</p>
     <div class="info">
-      S-IT SSD-Check selbst ist Freeware von Sattler IT-Service. Die beiden
-      Fremdprogramme behalten ihre jeweilige Lizenz; ihre Weitergabe erfolgt
-      im Rahmen der GPL bzw. LGPL.
+      <p>S-IT SSD-Check selbst ist <strong>Freeware</strong> von Sattler IT-Service. Das Fremdprogramm behält seine Lizenz; seine Weitergabe erfolgt im Rahmen der GPL.</p>
     </div>
   </div>
 
   <div class="box" style="background:#EBF5FB; text-align:center; padding:24px;">
-    <p style="font-size:15px; font-weight:600; color:#2C3E50; margin-bottom:8px;">
-      Hat Ihnen dieses Tool geholfen?</p>
-    <p style="color:#7F8C8D; margin-bottom:16px;">
-      Der S-IT SSD-Check wird kostenlos entwickelt und gepflegt.<br>
-      Eine kleine Spende hilft dabei, das Tool weiterzuentwickeln. Herzlichen Dank! 🙏</p>
-    <a href="https://www.paypal.com/donate/?business=tool-entwicklung%40sattler-it.de&currency_code=EUR"
-       target="_blank"
+    <p style="font-size:15px; font-weight:600; color:#2C3E50; margin-bottom:8px;">Hat Ihnen dieses Programm geholfen?</p>
+    <p style="color:#7F8C8D; margin-bottom:16px;">Der S-IT SSD-Check wird kostenlos entwickelt und gepflegt. Eine kleine Spende hilft dabei, das Programm weiterzuentwickeln. Herzlichen Dank! 🙏</p>
+    <a href="https://www.paypal.com/donate/?business=tool-entwicklung%40sattler-it.de&currency_code=EUR" target="_blank"
        style="display:inline-block; background:#009CDE; color:#fff; font-weight:700;
-              font-size:15px; padding:10px 28px; border-radius:6px; text-decoration:none;">
-      ☕ Spende via PayPal
-    </a>
+              font-size:15px; padding:10px 28px; border-radius:6px; text-decoration:none;">☕ Spende via PayPal</a>
     <p style="margin-top:10px; font-size:11px; color:#95A5A6;">tool-entwicklung@sattler-it.de</p>
   </div>
 
 </div>
 
 <footer>
-  <p style="margin-bottom:6px">
-    Alle Angaben ohne Gewähr – die Bewertung ist eine Momentaufnahme und keine
-    Zusicherung über den Zustand eines Laufwerks.
-    <a href="Disclaimer.txt" style="color:#BDC3C7">Vollständiger Haftungsausschluss</a>
-  </p>
-  S-IT SSD-Check &nbsp;•&nbsp; © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp;
-  Autor: Hans Udo Sattler
+  <p style="margin-bottom:6px">Alle Angaben ohne Gewähr – die Bewertung ist eine Momentaufnahme und keine Zusicherung über den Zustand eines Laufwerks.
+    <a href="../Lizenz-Disclaimer/Disclaimer.txt" style="color:#BDC3C7">Vollständiger Haftungsausschluss</a></p>
+  S-IT SSD-Check &nbsp;•&nbsp; © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Autor: Hans Udo Sattler
 </footer>
 </body>
 </html>

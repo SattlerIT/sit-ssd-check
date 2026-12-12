@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S-IT SSD-Check – Universal test tool for SSD, NVMe, hard disk and USB storage</title>
+  <link rel="icon" type="image/x-icon" href="s-it-icon140.ico">
+  <style>
+    :root {
+      --primary:   #2C3E50;
+      --red:       #E74C3C;
+      --green:     #27AE60;
+      --blue:      #2980B9;
+      --orange:    #E67E22;
+      --yellow:    #F1C40F;
+      --light:     #ECF0F1;
+      --bg:        #F5F5F5;
+      --card:      #FFFFFF;
+      --border:    #BDC3C7;
+      --text:      #2C3E50;
+      --muted:     #7F8C8D;
+      --font:      'Segoe UI', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--primary);
+      padding: 28px 40px 24px;
+    }
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .logo { display: flex; align-items: baseline; gap: 0; }
+    .logo-sit  { color: var(--red);   font-size: 36px; font-weight: 700; line-height: 1; }
+    .logo-name { color: #fff;         font-size: 36px; font-weight: 300; line-height: 1; }
+    .header-sub {
+      color: var(--border);
+      font-size: 13px;
+      padding-bottom: 4px;
+    }
+    .header-badge {
+      margin-left: auto;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.2);
+      color: var(--light);
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .lang-badge { background: #1F6FA8 !important; border-color: #1F6FA8 !important; }
+    .header-lang { color: var(--light); font-size: 12px; text-decoration: none; padding: 5px 12px; border: 1px solid rgba(255,255,255,.2); border-radius: 20px; white-space: nowrap; }
+    .header-lang:hover { border-color: rgba(255,255,255,.6); }
+    .help-langs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 32px; }
+    .help-langs a { font-size: 13px; color: var(--primary); text-decoration: none; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 5px 12px; }
+    .help-langs a:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Rote Trennlinie */
+    .divider { height: 3px; background: var(--red); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--primary);
+      padding: 0 40px 36px;
+    }
+    .hero-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      padding-top: 32px;
+    }
+    .hero h1 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .hero p {
+      color: var(--border);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .hero-list { list-style: none; margin: -10px 0 16px; }
+    .hero-list li {
+      display: grid; grid-template-columns: 26px 1fr;
+      color: var(--border); font-size: 14px; line-height: 1.5; padding: 3px 0;
+    }
+    .hero-list b { color: #fff; font-weight: 600; }
+    .hero p.hero-fuer { color: var(--light); font-size: 13px; margin-bottom: 20px; }
+    .btn-download {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .btn-download:hover { background: #219a52; }
+    .btn-download-alt {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 4px;
+      text-decoration: none;
+      margin-left: 12px;
+      transition: background .2s;
+    }
+    .btn-download-alt:hover { background: #219a52; }
+    .btn-row-download { display: flex; gap: 12px; }
+    .btn-row-download .btn-download,
+    .btn-row-download .btn-download-alt {
+      flex: 1 1 0;
+      margin-left: 0;
+      text-align: center;
+      max-width: 260px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-row .btn-download { padding: 12px 22px; }
+    .btn-row .btn-secondary { padding: 12px 14px; margin-left: 0; }
+    .btn-hint {
+      display: block;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--light);
+      opacity: .75;
+      line-height: 1.5;
+    }
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: var(--light);
+      font-size: 13px;
+      padding: 12px 20px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 4px;
+      text-decoration: none;
+      margin-left: 10px;
+      transition: border-color .2s;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,.6); }
+
+    .hero-screenshot {
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,.4);
+    }
+    .hero-screenshot img {
+      width: 100%;
+      display: block;
+    }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    /* ── AMPEL-LEGENDE ── */
+    .ampel-section {
+      background: var(--card);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      padding: 24px 28px;
+      margin-bottom: 32px;
+    }
+    .ampel-section h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--red);
+      display: inline-block;
+    }
+    .ampel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .ampel-note {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--light);
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .ampel-note strong { color: var(--text); }
+    .ampel-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 4px;
+      background: var(--bg);
+    }
+    .ampel-dot {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .ampel-item-text strong { font-size: 13px; display: block; }
+    .ampel-item-text span   { font-size: 11px; color: var(--muted); }
+
+    /* ── FEATURE CARDS ── */
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--red);
+      display: inline-block;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 22px;
+    }
+    .card-icon { font-size: 22px; margin-bottom: 10px; }
+    .card h3   { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .card p    { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* ── SCREENSHOT GALLERY ── */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .gallery-item {
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+      cursor: pointer;
+      transition: box-shadow .2s;
+    }
+    .gallery-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,.16); }
+    .gallery-item img   {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+    /* Speed-Screenshot: Ausschnitt tiefer setzen, damit die
+       Lese-/Schreib-Kästen in der Vorschau sichtbar sind */
+    .gallery-item img.shot-speed {
+      object-position: center 78%;
+    }
+    .gallery-caption {
+      background: var(--primary);
+      color: var(--light);
+      font-size: 11px;
+      padding: 6px 10px;
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.85);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img  { max-width: 90vw; max-height: 90vh; border-radius: 4px; }
+    .lightbox-close {
+      position: absolute; top: 20px; right: 28px;
+      color: #fff; font-size: 32px; cursor: pointer; line-height: 1;
+    }
+
+    /* ── INFO-BOX ── */
+    .info-box {
+      background: #EBF5FB;
+      border-left: 4px solid var(--blue);
+      border-radius: 0 4px 4px 0;
+      padding: 14px 18px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+      color: #1A5276;
+    }
+    .warn-box {
+      background: #FEF9E7;
+      border-left: 4px solid var(--yellow);
+      border-radius: 0 4px 4px 0;
+      padding: 14px 18px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+      color: #7D6608;
+    }
+
+    /* ── CHANGELOG ── */
+    .changelog {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px 28px;
+      margin-bottom: 32px;
+    }
+    .changelog-entry { margin-bottom: 20px; }
+    .changelog-entry:last-child { margin-bottom: 0; }
+    .changelog-version {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .changelog-version span {
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 8px;
+    }
+    .changelog-entry ul {
+      list-style: none;
+      padding: 0;
+    }
+    .changelog-entry ul li {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 2px 0 2px 16px;
+      position: relative;
+    }
+    .changelog-entry ul li::before {
+      content: "•";
+      position: absolute; left: 4px;
+      color: var(--blue);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--primary);
+      color: var(--border);
+      text-align: center;
+      padding: 14px 20px;
+      font-size: 12px;
+    }
+    footer a { color: var(--border); text-decoration: none; }
+    footer a:hover { color: #fff; }
+
+    @media (max-width: 640px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .gallery    { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; align-items: flex-start; }
+      header { padding: 20px; }
+      .hero  { padding: 0 20px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-sit">S-IT</span>
+      <span class="logo-name">&nbsp;SSD-Check</span>
+    </div>
+    <span class="header-sub">Test tool for SSD · NVMe · hard disk · USB</span>
+    <span class="header-badge">Freeware · Windows</span>
+    <span class="header-badge lang-badge">🌐 9 languages</span>
+    <a class="header-lang" href="index.html" title="Deutsche Fassung">🇩🇪 Deutsch</a>
+  </div>
+</header>
+<div class="divider"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>The program checks every drive.<br>Whether SSD, HDD or USB.</h1>
+      <p>S-IT SSD-Check assesses the condition in plain language – with reasoning and a recommendation, red only with evidence. It also checks what the manufacturer values read from the drive cannot tell on their own:</p>
+      <ul class="hero-list">
+        <li><span>🛡️</span><span><b>Counterfeit capacity</b> – measures whether the stated storage is really there</span></li>
+        <li><span>🔍</span><span><b>Reset counters</b> – detects used drives sold as new</span></li>
+        <li><span>⚡</span><span><b>Speed</b> – rated against the connection type, from USB stick to NVMe</span></li>
+        <li><span>📈</span><span><b>History</b> – shows what has changed since the last check</span></li>
+      </ul>
+      <p class="hero-fuer">For your own PC and laptop and for external USB drives. Useful for second-hand and auction goods – with a printable report.</p>
+      <div class="btn-row">
+        <a href="https://github.com/SattlerIT/sit-ssd-check/releases/download/v2.0/sit-ssdcheck_latest.zip" class="btn-download">⬇ Download v2.0</a>
+        <a href="S-IT-SSD-Check-Help.html" target="_blank" class="btn-secondary">📖 Online help</a>
+        <a href="Manual/S-IT-SSD-Check-Manual.pdf" target="_blank" class="btn-secondary">📘 Manual (PDF)</a>
+      </div>
+      <span class="btn-hint">Version 2.0 &middot; The download contains the setup and the program archive. Please unpack the zip completely and start <strong style="white-space:nowrap">S-IT-SSDCheck-Setup.exe</strong> &ndash; the setup installs the program or sets it up as a portable version, for example on a USB&nbsp;stick.</span>
+    </div>
+    <div class="hero-screenshot">
+      <img src="screenshots/screenshot-overview.png" alt="S-IT SSD-Check – overview with traffic-light result">
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- AMPEL -->
+  <div class="ampel-section">
+    <h2>🚦 Traffic-light rating – at a glance</h2>
+    <div class="ampel-grid">
+      <div class="ampel-item">
+        <div class="ampel-dot" style="background:#27AE60"></div>
+        <div class="ampel-item-text">
+          <strong>Very good (≥ 95 %)</strong>
+          <span>Hardly any wear – buy or keep using without concern</span>
+        </div>
+      </div>
+      <div class="ampel-item">
+        <div class="ampel-dot" style="background:#2ECC71"></div>
+        <div class="ampel-item-text">
+          <strong>Good (80 – 94 %)</strong>
+          <span>Well preserved – also suitable without restriction</span>
+        </div>
+      </div>
+      <div class="ampel-item">
+        <div class="ampel-dot" style="background:#F1C40F"></div>
+        <div class="ampel-item-text">
+          <strong>Still good (40 – 79 %)</strong>
+          <span>Still usable – when buying, watch the price</span>
+        </div>
+      </div>
+      <div class="ampel-item">
+        <div class="ampel-dot" style="background:#E67E22"></div>
+        <div class="ampel-item-text">
+          <strong>Caution (20 – 39 %)</strong>
+          <span>Clear wear – avoid storing critical data</span>
+        </div>
+      </div>
+      <div class="ampel-item">
+        <div class="ampel-dot" style="background:#E74C3C"></div>
+        <div class="ampel-item-text">
+          <strong>Replace! (&lt; 20 %)</strong>
+          <span>High risk of failure – back up data, replace the drive, do not buy</span>
+        </div>
+      </div>
+      <div class="ampel-item">
+        <div class="ampel-dot" style="background:#95A5A6"></div>
+        <div class="ampel-item-text">
+          <strong>No data (n/a)</strong>
+          <span>SMART not readable – check the adapter</span>
+        </div>
+      </div>
+    </div>
+    <p class="ampel-note"><strong>Very good</strong> and <strong>Good</strong> are both green and both
+    suitable without restriction – <strong>Good</strong> in a slightly lighter shade so that the two levels
+    can be told apart at a glance. The levels only say how much of the service life has been used. The
+    assessment text states the share in plain words so that you can judge for yourself. And independently
+    of that: a <strong>proven defect</strong> – pending or uncorrectable sectors, media errors – always
+    switches the light to red, even if “100 % remaining life” is reported for the drive. For hard disks the
+    levels are <strong>SMART o.k.</strong>, <strong>SMART o.k. – monitor</strong> or <strong>Error – check</strong>:
+    a hard disk wears mechanically, not in flash memory.</p>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="section-title">⚙ Features</div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">💾</div>
+      <h3>Every drive</h3>
+      <p>SSD (2.5" SATA, M.2 SATA, M.2 NVMe), hard disk and USB storage – internal, via USB adapter or docking station. SSDs and hard disks are rated by their own rules.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🚦</div>
+      <h3>Check at start-up  <span style="font-size:10px;font-weight:700;color:#fff;background:var(--green);padding:1px 7px;border-radius:10px;vertical-align:middle">NEW</span></h3>
+      <p>All drives are checked at start-up (can be switched off). The drive overview shows each one with its traffic light, capacity and drive letters, plus the storage band of the computer.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧭</div>
+      <h3>Comprehensible assessment</h3>
+      <p>Verdict, reasoning and recommendation, below them every value with a plain-language assessment. Red only with a proven defect; implausible values are shown as “n/a” instead of being asserted.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛡️</div>
+      <h3>Capacity check  <span style="font-size:10px;font-weight:700;color:#fff;background:var(--green);padding:1px 7px;border-radius:10px;vertical-align:middle">NEW</span></h3>
+      <p>Measures whether the stated capacity is really there and detects counterfeit USB sticks, memory cards and SSDs. Takes about half a minute, with a live measurement window and a result graphic.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔎</div>
+      <h3>Plausibility check</h3>
+      <p>Finds contradictions between running time, wear and amount written – such as reset counters on a drive sold as “new” – already at the first measurement. If earlier measurements are in the history, a counter that has become smaller is detected as well.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>Speed</h3>
+      <p>Reading and writing, rated against the connection type: a USB stick is compared with USB sticks, not with an NVMe SSD. If a stick has no free space, it is measured read-only.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <h3>History and pool</h3>
+      <p>Records the key figures at every check. Earlier reports and diagnostic archives can be imported – also for drives that are not connected at the moment; they wait in the pool until they are taken over.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📄</div>
+      <h3>Short and full report  <span style="font-size:10px;font-weight:700;color:#fff;background:var(--green);padding:1px 7px;border-radius:10px;vertical-align:middle">NEW</span></h3>
+      <p>The short report fits on one page; the full report contains every value plus Authenticity and Speed. Set up for A4, can be saved as PDF. Reports show the check number, the serial number only if you want it.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌐</div>
+      <h3>Nine languages  <span style="font-size:10px;font-weight:700;color:#fff;background:var(--green);padding:1px 7px;border-radius:10px;vertical-align:middle">NEW</span></h3>
+      <p>Deutsch, English, Nederlands, Français, Español, Italiano, Polski, Hrvatski and Čeština – interface, report and help. The program starts in the Windows language, otherwise in English.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎨</div>
+      <h3>Six colour modes</h3>
+      <p>From dark to light; the traffic-light colours stay the same in all of them. Scaling adapts to the screen and can be set by hand.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💾</div>
+      <h3>Backup</h3>
+      <p>The history can be backed up to <code>_Backups</code>; after a new installation the program offers to restore it by itself. The setup creates a backup before every update.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔒</div>
+      <h3>Nothing leaves the computer</h3>
+      <p>No telemetry, no registration, no outgoing connections. Diagnostic files are only created on request and contain the check number instead of the serial number.</p>
+    </div>
+  </div>
+
+  <!-- DOWNLOAD & DOKUMENTATION -->
+  <div class="section-title">⬇ Download &amp; documentation</div>
+  <p style="font-size:14px; margin-bottom:16px;">The current version is in the <a href="https://github.com/SattlerIT/sit-ssd-check/releases" style="color:var(--blue)">release section on GitHub</a>. The <strong>manual</strong>: <a href="Manual/S-IT-SSD-Check-Manual.pdf" target="_blank" style="color:var(--blue)">English (PDF)</a> &middot; <a href="Manual/S-IT-SSD-Check-Handbuch.pdf" target="_blank" style="color:var(--blue)">Deutsch (PDF)</a>. The help is included in the program and can also be read here without downloading:</p>
+  <div class="help-langs">
+        <a href="S-IT-SSD-Check-Help.html" target="_blank">🇬🇧 English</a>
+    <a href="S-IT-SSD-Check-Hilfe.html" target="_blank">🇩🇪 Deutsch</a>
+    <a href="S-IT-SSD-Check-Help-nl.html" target="_blank">🇳🇱 Nederlands</a>
+    <a href="S-IT-SSD-Check-Help-es.html" target="_blank">🇪🇸 Español</a>
+    <a href="S-IT-SSD-Check-Help-fr.html" target="_blank">🇫🇷 Français</a>
+    <a href="S-IT-SSD-Check-Help-it.html" target="_blank">🇮🇹 Italiano</a>
+    <a href="S-IT-SSD-Check-Help-pl.html" target="_blank">🇵🇱 Polski</a>
+    <a href="S-IT-SSD-Check-Help-hr.html" target="_blank">🇭🇷 Hrvatski</a>
+    <a href="S-IT-SSD-Check-Help-cs.html" target="_blank">🇨🇿 Čeština</a>
+  </div>
+
+  <!-- MESSUNGSVERLAUF -->
+  <div class="section-title">📈 The measurement history</div>
+  <div class="card" style="margin-bottom:26px">
+    <p style="margin:0 0 14px">A single check is a snapshot. Several checks make a history – and it answers
+       questions a snapshot cannot answer. With CRC errors, for example, what counts is
+       not the level but whether new ones are added. A counter that has stood still for
+       months speaks for a sound connection.</p>
+
+    <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:14px">
+      <tr style="background:var(--light);text-align:left">
+        <th style="padding:7px 10px">Value</th>
+        <th style="padding:7px 10px;text-align:right">first measurement</th>
+        <th style="padding:7px 10px;text-align:right">now</th>
+        <th style="padding:7px 10px;text-align:right">change</th>
+        <th style="padding:7px 10px">assessment</th>
+      </tr>
+      <tr style="border-top:1px solid var(--border)">
+        <td style="padding:6px 10px">Load/unload cycles</td>
+        <td style="padding:6px 10px;text-align:right">82,155</td>
+        <td style="padding:6px 10px;text-align:right">85,482</td>
+        <td style="padding:6px 10px;text-align:right;color:#B9770E;font-weight:700">+3,327</td>
+        <td style="padding:6px 10px;color:#5D6D7E">52 per day – now at 28 % of the design limit, about 11 years to go</td>
+      </tr>
+      <tr style="border-top:1px solid var(--border)">
+        <td style="padding:6px 10px">Power-on hours</td>
+        <td style="padding:6px 10px;text-align:right">26,977</td>
+        <td style="padding:6px 10px;text-align:right">28,105</td>
+        <td style="padding:6px 10px;text-align:right;color:#5D6D7E">+1,128</td>
+        <td style="padding:6px 10px;color:#5D6D7E">17.9 hours per day – continuous operation</td>
+      </tr>
+      <tr style="border-top:1px solid var(--border)">
+        <td style="padding:6px 10px">Reallocated blocks</td>
+        <td style="padding:6px 10px;text-align:right">0</td>
+        <td style="padding:6px 10px;text-align:right">0</td>
+        <td style="padding:6px 10px;text-align:right;color:#1E8449;font-weight:700">unchanged</td>
+        <td style="padding:6px 10px;color:#5D6D7E">no sector losses in 63 days</td>
+      </tr>
+      <tr style="border-top:1px solid var(--border)">
+        <td style="padding:6px 10px">CRC errors</td>
+        <td style="padding:6px 10px;text-align:right">0</td>
+        <td style="padding:6px 10px;text-align:right">0</td>
+        <td style="padding:6px 10px;text-align:right;color:#1E8449;font-weight:700">unchanged</td>
+        <td style="padding:6px 10px;color:#5D6D7E">connection stable</td>
+      </tr>
+      <tr style="border-top:1px solid var(--border)">
+        <td style="padding:6px 10px">Temperature</td>
+        <td style="padding:6px 10px;text-align:right">37 °C</td>
+        <td style="padding:6px 10px;text-align:right">31 °C</td>
+        <td style="padding:6px 10px;text-align:right;color:#5D6D7E">29 – 39 °C</td>
+        <td style="padding:6px 10px;color:#5D6D7E">range over all measurements – harmless throughout</td>
+      </tr>
+    </table>
+    </div>
+    <p style="font-size:13px;color:#7F8C8D;margin:10px 0 0">
+       Real values of a hard disk over 15 measurements in 63 days. The last column is the
+       real gain: a pair of numbers says little; only the assessment turns it into a statement.</p>
+  </div>
+
+  <!-- DIAGRAMMFORMEN -->
+  <div class="card" style="margin-bottom:26px">
+    <h3 style="margin:0 0 6px">Three views for three questions</h3>
+    <p style="margin:0 0 16px;color:#5D6D7E;font-size:14px">The form depends on the value – the program chooses it itself.</p>
+
+    <div style="margin-bottom:20px">
+      <strong style="font-size:14px">Where is it heading?</strong>
+      <span style="color:#7F8C8D;font-size:13px"> – power-on hours, amount written, wear, cycles</span>
+      <svg viewBox="0 0 900 130" style="width:100%;height:auto;margin-top:8px">
+        <line x1="62" y1="12" x2="62" y2="100" stroke="#D5DBDB"/>
+        <line x1="62" y1="100" x2="560" y2="100" stroke="#D5DBDB"/>
+        <text x="6" y="16" font-size="11" fill="#7F8C8D">86,000</text>
+        <text x="6" y="104" font-size="11" fill="#7F8C8D">82,000</text>
+        <polyline fill="none" stroke="#B9770E" stroke-width="2.5"
+          points="62,94 170,80 200,74 250,65 560,24"/>
+        <circle cx="62" cy="94" r="3.5" fill="#B9770E"/>
+        <circle cx="170" cy="80" r="3.5" fill="#B9770E"/>
+        <circle cx="200" cy="74" r="3.5" fill="#B9770E"/>
+        <circle cx="250" cy="65" r="3.5" fill="#B9770E"/>
+        <circle cx="560" cy="24" r="5" fill="#B9770E"/>
+        <text x="62" y="118" font-size="11" fill="#7F8C8D">27 Jun</text>
+        <text x="512" y="118" font-size="11" fill="#7F8C8D">26 Aug</text>
+        <text x="630" y="20" font-size="11" fill="#7F8C8D">distance to the limit</text>
+        <rect x="630" y="30" width="250" height="26" fill="#EAEDED" stroke="#D5DBDB"/>
+        <rect x="630" y="30" width="70" height="26" fill="#B9770E"/>
+        <text x="638" y="48" font-size="12" fill="#fff" font-weight="bold">28 %</text>
+        <text x="630" y="72" font-size="11" fill="#7F8C8D">0</text>
+        <text x="880" y="72" font-size="11" fill="#7F8C8D" text-anchor="end">300,000</text>
+        <text x="630" y="96" font-size="13" fill="#B9770E" font-weight="bold">about 11 years to go</text>
+      </svg>
+      <p style="font-size:13px;color:#7F8C8D;margin:2px 0 0">The curve shows how evenly it runs; the bar shows how far it still is to the limit.</p>
+    </div>
+
+    <div style="margin-bottom:20px">
+      <strong style="font-size:14px">Has anything happened?</strong>
+      <span style="color:#7F8C8D;font-size:13px"> – CRC, sectors, read errors</span>
+      <svg viewBox="0 0 900 70" style="width:100%;height:auto;margin-top:8px">
+        <rect x="62" y="18" width="800" height="20" rx="3" fill="#D5F5E3" stroke="#A9DFBF"/>
+        <g fill="#1E8449">
+          <circle cx="62" cy="28" r="3.5"/><circle cx="82" cy="28" r="3.5"/>
+          <circle cx="102" cy="28" r="3.5"/><circle cx="130" cy="28" r="3.5"/>
+          <circle cx="262" cy="28" r="3.5"/><circle cx="298" cy="28" r="3.5"/>
+          <circle cx="330" cy="28" r="3.5"/><circle cx="348" cy="28" r="3.5"/>
+          <circle cx="366" cy="28" r="3.5"/><circle cx="478" cy="28" r="3.5"/>
+          <circle cx="496" cy="28" r="3.5"/><circle cx="506" cy="28" r="3.5"/>
+          <circle cx="524" cy="28" r="3.5"/><circle cx="566" cy="28" r="3.5"/>
+          <circle cx="836" cy="28" r="3.5"/><circle cx="854" cy="28" r="3.5"/>
+          <circle cx="862" cy="28" r="5"/>
+        </g>
+        <text x="62" y="56" font-size="11" fill="#7F8C8D">23 May</text>
+        <text x="862" y="56" font-size="11" fill="#7F8C8D" text-anchor="end">26 Aug</text>
+      </svg>
+      <p style="font-size:13px;color:#7F8C8D;margin:2px 0 0">One dot per measurement. A curve would be a flat line at zero here – correct but
+         meaningless, although that is exactly the best news. If something is added, the bar
+         changes colour from that point on: you see at once whether an incident is recent or
+         long past.</p>
+    </div>
+
+    <div>
+      <strong style="font-size:14px">Within which range does it move?</strong>
+      <span style="color:#7F8C8D;font-size:13px"> – temperature</span>
+      <svg viewBox="0 0 900 110" style="width:100%;height:auto;margin-top:8px">
+        <rect x="62" y="8" width="800" height="14" fill="#FADBD8"/>
+        <text x="868" y="19" font-size="10" fill="#A93226">from 65 °C</text>
+        <rect x="62" y="22" width="800" height="16" fill="#FCF3CF"/>
+        <text x="868" y="35" font-size="10" fill="#B9770E">from 50 °C</text>
+        <rect x="62" y="38" width="800" height="46" fill="#E9F7EF"/>
+        <rect x="62" y="58" width="800" height="18" fill="#AED6F1" opacity=".6"/>
+        <line x1="62" y1="58" x2="862" y2="58" stroke="#2E86C1" stroke-width="1.5"/>
+        <line x1="62" y1="76" x2="862" y2="76" stroke="#2E86C1" stroke-width="1.5"/>
+        <text x="16" y="62" font-size="11" fill="#2E86C1">39 °C</text>
+        <text x="16" y="80" font-size="11" fill="#2E86C1">29 °C</text>
+        <g fill="#1B4F72">
+          <circle cx="62" cy="62" r="3"/><circle cx="100" cy="70" r="3"/>
+          <circle cx="140" cy="58" r="3"/><circle cx="330" cy="75" r="3"/>
+          <circle cx="380" cy="70" r="3"/><circle cx="440" cy="66" r="3"/>
+          <circle cx="560" cy="76" r="3"/><circle cx="830" cy="78" r="3"/>
+          <circle cx="862" cy="73" r="4"/>
+        </g>
+        <text x="62" y="100" font-size="11" fill="#7F8C8D">23 Jun</text>
+        <text x="862" y="100" font-size="11" fill="#7F8C8D" text-anchor="end">26 Aug</text>
+      </svg>
+      <p style="font-size:13px;color:#7F8C8D;margin:2px 0 0">With fluctuating values a trend would be false precision. The band shows the range
+         against the warning thresholds – here there are 26 degrees left to the first level.</p>
+    </div>
+  </div>
+
+  <!-- SCREENSHOTS -->
+  <div class="section-title">📸 Screenshots</div>
+  <div class="gallery">
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="screenshots/screenshot-overview.png" alt="Overview tab with traffic-light result">
+      <div class="gallery-caption">Overview: identity, condition and error counters side by side – the yellow digit opens an additional finding</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="screenshots/screenshot-zustand.png" alt="Condition &amp; advice with plain-language assessment">
+      <div class="gallery-caption">Condition &amp; advice: plain-language verdict with remaining life, amount written and forecast</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="screenshots/screenshot-details.png" alt="SMART details in full">
+      <div class="gallery-caption">SMART details: all values read, in full</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="screenshots/screenshot-echtheit.png" alt="Authenticity check with plausibility check">
+      <div class="gallery-caption">Authenticity: plausibility check of the SMART values – and what it cannot do</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="screenshots/screenshot-speed.png" class="shot-speed" alt="Speed test with read and write values">
+      <div class="gallery-caption">Speed test: reading with and without cache, writing – each with an assessment</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="screenshots/screenshot-einstellungen.png" alt="Settings menu with language, check and history">
+      <div class="gallery-caption">Settings: language, automatic speed test, DIAG menu and measurement history – each area with its own explanation</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="screenshots/screenshot-result.png" alt="DIAG menu for testers">
+      <div class="gallery-caption">DIAG menu: creates a diagnostic archive on request – hidden by default</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="screenshots/screenshot-verlauf.png" alt="History tab with value list and chart">
+      <div class="gallery-caption">History: verdict over all measurements, the values with their change – and the chart for the selected row</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="screenshots/screenshot-report.png" alt="HTML report">
+      <div class="gallery-caption">HTML report: traffic-light colour, SMART values, assessment and disclaimer – ready to print</div>
+    </div>
+  </div>
+
+  <!-- WISSENSWERT / RATGEBER -->
+  <div class="section-title">📚 Background (in German)</div>
+  <div class="cards">
+    <a class="card" href="geschwindigkeit_ssd.html" style="display:block;text-decoration:none;color:inherit">
+      <div class="card-icon">💾</div>
+      <h3>How fast is an SSD?</h3>
+      <p>SATA, M.2 and NVMe compared – which values are normal and why speed says nothing about health.</p>
+    </a>
+    <a class="card" href="geschwindigkeit_hdd.html" style="display:block;text-decoration:none;color:inherit">
+      <div class="card-icon">🖴</div>
+      <h3>How fast is a hard disk?</h3>
+      <p>Why 140 MB/s is a good value for a hard disk – rotational speed, data density and typical values by type.</p>
+    </a>
+    <a class="card" href="erlaeuterung_ssd.html" style="display:block;text-decoration:none;color:inherit">
+      <div class="card-icon">📖</div>
+      <h3>Purpose &amp; limits</h3>
+      <p>What S-IT SSD-Check is intended for, which adapters are suitable and where the limits of the SMART evaluation lie.</p>
+    </a>
+    <a class="card" href="bewertungsgrundlage.html" style="display:block;text-decoration:none;color:inherit">
+      <div class="card-icon">⚖️</div>
+      <h3>Basis of the assessment</h3>
+      <p>What the verdict is based on: standards, manufacturer documents, own measurement series and tests on real hardware – and where the limits lie.</p>
+    </a>
+    <a class="card" href="lebensdauer.html" style="display:block;text-decoration:none;color:inherit">
+      <div class="card-icon">⏳</div>
+      <h3>How long does a drive last?</h3>
+      <p>Bathtub curve, real failure rates (Backblaze) – and why even a healthy old disk needs regular backups.</p>
+    </a>
+  </div>
+
+  <!-- INFO-BOX -->
+  <div class="info-box">
+    <strong>ℹ Requirements:</strong> Windows 10 or 11. The program needs <strong>smartctl.exe</strong> from the
+    <a href="https://www.smartmontools.org" target="_blank" style="color:#1A5276">smartmontools project</a>
+    (GPLv2) – the file is included in the package. Administrator rights are requested at start-up
+    via Windows User Account Control.
+  </div>
+
+  <div class="warn-box">
+    <strong>⚠ Best via USB adapter / docking station:</strong> The most reliable results come from
+    drives connected directly or via a USB-SATA adapter or docking station – provided the adapter
+    supports SMART passthrough (good experience with Realtek RTL9210 and ASMedia chips; some cheap
+    enclosures do not pass on all values or block detection). For drives installed in
+    <strong>RAID / Intel RST systems</strong> (common in branded laptops), the SMART values often
+    cannot be read for reasons on the manufacturer's side – in that case remove the drive and check
+    it via an adapter.
+    <br><br>
+    <a href="erlaeuterung_ssd.html" style="color:#7D6608;font-weight:600">
+      → Detailed explanation (in German): purpose, suitable adapters &amp; limits of the assessment
+    </a>
+  </div>
+
+  <!-- SICHERHEITSHINWEIS -->
+  <div class="section-title">🛡 Note on antivirus software &amp; SmartScreen</div>
+  <div class="info-box">
+    As this is an independently developed Windows tool, Windows SmartScreen or installed
+    internet security programs may at first classify the file as unknown. In that case, please add
+    the program as <strong>trusted</strong> or as an <strong>exception</strong> in your security
+    software.
+  </div>
+  <div class="warn-box">
+    All files provided come directly from <strong>Sattler IT-Service</strong> and are published
+    only via the official GitHub page. <strong>Tip:</strong> After it has been allowed once, the tool
+    usually runs without further warnings.
+  </div>
+
+  <!-- CHANGELOG -->
+  <div class="section-title">📋 Changelog</div>
+  <div class="changelog">
+    <div class="changelog-entry">
+      <div class="changelog-version">v2.0 <span>December 2026</span></div>
+      <ul>
+        <li><strong>New interface:</strong> sidebar with Drive overview, Drive details, Authenticity, Speed and History; all drives checked at start-up; six colour modes</li>
+        <li><strong>Capacity check:</strong> measures whether the stated capacity is there and identifies counterfeit drives as such</li>
+        <li><strong>Plausibility check</strong> now also compares with earlier measurements: a counter that has become smaller is detected</li>
+        <li><strong>Speed</strong> rated against the connection type; sticks without free space are measured read-only</li>
+        <li><strong>Pool:</strong> imported measurements are assigned to their drive and taken over into the history with one click – also for drives that are not connected at the moment</li>
+        <li><strong>Short and full report;</strong> reports show the check number, the serial number only on request</li>
+        <li><strong>Nine languages</strong> for interface, report and help; manual as PDF in English and German</li>
+        <li><strong>DIAG</strong> as a single ZIP file without serial number, only on request</li>
+        <li><strong>Installation via the setup,</strong> installed or portable; an update from 1.x keeps settings, history and diagnostic files</li>
+      </ul>
+    </div>
+    </div>
+
+  <p style="font-size:13px; color:var(--muted); margin:-8px 0 24px 0;">
+    All earlier versions are listed in the complete
+    <a href="S-IT-SSDCheck-ChangeLog.html" style="color:var(--blue)">change log</a> (in German).
+  </p>
+
+  <!-- DONATION -->
+  <div class="info-box" style="text-align:center">
+    <strong>☕ Do you like the S-IT tools?</strong><br>
+    I would be glad of a small contribution:<br><br>
+    <a href="https://www.paypal.com/donate/?business=tool-entwicklung%40sattler-it.de&currency_code=EUR"
+       style="background:#2980B9;color:#fff;padding:8px 20px;border-radius:4px;
+              text-decoration:none;font-size:13px;font-weight:600">
+      PayPal – tool-entwicklung@sattler-it.de
+    </a>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Author: Hans Udo Sattler &nbsp;•&nbsp;
+  <a href="https://github.com/SattlerIT/sit-ssd-check/blob/main/smartmontools-LICENSE.txt">smartmontools GPLv2</a> &nbsp;•&nbsp; <a href="https://sattlerit.github.io/sattlerit-tools/">All tools</a> &nbsp;•&nbsp;
+  <a href="https://sattlerit.github.io/sattlerit-tools/neuigkeiten.html">News</a> &nbsp;•&nbsp;
+  <a href="Disclaimer.txt">Disclaimer</a> &nbsp;•&nbsp;
+  <a href="https://sattlerit.github.io/sattlerit-tools/impressum.html">Legal notice</a> &nbsp;•&nbsp;
+  <a href="https://sattlerit.github.io/sattlerit-tools/datenschutz.html">Privacy</a>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close">×</span>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+  function openLightbox(el) {
+    document.getElementById('lightbox-img').src = el.querySelector('img').src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+</body>
+</html>
