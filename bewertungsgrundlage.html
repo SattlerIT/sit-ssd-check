@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S-IT SSD-Check – Grundlage der Bewertung</title>
+  <link rel="icon" type="image/x-icon" href="s-it-icon140.ico">
+  <style>
+    :root {
+      --primary: #2C3E50; --red: #E74C3C; --green: #27AE60; --blue: #2980B9;
+      --light: #ECF0F1; --bg: #F5F5F5; --card: #FFFFFF; --border: #BDC3C7;
+      --text: #2C3E50; --muted: #5D6D7E;
+      --font: 'Segoe UI', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); }
+    header { background: var(--primary); padding: 28px 40px 24px; }
+    .header-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+    .logo { display: flex; align-items: baseline; text-decoration: none; }
+    .logo-sit  { color: var(--red); font-size: 36px; font-weight: 700; line-height: 1; }
+    .logo-name { color: #fff; font-size: 36px; font-weight: 300; line-height: 1; }
+    .header-sub { color: var(--border); font-size: 13px; padding-bottom: 4px; }
+    .header-back { margin-left: auto; color: var(--light); font-size: 12px; text-decoration: none; padding: 5px 12px; border: 1px solid rgba(255,255,255,.2); border-radius: 20px; white-space: nowrap; }
+    .header-back:hover { border-color: rgba(255,255,255,.6); }
+    .divider { height: 3px; background: var(--red); }
+    .hero { background: var(--primary); padding: 26px 40px 30px; }
+    .hero-inner { max-width: 820px; margin: 0 auto; }
+    .hero h1 { color: #fff; font-size: 24px; font-weight: 600; margin-bottom: 10px; }
+    .hero p { color: var(--border); font-size: 14px; line-height: 1.7; }
+    .hero .stand { color: var(--light); opacity: .7; font-size: 12px; margin-top: 10px; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 60px; }
+    .inhalt { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 18px 22px; margin-bottom: 30px; }
+    .inhalt strong { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; letter-spacing: .04em; }
+    .inhalt ol { list-style: none; columns: 2; column-gap: 28px; }
+    .inhalt li { font-size: 14px; line-height: 1.5; padding: 3px 0; break-inside: avoid; }
+    .inhalt li { counter-increment: n; }
+    .inhalt li::before { content: counter(n) ". "; color: var(--red); font-weight: 600; }
+    .inhalt a { color: var(--blue); text-decoration: none; }
+    .inhalt a:hover { text-decoration: underline; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 24px 28px; margin-bottom: 22px; }
+    section h2 { font-size: 19px; font-weight: 600; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--red); display: inline-block; }
+    section h2 .nr { color: var(--red); margin-right: 8px; }
+    section h3 { font-size: 13px; letter-spacing: .05em; font-weight: 700; margin: 22px 0 6px; color: var(--primary); }
+    section h4 { font-size: 12px; letter-spacing: .05em; font-weight: 700; margin: 16px 0 4px 14px; color: var(--muted); }
+    section h3 .kopf-zusatz { letter-spacing: 0; font-weight: 400; color: var(--muted); font-size: 13px; }
+    section p { font-size: 15px; line-height: 1.7; margin-bottom: 10px; }
+    section h4 + p { margin-left: 14px; }
+    section ul { margin: 4px 0 12px 22px; }
+    section li { font-size: 15px; line-height: 1.65; margin-bottom: 5px; }
+    .zurueck { font-size: 14px; margin-top: 10px; }
+    .zurueck a { color: var(--blue); }
+    footer { background: var(--primary); color: var(--border); text-align: center; padding: 14px 20px; font-size: 12px; }
+    footer a { color: var(--border); text-decoration: none; }
+    footer a:hover { color: #fff; }
+    @media (max-width: 640px) {
+      header { padding: 20px; } .hero { padding: 22px 20px 26px; }
+      .header-inner { flex-direction: column; align-items: flex-start; }
+      .header-back { margin-left: 0; }
+      .inhalt ol { columns: 1; }
+      section { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="index.html"><span class="logo-sit">S-IT</span><span class="logo-name">&nbsp;SSD-Check</span></a>
+    <span class="header-sub">Prüfwerkzeug für SSD · NVMe · Festplatte · USB</span>
+    <a class="header-back" href="index.html">← Zur Projektseite</a>
+  </div>
+</header>
+<div class="divider"></div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Grundlage der Bewertung</h1>
+    <p>Worauf das Urteil des Programms beruht: welche Normen, Herstellerunterlagen, eigenen Messreihen und Tests an echter Hardware eingegangen sind – und wo die Grenzen liegen.</p>
+    <p class="stand">Fassung für Anwender · Stand: 12.12.2026 · © 2026 Sattler IT-Service, Greifenstein | Autor: Hans Udo Sattler</p>
+  </div>
+</div>
+
+<main>
+  <nav class="inhalt">
+    <strong>INHALT</strong>
+    <ol>
+      <li><a href="#a1">Warum es diesen Text gibt</a></li>
+      <li><a href="#a2">Was das Programm beurteilt</a></li>
+      <li><a href="#a3">Die Grundsätze, an denen sich jede Regel messen muss</a></li>
+      <li><a href="#a4">Woher die Maßstäbe stammen</a></li>
+      <li><a href="#a5">Was in den einzelnen Werten steckt</a></li>
+      <li><a href="#a6">Echtheit, Teil 1: Die gemeldeten Werte</a></li>
+      <li><a href="#a7">Echtheit, Teil 2: Die Größenprüfung</a></li>
+      <li><a href="#a8">Grenzen, die wir offen benennen</a></li>
+      <li><a href="#a9">Was das Programm nicht tut</a></li>
+    </ol>
+  </nav>
+
+<section id="a1">
+<h2><span class="nr">1</span>Warum es diesen Text gibt</h2>
+<p>Ein Urteil über ein Laufwerk ist eine Entscheidung mit Folgen. Wer darauf hin eine Platte ausmustert, verschenkt, verkauft oder behält, muss sich darauf verlassen können.</p>
+<p>Deshalb gilt in diesem Programm: Jede Aussage hat eine benennbare Grundlage. Nicht „die Erfahrung sagt“, sondern eine Norm, eine Herstellerunterlage, eine eigene Messreihe oder ein Test an echter Hardware. Dieser Text sagt Ihnen, welche das jeweils ist.</p>
+<p>Sie sollen das Urteil nachvollziehen können und nicht glauben müssen.</p>
+</section>
+
+<section id="a2">
+<h2><span class="nr">2</span>Was das Programm beurteilt</h2>
+<p>Der Name „SSD-Check“ beschreibt den Anfang, nicht den heutigen Umfang. Beurteilt werden:</p>
+<ul>
+<li>SATA-SSDs, einschließlich solcher mit Firmware, die ihre Werte gar nicht nach der üblichen Skala normiert</li>
+<li>Festplatten vom älteren IDE-Modell am Adapter bis zur 2-TB-Platte, in Notebook- und Desktopbauart</li>
+<li>Dauerbetriebs-Baureihen für NAS und Videoüberwachung, die nach anderen Maßstäben zu beurteilen sind als Desktopplatten</li>
+<li>NVMe-Laufwerke mit eigenen genormten Warnbits</li>
+<li>Laufwerke an USB-Brücken, die je nach Adapter unterschiedlich viel durchreichen</li>
+<li>Laufwerke, deren Werte gar nicht erreichbar sind – hier ist das Ergebnis eine begründete Aussage und kein Urteil</li>
+<li>USB-Datenträger und Speicherkarten ohne jede Selbstauskunft: Für sie gibt es die Größenprüfung (Abschnitt 7)</li>
+</ul>
+<p>Das Urteil stützt sich dabei auf vier Schienen, die unabhängig voneinander sind: Fehlerzähler, Verschleiß, Laufzeit – und seit Dezember 2026 die selbst gemessene Größe.</p>
+</section>
+
+<section id="a3">
+<h2><span class="nr">3</span>Die Grundsätze, an denen sich jede Regel messen muss</h2>
+<p>Diese Sätze stehen über den Einzelregeln. Jeder ist aus einem konkreten Anlass entstanden.</p>
+<h3>Verschleiß und Defekt sind zwei verschiedene Dinge</h3>
+<p>Verschleiß beantwortet: Wie viel Flash-Vorrat ist rechnerisch noch übrig? Defekt beantwortet: Gehen auf diesem Laufwerk jetzt Daten verloren? Beides ist voneinander unabhängig. Für eine SSD können 100 % Restlebensdauer gemeldet werden, während zugleich Sektoren unlesbar sind. Ein nachgewiesener Defekt hat deshalb Vorrang vor jedem guten Verschleißwert.</p>
+<h3>Rot gibt es nur mit Beleg</h3>
+<p>Ein rotes Urteil entwertet ein Laufwerk. Es setzt deshalb einen Defektbeleg voraus – einen gelesenen Wert, der einen Fehler ausweist. Ohne Beleg gibt es kein Rot, auch dann nicht, wenn ein Verschleißwert bedenklich aussieht. Wird ein solcher Wert von keinem zweiten Messwert bestätigt, lautet das Urteil Orange – also „Vorsicht“ und nicht „Tauschen“. Die Bewertung nennt dazu, welcher Wert zu diesem Urteil geführt hat.</p>
+<h3>Unbekannt ist nicht falsch</h3>
+<p>Das Programm kennt drei Antworten: ja, nein und „ich weiß es nicht“. Eine Folgerung, die an einer unbekannten Voraussetzung hängt, bleibt selbst unbekannt. Deshalb gibt es die graue Ampel. Grau heißt nicht „schlecht“, sondern „nicht beurteilbar“. Ein Werkzeug, das im Zweifel rät, wäre wertlos.</p>
+<h3>Grün ist keine Umkehrung von Rot</h3>
+<p>Aus „kein Defekt belegt“ folgt nicht „gesund“ – es folgt nur, dass kein Beleg gefunden wurde. Grün setzt deshalb voraus, dass sowohl die Fehlerzähler als auch die Verschleißwerte beurteilt werden konnten. Sonst steht dort Grau mit Begründung.</p>
+<h3>Jeder Bereich wird für sich beurteilt</h3>
+<p>Fehlerzähler, Verschleiß und Laufzeit werden getrennt beurteilt. Fehlen für einen dieser Bereiche die Werte oder widersprechen sie sich, steht das an dieser Stelle mit dem Grund. Eine solche Lücke ist kein Mangel des Laufwerks und verschlechtert das Urteil deshalb nicht. Die übrigen Bereiche werden ganz normal bewertet; ein gutes Urteil bleibt damit möglich, wenn ihre Werte dafür sprechen.</p>
+<h3>Kein Urteil über Ungeprüftes</h3>
+<p>Eine Bestätigung gilt nur für das, was tatsächlich geprüft wurde. Das gilt besonders für die Größe: Wurde nur ein Teil des Datenträgers erreicht, lautet der Befund „nur zum Teil geprüft“ und nennt den erreichten Bereich.</p>
+<h3>Abgewiesen ist kein Befund</h3>
+<p>Verweigert Windows einen Zugriff, ist das eine Aussage über diesen Rechner und nicht über den Datenträger. Solche Stellen gelten als ungeprüft. Sonst erschiene ein Schutzprogramm auf Ihrem Rechner als Mangel des Laufwerks.</p>
+<h3>Die Grundlage wird mitgeliefert</h3>
+<p>Das Urteil nennt, worauf es beruht: welcher Messwert dazu geführt hat, welcher ihm widerspricht, was ungeprüft blieb und warum. Damit wird das Urteil nicht unverbindlicher, sondern nachvollziehbar.</p>
+</section>
+
+<section id="a4">
+<h2><span class="nr">4</span>Woher die Maßstäbe stammen</h2>
+<h3>Normen <span class="kopf-zusatz">– sie stehen über allem anderen</span></h3>
+<p>Normen legen herstellerübergreifend fest, was ein Wert bedeutet. Wo eine Norm die Bedeutung festschreibt, ist die Richtung eines Wertes keine Vermutung mehr.</p>
+<p>Aus der Norm für SATA-Laufwerke (ACS-3) stammt unter anderem die Bedeutung des genormten Lebensdauer-Zählers: Er zählt den verbrauchten Anteil, nicht den verbleibenden. Eine gemeldete 0 heißt also „neuwertig“ und nicht „aufgebraucht“. Aus derselben Norm stammt die Erkenntnis, dass Werte über 100 dort ausdrücklich zulässig sind – das Budget ist überschritten, das Laufwerk aber nicht ausgefallen.</p>
+<p>Für NVMe-Laufwerke ist das genormte Warnbyte die Zustandsaussage. Zwei Bits daraus wertet das Programm aus: herabgesetzte Zuverlässigkeit und „nur noch lesbar“. Beide sind Defektbelege, weil sie aus dem Laufwerk selbst stammen und ihre Bedeutung genormt ist.</p>
+<h3>Herstellerunterlagen <span class="kopf-zusatz">– unverzichtbar und doch die schwächere Quelle</span></h3>
+<p>Eine Norm sagt nicht, was ein bestimmter Hersteller mit einem bestimmten eigenen Wert meint. Dafür wurden die Unterlagen der großen Controller- und Laufwerkshersteller ausgewertet.</p>
+<p>Warum das nötig ist, zeigt ein Beispiel: Dieselbe Attributnummer bedeutet bei einem Controller „verbleibende Lebensdauer“ und bei einem anderen das genaue Gegenteil, nämlich „verbrauchte Reserve“. Ein hoher Wert ist einmal gut und einmal schlecht. Deshalb liest das Programm diesen Wert nur dann, wenn es den Controller sicher erkannt hat – und erkennt ihn an der Zusammensetzung der gemeldeten Werte, nicht am Modellnamen: Zweitmarken lassen fremde Platinen unter eigenem Namen laufen.</p>
+<p>Ebenso aus diesen Unterlagen: die Einheit der geschriebenen Datenmenge. Drei Hersteller verwenden dafür drei verschiedene Einheiten. Ohne diese Angabe ist die Menge nicht umzurechnen – und ohne sie lässt sich der Verschleiß nicht vorhersagen.</p>
+<p>Aus den Spezifikationen der Festplattenhersteller stammen die Auslegungsgrenzen: zulässige Park- und Startzyklen, Arbeitslast pro Jahr, Temperaturbereiche. Das ist der Maßstab, mit dessen Hilfe das Programm Laufzeit und Zyklenzahlen einordnet.</p>
+<h3>Die eigene Messreihe <span class="kopf-zusatz">– was kein Dokument hergibt</span></h3>
+<p>Über Monate wurden Messungen echter Laufwerke gesammelt, vom alten IDE-Modell bis zur NAS-Platte, viele davon mehrfach über Wochen.</p>
+<p>Dieser Bestand hat zwei Aufgaben.</p>
+<p>Erstens die Rückversicherung: Jede Änderung an der Bewertung läuft vor der Auslieferung durch den gesamten Bestand. Verschiebt sich dabei ein Urteil, das von der Änderung gar nicht betroffen sein sollte, ist das ein Fehler – auch wenn das neue Urteil besser aussieht.</p>
+<p>Zweitens Befunde, die erst über viele Laufwerke sichtbar werden. Der wichtigste: Alle bekannten Fehlurteile dieses Programms kamen über den Verschleißpfad zustande. Die Fehlerzähler haben nie ein falsches Urteil erzeugt. Der Grund liegt in der Sache: Ein Fehlerzähler ist eindeutig – eine Zahl, eine Bedeutung, null ist gut. Ein Verschleißwert ist es nicht; dort müssen Richtung, Einheit und Skala stimmen, und jeder Fehlgriff kippt das Urteil. Daraus die Regel: Ein Wert, dessen Richtung geraten wurde, darf zu keinem Urteil führen.</p>
+<p>Weitere Befunde aus dem Bestand: Firmware, die ihre Werte gar nicht normiert, ist daran erkennbar, dass ausnahmslos alle Werte dieselbe Skala melden – dann ist die normierte Spalte wertlos. Und kaputte Zähler kommen vor: Dieselbe Firmware meldete eine geschriebene Menge von Bruchteilen eines Gigabyte, während die genormte Laufwerksstatistik mehrere Terabyte auswies.</p>
+<h3>Tests an echter Hardware</h3>
+<p>Unterlagen sagen, was ein Wert bedeutet. Erst die Hardware sagt, ob das Programm ihn unter echten Umständen auch bekommt. Geprüft wird intern über SATA, über verschiedene USB-Adapter und über ein Mehrfach-Dock.</p>
+<p>Ein Befund daraus, der für Sie praktisch ist: Von einer defekten SSD, die das BIOS nicht einmal mehr fand, kamen über eine geduldige USB-Brücke vollständige Werte. Bei einem sterbenden Laufwerk ist der USB-Weg also nicht der schlechtere, sondern manchmal der einzige.</p>
+</section>
+
+<section id="a5">
+<h2><span class="nr">5</span>Was in den einzelnen Werten steckt</h2>
+<h3>Restlebensdauer bei SSDs</h3>
+<p>Vorrang hat der genormte Zähler aus der Laufwerksstatistik, gelesen als verbrauchter Anteil. Liegt er vor, darf ihn keine Abschätzung umdrehen oder verwerfen. Erst wenn er fehlt, kommt das Hersteller-Attribut in Frage – und das nur bei sicher erkanntem Controller.</p>
+<h3>Gegenrechnung des Verschleißes</h3>
+<p>Wo der Hersteller Löschzyklen und deren Auslegungsgrenze meldet, rechnet das Programm den Verschleiß unabhängig nach und stellt das Ergebnis neben die übrigen Quellen. Solche Rechnungen urteilen nicht, sie bestätigen oder widersprechen – und werden als das benannt.</p>
+<h3>Defektbelege bei Festplatten</h3>
+<p>Jeder der vier Fehlerzähler über null: umgesetzte Sektoren, schwebende Sektoren, offline nicht korrigierbare Sektoren, gemeldete Lesefehler. Diese Verschärfung geht auf ein Verhalten zurück, nicht auf einen Messwert: Bei einer Platte, für die umgesetzte Sektoren gemeldet wurden, stockte der Betrieb hörbar, das System hing und lief dann ruckartig weiter. Das ist genau das Lesewiederholungsverhalten, das diesen Zähler hochzählt.</p>
+<h3>Defektbelege bei SSDs</h3>
+<p>Hier gelten eigene Schwellen, weil Blöcke bei einer SSD im Normalbetrieb umgesetzt werden. Dazu bei NVMe die beiden genormten Warnbits.</p>
+<h3>Übertragungsfehler (CRC)</h3>
+<p>Kein Laufwerksdefekt, sondern ein Hinweis auf Kabel, Stecker oder Adapter. Entscheidend ist nicht der Stand, sondern der Anstieg – der Zähler wird nie zurückgesetzt. Steht er über mehrere Messungen still, wird das als eigene, positive Aussage genannt: An der jetzigen Verkabelung liegt es nicht.</p>
+<h3>Laufzeit</h3>
+<p>Weder Defekt noch Verschleiß, kann das Urteil aber verschieben – und steht dann mit ihrem Grund im Bewertungskasten. Maßstab sind die Auslegungsgrenzen der Hersteller, bei Dauerbetriebs-Baureihen mit höheren Schwellen. Diese Einordnung darf ausschließlich die Laufzeit entlasten, niemals den Fehlerpfad: Eine falsch erkannte Baureihe kann so weder ein Rot erzeugen noch ein Rot unterdrücken.</p>
+<h3>Werte, die äußere Ereignisse zählen</h3>
+<p>Erschütterungs- und Sturzsensor gehören in die Informationszeilen, nie in die Bewertung. Bei einer messbar gesunden Notebookplatte können hier auffällige Werte gemeldet werden, ohne dass dem Laufwerk etwas fehlt. Angezeigt werden sie trotzdem, weil sie Ihre Entscheidung verändern können.</p>
+<h3>Werte ohne gesicherte Bedeutung</h3>
+<p>Sie sind für das Programm irrelevant. Ein Beispiel ist ein Verbindungszähler, der an einer frischen, fehlerfreien Platte binnen zwei Betriebsstunden in die Tausende geht – er zählt die Stromsparschaltung der Verbindung und keine Fehler.</p>
+<h3>Unglaubwürdige Werte</h3>
+<p>Gemeldete Werte sind gelegentlich falsch. Was die Plausibilitätsprüfung nicht besteht, wird verworfen und fließt nicht in die Bewertung ein. Die Anzeige sagt dann „k.A.“ und nennt auf Klick den Grund. Aus demselben Grund steht bei einem nicht gemeldeten Wert „k.A.“ und nicht „0“: Eine Null wäre die Behauptung einer Messung, die es nicht gibt.</p>
+</section>
+
+<section id="a6">
+<h2><span class="nr">6</span>Echtheit, Teil 1: Die gemeldeten Werte</h2>
+<p>Diese Prüfung läuft mit jeder Laufwerksprüfung mit und liest ausschließlich. Sie sucht nach inneren Widersprüchen zwischen Laufzeit, Verschleiß, geschriebener Menge und Fehlerzählern – und erkennt damit den häufigsten Gebraucht-Schwindel: zurückgesetzte Zähler, also ein als „neu“ verkauftes, tatsächlich gebrauchtes Laufwerk.</p>
+<p>Wie das Urteil zustande kommt: Jeder Widerspruch ist für sich genommen erklärbar, deshalb urteilt kein einzelner. Gewertet wird das Zusammentreffen – etwa eine sehr geringe Laufzeit neben einer Schreibmenge, die in dieser Zeit nicht zustande kommen kann, neben Sektorfehlern, die ein neues Laufwerk nicht hat.</p>
+<p>Die Schwellen sind bewusst zurückhaltend gewählt. Der Grund steht in einem Prüffall, der ausdrücklich grün bleiben muss: Eine fabrikneue SSD, auf die direkt nach dem Kauf ein vorhandenes System geklont wurde, zeigt zwangsläufig das Muster „kaum Laufzeit, viel geschrieben“. Das ist kein Schwindel, sondern ein normaler Vorgang.</p>
+<p>Eine grüne Bewertung bedeutet deshalb: keine Hinweise auf manipulierte Werte gefunden. Sie bedeutet nicht, dass es keine geben kann – ein von Grund auf gefälschter, in sich stimmiger Datensatz ist auf diesem Weg nicht zu entlarven.</p>
+<p>Was dieser Teil grundsätzlich nicht beantworten kann, ist die Frage nach der Größe. Ein Controller, der „2 TB“ meldet, meldet das auch dann, wenn dahinter tatsächlich nur 32 GB stecken – und dennoch passen alle übrigen Werte widerspruchsfrei dazu. Dafür gibt es Teil 2.</p>
+</section>
+
+<section id="a7">
+<h2><span class="nr">7</span>Echtheit, Teil 2: Die Größenprüfung</h2>
+<h3>Warum gemessen wird und nicht gelesen</h3>
+<p>Die angegebene Größe ist die einzige Angabe, die sich aus den Daten des Laufwerks heraus nicht prüfen lässt. An dieser Stelle misst das Programm deshalb selbst nach und geht über das Lesen gemeldeter Werte hinaus. Weil dabei geschrieben wird, läuft die Größenprüfung nicht automatisch mit, sondern nur auf Knopfdruck und nach einer Rückfrage.</p>
+<h3>Was es zu erkennen gilt</h3>
+<p>Gefälschte Datenträger gibt es in drei Bauarten, dazu Mischformen. Bei allen ist weniger Speicher vorhanden als angegeben:</p>
+<ul>
+<li><strong>Der Speicher endet früher:</strong> Was über den vorhandenen Speicher hinaus geschrieben wird, wird nicht gespeichert; es kommen Nullen oder Fehler zurück.</li>
+<li><strong>Der Speicher beginnt von vorn:</strong> Was über den vorhandenen Speicher hinaus geschrieben wird, landet wieder am Anfang und überschreibt die Daten, die dort liegen. Das ist die gefährlichste Bauart, weil beim Beschreiben zunächst nichts auffällt.</li>
+<li><strong>Antwort aus einem Puffer:</strong> Der Controller liest die angefragte Stelle gar nicht, sondern antwortet aus einem kleinen Zwischenspeicher. Schreiben und sofortiges Zurücklesen stimmen dann überein, obwohl nichts gespeichert wurde.</li>
+</ul>
+<h3>Wie gemessen wird</h3>
+<p>An mehreren hundert Stellen, gleichmäßig über die gesamte angegebene Größe verteilt, wird ein Prüfmuster geschrieben und zurückgelesen. Jedes Muster enthält die Adresse, an die es geschrieben wurde. Kommt an einer Stelle das Muster einer anderen Adresse zurück, ist damit belegt, dass an der angefragten Adresse kein eigener Speicher liegt.</p>
+<p>Geprüft wird der ganze Datenträger, über alle Partitionen hinweg und auch über den Platz, der zu keiner Partition gehört. Eine Prüfung nur der ersten Partition würde eine Fälschung durchlassen – der Platz, den es nicht gibt, liegt immer hinten.</p>
+<p>Der Durchgang wird zweimal mit unterschiedlichen Mustern gefahren. Das ist kein Übermaß an Vorsicht, sondern notwendig: Ein Datenträger, der aus einem Puffer antwortet, besteht einen einzelnen Durchgang fehlerfrei.</p>
+<p>Um die Bauart zu erkennen, bei welcher der Speicher von vorn beginnt, schreibt das Programm zusätzlich an Stellen, deren Abstand zum Anfang sich jeweils verdoppelt. Ein solcher Datenträger lenkt das Schreiben nach einem festen Schema an den Anfang zurück. Eine dieser Stellen fällt deshalb zwangsläufig auf eine Stelle, die schon beschrieben wurde, und überschreibt deren Prüfmuster – daran ist die Fälschung zu erkennen. Gleichmäßig verteilte Stichproben allein würden das nicht zuverlässig aufdecken.</p>
+<p>Zeigt sich eine Grenze, wird sie durch schrittweise Halbierung des Suchbereichs eingegrenzt.</p>
+<h3>Was mit den vorhandenen Daten geschieht</h3>
+<p>Der Inhalt jeder Probenstelle wird vorher gelesen und hinterher unverändert zurückgeschrieben. Das erste und das letzte Megabyte bleiben unberührt; dort liegen die Partitionstabelle und ihre Sicherungskopie. Bewegt werden dabei einige Megabyte, nicht der Inhalt des ganzen Datenträgers.</p>
+<p>Technisch bedingt ist es so: Bei einem gefälschten Datenträger lässt sich der Inhalt nicht vollständig erhalten. Auf ihm ist weniger Speicher vorhanden als angegeben. Was über den vorhandenen Speicher hinaus geschrieben wird, landet wieder am Anfang und überschreibt die Daten, die dort liegen. Das geschieht bei einem solchen Datenträger bereits im normalen Gebrauch, und genau das weist die Messung nach. Vorhandene Daten sollten deshalb vor der Messung gesichert sein.</p>
+<h3>Die Befunde und wie sie zustande kommen</h3>
+<h4>Kapazität bestätigt</h4>
+<p>An allen Stellen über die angegebene Größe wurde geschrieben und unverändert zurückgelesen. Diese Aussage gilt nur, wenn nahezu der gesamte angegebene Bereich erreicht wurde.</p>
+<h4>Kapazität gefälscht</h4>
+<p>Es kam ein gültiges Prüfmuster mit fremder Adresse zurück, der Inhalt eines Zwischenspeichers oder dauerhaft Nullen. Ein fehlgeschlagener Zugriff genügt dafür ausdrücklich nicht. Dieser Befund hat Vorrang vor allen übrigen Werten, auch vor tadellosen Zustandsdaten: Ein Datenträger mit gefälschter Größe ist als Speicher unbrauchbar, gleich wie gut die übrigen Werte sind. Er sollte dem Verkäufer zurückgesendet werden.</p>
+<h4>Nur zum Teil geprüft</h4>
+<p>Erreichbar war nur ein Teil des Adressbereichs; dieser Teil ist belegt, über den Rest sagt der Befund nichts. Meist hilft es, alle Dateien und Explorer-Fenster auf dem Datenträger zu schließen und erneut zu starten.</p>
+<h4>Lesefehler <span class="kopf-zusatz">– keine Fälschung</span></h4>
+<p>Einzelne Stellen kamen nicht unverändert zurück, Stellen dahinter aber einwandfrei. Eine gefälschte Größe hört nicht in der Mitte auf; das spricht für unlesbare Bereiche und nicht für eine Fälschung.</p>
+<h4>Nicht beurteilbar</h4>
+<p>Es ließ sich nicht schreiben. Das ist eine Aussage über diesen Rechner und nicht über den Datenträger.</p>
+<h3>Wenn ein Schutzprogramm die Messung unterbindet</h3>
+<p>Dieser Fall ist häufig. Programme zum Schutz vor Verschlüsselungstrojanern unterbinden Schreibzugriffe auf Datenträger, weil ein solcher Trojaner dasselbe tut wie diese Messung – er schreibt über den gesamten Datenträger. Der Schutz greift auch mit Administratorrechten und meldet sich dabei nicht immer.</p>
+<p>Das Programm nennt in diesem Fall die Schutzprogramme, die auf Ihrem Rechner laufen. Die zugehörige Einstellung heißt je nach Programm „Active Protection“, „Ransomware-Schutz“ oder „Überwachter Ordnerzugriff“; sie steckt auch in Sicherungsprogrammen und nicht nur in Virenscannern. Man sollte wissen: Ein Update kann einen abgeschalteten Schutz wieder einschalten, ohne das zu melden.</p>
+<h3>Welche Datenträger gemessen werden</h3>
+<p>Datenträger am USB-Anschluss und fest eingebaute. Bei einem fest eingebauten läuft die Prüfung nur, wenn sich alle seine Laufwerke sperren lassen.</p>
+<p>Ausgenommen ist das Laufwerk, aus dem Windows selbst läuft. Der Grund ist eine Bedingung des Verfahrens: Das Zurückschreiben einer Probenstelle erhält den vorhandenen Inhalt nur, solange während der Prüfung niemand sonst auf den Datenträger schreibt – durchgesetzt wird das über die Sperre. Das Systemlaufwerk lässt sich nicht sperren, und Windows schreibt dort ununterbrochen weiter. Es wird deshalb an einem anderen Rechner geprüft.</p>
+<h3>Wie das Verfahren abgesichert wurde</h3>
+<p>Vor dem ersten Lauf an echter Hardware entstand ein Prüfstand, der jede der genannten Bauarten nachstellt, dazu einen gesunden Datenträger und einen Rechner, der Zugriffe abweist. Diese Fälle laufen bei jeder Änderung am Verfahren erneut durch.</p>
+<p>Das war kein Selbstzweck: Die beiden Vorkehrungen, die erst dieser Prüfstand erzwungen hat – der zweite Durchgang und die Adresse im Prüfmuster –, sind genau die, mit denen später an echter Hardware ein gefälschter USB-Datenträger erkannt wurde. Ohne sie wäre er als echt durchgegangen.</p>
+<p>Geprüft wurde anschließend an mehreren echten Datenträgern vom 62-GB-Stick bis zur fest eingebauten 2-TB-Festplatte, darunter ein Stick, der 1 TB angibt und rund 31 GB hat.</p>
+</section>
+
+<section id="a8">
+<h2><span class="nr">8</span>Grenzen, die wir offen benennen</h2>
+<p>Es ist wichtig zu wissen, wo die Grenzen dieses Programms liegen. Nur so lassen sich die Ergebnisse richtig nachvollziehen und sinnvoll verwenden.</p>
+<ul>
+<li>Die gemeldeten Werte sind die Sicht des Laufwerks auf sich selbst. Rund ein Drittel der ausgefallenen Platten zeigte vorher keinerlei Warnsignale. Ein unauffälliges Urteil ist eine Momentaufnahme und ersetzt kein Backup.</li>
+<li>Für einige Controller fehlt die sichere Erkennung, weil kein passendes Laufwerk zum Prüfen vorlag. Der betreffende Lebensdauer-Wert bleibt dort ungelesen. Das ist die sichere, aber nicht die vollständige Seite.</li>
+<li>Die Anbindung einer NVMe-SSD steht in keinem Datensatz des Laufwerks. Ein gemessener Geschwindigkeitswert ist ohne sie nicht vollständig einzuordnen.</li>
+<li>Die Geschwindigkeitsmessung arbeitet mit einer kleinen Testdatei und ist für sehr schnelle NVMe-Laufwerke zu knapp bemessen.</li>
+<li>Die Größenprüfung arbeitet mit Stichproben, nicht mit einem vollständigen Schreibtest über den ganzen Datenträger. Sie grenzt eine gefundene Grenze auf wenige Megabyte genau ein. Ein gefälschter Datenträger, der das Schreiben nach einem völlig unregelmäßigen Muster an andere Stellen lenkt, bliebe unentdeckt; solche Datenträger sind nicht bekannt.</li>
+<li>Die Plausibilitätsprüfung erkennt zurückgesetzte Zähler, nicht jede Manipulation. Liegen frühere Messungen im Verlauf vor, fällt zusätzlich ein Zähler auf, der kleiner geworden ist.</li>
+<li>Das Programm kann keine Zukunft vorhersagen. Auch ein grün bewertetes Laufwerk kann morgen ausfallen, etwa durch einen Elektronikdefekt, den kein Wert ankündigt. Umgekehrt kann ein rot bewertetes Laufwerk noch monatelang laufen. Das Programm sagt, was messbar ist, nicht was passieren wird.</li>
+</ul>
+</section>
+
+<section id="a9">
+<h2><span class="nr">9</span>Was das Programm nicht tut</h2>
+<ul>
+<li>Es lädt zur Laufzeit nichts nach. Die Laufwerks-Datenbank, mit der Baureihen und Attributnamen erkannt werden, ist eine mitgelieferte Datei.</li>
+<li>Es sendet von sich aus nichts: keine Telemetrie, kein Aufruf nach außen, keine Registrierung.</li>
+<li>Es verändert an Ihren Laufwerken nichts – mit der einen Ausnahme der Größenprüfung, die Sie ausdrücklich starten und die den Inhalt jeder Probenstelle zurückschreibt.</li>
+<li>Es stellt keine Diagnose, die über das Messbare hinausgeht. Wo die Daten kein Urteil hergeben, steht das auch so da.</li>
+</ul>
+</section>
+
+  <p class="zurueck"><a href="index.html">← Zurück zur Projektseite</a></p>
+</main>
+
+<footer>
+  © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Autor: Hans Udo Sattler &nbsp;•&nbsp;
+  <a href="https://sattlerit.github.io/sattlerit-tools/">Tool-Übersicht</a> &nbsp;•&nbsp;
+  <a href="Disclaimer.txt">Haftungsausschluss</a> &nbsp;•&nbsp;
+  <a href="https://sattlerit.github.io/sattlerit-tools/impressum.html">Impressum</a> &nbsp;•&nbsp;
+  <a href="https://sattlerit.github.io/sattlerit-tools/datenschutz.html">Datenschutz</a>
+</footer>
+</body>
+</html>
