@@ -4,18 +4,18 @@
 ============================================================
 
  DEUTSCH .......... Zeile   15
- ENGLISH .......... Zeile   55
- NEDERLANDS ....... Zeile   93
+ ENGLISH .......... Zeile   47
+ NEDERLANDS ....... Zeile   79
 
- Die vollstaendigen Lizenztexte der Fremdprogramme liegen im
- Ordner "3rd-Party-Licenses" im Programmordner.
+ Die Lizenz des Fremdprogramms liegt in diesem Ordner
+ ("Lizenz-Disclaimer"): smartmontools-LICENSE.txt, GPL-2.0.txt
 
 
 ============================================================
  DEUTSCH
 ============================================================
 
-S-IT SSD-Check (S-IT-SSDCheck.exe)
+S-IT SSD-Check (s-it-ssd-start.exe)
 
 Freeware - (c) 2026 Hans Udo Sattler, Sattler IT-Service,
 Greifenstein
@@ -24,23 +24,15 @@ Kostenlose Nutzung und Weitergabe des unveraenderten Pakets
 erlaubt. Der Quellcode ist nicht oeffentlich. Aenderungen und
 kommerzielle Nutzung sind nicht gestattet.
 
-VERWENDETE FREMDPROGRAMME
+VERWENDETES FREMDPROGRAMM
 -------------------------
-Beide werden unveraendert mitgeliefert und behalten ihre
-jeweilige Lizenz.
+Es wird unveraendert mitgeliefert und behaelt seine Lizenz.
 
   smartctl.exe (smartmontools)
       Liest die SMART-Werte der Laufwerke aus - die Grundlage
       jeder Bewertung.
       Lizenz:    GNU GPL v2
       Projekt:   www.smartmontools.org
-
-  7z.exe (7-Zip)
-      Erstellt die verschluesselten Diagnose-Dateien des
-      DIAG-Menues.
-      Teile des 7-Zip-Programms von Igor Pavlov.
-      Lizenz:    GNU LGPL
-      Projekt:   www.7-zip.org
 
 SPRACHPAKETE
 ------------
@@ -55,7 +47,7 @@ Pakete von Sattler IT-Service.
  ENGLISH
 ============================================================
 
-S-IT SSD-Check (S-IT-SSDCheck.exe)
+S-IT SSD-Check (s-it-ssd-start.exe)
 
 Freeware - (c) 2026 Hans Udo Sattler, Sattler IT-Service,
 Greifenstein, Germany
@@ -64,21 +56,15 @@ Free use and distribution of the unchanged package is
 permitted. The source code is not public. Modifications and
 commercial use are not allowed.
 
-THIRD-PARTY PROGRAMS USED
--------------------------
-Both are shipped unchanged and keep their respective licence.
+THIRD-PARTY PROGRAM USED
+------------------------
+It is shipped unchanged and keeps its licence.
 
   smartctl.exe (smartmontools)
       Reads the drives' SMART values - the basis of every
       rating.
       Licence:   GNU GPL v2
       Project:   www.smartmontools.org
-
-  7z.exe (7-Zip)
-      Creates the encrypted diagnostic files of the DIAG menu.
-      Parts of the 7-Zip program by Igor Pavlov.
-      Licence:   GNU LGPL
-      Project:   www.7-zip.org
 
 LANGUAGE PACKS
 --------------
@@ -93,7 +79,7 @@ Sattler IT-Service.
  NEDERLANDS
 ============================================================
 
-S-IT SSD-Check (S-IT-SSDCheck.exe)
+S-IT SSD-Check (s-it-ssd-start.exe)
 
 Freeware - (c) 2026 Hans Udo Sattler, Sattler IT-Service,
 Greifenstein, Duitsland
@@ -102,23 +88,15 @@ Gratis gebruik en verspreiding van het ongewijzigde pakket is
 toegestaan. De broncode is niet openbaar. Wijzigingen en
 commercieel gebruik zijn niet toegestaan.
 
-GEBRUIKTE PROGRAMMA'S VAN DERDEN
---------------------------------
-Beide worden ongewijzigd meegeleverd en behouden hun eigen
-licentie.
+GEBRUIKT PROGRAMMA VAN DERDEN
+-----------------------------
+Het wordt ongewijzigd meegeleverd en behoudt zijn licentie.
 
   smartctl.exe (smartmontools)
       Leest de SMART-waarden van de schijven uit - de basis
       van elke beoordeling.
       Licentie:  GNU GPL v2
       Project:   www.smartmontools.org
-
-  7z.exe (7-Zip)
-      Maakt de versleutelde diagnosebestanden van het
-      DIAG-menu.
-      Delen van het 7-Zip-programma van Igor Pavlov.
-      Licentie:  GNU LGPL
-      Project:   www.7-zip.org
 
 TAALPAKKETTEN
 -------------
