@@ -371,13 +371,35 @@
     footer a { color: var(--border); text-decoration: none; }
     footer a:hover { color: #fff; }
 
+    /* ── ERWÄHNUNGEN (wie LanScanner) ── */
+    .mentions-intro { font-size: 14px; color: var(--text); line-height: 1.6; margin: -4px 0 18px; }
+    .mentions-group { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase;
+                      letter-spacing: .06em; margin: 6px 0 10px; }
+    .mentions { display: flex; flex-direction: column; gap: 16px; margin-bottom: 26px; }
+    .mention-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 6px;
+      padding: 22px 24px; display: flex; align-items: center; gap: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .mention-icon { flex-shrink: 0; text-align: center; width: 88px; }
+    .mention-icon .em { font-size: 30px; line-height: 1; }
+    .mention-icon .sub { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.3; }
+    .mention-body { flex: 1; border-left: 3px solid var(--border); padding-left: 20px; }
+    .mention-body .name { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .mention-body .desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+    .mention-body a { display: inline-block; background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 4px; text-decoration: none; }
+    .mention-badge { display: inline-block; background: var(--green); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 4px; margin-left: 8px; vertical-align: middle; }
+
     @media (max-width: 640px) {
       .hero-inner { grid-template-columns: 1fr; }
       .gallery    { grid-template-columns: 1fr; }
       .header-inner { flex-direction: column; align-items: flex-start; }
       header { padding: 20px; }
       .hero  { padding: 0 20px 28px; }
+      .mention-card { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .mention-body { border-left: none; padding-left: 0; }
     }
+
   </style>
 </head>
 <body>
@@ -418,7 +440,7 @@
       <span class="btn-hint">Version 2.0 &middot; The download contains the setup and the program archive. Please unpack the zip completely and start <strong style="white-space:nowrap">S-IT-SSDCheck-Setup.exe</strong> &ndash; the setup installs the program or sets it up as a portable version, for example on a USB&nbsp;stick.</span>
     </div>
     <div class="hero-screenshot">
-      <img src="screenshots/screenshot-overview.png" alt="S-IT SSD-Check – overview with traffic-light result">
+      <img src="screenshots/screenshot-overview.png" alt="S-IT SSD-Check – drive overview with traffic light">
     </div>
   </div>
 </div>
@@ -712,40 +734,44 @@
   <div class="section-title">📸 Screenshots</div>
   <div class="gallery">
     <div class="gallery-item" onclick="openLightbox(this)">
-      <img src="screenshots/screenshot-overview.png" alt="Overview tab with traffic-light result">
-      <div class="gallery-caption">Overview: identity, condition and error counters side by side – the yellow digit opens an additional finding</div>
+      <img src="screenshots/screenshot-overview.png" alt="Drive overview with traffic light">
+      <div class="gallery-caption">Drive overview: all drives with traffic light, storage use and assigned drive letters</div>
     </div>
     <div class="gallery-item" onclick="openLightbox(this)">
-      <img src="screenshots/screenshot-zustand.png" alt="Condition &amp; advice with plain-language assessment">
-      <div class="gallery-caption">Condition &amp; advice: plain-language verdict with remaining life, amount written and forecast</div>
+      <img src="screenshots/screenshot-zustand.png" alt="Drive details with verdict and recommendation">
+      <div class="gallery-caption">Drive details: plain-language verdict with remaining life, forecast and recommendation</div>
     </div>
     <div class="gallery-item" onclick="openLightbox(this)">
-      <img src="screenshots/screenshot-details.png" alt="SMART details in full">
-      <div class="gallery-caption">SMART details: all values read, in full</div>
+      <img src="screenshots/screenshot-details.png" alt="SMART details in expert mode">
+      <div class="gallery-caption">SMART details (expert mode): every reported value with source, raw value and plain text</div>
     </div>
     <div class="gallery-item" onclick="openLightbox(this)">
-      <img src="screenshots/screenshot-echtheit.png" alt="Authenticity check with plausibility check">
-      <div class="gallery-caption">Authenticity: plausibility check of the SMART values – and what it cannot do</div>
+      <img src="screenshots/screenshot-echtheit.png" alt="Authenticity: size check with the finding capacity counterfeit">
+      <div class="gallery-caption">Authenticity: the size check finds a counterfeit USB stick – 1&nbsp;TB stated, 34&nbsp;GB usable</div>
     </div>
     <div class="gallery-item" onclick="openLightbox(this)">
-      <img src="screenshots/screenshot-speed.png" class="shot-speed" alt="Speed test with read and write values">
-      <div class="gallery-caption">Speed test: reading with and without cache, writing – each with an assessment</div>
+      <img src="screenshots/screenshot-speed.png" alt="Speed with read and write values">
+      <div class="gallery-caption">Speed: reading and writing with reference values for the connection</div>
     </div>
     <div class="gallery-item" onclick="openLightbox(this)">
-      <img src="screenshots/screenshot-einstellungen.png" alt="Settings menu with language, check and history">
-      <div class="gallery-caption">Settings: language, automatic speed test, DIAG menu and measurement history – each area with its own explanation</div>
+      <img src="screenshots/screenshot-einstellungen.png" alt="Settings with explanations">
+      <div class="gallery-caption">Settings: display, check, serial number, report and history – each item with its own explanation</div>
     </div>
     <div class="gallery-item" onclick="openLightbox(this)">
-      <img src="screenshots/screenshot-result.png" alt="DIAG menu for testers">
-      <div class="gallery-caption">DIAG menu: creates a diagnostic archive on request – hidden by default</div>
+      <img src="screenshots/screenshot-dunkel.png" alt="Drive overview in the dark view">
+      <div class="gallery-caption">Dark view: six colour schemes to choose from under “View”, from light to dark</div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="screenshots/screenshot-result.png" alt="DIAG page for testers">
+      <div class="gallery-caption">DIAG: compile diagnostic data for passing on – hidden by default</div>
     </div>
     <div class="gallery-item" onclick="openLightbox(this)">
       <img src="screenshots/screenshot-verlauf.png" alt="History tab with value list and chart">
       <div class="gallery-caption">History: verdict over all measurements, the values with their change – and the chart for the selected row</div>
     </div>
     <div class="gallery-item" onclick="openLightbox(this)">
-      <img src="screenshots/screenshot-report.png" alt="HTML report">
-      <div class="gallery-caption">HTML report: traffic-light colour, SMART values, assessment and disclaimer – ready to print</div>
+      <img src="screenshots/screenshot-report.png" alt="Full report as HTML">
+      <div class="gallery-caption">Full report: verdict, values, speed, authenticity and recommendation – ready to print as HTML or PDF</div>
     </div>
   </div>
 
@@ -838,6 +864,67 @@
     All earlier versions are listed in the complete
     <a href="S-IT-SSDCheck-ChangeLog.html" style="color:var(--blue)">change log</a> (in German).
   </p>
+
+  <!-- MENTIONS -->
+  <div class="section-title">🏆 Mentions &amp; reviews</div>
+  <p class="mentions-intro">S-IT SSD-Check has been presented on several well-known German IT and Windows platforms, listed in software directories and discussed by users in specialist forums. All linked pages are in German.</p>
+  <div class="mentions-group">Editorial reviews &amp; download portals</div>
+  <div class="mentions">
+    <div class="mention-card">
+      <div class="mention-icon"><div class="em">🏅</div><div class="sub">Editorial<br>test</div></div>
+      <div class="mention-body">
+        <div class="name">CHIP.de <span class="mention-badge">Rating: Good</span></div>
+        <div class="desc">Download tested by the CHIP editorial team, rated &ldquo;Gut&rdquo; (good) &ndash; more than 4,000 downloads.</div>
+        <a href="https://www.chip.de/download/system-tuning/s-it-ssd-check-gesundheits-check-up-fuer-ssds_3ef74c74-fce6-4cb0-9c65-f0812fc25642.html" target="_blank">→ To the CHIP download</a>
+      </div>
+    </div>
+    <div class="mention-card">
+      <div class="mention-icon"><div class="em">📦</div><div class="sub">Software<br>archive</div></div>
+      <div class="mention-body">
+        <div class="name">WinTotal.de</div>
+        <div class="desc">Software presentation and inclusion in the WinTotal software archive.</div>
+        <a href="https://www.wintotal.de/download/s-it-ssd-check/" target="_blank">→ To the WinTotal entry</a>
+      </div>
+    </div>
+    <div class="mention-card">
+      <div class="mention-icon"><div class="em">📦</div><div class="sub">Software<br>presentation</div></div>
+      <div class="mention-body">
+        <div class="name">WinFuture.de</div>
+        <div class="desc">Detailed software presentation with download.</div>
+        <a href="https://winfuture.de/download/product/4212/" target="_blank">→ To the WinFuture presentation</a>
+      </div>
+    </div>
+  </div>
+  <div class="mentions-group">Articles</div>
+  <div class="mentions">
+    <div class="mention-card">
+      <div class="mention-icon"><div class="em">📰</div><div class="sub">Trade<br>magazine</div></div>
+      <div class="mention-body">
+        <div class="name">IT-Administrator</div>
+        <div class="desc">Presented in the &ldquo;Tipps &amp; Tools&rdquo; section of the magazine for administrators: &ldquo;SSD-Zustand zentral auswerten&rdquo; (July 2026).</div>
+        <a href="https://www.it-administrator.de/s-it-ssd-check-smart-werte-auswerten" target="_blank">→ To the article</a>
+      </div>
+    </div>
+    <div class="mention-card">
+      <div class="mention-icon"><div class="em">📰</div><div class="sub">Article</div></div>
+      <div class="mention-body">
+        <div class="name">MSN Technik</div>
+        <div class="desc">Article &ldquo;Rote SSD-Ampel: Wer sie sieht, sollte sofort handeln&rdquo; (red SSD traffic light: if you see it, act at once).</div>
+        <a href="https://www.msn.com/de-de/technik/software/rote-ssd-ampel-wer-sie-sieht-sollte-sofort-handeln/ar-AA27NMOS" target="_blank">→ To the article</a>
+      </div>
+    </div>
+  </div>
+  <div class="mentions-group">Community &amp; specialist forums</div>
+  <div class="mentions">
+    <div class="mention-card">
+      <div class="mention-icon"><div class="em">💬</div><div class="sub">Article &amp;<br>community</div></div>
+      <div class="mention-body">
+        <div class="name">Deskmodder.de</div>
+        <div class="desc">Presentation of S-IT SSD-Check with an extensive community discussion and valuable user feedback.</div>
+        <a href="https://www.deskmodder.de/blog/2026/06/27/s-it-ssd-check-pruefen-ob-die-ssd-nvme-noch-in-ordnung-ist/" target="_blank">→ To the Deskmodder article</a>
+      </div>
+    </div>
+  </div>
 
   <!-- DONATION -->
   <div class="info-box" style="text-align:center">
