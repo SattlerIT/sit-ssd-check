@@ -15,7 +15,7 @@ drive cannot tell on their own:
 For your own PC and laptop and for external USB drives. Useful for
 second-hand and auction goods – with a printable report.
 
-![Drive overview](screenshots/screenshot-overview.png)
+![Drive overview](screenshots_en/screenshot-overview.png)
 
 ## Features
 
@@ -50,19 +50,19 @@ second-hand and auction goods – with a printable report.
 ## Screenshots
 
 ### Drive details
-![Drive details](screenshots/screenshot-zustand.png)
+![Drive details](screenshots_en/screenshot-zustand.png)
 
 ### Authenticity: the capacity check finds a counterfeit USB stick
-![Authenticity](screenshots/screenshot-echtheit.png)
+![Authenticity](screenshots_en/screenshot-echtheit.png)
 
 ### Measurement history
-![History](screenshots/screenshot-verlauf.png)
+![History](screenshots_en/screenshot-verlauf.png)
 
 ### Full report
-![Report](screenshots/screenshot-report.png)
+![Report](screenshots_en/screenshot-report.png)
 
 ### Dark view
-![Dark view](screenshots/screenshot-dunkel.png)
+![Dark view](screenshots_en/screenshot-dunkel.png)
 
 ## How the rating works
 
