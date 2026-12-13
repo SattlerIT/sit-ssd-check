@@ -47,15 +47,15 @@
 <body>
 <header>
   <h1>S-IT SSD-Check &ndash; ChangeLog</h1>
-  <p>Aktuell: Version 1.7.0 &nbsp;&bull;&nbsp;
+  <p>Aktuell: Version 2.0 &nbsp;&bull;&nbsp;
      © 2026 Hans Udo Sattler &nbsp;&bull;&nbsp; Sattler IT-Service, Greifenstein</p>
 </header>
 
 <div class="container">
 
   <div class="intro">
-      S-IT SSD-Check bewertet die Gesundheit von SSDs und Festplatten anhand 
-	  ihrer SMART-Werte &ndash; mit einer Ampel, die nur dann auf Rot springt, wenn 
+      S-IT SSD-Check bewertet den Zustand von SSDs, Festplatten und 
+	  USB-Datentr&auml;gern anhand der ausgelesenen Herstellerwerte &ndash; mit einer Ampel, die nur dann auf Rot springt, wenn 
 	  ein Defekt tats&auml;chlich belegt ist. <br>Vielen Dank an alle Nutzer f&uuml;r das wertvolle Feedback.
     <br>Ein besonderer Dank gilt den <strong>SSD-Testern</strong>, die mit ihren
 	  <strong>Diagnose-Dateien </strong>zur Weiterentwicklung beigetragen haben. 
@@ -72,12 +72,127 @@
     <span><span class="tag-user">Nutzer-Feedback</span> von Anwendern angeregt</span>
   </div>
 
-  <!-- v1.7.0 -->
+  <!-- v2.0 -->
   <div class="version-block">
     <div class="version-header current">
+      <div class="v-badge">v2.0</div>
+      <div class="v-date">Dezember 2026</div>
+      <div class="v-tag">Aktuell</div>
+    </div>
+
+    <div class="section">
+      <h3>Neue Oberfl&auml;che</h3>
+      <ul>
+        <li class="new"><span class="highlight">Seitenleiste statt Reiter.</span>
+            Links stehen Laufwerks&uuml;bersicht, Laufwerksdetails, Echtheit, Geschwindigkeit
+            und Verlauf. Die &Uuml;bersicht zeigt alle Laufwerke mit Ampel, die Belegung des
+            Speichers und die vergebenen Laufwerksbuchstaben.</li>
+        <li class="new"><span class="highlight">Alle Laufwerke werden beim Start gepr&uuml;ft.</span>
+            Gelesen werden nur die Werte, die im Laufwerk w&auml;hrend der Benutzung aufgezeichnet
+            werden; ver&auml;ndert wird dabei nichts. Unter &bdquo;Einstellungen&ldquo; abschaltbar.</li>
+        <li>Laufwerksdetails mit Urteil in Klartext, Restlebensdauer, Prognose und Empfehlung;
+            zu jedem Wert eine Erl&auml;uterung hinter dem &#9432;.</li>
+        <li>Sechs Farbschemata unter &bdquo;Ansicht&ldquo;, von hell bis dunkel.</li>
+        <li>Expertenmodus: SMART-Details und Rohwerte mit der Herkunft jedes Werts, auf Wunsch
+            eingeblendet. Am Urteil &auml;ndert er nichts.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Echtheit &ndash; zwei Pr&uuml;fungen</h3>
+      <ul>
+        <li class="new"><span class="highlight">Gr&ouml;&szlig;enpr&uuml;fung.</span>
+            Gef&auml;lschte Sticks und SSDs melden mehr Speicher, als sie haben; die Dateien
+            verschwinden sp&auml;ter oder kommen besch&auml;digt zur&uuml;ck. Die Pr&uuml;fung schreibt an
+            500 &uuml;ber den ganzen Datentr&auml;ger verteilten Stellen und liest zur&uuml;ck. Ein
+            gef&auml;lschter Datentr&auml;ger wird als solcher ausgewiesen, mit der tats&auml;chlich
+            nutzbaren Gr&ouml;&szlig;e. Die vorhandenen Daten werden vorher gesichert und danach
+            zur&uuml;ckgeschrieben.</li>
+        <li><span class="highlight">Plausibilit&auml;tspr&uuml;fung erweitert.</span>
+            Wie bisher wird gepr&uuml;ft, ob Laufzeit, Verschlei&szlig; und Schreibmenge zueinander
+            passen. Liegen fr&uuml;here Messungen im Verlauf vor, f&auml;llt zus&auml;tzlich ein Z&auml;hler
+            auf, der kleiner geworden ist.</li>
+        <li class="note">System- und Startlaufwerk sind von der Gr&ouml;&szlig;enpr&uuml;fung
+            ausgenommen; sie werden nicht angefasst.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Geschwindigkeit</h3>
+      <ul>
+        <li><span class="highlight">Eingeordnet nach Anschluss.</span>
+            Lesen und Schreiben stehen neben den Richtwerten f&uuml;r den Anschluss, an dem das
+            Laufwerk h&auml;ngt &ndash; ein USB-Stick wird nicht mit einer NVMe-SSD verglichen.</li>
+        <li>Der Wert &bdquo;Lesen mit Cache&ldquo; steht getrennt und flie&szlig;t in keine Bewertung
+            ein: Er stammt aus dem Arbeitsspeicher, nicht vom Laufwerk.</li>
+        <li>Bei Sticks ohne freien Platz wird nur gelesen.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Verlauf &amp; Bestand</h3>
+      <ul>
+        <li class="new"><span class="highlight">Bestand.</span>
+            Eingelesene Berichte und Diagnose-Archive werden ihrem Laufwerk zugeordnet und mit
+            einem Klick in den Verlauf &uuml;bernommen &ndash; auch f&uuml;r Laufwerke, die gerade nicht
+            angeschlossen sind.</li>
+        <li>Der Verlauf zeigt oben ein Urteil &uuml;ber alle Messungen, darunter die Werte mit ihrer
+            Ver&auml;nderung und das Diagramm zur angeklickten Zeile.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Bericht</h3>
+      <ul>
+        <li class="new"><span class="highlight">Kurz- und Vollbericht.</span>
+            Der Kurzbericht fasst Urteil, Empfehlung und die Ergebnisse der Echtheitspr&uuml;fungen
+            auf einem Blatt A4 zusammen. Die einzelnen Werte, die Messungen und ihre
+            Erl&auml;uterungen stehen im Vollbericht.</li>
+        <li class="new"><span class="highlight">Pr&uuml;fnummer.</span>
+            Sie wird aus Modell und Seriennummer errechnet und ist f&uuml;r dasselbe Laufwerk immer
+            dieselbe; die Seriennummer l&auml;sst sich daraus nicht zur&uuml;ckrechnen. Die Seriennummer
+            selbst steht nur im Bericht, wenn sie unter &bdquo;Einstellungen&ldquo; eingeschaltet ist.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Sprachen &amp; Dokumentation</h3>
+      <ul>
+        <li class="new"><span class="highlight">Neun Sprachen</span> f&uuml;r Oberfl&auml;che, Bericht
+            und Hilfe: Deutsch, Englisch, Niederl&auml;ndisch, Franz&ouml;sisch, Spanisch, Italienisch,
+            Polnisch, Kroatisch und Tschechisch.</li>
+        <li class="new">Handbuch als PDF auf Deutsch und Englisch.</li>
+        <li>Die Hilfe ist neu geschrieben und folgt dem Aufbau der neuen Oberfl&auml;che.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>DIAG</h3>
+      <ul>
+        <li>Diagnosedaten entstehen als eine ZIP-Datei &ndash; f&uuml;r ein Laufwerk oder f&uuml;r alle,
+            auf Wunsch auch als lesbare Klartext-Fassung. In keiner Datei steht eine Seriennummer,
+            nur die Pr&uuml;fnummer.</li>
+        <li class="note">Die Seite &bdquo;DIAG&ldquo; ist standardm&auml;&szlig;ig ausgeblendet und wird unter
+            &bdquo;Einstellungen&ldquo; eingeschaltet. Automatisch wird nichts erstellt oder versendet.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Installation</h3>
+      <ul>
+        <li class="new"><span class="highlight">Ein Setup f&uuml;r beides:</span> feste Installation
+            oder portable Einrichtung, zum Beispiel auf einem USB-Stick. Ein Deinstaller liegt bei.</li>
+        <li>Ein Update von 1.x &uuml;bernimmt Einstellungen, Messungsverlauf und Diagnose-Dateien.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- v1.7.0 -->
+  <div class="version-block">
+    <div class="version-header older">
       <div class="v-badge">v1.7.0</div>
       <div class="v-date">August 2026</div>
-      <div class="v-tag">Aktuell</div>
+      <div class="v-tag older">Vorversion</div>
     </div>
 
     <div class="section">
