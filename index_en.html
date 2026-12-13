@@ -312,6 +312,17 @@
       margin-bottom: 32px;
       color: #1A5276;
     }
+    .ok-box {
+      background: #EAFAF1;
+      border-left: 4px solid var(--green);
+      border-radius: 0 4px 4px 0;
+      padding: 14px 18px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+      color: #1E7E45;
+    }
+    .hash { font-family: Consolas, 'Courier New', monospace; font-size: 12.5px; word-break: break-all; background: rgba(255,255,255,.6); padding: 2px 6px; border-radius: 3px; }
     .warn-box {
       background: #FEF9E7;
       border-left: 4px solid var(--yellow);
@@ -839,6 +850,13 @@
     All files provided come directly from <strong>Sattler IT-Service</strong> and are published
     only via the official GitHub page. <strong>Tip:</strong> After it has been allowed once, the tool
     usually runs without further warnings.
+  </div>
+
+  <div class="ok-box">
+    <strong>How to recognise the genuine file:</strong> Download the program only from this page or from the <a href="https://github.com/SattlerIT/sit-ssd-check/releases" style="color:inherit">release section on GitHub</a>. The file <strong>sit-ssdcheck_latest.zip</strong> has the checksum (SHA-256):<br>
+    <span class="hash">7644623bae4c5dc51b4d0eedec82f7f7e0d3f4d90067785482d04c7b25574e90</span><br>
+    To check it, open PowerShell in the folder where the file is located: <span class="hash">Get-FileHash .\sit-ssdcheck_latest.zip</span><br>
+    If the value matches, the file is unchanged.
   </div>
 
   <!-- CHANGELOG -->

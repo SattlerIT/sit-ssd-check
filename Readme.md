@@ -94,6 +94,14 @@ described on the page
 
 Unpack the zip completely and start `S-IT-SSDCheck-Setup.exe`.
 
+Checksum (SHA-256) of `sit-ssdcheck_latest.zip`:
+
+```
+7644623bae4c5dc51b4d0eedec82f7f7e0d3f4d90067785482d04c7b25574e90
+```
+
+To check it in PowerShell, in the folder of the file: `Get-FileHash .\sit-ssdcheck_latest.zip`
+
 ## Third Party Components
 
 This software includes the following open-source program, redistributed
