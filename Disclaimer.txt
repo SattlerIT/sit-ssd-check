@@ -1,11 +1,17 @@
-============================================================
+﻿============================================================
  S-IT SSD-Check - Haftungsausschluss / Disclaimer
  (c) 2026 Sattler IT-Service, Greifenstein - Hans Udo Sattler
 ============================================================
 
- DEUTSCH .......... Zeile   15
- ENGLISH .......... Zeile   85
- NEDERLANDS ....... Zeile  151
+ DEUTSCH .......... Zeile   21
+ ENGLISH .......... Zeile  106
+ NEDERLANDS ....... Zeile  182
+ FRANÇAIS ......... Zeile  266
+ ESPAÑOL .......... Zeile  353
+ ITALIANO ......... Zeile  439
+ POLSKI ........... Zeile  524
+ HRVATSKI ......... Zeile  602
+ ČEŠTINA .......... Zeile  678
 
  Kontakt:       tool-entwicklung@sattler-it.de
  Projektseite:  https://sattlerit.github.io/sit-ssd-check/
@@ -21,12 +27,16 @@ S-IT SSD-Check ist ein kostenloses Diagnose-Werkzeug. Die
 angezeigten Bewertungen werden automatisch aus den SMART-Werten
 des Laufwerks berechnet:
 
-  bei SSDs   "Sehr gut", "Gut", "Noch gut", "Vorsicht",
-             "Tauschen!" bzw. "DEFEKT - SOFORT TAUSCHEN!"
+  bei SSDs   "Sehr gut", "Gut", "Noch gut", "Unauffaellig",
+             "Vorsicht", "Tauschen!" bzw.
+             "DEFEKT - SOFORT TAUSCHEN!"
   bei HDDs   "SMART o.k.", "SMART o.k. - beobachten",
              "Fehler - pruefen"
-  sowie      "Keine Daten", wenn das Laufwerk keine SMART-Werte
-             herausgibt
+  sowie      "Keine Daten" bzw.
+             "Keine Zustandsbewertung moeglich", wenn keine
+             SMART-Werte gemeldet werden, und "Gefaelscht", wenn
+             die Groessenpruefung eine falsche Kapazitaet
+             nachweist
 
 Diese Werte sind herstellerspezifisch benannt und skaliert und
 koennen unvollstaendig oder fehlerhaft gemeldet werden - eine
@@ -37,7 +47,8 @@ Fehleinschaetzung ist deshalb nie ganz auszuschliessen.
    Momentaufnahme zum Zeitpunkt der Pruefung. Sie sind keine
    Zusicherung ueber den tatsaechlichen Zustand oder die
    verbleibende Lebensdauer eines Laufwerks und ersetzen weder
-   eine fachliche Pruefung noch eine professionelle Datenrettung.
+   eine fachliche Pruefung noch eine professionelle
+   Datenrettung.
 
 2. Keine Ausfallgarantie
    Ein Laufwerk kann trotz guter Bewertung jederzeit und ohne
@@ -46,15 +57,16 @@ Fehleinschaetzung ist deshalb nie ganz auszuschliessen.
 
 3. Nutzung auf eigene Verantwortung
    Die Verwendung des Tools und seiner Ergebnisse erfolgt auf
-   eigene Verantwortung. Fuer Entscheidungen (z. B. Kauf, Verkauf,
-   Weiternutzung oder Austausch eines Laufwerks), die auf Basis
-   der Bewertung getroffen werden, wird keine Verantwortung
-   uebernommen.
+   eigene Verantwortung. Fuer Entscheidungen (z. B. Kauf,
+   Verkauf, Weiternutzung oder Austausch eines Laufwerks), die
+   auf Basis der Bewertung getroffen werden, wird keine
+   Verantwortung uebernommen.
 
 4. Haftungsausschluss
-   Eine Haftung fuer Schaeden, Datenverluste oder Vermoegens-
-   schaeden, die aus der Nutzung des Tools oder seiner Ergebnisse
-   entstehen, ist - soweit gesetzlich zulaessig - ausgeschlossen.
+   Eine Haftung fuer Schaeden, Datenverluste oder
+   Vermoegensschaeden, die aus der Nutzung des Tools oder seiner
+   Ergebnisse entstehen, ist - soweit gesetzlich zulaessig -
+   ausgeschlossen.
 
 5. Backups bleiben unerlaesslich
    Erstellen Sie unabhaengig vom Pruefergebnis regelmaessig
@@ -72,9 +84,18 @@ Fehleinschaetzung ist deshalb nie ganz auszuschliessen.
      - Sicherungen dieses Verlaufs im Verzeichnis "_Backups"
        neben den Programmen.
      - Berichte und DIAG-Dateien nur dort, wo Sie sie speichern.
-   Loeschen genuegt: Verzeichnis oder einzelne Dateien entfernen.
-   In DIAG-Dateien, die Sie uns einsenden, wird die Seriennummer
-   entfernt.
+   Loeschen genuegt: Verzeichnis oder einzelne Dateien
+   entfernen. In DIAG-Dateien, die Sie uns einsenden, wird die
+   Seriennummer entfernt.
+
+7. Die Groessenpruefung schreibt auf den Datentraeger
+   Die Groessenpruefung (Seite "Echtheit") schreibt Testdaten an
+   verteilte Stellen des Datentraegers. Die Daten an diesen
+   Stellen werden vorher gesichert und danach
+   zurueckgeschrieben. Auf einem Datentraeger mit gefaelschter
+   Kapazitaet koennen vorhandene Daten jedoch bereits
+   beschaedigt sein. Sichern Sie wichtige Daten vor der
+   Pruefung.
 
 ------------------------------------------------------------
 Wie das Tool zu seinem Urteil kommt, ist in der Hilfe-Datei
@@ -90,15 +111,18 @@ All information without guarantee. Errors excepted.
 S-IT SSD-Check is a free diagnostic tool. The ratings shown are
 calculated automatically from the drive's SMART values:
 
-  for SSDs   "Very good", "Good", "Still good", "Caution",
-             "Replace!" or "DEFECTIVE - REPLACE IMMEDIATELY!"
+  for SSDs   "Very good", "Good", "Still good", "Unremarkable",
+             "Caution", "Replace!" or
+             "DEFECTIVE - REPLACE IMMEDIATELY!"
   for HDDs   "SMART o.k.", "SMART o.k. - watch",
              "Errors - check"
-  and        "No data" if the drive supplies no SMART values
+  and        "No data" or "No condition assessment possible" if
+             no SMART values are reported, and "Counterfeit" if
+             the capacity test proves a false capacity
 
 These values are named and scaled differently by each
-manufacturer and may be reported incompletely or incorrectly -
-a misjudgement can therefore never be entirely ruled out.
+manufacturer and may be reported incompletely or incorrectly - a
+misjudgement can therefore never be entirely ruled out.
 
 1. Non-binding estimate
    The results are non-binding indications and a snapshot at the
@@ -142,6 +166,13 @@ a misjudgement can therefore never be entirely ruled out.
    Deleting is enough: remove the folder or single files. In
    DIAG files you send to us, the serial number is removed.
 
+7. The capacity test writes to the drive
+   The capacity test (page "Authenticity") writes test data to
+   distributed locations on the drive. The data at these
+   locations is saved beforehand and written back afterwards. On
+   a drive with counterfeit capacity, however, existing data may
+   already be damaged. Back up important data before the test.
+
 ------------------------------------------------------------
 How the tool arrives at its verdict is disclosed in the help
 file (S-IT-SSD-Check-Help.html, section 4).
@@ -157,12 +188,15 @@ S-IT SSD-Check is een gratis diagnoseprogramma. De getoonde
 beoordelingen worden automatisch berekend uit de SMART-waarden
 van de schijf:
 
-  bij SSD's  "Zeer goed", "Goed", "Nog goed", "Voorzichtig",
-             "Vervangen!" of "DEFECT - ONMIDDELLIJK VERVANGEN!"
+  bij SSD's  "Zeer goed", "Goed", "Nog goed", "Niet opvallend",
+             "Voorzichtig", "Vervangen!" of
+             "DEFECT - ONMIDDELLIJK VERVANGEN!"
   bij HDD's  "SMART o.k.", "SMART o.k. - in de gaten houden",
              "Fouten - controleren"
-  en         "Geen gegevens", als de schijf geen SMART-waarden
-             levert
+  en         "Geen gegevens" of
+             "Geen toestandsbeoordeling mogelijk", als er geen
+             SMART-waarden worden gemeld, en "Vervalst", als de
+             capaciteitstest een onjuiste capaciteit aantoont
 
 Deze waarden worden door elke fabrikant anders benoemd en
 geschaald en kunnen onvolledig of foutief worden gemeld - een
@@ -176,9 +210,9 @@ verkeerde inschatting is daarom nooit helemaal uit te sluiten.
    onderzoek noch professionele gegevensredding.
 
 2. Geen uitvalgarantie
-   Een schijf kan ondanks een goede beoordeling op elk moment
-   en zonder waarschuwing uitvallen. Omgekeerd kan een als
-   kritiek beoordeelde schijf nog lang foutloos werken.
+   Een schijf kan ondanks een goede beoordeling op elk moment en
+   zonder waarschuwing uitvallen. Omgekeerd kan een als kritiek
+   beoordeelde schijf nog lang foutloos werken.
 
 3. Gebruik op eigen verantwoordelijkheid
    Het gebruik van het programma en de resultaten is op eigen
@@ -206,16 +240,512 @@ verkeerde inschatting is daarom nooit helemaal uit te sluiten.
        submap "S-IT-Verlauf". Dat bevat kerngetallen, de datum
        en het SERIENUMMER van de schijf - alleen dat wijst een
        meting ondubbelzinnig aan hetzelfde apparaat toe.
-     - Reservekopieen van deze geschiedenis in de map
-       "_Backups" naast de programma's.
+     - Reservekopieen van deze geschiedenis in de map "_Backups"
+       naast de programma's.
      - Rapporten en DIAG-bestanden alleen daar waar u ze
        opslaat.
    Wissen volstaat: verwijder de map of losse bestanden. In
    DIAG-bestanden die u ons toestuurt, wordt het serienummer
    verwijderd.
 
+7. De capaciteitstest schrijft naar de gegevensdrager
+   De capaciteitstest (pagina "Echtheid") schrijft testgegevens
+   naar verspreide plaatsen op de gegevensdrager. De gegevens op
+   deze plaatsen worden vooraf veiliggesteld en daarna
+   teruggeschreven. Op een gegevensdrager met vervalste
+   capaciteit kunnen bestaande gegevens echter al beschadigd
+   zijn. Maak voorafgaand aan de test een back-up van
+   belangrijke gegevens.
+
 ------------------------------------------------------------
 Hoe het programma tot zijn oordeel komt, staat in het
-helpbestand (S-IT-SSD-Check-Help.html, hoofdstuk 4).
+helpbestand (S-IT-SSD-Check-Help-nl.html, hoofdstuk 4).
+
+
+============================================================
+ FRANÇAIS
+============================================================
+
+Toutes les indications sont sans garantie. Sous réserve d'erreurs.
+
+S-IT SSD-Check est un outil de diagnostic gratuit. Les
+évaluations affichées sont calculées automatiquement à partir
+des valeurs SMART du lecteur :
+
+  SSD        "Très bon", "Bon", "Encore bon", "Rien à signaler",
+             "Prudence", "À remplacer !" ou
+             "DÉFECTUEUX - À REMPLACER IMMÉDIATEMENT !"
+  HDD        "SMART o.k.", "SMART o.k. - à surveiller",
+             "Erreurs - à vérifier"
+  ainsi que  "Pas de données" ou
+             "Évaluation de l'état impossible" si aucune valeur
+             SMART n'est transmise, et "Contrefait" si le
+             contrôle de capacité prouve une capacité fausse
+
+Chaque fabricant nomme et met à l'échelle ces valeurs
+différemment, et elles peuvent être transmises de manière
+incomplète ou erronée - une erreur d'appréciation ne peut donc
+jamais être totalement exclue.
+
+1. Estimation sans engagement
+   Les résultats sont des indications sans engagement et un
+   instantané au moment du contrôle. Ils ne constituent aucune
+   garantie quant à l'état réel ou à la durée de vie restante
+   d'un lecteur et ne remplacent ni un examen professionnel ni
+   une récupération de données professionnelle.
+
+2. Aucune garantie de fonctionnement
+   Un lecteur peut tomber en panne à tout moment et sans
+   avertissement malgré une bonne évaluation. De même, un
+   lecteur jugé critique peut encore fonctionner longtemps sans
+   erreur.
+
+3. Utilisation sous votre propre responsabilité
+   L'utilisation de l'outil et de ses résultats se fait sous
+   votre propre responsabilité. Aucune responsabilité n'est
+   assumée pour les décisions (p. ex. achat, vente, poursuite de
+   l'utilisation ou remplacement d'un lecteur) prises sur la
+   base de l'évaluation.
+
+4. Exclusion de responsabilité
+   Toute responsabilité pour des dommages, des pertes de données
+   ou des préjudices financiers résultant de l'utilisation de
+   l'outil ou de ses résultats est exclue dans la mesure permise
+   par la loi.
+
+5. Les sauvegardes restent indispensables
+   Indépendamment du résultat du contrôle, faites régulièrement
+   des copies de sauvegarde de vos données. Aucun outil de
+   diagnostic ne peut empêcher la panne soudaine d'un support de
+   données.
+
+6. Quelles données le programme enregistre
+   Le programme n'envoie rien et ne se connecte à aucun serveur.
+   Tout reste sur votre ordinateur :
+     - Historique des mesures : si l'enregistrement est utilisé,
+       le programme crée un fichier par lecteur dans le
+       sous-dossier "S-IT-Verlauf". Il contient des indicateurs,
+       la date et le NUMÉRO DE SÉRIE du lecteur - lui seul
+       permet d'attribuer sans ambiguïté une mesure au même
+       appareil.
+     - Les sauvegardes de cet historique dans le dossier
+       "_Backups" à côté des programmes.
+     - Les rapports et fichiers DIAG uniquement là où vous les
+       enregistrez.
+   Il suffit de supprimer : retirez le dossier ou des fichiers
+   isolés. Dans les fichiers DIAG que vous nous envoyez, le
+   numéro de série est supprimé.
+
+7. Le contrôle de capacité écrit sur le support de données
+   Le contrôle de capacité (page "Authenticité") écrit des
+   données de test à des emplacements répartis sur le support.
+   Les données à ces emplacements sont sauvegardées au préalable
+   puis réécrites. Sur un support à capacité contrefaite, des
+   données existantes peuvent toutefois déjà être endommagées.
+   Sauvegardez les données importantes avant le contrôle.
+
+------------------------------------------------------------
+La manière dont l'outil parvient à son verdict est expliquée
+dans le fichier d'aide (S-IT-SSD-Check-Help-fr.html, section 4).
+
+
+============================================================
+ ESPAÑOL
+============================================================
+
+Toda la información sin garantía. Salvo error.
+
+S-IT SSD-Check es una herramienta de diagnóstico gratuita. Las
+valoraciones mostradas se calculan automáticamente a partir de
+los valores SMART de la unidad:
+
+  en SSD     "Muy bien", "Bien", "Aún bien", "Sin anomalías",
+             "Precaución", "¡Sustituir!" o
+             "DEFECTUOSA - ¡SUSTITUIR DE INMEDIATO!"
+  en HDD     "SMART o.k.", "SMART o.k. - vigilar",
+             "Errores - comprobar"
+  además     "Sin datos" o "No es posible valorar el estado" si
+             no se comunican valores SMART, y "Falsificada" si
+             la comprobación de capacidad demuestra una
+             capacidad falsa
+
+Cada fabricante denomina y escala estos valores de forma
+distinta, y pueden comunicarse de forma incompleta o errónea;
+por ello nunca puede descartarse del todo una valoración
+equivocada.
+
+1. Estimación sin compromiso
+   Los resultados son indicaciones sin compromiso y una
+   instantánea en el momento de la comprobación. No constituyen
+   ninguna garantía sobre el estado real ni sobre la vida útil
+   restante de una unidad, y no sustituyen ni un examen
+   profesional ni una recuperación de datos profesional.
+
+2. Sin garantía de funcionamiento
+   Una unidad puede fallar en cualquier momento y sin previo
+   aviso pese a una buena valoración. Del mismo modo, una unidad
+   valorada como crítica puede seguir funcionando sin errores
+   durante mucho tiempo.
+
+3. Uso bajo su propia responsabilidad
+   El uso de la herramienta y de sus resultados se realiza bajo
+   su propia responsabilidad. No se asume ninguna
+   responsabilidad por las decisiones (p. ej. compra, venta, uso
+   continuado o sustitución de una unidad) que se tomen en base
+   a la valoración.
+
+4. Exclusión de responsabilidad
+   Queda excluida, en la medida en que la ley lo permita, toda
+   responsabilidad por daños, pérdidas de datos o perjuicios
+   económicos derivados del uso de la herramienta o de sus
+   resultados.
+
+5. Las copias de seguridad siguen siendo imprescindibles
+   Independientemente del resultado de la comprobación, haga
+   copias de seguridad de sus datos con regularidad. Ninguna
+   herramienta de diagnóstico puede evitar el fallo repentino de
+   un soporte de datos.
+
+6. Qué datos guarda el programa
+   El programa no envía nada y no se conecta a ningún servidor.
+   Todo permanece en su ordenador:
+     - Historial de mediciones: si se utiliza el registro, el
+       programa crea un archivo por unidad en la subcarpeta
+       "S-IT-Verlauf". Contiene indicadores, la fecha y el
+       NÚMERO DE SERIE de la unidad: solo este asigna una
+       medición de forma inequívoca al mismo dispositivo.
+     - Copias de seguridad de este historial en la carpeta
+       "_Backups", junto a los programas.
+     - Informes y archivos DIAG solo donde usted los guarde.
+   Basta con borrar: elimine la carpeta o archivos sueltos. En
+   los archivos DIAG que nos envíe se elimina el número de
+   serie.
+
+7. La comprobación de capacidad escribe en el soporte de datos
+   La comprobación de capacidad (página "Autenticidad") escribe
+   datos de prueba en puntos repartidos por el soporte. Los
+   datos de esos puntos se guardan antes y se vuelven a escribir
+   después. Sin embargo, en un soporte con capacidad falsificada
+   los datos existentes pueden estar ya dañados. Haga una copia
+   de seguridad de los datos importantes antes de la
+   comprobación.
+
+------------------------------------------------------------
+Cómo llega la herramienta a su valoración se explica en el
+archivo de ayuda (S-IT-SSD-Check-Help-es.html, apartado 4).
+
+
+============================================================
+ ITALIANO
+============================================================
+
+Tutte le indicazioni senza garanzia. Salvo errori.
+
+S-IT SSD-Check è uno strumento di diagnosi gratuito. Le
+valutazioni visualizzate vengono calcolate automaticamente dai
+valori SMART dell'unità:
+
+  SSD        "Ottimo", "Buono", "Ancora buono",
+             "Nulla da segnalare", "Attenzione", "Sostituire!" o
+             "DIFETTOSA - SOSTITUIRE SUBITO!"
+  HDD        "SMART o.k.", "SMART o.k. - da tenere d'occhio",
+             "Errori - verificare"
+  inoltre    "Nessun dato" o
+             "Valutazione dello stato non possibile" se non
+             vengono comunicati valori SMART, e "Contraffatta"
+             se la verifica della capacità dimostra una capacità
+             falsa
+
+Ogni produttore denomina e scala questi valori in modo diverso,
+e possono essere comunicati in modo incompleto o errato; per
+questo non si può mai escludere del tutto una valutazione
+sbagliata.
+
+1. Stima non vincolante
+   I risultati sono indicazioni non vincolanti e un'istantanea
+   al momento della verifica. Non costituiscono alcuna garanzia
+   sullo stato effettivo o sulla durata residua di un'unità e
+   non sostituiscono né un esame professionale né un recupero
+   dati professionale.
+
+2. Nessuna garanzia di funzionamento
+   Un'unità può guastarsi in qualsiasi momento e senza preavviso
+   nonostante una buona valutazione. Allo stesso modo, un'unità
+   valutata come critica può continuare a funzionare a lungo
+   senza errori.
+
+3. Uso sotto la propria responsabilità
+   L'uso dello strumento e dei suoi risultati avviene sotto la
+   propria responsabilità. Non si assume alcuna responsabilità
+   per decisioni (ad es. acquisto, vendita, ulteriore utilizzo o
+   sostituzione di un'unità) prese sulla base della valutazione.
+
+4. Esclusione di responsabilità
+   È esclusa, nei limiti consentiti dalla legge, qualsiasi
+   responsabilità per danni, perdite di dati o danni
+   patrimoniali derivanti dall'uso dello strumento o dei suoi
+   risultati.
+
+5. I backup restano indispensabili
+   Indipendentemente dal risultato della verifica, eseguite
+   regolarmente copie di sicurezza dei vostri dati. Nessuno
+   strumento di diagnosi può impedire il guasto improvviso di un
+   supporto dati.
+
+6. Quali dati salva il programma
+   Il programma non invia nulla e non si collega ad alcun
+   server. Tutto resta sul vostro computer:
+     - Cronologia delle misurazioni: se la registrazione è
+       attiva, il programma crea un file per ogni unità nella
+       sottocartella "S-IT-Verlauf". Contiene indicatori, la
+       data e il NUMERO DI SERIE dell'unità: solo questo
+       attribuisce una misurazione con certezza allo stesso
+       dispositivo.
+     - Copie di sicurezza di questa cronologia nella cartella
+       "_Backups" accanto ai programmi.
+     - Rapporti e file DIAG solo dove li salvate.
+   Basta cancellare: rimuovete la cartella o singoli file. Nei
+   file DIAG che ci inviate, il numero di serie viene rimosso.
+
+7. La verifica della capacità scrive sul supporto dati
+   La verifica della capacità (pagina "Autenticità") scrive dati
+   di prova in punti distribuiti sul supporto. I dati presenti
+   in questi punti vengono salvati prima e riscritti dopo. Su un
+   supporto con capacità contraffatta, tuttavia, i dati
+   esistenti possono essere già danneggiati. Salvate i dati
+   importanti prima della verifica.
+
+------------------------------------------------------------
+Il modo in cui lo strumento arriva al suo giudizio è spiegato
+nel file di aiuto (S-IT-SSD-Check-Help-it.html, sezione 4).
+
+
+============================================================
+ POLSKI
+============================================================
+
+Wszystkie informacje bez gwarancji. Pomyłki zastrzeżone.
+
+S-IT SSD-Check jest bezpłatnym narzędziem diagnostycznym.
+Wyświetlane oceny są obliczane automatycznie na podstawie
+wartości SMART dysku:
+
+  dla SSD    "Bardzo dobry", "Dobry", "Jeszcze dobry",
+             "Bez zastrzeżeń", "Ostrożnie", "Wymienić!" lub
+             "USZKODZONY - NATYCHMIAST WYMIENIĆ!"
+  dla HDD    "SMART o.k.", "SMART o.k. - obserwować",
+             "Błędy - sprawdzić"
+  oraz       "Brak danych" lub "Ocena stanu niemożliwa", gdy nie
+             są zgłaszane żadne wartości SMART, a także
+             "Podrobiony", gdy kontrola pojemności wykaże
+             fałszywą pojemność
+
+Każdy producent nazywa i skaluje te wartości inaczej, a mogą one
+być zgłaszane niekompletnie lub błędnie - dlatego błędnej oceny
+nigdy nie można całkowicie wykluczyć.
+
+1. Niewiążąca ocena
+   Wyniki są niewiążącymi wskazówkami i obrazem stanu w chwili
+   sprawdzenia. Nie stanowią zapewnienia co do rzeczywistego
+   stanu ani pozostałej żywotności dysku i nie zastępują ani
+   fachowego badania, ani profesjonalnego odzyskiwania danych.
+
+2. Brak gwarancji bezawaryjności
+   Dysk może ulec awarii w dowolnym momencie i bez ostrzeżenia
+   mimo dobrej oceny. Tak samo dysk oceniony krytycznie może
+   jeszcze długo działać bez błędów.
+
+3. Używanie na własną odpowiedzialność
+   Korzystanie z narzędzia i jego wyników odbywa się na własną
+   odpowiedzialność. Nie ponosimy odpowiedzialności za decyzje
+   (np. zakup, sprzedaż, dalsze używanie lub wymiana dysku)
+   podjęte na podstawie oceny.
+
+4. Wyłączenie odpowiedzialności
+   Odpowiedzialność za szkody, utratę danych lub szkody
+   majątkowe wynikające z korzystania z narzędzia lub jego
+   wyników jest wyłączona w zakresie dopuszczalnym przez prawo.
+
+5. Kopie zapasowe pozostają niezbędne
+   Niezależnie od wyniku sprawdzenia należy regularnie wykonywać
+   kopie zapasowe danych. Żadne narzędzie diagnostyczne nie
+   zapobiegnie nagłej awarii nośnika danych.
+
+6. Jakie dane zapisuje program
+   Program niczego nie wysyła i nie łączy się z żadnym serwerem.
+   Wszystko pozostaje na komputerze użytkownika:
+     - Historia pomiarów: jeśli rejestracja jest używana,
+       program tworzy dla każdego dysku plik w podfolderze
+       "S-IT-Verlauf". Zawiera on wskaźniki, datę i NUMER
+       SERYJNY dysku - tylko on jednoznacznie przypisuje pomiar
+       do tego samego urządzenia.
+     - Kopie zapasowe tej historii w folderze "_Backups" obok
+       programów.
+     - Raporty i pliki DIAG tylko tam, gdzie zostaną zapisane.
+   Wystarczy usunąć folder lub pojedyncze pliki. W plikach DIAG
+   przesyłanych do nas numer seryjny jest usuwany.
+
+7. Kontrola pojemności zapisuje dane na nośniku
+   Kontrola pojemności (strona "Autentyczność") zapisuje dane
+   testowe w rozproszonych miejscach nośnika. Dane z tych miejsc
+   są wcześniej zabezpieczane, a potem zapisywane z powrotem. Na
+   nośniku z podrobioną pojemnością istniejące dane mogą jednak
+   być już uszkodzone. Przed kontrolą należy wykonać kopię
+   zapasową ważnych danych.
+
+------------------------------------------------------------
+Sposób, w jaki narzędzie dochodzi do swojej oceny, opisano w
+pliku pomocy (S-IT-SSD-Check-Help-pl.html, rozdział 4).
+
+
+============================================================
+ HRVATSKI
+============================================================
+
+Svi podaci bez jamstva. Pogreške su moguće.
+
+S-IT SSD-Check je besplatan dijagnostički alat. Prikazane ocjene
+izračunavaju se automatski iz SMART vrijednosti pogona:
+
+  za SSD     "Vrlo dobro", "Dobro", "Još dobro",
+             "Bez primjedbi", "Oprez", "Zamijeniti!" ili
+             "NEISPRAVAN - ODMAH ZAMIJENITI!"
+  za HDD     "SMART o.k.", "SMART o.k. - pratiti",
+             "Pogreške - provjeriti"
+  te         "Nema podataka" ili "Ocjena stanja nije moguća" ako
+             se ne javljaju SMART vrijednosti, te "Krivotvoreno"
+             ako provjera kapaciteta dokaže lažni kapacitet
+
+Svaki proizvođač te vrijednosti drukčije naziva i skalira, a
+mogu biti javljene nepotpuno ili pogrešno - zato se pogrešna
+procjena nikada ne može potpuno isključiti.
+
+1. Neobvezujuća procjena
+   Rezultati su neobvezujuće smjernice i snimka stanja u
+   trenutku provjere. Ne predstavljaju jamstvo o stvarnom stanju
+   ni o preostalom vijeku trajanja pogona i ne zamjenjuju ni
+   stručni pregled ni profesionalni oporavak podataka.
+
+2. Nema jamstva ispravnog rada
+   Pogon se unatoč dobroj ocjeni može pokvariti u bilo kojem
+   trenutku i bez upozorenja. Isto tako, pogon ocijenjen kao
+   kritičan može još dugo raditi bez pogreške.
+
+3. Korištenje na vlastitu odgovornost
+   Korištenje alata i njegovih rezultata je na vlastitu
+   odgovornost. Ne preuzima se odgovornost za odluke (npr.
+   kupnja, prodaja, daljnje korištenje ili zamjena pogona)
+   donesene na temelju ocjene.
+
+4. Isključenje odgovornosti
+   Odgovornost za štete, gubitak podataka ili imovinske štete
+   nastale korištenjem alata ili njegovih rezultata isključena
+   je u mjeri u kojoj to zakon dopušta.
+
+5. Sigurnosne kopije ostaju neophodne
+   Bez obzira na rezultat provjere redovito izrađujte sigurnosne
+   kopije svojih podataka. Nijedan dijagnostički alat ne može
+   spriječiti iznenadni kvar nosača podataka.
+
+6. Koje podatke program sprema
+   Program ništa ne šalje i ne povezuje se ni s jednim
+   poslužiteljem. Sve ostaje na vašem računalu:
+     - Povijest mjerenja: ako se bilježenje koristi, program za
+       svaki pogon stvara datoteku u podmapi "S-IT-Verlauf". Ona
+       sadrži ključne vrijednosti, datum i SERIJSKI BROJ pogona
+       - samo on mjerenje nedvosmisleno pridružuje istom
+       uređaju.
+     - Sigurnosne kopije te povijesti u mapi "_Backups" pored
+       programa.
+     - Izvješća i DIAG datoteke samo tamo gdje ih spremite.
+   Dovoljno je brisanje: uklonite mapu ili pojedine datoteke. U
+   DIAG datotekama koje nam pošaljete serijski broj se uklanja.
+
+7. Provjera kapaciteta zapisuje na nosač podataka
+   Provjera kapaciteta (stranica "Autentičnost") zapisuje testne
+   podatke na raspoređena mjesta nosača podataka. Podaci na tim
+   mjestima prethodno se spremaju i nakon toga vraćaju. Na
+   nosaču s krivotvorenim kapacitetom postojeći podaci ipak već
+   mogu biti oštećeni. Prije provjere napravite sigurnosnu
+   kopiju važnih podataka.
+
+------------------------------------------------------------
+Kako alat dolazi do svoje ocjene, objašnjeno je u datoteci
+pomoći (S-IT-SSD-Check-Help-hr.html, poglavlje 4).
+
+
+============================================================
+ ČEŠTINA
+============================================================
+
+Veškeré údaje bez záruky. Omyly vyhrazeny.
+
+S-IT SSD-Check je bezplatný diagnostický nástroj. Zobrazená
+hodnocení se vypočítávají automaticky z hodnot SMART disku:
+
+  u SSD      "Velmi dobrý", "Dobrý", "Ještě dobrý",
+             "Bez nálezu", "Pozor", "Vyměnit!" nebo
+             "VADNÝ - IHNED VYMĚNIT!"
+  u HDD      "SMART o.k.", "SMART o.k. - sledovat",
+             "Chyby - zkontrolovat"
+  a také     "Žádná data" nebo "Stav nelze vyhodnotit", pokud
+             nejsou hlášeny žádné hodnoty SMART, a "Padělek",
+             pokud kontrola kapacity prokáže falešnou kapacitu
+
+Každý výrobce tyto hodnoty pojmenovává a škáluje jinak a mohou
+být hlášeny neúplně nebo chybně - chybné posouzení proto nelze
+nikdy zcela vyloučit.
+
+1. Nezávazný odhad
+   Výsledky jsou nezávazná vodítka a zachycují stav v okamžiku
+   kontroly. Nejsou zárukou skutečného stavu ani zbývající
+   životnosti disku a nenahrazují odborné vyšetření ani
+   profesionální obnovu dat.
+
+2. Žádná záruka bezporuchovosti
+   Disk může i přes dobré hodnocení kdykoli a bez varování
+   selhat. Stejně tak může disk hodnocený jako kritický ještě
+   dlouho fungovat bez chyb.
+
+3. Používání na vlastní odpovědnost
+   Používání nástroje a jeho výsledků je na vlastní odpovědnost.
+   Za rozhodnutí (např. koupě, prodej, další používání nebo
+   výměna disku) učiněná na základě hodnocení se nepřebírá žádná
+   odpovědnost.
+
+4. Vyloučení odpovědnosti
+   Odpovědnost za škody, ztrátu dat nebo majetkové škody vzniklé
+   používáním nástroje nebo jeho výsledků je vyloučena v rozsahu
+   povoleném zákonem.
+
+5. Zálohy zůstávají nezbytné
+   Bez ohledu na výsledek kontroly pravidelně zálohujte svá
+   data. Žádný diagnostický nástroj nemůže zabránit náhlému
+   selhání datového nosiče.
+
+6. Jaká data program ukládá
+   Program nic neodesílá a nepřipojuje se k žádnému serveru. Vše
+   zůstává ve vašem počítači:
+     - Historie měření: pokud se záznam používá, program vytvoří
+       pro každý disk soubor v podsložce "S-IT-Verlauf".
+       Obsahuje ukazatele, datum a SÉRIOVÉ ČÍSLO disku - jen to
+       jednoznačně přiřadí měření stejnému zařízení.
+     - Zálohy této historie ve složce "_Backups" vedle programů.
+     - Zprávy a soubory DIAG jen tam, kam je uložíte.
+   Stačí smazat: odstraňte složku nebo jednotlivé soubory. V
+   souborech DIAG, které nám zašlete, je sériové číslo
+   odstraněno.
+
+7. Kontrola kapacity zapisuje na datový nosič
+   Kontrola kapacity (stránka "Pravost") zapisuje testovací data
+   na rozložená místa datového nosiče. Data na těchto místech se
+   předem uloží a poté se zapíší zpět. Na nosiči s padělanou
+   kapacitou však mohou být stávající data již poškozena. Před
+   kontrolou zálohujte důležitá data.
+
+------------------------------------------------------------
+Jak nástroj dochází ke svému hodnocení, je popsáno v souboru
+nápovědy (S-IT-SSD-Check-Help-cs.html, kapitola 4).
+
 
 ============================================================
