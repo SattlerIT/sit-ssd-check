@@ -1,72 +1,102 @@
 # S-IT SSD-Check
 
-Health check for SSDs and hard disks — in plain language.
+Universal test tool for SSD, NVMe, hard disk and USB storage — in plain language.
 
-Most tools show you the raw SMART values and leave the interpretation to
-you. This one reads them and gives a verdict: from "Very good" to
-"DEFECTIVE – REPLACE IMMEDIATELY!", together with the reasoning behind it
-and a recommendation. For your own PC or laptop, or before buying a
-second-hand drive.
+The program checks every drive, whether SSD, HDD or USB. It assesses the
+condition in plain language – with reasoning and a recommendation, red only
+with evidence. It also checks what the manufacturer values read from the
+drive cannot tell on their own:
 
-![Measurement history](screenshots/screenshot-verlauf.png)
+- **Counterfeit capacity** – measures whether the stated storage is really there
+- **Reset counters** – detects used drives sold as new
+- **Speed** – rated against the connection type, from USB stick to NVMe
+- **History** – shows what has changed since the last check
+
+For your own PC and laptop and for external USB drives. Useful for
+second-hand and auction goods – with a printable report.
+
+![Drive overview](screenshots/screenshot-overview.png)
 
 ## Features
 
-- Traffic-light verdict in plain words, with the reasoning shown
-- **Red only with proof** — a low wear value alone is not enough. A drive
-  can report 100 % remaining life and still be defective, and the tool
-  says so
-- **Measurement history** — records the key figures at every check, so you
-  see what has changed and what has not. Earlier reports can be imported
-- Authenticity check: detects reset counters and contradictory values
-- Speed test with an assessment that takes the drive type into account
-- Printable HTML report, ready for A4 and PDF export
-- Implausible values are discarded and marked, with the reason, instead of
-  being passed on as a figure
-- SATA, NVMe and USB; SSDs and conventional hard disks
-- Available in English, German and Dutch
-- Portable — runs without installation, also from a USB stick
+- **Every drive** – SSD (2.5" SATA, M.2 SATA, M.2 NVMe), hard disk and USB
+  storage, internal or via USB adapter or docking station. SSDs and hard
+  disks are rated by their own rules
+- **Check at start-up** – all drives are checked when the program starts
+  (can be switched off); the drive overview shows each one with its traffic
+  light, capacity and drive letters
+- **Comprehensible assessment** – verdict, reasoning and recommendation,
+  below them every value with a plain-language assessment
+- **Capacity check** – measures whether the stated capacity is really there
+  and detects counterfeit USB sticks, memory cards and SSDs
+- **Plausibility check** – finds contradictions between running time, wear
+  and amount written already at the first measurement; with earlier
+  measurements in the history, a counter that has become smaller is
+  detected as well
+- **Speed** – reading and writing, rated against the connection type
+- **History and pool** – records the key figures at every check; earlier
+  reports and diagnostic archives can be imported
+- **Short and full report** – set up for A4, can be saved as PDF; reports
+  show a check number, the serial number only if you want it
+- **Nine languages** – Deutsch, English, Nederlands, Français, Español,
+  Italiano, Polski, Hrvatski and Čeština for interface, report and help
+- **Six colour modes** – from dark to light
+- **Nothing leaves the computer** – no telemetry, no registration, no
+  outgoing connections
+- **Setup for both** – installs the program or sets it up as a portable
+  version, for example on a USB stick
 - Windows 10 / 11
 
 ## Screenshots
 
-### Drive overview
-![Overview](screenshots/screenshot-overview.png)
+### Drive details
+![Drive details](screenshots/screenshot-zustand.png)
 
-### Condition & advice
-![Condition](screenshots/screenshot-zustand.png)
-
-### Authenticity check
+### Authenticity: the capacity check finds a counterfeit USB stick
 ![Authenticity](screenshots/screenshot-echtheit.png)
 
-### HTML report
+### Measurement history
+![History](screenshots/screenshot-verlauf.png)
+
+### Full report
 ![Report](screenshots/screenshot-report.png)
+
+### Dark view
+![Dark view](screenshots/screenshot-dunkel.png)
 
 ## How the rating works
 
-Five principles decide what the tool says. They are disclosed in the help
-file so that every verdict can be understood — and questioned:
+Five principles decide what the program says. They are disclosed in the
+help (section 4) so that every verdict can be understood — and questioned:
 
 1. **Wear and defect are two different things.** The remaining life says
    nothing about whether a drive is losing sectors right now.
-2. **Red only with proof.** Reallocated, pending or uncorrectable sectors,
-   reported read errors, a failed self-test — a low wear value alone is
-   not enough. A false alarm costs a working drive.
-3. **Implausible values are discarded, not asserted.** An honest gap is
+2. **Red only with evidence.** Reallocated, pending or uncorrectable
+   sectors, reported read errors, a failed self-test — a low wear value
+   alone is not enough. A false alarm costs a working drive.
+3. **Implausible values are discarded, not asserted.** A disclosed gap is
    better than a confident wrong number.
 4. **SSDs and hard disks are rated differently.** Hard disks have no flash
    wear; what is rated is the actual error state.
 5. **Gaps in the data are disclosed**, including why.
 
-## Download
+The full basis of the rating, including the limits of the program, is
+described on the page
+[Grundlage der Bewertung](https://sattlerit.github.io/sit-ssd-check/bewertungsgrundlage.html)
+(in German).
 
-https://github.com/SattlerIT/sit-ssd-check/releases/latest
+## Download & documentation
 
-Project page: https://sattlerit.github.io/sit-ssd-check/
+- Download: https://github.com/SattlerIT/sit-ssd-check/releases/latest
+- Project page: https://sattlerit.github.io/sit-ssd-check/
+- Online help: https://sattlerit.github.io/sit-ssd-check/S-IT-SSD-Check-Help.html
+- Manual (PDF): [English](Manual/S-IT-SSD-Check-Manual.pdf) · [Deutsch](Manual/S-IT-SSD-Check-Handbuch.pdf)
+
+Unpack the zip completely and start `S-IT-SSDCheck-Setup.exe`.
 
 ## Third Party Components
 
-This software includes the following open-source programs, redistributed
+This software includes the following open-source program, redistributed
 unchanged:
 
 **smartctl.exe** – from the smartmontools project, used to read the
@@ -74,14 +104,11 @@ drives' SMART data.
 - smartmontools: https://www.smartmontools.org
 - License: GNU GPL v2
 
-**7z.exe** – parts of the 7-Zip program by Igor Pavlov, used to create the
-encrypted diagnostic files (DIAG menu).
-- 7-Zip: https://www.7-zip.org
-- License: GNU LGPL
-
 Full license texts are provided in the `3rd-Party-Licenses` folder.
 
 ## License
 
 Freeware © 2026 Sattler IT-Service  
 Author: Hans Udo Sattler
+
+[Disclaimer](Disclaimer.txt)
