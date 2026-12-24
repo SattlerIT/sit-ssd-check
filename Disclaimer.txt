@@ -9,9 +9,9 @@
  FRANÇAIS ......... Zeile  266
  ESPAÑOL .......... Zeile  353
  ITALIANO ......... Zeile  439
- POLSKI ........... Zeile  524
- HRVATSKI ......... Zeile  602
- ČEŠTINA .......... Zeile  678
+ POLSKI ........... Zeile  525
+ HRVATSKI ......... Zeile  604
+ ČEŠTINA .......... Zeile  680
 
  Kontakt:       tool-entwicklung@sattler-it.de
  Projektseite:  https://sattlerit.github.io/sit-ssd-check/
@@ -28,7 +28,7 @@ angezeigten Bewertungen werden automatisch aus den SMART-Werten
 des Laufwerks berechnet:
 
   bei SSDs   "Sehr gut", "Gut", "Noch gut", "Unauffaellig",
-             "Vorsicht", "Tauschen!" bzw.
+             "Beobachten", "Vorsicht", "Tauschen!" bzw.
              "DEFEKT - SOFORT TAUSCHEN!"
   bei HDDs   "SMART o.k.", "SMART o.k. - beobachten",
              "Fehler - pruefen"
@@ -112,7 +112,7 @@ S-IT SSD-Check is a free diagnostic tool. The ratings shown are
 calculated automatically from the drive's SMART values:
 
   for SSDs   "Very good", "Good", "Still good", "Unremarkable",
-             "Caution", "Replace!" or
+             "Watch", "Caution", "Replace!" or
              "DEFECTIVE - REPLACE IMMEDIATELY!"
   for HDDs   "SMART o.k.", "SMART o.k. - watch",
              "Errors - check"
@@ -189,8 +189,8 @@ beoordelingen worden automatisch berekend uit de SMART-waarden
 van de schijf:
 
   bij SSD's  "Zeer goed", "Goed", "Nog goed", "Niet opvallend",
-             "Voorzichtig", "Vervangen!" of
-             "DEFECT - ONMIDDELLIJK VERVANGEN!"
+             "In de gaten houden", "Voorzichtig", "Vervangen!"
+             of "DEFECT - ONMIDDELLIJK VERVANGEN!"
   bij HDD's  "SMART o.k.", "SMART o.k. - in de gaten houden",
              "Fouten - controleren"
   en         "Geen gegevens" of
@@ -273,7 +273,7 @@ S-IT SSD-Check est un outil de diagnostic gratuit. Les
 des valeurs SMART du lecteur :
 
   SSD        "Très bon", "Bon", "Encore bon", "Rien à signaler",
-             "Prudence", "À remplacer !" ou
+             "À surveiller", "Prudence", "À remplacer !" ou
              "DÉFECTUEUX - À REMPLACER IMMÉDIATEMENT !"
   HDD        "SMART o.k.", "SMART o.k. - à surveiller",
              "Erreurs - à vérifier"
@@ -360,7 +360,7 @@ valoraciones mostradas se calculan automáticamente a partir de
 los valores SMART de la unidad:
 
   en SSD     "Muy bien", "Bien", "Aún bien", "Sin anomalías",
-             "Precaución", "¡Sustituir!" o
+             "Vigilar", "Precaución", "¡Sustituir!" o
              "DEFECTUOSA - ¡SUSTITUIR DE INMEDIATO!"
   en HDD     "SMART o.k.", "SMART o.k. - vigilar",
              "Errores - comprobar"
@@ -446,7 +446,8 @@ valutazioni visualizzate vengono calcolate automaticamente dai
 valori SMART dell'unità:
 
   SSD        "Ottimo", "Buono", "Ancora buono",
-             "Nulla da segnalare", "Attenzione", "Sostituire!" o
+             "Nulla da segnalare", "Da tenere d'occhio",
+             "Attenzione", "Sostituire!" o
              "DIFETTOSA - SOSTITUIRE SUBITO!"
   HDD        "SMART o.k.", "SMART o.k. - da tenere d'occhio",
              "Errori - verificare"
@@ -531,7 +532,8 @@ Wyświetlane oceny są obliczane automatycznie na podstawie
 wartości SMART dysku:
 
   dla SSD    "Bardzo dobry", "Dobry", "Jeszcze dobry",
-             "Bez zastrzeżeń", "Ostrożnie", "Wymienić!" lub
+             "Bez zastrzeżeń", "Obserwować", "Ostrożnie",
+             "Wymienić!" lub
              "USZKODZONY - NATYCHMIAST WYMIENIĆ!"
   dla HDD    "SMART o.k.", "SMART o.k. - obserwować",
              "Błędy - sprawdzić"
@@ -608,8 +610,8 @@ S-IT SSD-Check je besplatan dijagnostički alat. Prikazane ocjene
 izračunavaju se automatski iz SMART vrijednosti pogona:
 
   za SSD     "Vrlo dobro", "Dobro", "Još dobro",
-             "Bez primjedbi", "Oprez", "Zamijeniti!" ili
-             "NEISPRAVAN - ODMAH ZAMIJENITI!"
+             "Bez primjedbi", "Pratiti", "Oprez", "Zamijeniti!"
+             ili "NEISPRAVAN - ODMAH ZAMIJENITI!"
   za HDD     "SMART o.k.", "SMART o.k. - pratiti",
              "Pogreške - provjeriti"
   te         "Nema podataka" ili "Ocjena stanja nije moguća" ako
@@ -684,7 +686,7 @@ S-IT SSD-Check je bezplatný diagnostický nástroj. Zobrazená
 hodnocení se vypočítávají automaticky z hodnot SMART disku:
 
   u SSD      "Velmi dobrý", "Dobrý", "Ještě dobrý",
-             "Bez nálezu", "Pozor", "Vyměnit!" nebo
+             "Bez nálezu", "Sledovat", "Pozor", "Vyměnit!" nebo
              "VADNÝ - IHNED VYMĚNIT!"
   u HDD      "SMART o.k.", "SMART o.k. - sledovat",
              "Chyby - zkontrolovat"
