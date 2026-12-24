@@ -173,6 +173,7 @@
     <p>Pás pod seznamem ukazuje všechny disky v poměru k jejich kapacitě. Barva každého bloku udává stav: zkontrolováno a v pořádku, zkontrolováno s nápadností, nález, žádné hodnoty SMART nebo dosud nezkontrolováno. Legenda je pod ním.</p>
     <h4>Přiřazená písmena jednotek</h4>
     <p>Pod tím je každé písmeno jednotky zobrazeno jako dlaždice s názvem a obsazením. Síťové jednotky a jednotky, které poskytuje některý program (například cloudové úložiště), jsou označeny „nelze zkontrolovat“: nestojí za nimi žádný datový nosič tohoto počítače.</p>
+    <p>Klávesou <strong>F11</strong> lze tuto oblast sbalit a rozbalit.</p>
     <div class="info">
       <p><strong>K údaji o kapacitě:</strong> Program uvádí kapacitu tak, jak je na obalu – v krocích po tisíci (1 TB = 1000 GB). Systém Windows počítá v krocích po 1024, a proto u téhož disku ukazuje menší číslo, například 931 GB u disku s 1 TB. Oba údaje znamenají stejné množství.</p>
     </div>
@@ -180,7 +181,10 @@
   <div class="box">
     <h3>Podrobnosti disku</h3>
     <p>Nahoře je verdikt: slovo v barvě semaforu, zbývající životnost, prognóza a doporučení. <strong>Více informací o prognóze</strong> vysvětluje, na čem se prognóza zakládá.</p>
-    <p>Pod tím jsou hodnoty ve třech sloupcích. <strong>Disk</strong>: model, výrobce, kontrolní číslo, firmware, rozhraní a kapacita. <strong>Stav</strong>: stav SMART, životnost, rezervní bloky, provozní hodiny, teplota a množství zapsaných dat. <strong>Čítače chyb</strong>: přemístěné sektory, čekající sektory, neopravitelné sektory, hlášené chyby čtení, chyby média, chyby CRC a čítače cyklů. Kdo chce vědět, zda existuje závada, podívá se do třetího sloupce.</p>
+    <p>Není-li hodnocení zelené, stojí ve stejném rámečku několika větami, která hodnota k němu vedla. <strong>Zobrazit zdůvodnění</strong> otevře úplné zdůvodnění (viz oddíl 4, zásada 6). Klávesou <strong>F11</strong> nebo kliknutím na <strong>Sbalit na shrnutí</strong> se rámeček změní v jeden řádek; stejným způsobem se opět rozbalí.</p>
+    <p>Pod tím jsou hodnoty ve třech sloupcích. <strong>Disk</strong>: model, výrobce, kontrolní číslo, firmware, rozhraní a kapacita. <strong>Stav</strong>: stav SMART, životnost, rezervní bloky, provozní hodiny, teplota a množství zapsaných dat. <strong>Čítače chyb</strong>: přemístěné sektory, čekající sektory, neopravitelné sektory, neopravitelné chyby, chyby média, chyby CRC a čítače cyklů. Kdo chce vědět, zda existuje závada, podívá se do třetího sloupce.</p>
+    <p>Pod sloupci je rámeček <strong>Další důležité hodnoty disku</strong>, mimo jiné s teplotou, autotesty, otřesy, chybami CRC a protokolem chyb disku. Tyto hodnoty pomáhají hodnocení zařadit. Slouží pro informaci a nejsou součástí hodnocení. Pokud protokol chyb přispěl k hodnocení, je uveden u čítačů chyb.</p>
+    <p><strong>Hodnoty hlášené systémem Windows:</strong> nepodařilo-li se pro disk přečíst hodnoty SMART, ukáže program ve vlastním rámečku, co pro tento disk hlásí systém Windows – například provozní hodiny, teplotu a neopravené chyby čtení a zápisu. Tyto hodnoty nejsou ověřeny a do hodnocení se nezapočítávají. Ve zprávě jsou ve vlastním oddílu.</p>
     <h4>Semafor</h4>
     <ul>
       <li><span class="ampel" style="background:#27AE60;"></span><strong>Velmi dobrý</strong> – od 95 % zbývající životnosti: téměř žádné opotřebení, žádné chyby; použitelný bez omezení</li>
@@ -222,12 +226,15 @@
       <li>Čekající sektory – oblasti, které se nepodařilo spolehlivě přečíst</li>
       <li>Offline neopravitelné sektory – data v nich jsou ztracena</li>
       <li>Chyby média (u disků SSD NVMe)</li>
-      <li>Deset nebo více přemístěných sektorů</li>
-      <li>Deset nebo více hlášených chyb čtení</li>
+      <li>Přemístěné sektory: u SSD od deseti a jen s potvrzením (viz níže), u pevných disků od prvního</li>
+      <li>Neopravitelné chyby: u SSD od deseti a jen s potvrzením, u pevných disků od první (výjimka níže)</li>
       <li>Rezervní bloky pod prahem výrobce</li>
     </ul>
     <p>K tomu přistupuje jeden případ bez závady: dokládají-li zbývající životnost a zapsané množství společně, že zásoba paměti flash disku SSD je téměř vyčerpána a že jej brzy bude možné jen číst, uděluje se rovněž červená. Je-li hlášena pouze kritická zbývající životnost, aniž by ji potvrzovala jiná naměřená hodnota, zůstává oranžová s poznámkou, že hodnota není potvrzena.</p>
     <p><strong>Výjimka u čekajících sektorů:</strong> U disků SSD některých výrobců tento čítač, jak je známo, krátce vyskočí na malou hodnotu a zase klesne na 0, aniž by šlo o závadu. Je-li tam poprvé načtena hodnota vyšší než 0, zní proto verdikt nejprve „Sledovat“. Dokladem se stává teprve tehdy, trvá-li i při pozdější kontrole, nejdříve následující den. K tomu musí být zapnuta historie.</p>
+    <p><strong>Čítače chyb SSD potřebují potvrzení:</strong> co zaznamenávají čítače přemístěných sektorů, neopravitelných chyb a offline neopravitelných sektorů, není u každého výrobce stejné. U SSD proto platí jako doklad teprve tehdy, když jsou potvrzeny jinde: neúspěšnými příkazy čtení nebo zápisu v protokolu chyb disku, hodnotou, která dosáhla své meze selhání, stavem SMART „neprošel“, dalším dokladem nebo nárůstem od dřívější kontroly. Chybí-li jakékoli potvrzení, zní hodnocení „Sledovat“.</p>
+    <p><strong>Neopravitelné chyby pevného disku bez poškození sektorů:</strong> není-li v protokolu chyb disku žádná chyba čtení a není-li zaznamenán žádný přemístěný, čekající ani neopravitelný sektor, zní hodnocení rovněž „Sledovat“. Neúspěšný příkaz zápisu často vzniká otřesem za provozu. Přibude-li při pozdější kontrole chyba, platí to jako doklad.</p>
+    <p><strong>Chyby čtení v protokolu chyb pevného disku:</strong> jsou-li v protokolu chyb neopravitelné chyby čtení z posledních 200 provozních hodin a není-li zaznamenáno žádné poškození sektorů, zní hodnocení „Sledovat“. Zdůvodnění uvádí jejich počet a odstup v provozních hodinách. Nepřibude-li po 200 provozních hodin žádná další chyba čtení, upozornění odpadá.</p>
   </div>
   <div class="grundsatz">
     <h3>Zásada 3: nevěrohodné hodnoty se zahazují</h3>
@@ -247,6 +254,11 @@
     <p>Pokud se hodnotu nepodařilo načíst nebo musela být zahozena, je to uvedeno přímo na místě hodnoty a ve zprávě. Máte vidět, na čem se verdikt zakládá a na čem ne.</p>
     <p>Proto existuje také <strong>šedá</strong> barva. Neznamená „špatné“, ale „k tomu nejsou k dispozici hodnoty“. Verdikt bez podkladu program nevydává.</p>
   </div>
+  <div class="grundsatz">
+    <h3>Zásada 6: každé hodnocení se zdůvodňuje</h3>
+    <p>Ke každému hodnocení, které není zelené, uvádí program své důvody. Zdůvodnění má vždy stejné pořadí: nález s čísly, důvod, proč hodnocení není lepší, důvod, proč není závada doložena, a co by hodnocení změnilo. U doložené závady jsou tam nález, důvod a co nyní udělat.</p>
+    <p>„Sledovat“ není zmírněné „Vyměnit!“. Je to otevřený nález: je zaznamenáno něco, co se u disku bez nálezu nevyskytuje, ale chybí potvrzení. Rozhodne o něm druhá kontrola po několika dnech.</p>
+  </div>
   <div class="danger">
       <p><strong>Hranice každé kontroly:</strong> Program říká, co lze změřit, nikoli co se stane. I zeleně hodnocený disk může zítra selhat – například kvůli závadě elektroniky, kterou žádná hodnota SMART neohlásí. Naopak červeně hodnocený disk může běžet ještě měsíce. <strong>Kontrola nenahrazuje zálohu.</strong></p>
   </div>
@@ -261,10 +273,10 @@
       <tr><td><strong>Dosud zapsáno (TBW)</strong></td><td>Celkové množství dat zapsaných na disk SSD – míra opotřebení. Vypovídací hodnotu získává teprve v poměru ke kapacitě: 10 TB je na disku SSD s 256 GB velmi mnoho a na disku se 4 TB téměř nic.</td></tr>
       <tr><td><strong>Provozní hodiny</strong></td><td>Čistá doba zapnutí. <code>0 h</code> znamená disk nový z výroby, <code>n/a</code> jen tehdy, není-li hodnota hlášena. U disků SSD nejde o míru opotřebení, u pevných disků o statistický rizikový faktor.</td></tr>
       <tr><td><strong>Teplota</strong></td><td>Aktuální teplota disku. Od jaké hodnoty program varuje, závisí na typu disku; disk SSD NVMe se za provozu zahřívá více než pevný disk.</td></tr>
-      <tr><td><strong>Přemístěné sektory</strong></td><td>Oblasti, které již byly nahrazeny rezervou. Jednotlivé nejsou kritické, od deseti se to považuje za doklad o závadě.</td></tr>
+      <tr><td><strong>Přemístěné sektory</strong></td><td>Oblasti, které již byly nahrazeny rezervou. Jednotlivé nejsou kritické, od deseti se to považuje za doklad o závadě. U SSD to platí jen s potvrzením (viz oddíl 4, zásada 2). U pevných disků platí jako doklad už první.</td></tr>
       <tr><td><strong>Čekající sektory</strong></td><td>Oblasti, které se při čtení nepodařilo spolehlivě rozluštit a jsou označeny ke kontrole. Hodnota vyšší než 0 je dokladem o závadě (k výjimce viz oddíl 4, zásada 2).</td></tr>
-      <tr><td><strong>Offline neopravitelné</strong></td><td>Oblasti, které již nebyly čitelné ani všemi opravnými postupy – data v nich jsou ztracena. Každá hodnota vyšší než 0 je dokladem o závadě.</td></tr>
-      <tr><td><strong>Hlášené chyby čtení</strong></td><td>Oblasti, které měly být přečteny a nemohly být dodány – počítač při tom obdržel chybu čtení. Čítač je nutný, protože oblast, která již není čitelná, lze nahradit teprve tehdy, když se do ní znovu <em>zapisuje</em>: u dat, která se jen čtou – fotografie, archivy, staré zálohy –, zůstávají přemístěné sektory na 0. Od deseti se to považuje za doklad o závadě; jednotlivé případy v menším počtu mohou pocházet z vadného kontaktu nebo z výpadku proudu během čtení.</td></tr>
+      <tr><td><strong>Offline neopravitelné</strong></td><td>Oblasti, které již nebyly čitelné ani všemi opravnými postupy – data v nich jsou ztracena. Každá hodnota vyšší než 0 je dokladem o závadě. U SSD to platí jen s potvrzením (viz oddíl 4, zásada 2).</td></tr>
+      <tr><td><strong>Neopravitelné chyby</strong></td><td>Příkazy čtení nebo zápisu, které skončily neopravitelnou chybou. Při chybě čtení nemohla být oblast dodána; při chybě zápisu nebyl zápis proveden, často po otřesu. O který druh jde, ukazuje protokol chyb disku. Čítač je nutný, protože oblast, která již není čitelná, lze nahradit teprve tehdy, když se do ní znovu <em>zapisuje</em>: u dat, která se jen čtou – fotografie, archivy, staré zálohy –, zůstávají přemístěné sektory na 0. Od kdy čítač platí jako doklad, je uvedeno v oddílu 4, zásada 2.</td></tr>
       <tr><td><strong>Chyby média</strong></td><td>Odpovídající údaj u disků SSD NVMe. Nad 0 je dokladem o závadě.</td></tr>
       <tr><td><strong>Chyby CRC</strong></td><td>Chyby přenosu na <em>spojení</em> – kabel, konektor nebo USB můstek –, nikoli na samotném disku. Čítač se nikdy nenuluje: neměnná hodnota znamená žádné nové chyby, jen rostoucí ukazuje na aktuální problém. Vysoké starší hodnoty ke snížení hodnocení nevedou.</td></tr>
       <tr><td><strong>Cykly parkování hlav</strong></td><td>Jen u pevných disků: kolikrát byly hlavy zaparkovány. Obvyklá návrhová hodnota je přibližně 300 000. Výrazně více ukazuje na časté parkování hlav – mechanické opotřebení, ale žádná závada a žádné snížení hodnocení.</td></tr>
@@ -327,6 +339,7 @@
   <h2 id="tempo">7. Rychlost</h2>
   <div class="box">
     <p>Stránka <span class="k">Rychlost</span> na přání změří, jak rychle vybraný disk čte a zapisuje. K tomu se vytvoří zkušební soubor o velikosti 256 MB, který se po měření odstraní; stávající data zůstávají beze změny. Měří se ve třech průchodech. První slouží k zahřátí; zobrazuje se průměr dvou následujících.</p>
+    <p><strong>NVMe SSD</strong> se měří testovacím souborem o velikosti 1 GB, se čtyřmi požadavky současně a mimo paměť Windows – stejně měří i programy výrobců. <strong>Přes USB:</strong> leží-li naměřené hodnoty v rozsahu USB 2, slouží k porovnání řádek „přes USB 2“.</p>
     <p>Výsledek je uveden v dlaždicích:</p>
     <table>
       <tr><th style="width:180px">Dlaždice</th><th>Co ukazuje</th></tr>
@@ -386,6 +399,7 @@
       <tr><td><strong>Krátká zpráva</strong></td><td>Verdikt, doporučení a nejdůležitější údaje na jednom listu.</td></tr>
       <tr><td><strong>Úplná zpráva</strong></td><td>Navíc všechny jednotlivé hodnoty, výsledky pravosti a rychlosti a vysvětlení k nim.</td></tr>
     </table>
+    <p><strong>Zdůvodnění:</strong> není-li hodnocení zelené, obsahuje zpráva zdůvodnění ve stejné podobě jako okno „Zdůvodnění hodnocení“.</p>
     <p><strong>Dotazy před zprávou:</strong> Je-li kontrola kapacity možná, ale nebyla provedena, program se předem zeptá – zpráva bez tohoto údaje může způsobit, že padělaný datový nosič vypadá jako zkontrolovaný. U vestavěných disků navíc připomene měření rychlosti; tuto připomínku lze vypnout. V obou případech lze zprávu vytvořit i bez tohoto údaje. Neprovedená kontrola je ve zprávě tak i pojmenována a není nedostatkem disku.</p>
     <p><strong>Sériové číslo:</strong> Ve zprávě je vždy kontrolní číslo. Sériové číslo je tam navíc jen tehdy, je-li zapnuto v části <span class="k">Nastavení</span>.</p>
     <p><strong>Tisk:</strong> Zpráva je připravena pro formát A4 na výšku při 100 %. Nevejde-li se obsah na jeden list, zalomí se na smysluplném místě; oddíl se přitom nedělí. Jako PDF ji lze uložit přes dialog tisku v prohlížeči (CTRL + P).</p>
@@ -405,6 +419,10 @@
     </table>
     <div class="info">
       <p><strong>Rozdílné výsledky podle boxu nebo adaptéru:</strong> U téhož disku lze na dvou různých připojeních načíst různý počet hodnot. Je-li u hodnoty uvedeno <code>n/a</code>, ačkoli ji očekáváte: vyzkoušejte jiný adaptér nebo disk připojte přímo.</p>
+      <p><strong>USB rámečky bez hodnot:</strong> nedodá-li USB rámeček žádné hodnoty, zkusí program další způsoby přístupu a zapamatuje si ten, který funguje. Některé rámečky, hlavně starší pro disky IDE, hodnoty SMART vůbec nepředávají.</p>
+      <p><strong>Dotazování po krocích u disků USB:</strong> u disků připojených přes USB čte program nejprve hodnoty SMART a potom protokoly disku jednotlivě. Okno čekání uvádí probíhající krok. Nepřijde-li na některý krok odpověď, hodnotí se podle dostupných hodnot. V zobrazení je pak například „Protokol chyb: nepřečteno“ a zdůvodnění uvádí, co nebylo k dispozici.</p>
+      <p><strong>Žádná odpověď:</strong> nepřijde-li na dotaz na hodnoty během čekací doby odpověď, uvede to program jako samostatný důvod. Disk odpojte, znovu připojte a kontrolu zopakujte.</p>
+      <p><strong>Disk SSD NVMe bez hodnot obvyklou cestou:</strong> u vestavěných disků SSD NVMe čte program hodnoty v tom případě přímo přes systém Windows. Zobrazení i hodnocení jsou stejné.</p>
     </div>
     <div class="warn">
       <p><strong>Bez hodnot SMART není verdikt.</strong> Program pak zobrazí „Stav nelze vyhodnotit“ a uvede důvod. Odhad na tomto místě by byl tvrzením bez podkladu.</p>
@@ -469,7 +487,7 @@
       <tr><td><code>Config\</code></td><td>Nastavení (<code>SSD-Check-config.ini</code>) – v případě potřeby se vytvoří samo</td></tr>
       <tr><td><code>S-IT-Verlauf\</code></td><td>Zaznamenané měřicí body, jeden soubor na disk. Obsahuje klíčové údaje, datum a sériové číslo. K vymazání stačí odstranit složku nebo jednotlivé soubory.</td></tr>
       <tr><td><code>S-IT-Diagnose\</code></td><td>Archivy vytvořené na stránce DIAG</td></tr>
-      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="Disclaimer.txt">Vyloučení odpovědnosti</a> (<code>Disclaimer.txt</code>) – přečtěte si prosím před použitím. K tomu licenční podmínky programu a programu smartctl.</td></tr>
+      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="../Lizenz-Disclaimer/Disclaimer.txt">Vyloučení odpovědnosti</a> (<code>Disclaimer.txt</code>) – přečtěte si prosím před použitím. K tomu licenční podmínky programu a programu smartctl.</td></tr>
       <tr><td><code>..\_Backups\</code></td><td>Leží o úroveň výše. Společně ji používají všechny nástroje S-IT nainstalované instalačním programem: zálohy historie</td></tr>
     </table>
     <div class="info">
@@ -499,8 +517,11 @@
     <p>Ne, to je důležité rozhodnutí: verdikt vychází z dokladu o závadě a tento doklad má přednost před hodnotou zbývající životnosti. Hodnota opotřebení říká, kolik zásoby paměti flash početně zbývá. Neříká nic o tom, zda se právě nyní sektory stávají nečitelnými (viz oddíl 4, zásada 1). Která naměřená hodnota k verdiktu vedla, je uvedeno v podrobnostech disku.</p>
     <h3>Starý disk s vysokými hodnotami je jen žlutý – proč ne červený?</h3>
     <p>Protože vysoké hodnoty nejsou závada. Dokud disk pracuje bez chyb, zní verdikt nejvýše „Sledovat“, spolu s radou mít aktuální zálohu. Červenou program uděluje jen s dokladem (viz oddíl 4, zásada 2).</p>
+    <h3>Téměř nový disk má hodnocení „Sledovat“ – je vadný?</h3>
+    <p>Ne. „Sledovat“ znamená: je zaznamenána hodnota, která se u disku bez nálezu nevyskytuje, ale závada doložena není. Která hodnota to je a co by hodnocení změnilo, stojí pod <strong>Zobrazit zdůvodnění</strong> na stránce <span class="k">Podrobnosti disku</span>. Po několika dnech disk zkontrolujte znovu: pokud hodnota vzrostla, platí jako doklad.</p>
     <h3>Jiný kontrolní program ukazuje něco jiného – kdo má pravdu?</h3>
     <p>Většinou oba; hodnoty pocházejí ze stejného zdroje. Rozdíly vznikají <em>výkladem</em>: některé programy přepočítávají nezpracované hodnoty závislé na výrobci na procenta, která tak nejsou míněna. Tento program používá jen hodnoty, které jsou hlášeny jednoznačně. Roli hraje i okamžik – dvě měření s odstupem jedné hodiny ukazují různé teploty a provozní hodiny.</p>
+    <p>Zní-li hodnocení zde „Sledovat“ a v jiném programu „Dobrý“, bývá to tím, že tento program hodnotí vedle mezí výrobce také samotné zaznamenané čítače a protokol chyb disku. Která hodnota k hodnocení vedla, stojí ve zdůvodnění.</p>
     <h3>Okno a text jsou příliš malé nebo příliš velké</h3>
     <p>V části <span class="k">Zobrazení</span> zvolte jiné měřítko (80 % až 200 %). „Automaticky“ obnoví samočinné přizpůsobení. Nastavení se projeví po novém spuštění programu a zůstává zachováno.</p>
     <h3>Mohu program používat z USB flash disku?</h3>
@@ -538,7 +559,7 @@
 
 <footer>
   <p style="margin-bottom:6px">Všechny údaje bez záruky – hodnocení je momentka a není ujištěním o stavu disku.
-    <a href="Disclaimer.txt" style="color:#BDC3C7">Úplné vyloučení odpovědnosti</a></p>
+    <a href="../Lizenz-Disclaimer/Disclaimer.txt" style="color:#BDC3C7">Úplné vyloučení odpovědnosti</a></p>
   S-IT SSD-Check &nbsp;•&nbsp; © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Autor: Hans Udo Sattler
 </footer>
 </body>

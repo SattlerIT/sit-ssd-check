@@ -170,6 +170,7 @@
     <p>Das Band unter der Liste zeigt alle Laufwerke im Verhältnis ihrer Größe. Die Farbe jedes Blocks nennt den Stand: geprüft und in Ordnung, geprüft mit Auffälligkeit, Fund, keine SMART-Werte vorhanden oder noch nicht geprüft. Die Legende steht darunter.</p>
     <h4>Vergebene Laufwerksbuchstaben</h4>
     <p>Darunter steht jeder Laufwerksbuchstabe als Kachel mit Bezeichnung und Belegung. Netzlaufwerke und Laufwerke, die ein Programm bereitstellt (etwa ein Cloud-Speicher), sind als „nicht prüfbar“ gekennzeichnet: Hinter ihnen steht kein Datenträger dieses Rechners.</p>
+    <p>Mit <strong>F11</strong> lässt sich dieser Bereich ein- und ausklappen.</p>
     <div class="info">
       <p><strong>Zur Größenangabe:</strong> Das Programm nennt die Größe so, wie sie auf der Verpackung steht – in Tausenderschritten (1 TB = 1000 GB). Windows rechnet in 1024er-Schritten und zeigt deshalb für dasselbe Laufwerk eine kleinere Zahl, etwa 931 GB bei einem Laufwerk mit 1 TB. Beide Angaben meinen dieselbe Menge.</p>
     </div>
@@ -177,7 +178,10 @@
   <div class="box">
     <h3>Laufwerksdetails</h3>
     <p>Oben steht das Urteil: ein Wort in der Ampelfarbe, die Restlebensdauer, eine Prognose und eine Empfehlung. Hinter <strong>Mehr Info über die Prognose</strong> ist erklärt, worauf die Prognose beruht.</p>
-    <p>Darunter stehen die Werte in drei Spalten. <strong>Laufwerk</strong>: Modell, Hersteller, Prüfnummer, Firmware, Schnittstelle und Kapazität. <strong>Zustand</strong>: SMART-Status, Lebensdauer, Reserveblöcke, Betriebsstunden, Temperatur und geschriebene Datenmenge. <strong>Fehlerzähler</strong>: umgesetzte Blöcke, schwebende Sektoren, nicht korrigierbare Sektoren, gemeldete Lesefehler, Medienfehler, CRC-Fehler und die Zyklenzähler. Wer wissen möchte, ob ein Defekt vorliegt, sieht in die dritte Spalte.</p>
+    <p>Ist das Urteil nicht grün, steht im selben Kasten in wenigen Sätzen, welcher Wert dazu geführt hat. <strong>Begründung anzeigen</strong> öffnet die vollständige Begründung (siehe Abschnitt 4, Grundsatz 6). Mit <strong>F11</strong> oder einem Klick auf <strong>Einklappen für Zusammenfassung</strong> wird der Kasten zu einer Zeile; derselbe Weg klappt ihn wieder aus.</p>
+    <p>Darunter stehen die Werte in drei Spalten. <strong>Laufwerk</strong>: Modell, Hersteller, Prüfnummer, Firmware, Schnittstelle und Kapazität. <strong>Zustand</strong>: SMART-Status, Lebensdauer, Reserveblöcke, Betriebsstunden, Temperatur und geschriebene Datenmenge. <strong>Fehlerzähler</strong>: umgesetzte Blöcke, schwebende Sektoren, nicht korrigierbare Sektoren, unkorrigierbare Fehler, Medienfehler, CRC-Fehler und die Zyklenzähler. Wer wissen möchte, ob ein Defekt vorliegt, sieht in die dritte Spalte.</p>
+    <p>Unter den Spalten steht der Kasten <strong>Weitere wichtige Laufwerks-Werte</strong>, unter anderem mit Temperatur, Selbsttests, Erschütterungen, CRC-Fehlern und dem Fehlerprotokoll des Laufwerks. Diese Werte helfen, das Urteil einzuordnen. Sie dienen zur Information und sind nicht Bestandteil der Bewertung. Hat das Fehlerprotokoll zum Urteil beigetragen, steht es bei den Fehlerzählern.</p>
+    <p><strong>Von Windows gemeldete Werte:</strong> Konnten für ein Laufwerk keine SMART-Werte gelesen werden, zeigt das Programm in einem eigenen Kasten, was Windows für dieses Laufwerk meldet – zum Beispiel Betriebsstunden, Temperatur und nicht korrigierte Lese- und Schreibfehler. Diese Werte sind nicht nachgeprüft und fließen nicht in das Urteil ein. Im Bericht stehen sie in einem eigenen Abschnitt.</p>
     <h4>Die Ampel</h4>
     <ul>
       <li><span class="ampel" style="background:#27AE60;"></span><strong>Sehr gut</strong> – ab 95 % Restlebensdauer: kaum Verschleiß, keine Fehler; uneingeschränkt nutzbar</li>
@@ -219,12 +223,15 @@
       <li>Schwebende Sektoren – Bereiche, die nicht sicher gelesen werden konnten</li>
       <li>Offline nicht korrigierbare Sektoren – die Daten darin sind verloren</li>
       <li>Medienfehler (bei NVMe-SSDs)</li>
-      <li>Zehn oder mehr umgesetzte Blöcke</li>
-      <li>Zehn oder mehr gemeldete Lesefehler</li>
+      <li>Umgesetzte Blöcke: bei SSDs ab zehn und nur mit Bestätigung (siehe unten), bei Festplatten ab dem ersten</li>
+      <li>Unkorrigierbare Fehler: bei SSDs ab zehn und nur mit Bestätigung, bei Festplatten ab dem ersten (Ausnahme siehe unten)</li>
       <li>Reserveblöcke unter der Schwelle des Herstellers</li>
     </ul>
     <p>Hinzu kommt ein Fall ohne Defekt: Belegen Restlebensdauer und Schreibmenge gemeinsam, dass der Flash-Vorrat einer SSD nahezu aufgebraucht ist und sie bald nur noch gelesen werden kann, wird ebenfalls Rot vergeben. Wird nur eine kritische Restlebensdauer gemeldet, ohne dass ein anderer Messwert das bestätigt, bleibt es bei Orange mit dem Hinweis, dass der Wert unbestätigt ist.</p>
     <p><strong>Eine Ausnahme bei schwebenden Sektoren:</strong> Bei SSDs einzelner Hersteller springt dieser Zähler bekanntermaßen kurz auf einen kleinen Wert und fällt wieder auf 0, ohne dass ein Defekt vorliegt. Wird dort erstmals ein Wert über 0 gelesen, lautet das Urteil deshalb zunächst „Beobachten“. Zum Beleg wird er erst, wenn er bei einer späteren Prüfung, frühestens am nächsten Tag, weiterhin besteht. Dafür muss der Verlauf eingeschaltet sein.</p>
+    <p><strong>Fehlerzähler einer SSD brauchen eine Bestätigung:</strong> Was die Zähler für umgesetzte Blöcke, unkorrigierbare Fehler und offline nicht korrigierbare Sektoren erfassen, ist nicht bei jedem Hersteller dasselbe. Als Beleg gelten sie bei einer SSD deshalb erst, wenn sie an anderer Stelle bestätigt sind: durch fehlgeschlagene Lese- oder Schreibbefehle im Fehlerprotokoll des Laufwerks, durch einen Wert, der seine Ausfallgrenze erreicht hat, durch den SMART-Status „nicht bestanden“, durch einen weiteren Beleg oder durch einen Anstieg seit einer früheren Prüfung. Fehlt jede Bestätigung, lautet das Urteil „Beobachten“.</p>
+    <p><strong>Unkorrigierbare Fehler einer Festplatte ohne Sektorschaden:</strong> Steht im Fehlerprotokoll des Laufwerks kein Lesefehler und ist kein umgesetzter, schwebender oder nicht korrigierbarer Sektor aufgezeichnet, lautet das Urteil ebenfalls „Beobachten“. Ein fehlgeschlagener Schreibbefehl entsteht häufig durch eine Erschütterung im Betrieb. Kommt bei einer späteren Prüfung ein Fehler hinzu, gilt das als Beleg.</p>
+    <p><strong>Lesefehler im Fehlerprotokoll einer Festplatte:</strong> Stehen im Fehlerprotokoll nicht korrigierbare Lesefehler aus den letzten 200 Betriebsstunden und ist kein Sektorschaden aufgezeichnet, lautet das Urteil „Beobachten“. Die Begründung nennt die Anzahl und den Abstand in Betriebsstunden. Kommt 200 Betriebsstunden lang kein weiterer Lesefehler dazu, entfällt der Hinweis.</p>
   </div>
   <div class="grundsatz">
     <h3>Grundsatz 3: Unglaubwürdige Werte werden verworfen</h3>
@@ -244,6 +251,11 @@
     <p>Konnte ein Wert nicht gelesen werden oder musste er verworfen werden, steht das an der Stelle des Werts selbst und im Bericht. Sie sollen sehen können, worauf ein Urteil beruht und worauf nicht.</p>
     <p>Deshalb gibt es auch die Farbe <strong>Grau</strong>. Sie bedeutet nicht „schlecht“, sondern „dazu liegen keine Werte vor“. Ein Urteil ohne Grundlage gibt das Programm nicht ab.</p>
   </div>
+  <div class="grundsatz">
+    <h3>Grundsatz 6: Jedes Urteil wird begründet</h3>
+    <p>Zu jedem Urteil, das nicht grün ist, nennt das Programm seine Gründe. Die Begründung hat immer dieselbe Reihenfolge: der Befund mit seinen Zahlen, der Grund, warum das Urteil nicht besser ausfällt, der Grund, warum kein Defekt belegt ist, und was das Urteil ändern würde. Bei einem belegten Defekt stehen dort der Befund, der Grund und was jetzt zu tun ist.</p>
+    <p>„Beobachten“ ist kein abgeschwächtes „Tauschen!“. Es ist ein offener Befund: Es ist etwas aufgezeichnet, das bei einem Laufwerk ohne Auffälligkeiten nicht vorkommt, aber die Bestätigung fehlt. Entschieden wird er durch eine zweite Prüfung nach einigen Tagen.</p>
+  </div>
   <div class="danger">
       <p><strong>Die Grenze jeder Prüfung:</strong> Das Programm sagt, was messbar ist, nicht was geschehen wird. Auch ein grün bewertetes Laufwerk kann morgen ausfallen – etwa durch einen Defekt der Elektronik, den kein SMART-Wert ankündigt. Umgekehrt kann ein rot bewertetes Laufwerk noch monatelang laufen. <strong>Eine Prüfung ersetzt keine Datensicherung.</strong></p>
   </div>
@@ -258,10 +270,10 @@
       <tr><td><strong>Bisher geschrieben (TBW)</strong></td><td>Die gesamte auf die SSD geschriebene Datenmenge – das Maß für die Abnutzung. Aussagekräftig wird sie erst im Verhältnis zur Größe: 10 TB sind auf einer SSD mit 256 GB sehr viel und auf einer mit 4 TB fast nichts.</td></tr>
       <tr><td><strong>Betriebsstunden</strong></td><td>Reine Einschaltzeit. <code>0 Std</code> steht für ein fabrikneues Laufwerk, <code>k.A.</code> nur, wenn der Wert nicht gemeldet wird. Bei SSDs kein Maß für den Verschleiß, bei Festplatten ein statistischer Risikofaktor.</td></tr>
       <tr><td><strong>Temperatur</strong></td><td>Die aktuelle Temperatur des Laufwerks. Ab welchem Wert das Programm warnt, richtet sich nach der Bauart; eine NVMe-SSD wird im Betrieb wärmer als eine Festplatte.</td></tr>
-      <tr><td><strong>Umgesetzte Blöcke</strong></td><td>Bereiche, die bereits durch Reserve ersetzt wurden. Einzelne sind unkritisch, ab zehn gilt es als Beleg für einen Defekt.</td></tr>
+      <tr><td><strong>Umgesetzte Blöcke</strong></td><td>Bereiche, die bereits durch Reserve ersetzt wurden. Einzelne sind unkritisch, ab zehn gilt es als Beleg für einen Defekt. Bei SSDs gilt das nur mit Bestätigung (siehe Abschnitt 4, Grundsatz 2). Bei Festplatten gilt schon der erste als Beleg.</td></tr>
       <tr><td><strong>Schwebende Sektoren</strong></td><td>Bereiche, die beim Lesen nicht sicher entziffert werden konnten und zur Prüfung vorgemerkt sind. Ein Wert über 0 ist ein Beleg für einen Defekt (zur Ausnahme siehe Abschnitt 4, Grundsatz 2).</td></tr>
-      <tr><td><strong>Offline unkorrigierbar</strong></td><td>Bereiche, die auch mit allen Korrekturverfahren nicht mehr lesbar waren – die Daten darin sind verloren. Jeder Wert über 0 ist ein Beleg für einen Defekt.</td></tr>
-      <tr><td><strong>Gemeldete Lesefehler</strong></td><td>Bereiche, die gelesen werden sollten und nicht geliefert werden konnten – der Rechner hat dabei einen Lesefehler erhalten. Der Zähler ist nötig, weil ein nicht mehr lesbarer Bereich erst ersetzt werden kann, wenn wieder darauf <em>geschrieben</em> wird: Bei Daten, die nur gelesen werden – Fotos, Archive, alte Sicherungen –, bleiben die umgesetzten Blöcke auf 0. Ab zehn gilt es als Beleg für einen Defekt; einzelne Vorfälle in geringerer Anzahl können von einem Wackelkontakt oder einem Stromausfall während des Lesens stammen.</td></tr>
+      <tr><td><strong>Offline unkorrigierbar</strong></td><td>Bereiche, die auch mit allen Korrekturverfahren nicht mehr lesbar waren – die Daten darin sind verloren. Jeder Wert über 0 ist ein Beleg für einen Defekt. Bei SSDs gilt das nur mit Bestätigung (siehe Abschnitt 4, Grundsatz 2).</td></tr>
+      <tr><td><strong>Unkorrigierbare Fehler</strong></td><td>Lese- oder Schreibbefehle, die mit einem nicht korrigierbaren Fehler endeten. Bei einem Lesefehler konnte ein Bereich nicht geliefert werden; bei einem Schreibfehler wurde ein Schreibvorgang nicht ausgeführt, häufig nach einer Erschütterung. Welche Art vorliegt, zeigt das Fehlerprotokoll des Laufwerks. Der Zähler ist nötig, weil ein nicht mehr lesbarer Bereich erst ersetzt werden kann, wenn wieder darauf <em>geschrieben</em> wird: Bei Daten, die nur gelesen werden – Fotos, Archive, alte Sicherungen –, bleiben die umgesetzten Blöcke auf 0. Ab wann der Zähler als Beleg gilt, steht in Abschnitt 4, Grundsatz 2.</td></tr>
       <tr><td><strong>Medienfehler</strong></td><td>Die entsprechende Angabe bei NVMe-SSDs. Über 0 ist ein Beleg für einen Defekt.</td></tr>
       <tr><td><strong>CRC-Fehler</strong></td><td>Übertragungsfehler auf der <em>Verbindung</em> – Kabel, Stecker oder USB-Brücke –, nicht auf dem Laufwerk selbst. Der Zähler wird nie zurückgesetzt: Ein gleichbleibender Wert bedeutet keine neuen Fehler, nur ein steigender weist auf ein aktuelles Problem hin. Es führt nicht zu einer Abwertung, wenn es hohe ältere Werte gibt.</td></tr>
       <tr><td><strong>Lade-/Parkzyklen</strong></td><td>Nur bei Festplatten: wie oft die Köpfe geparkt wurden. Die übliche Auslegung liegt bei rund 300.000. Deutlich mehr deutet auf häufiges Kopfparken hin – mechanischer Verschleiß, aber kein Defekt und keine Abwertung.</td></tr>
@@ -324,6 +336,7 @@
   <h2 id="tempo">7. Geschwindigkeit</h2>
   <div class="box">
     <p>Die Seite <span class="k">Geschwindigkeit</span> misst auf Wunsch, wie schnell das ausgewählte Laufwerk liest und schreibt. Dafür wird eine Testdatei von 256 MB angelegt und nach der Messung wieder entfernt; die vorhandenen Daten bleiben unverändert. Gemessen wird in drei Durchläufen. Der erste dient dem Aufwärmen, angezeigt wird der Mittelwert der beiden folgenden.</p>
+    <p><strong>NVMe-SSDs</strong> werden mit einer Testdatei von 1 GB gemessen, mit vier Anfragen gleichzeitig und am Arbeitsspeicher von Windows vorbei – so messen auch die Programme der Hersteller. <strong>Über USB:</strong> Liegen die Messwerte im Bereich von USB 2, gilt zum Vergleich die Zeile „über USB 2“.</p>
     <p>Das Ergebnis steht in Kacheln:</p>
     <table>
       <tr><th style="width:180px">Kachel</th><th>Was sie zeigt</th></tr>
@@ -383,6 +396,7 @@
       <tr><td><strong>Kurzbericht</strong></td><td>Urteil, Empfehlung und die wichtigsten Angaben auf einem Blatt.</td></tr>
       <tr><td><strong>Vollbericht</strong></td><td>Zusätzlich alle Einzelwerte, die Ergebnisse von Echtheit und Geschwindigkeit und die Erläuterungen dazu.</td></tr>
     </table>
+    <p><strong>Begründung:</strong> Ist das Urteil nicht grün, steht im Bericht die Begründung in derselben Form wie im Fenster „Begründung des Urteils“.</p>
     <p><strong>Rückfragen vor dem Bericht:</strong> Ist die Größenprüfung möglich, aber nicht durchgeführt, fragt das Programm vorher nach – ein Bericht ohne diese Angabe kann einen gefälschten Datenträger als geprüft erscheinen lassen. Bei eingebauten Laufwerken erinnert es außerdem an die Geschwindigkeitsmessung; diese Erinnerung lässt sich abschalten. In beiden Fällen kann der Bericht auch ohne die Angabe erstellt werden. Eine nicht durchgeführte Prüfung ist im Bericht als solche benannt und kein Mangel des Laufwerks.</p>
     <p><strong>Seriennummer:</strong> Im Bericht steht immer die Prüfnummer. Die Seriennummer steht nur dann zusätzlich da, wenn sie unter <span class="k">Einstellungen</span> eingeschaltet ist.</p>
     <p><strong>Ausdruck:</strong> Der Bericht ist für A4 hochkant bei 100 % eingerichtet. Passt der Inhalt nicht auf ein Blatt, wird an einer sinnvollen Stelle umgebrochen; ein Abschnitt wird dabei nicht geteilt. Als PDF lässt er sich über den Druckdialog des Browsers (STRG + P) speichern.</p>
@@ -402,6 +416,10 @@
     </table>
     <div class="info">
       <p><strong>Unterschiedliche Ergebnisse je nach Gehäuse oder Adapter:</strong> Für dasselbe Laufwerk können an zwei verschiedenen Anschlüssen unterschiedlich viele Werte gelesen werden. Steht bei einem Wert <code>k.A.</code>, obwohl Sie ihn erwarten: einen anderen Adapter probieren oder das Laufwerk direkt anschließen.</p>
+      <p><strong>USB-Gehäuse ohne Werte:</strong> Liefert ein USB-Gehäuse keine Werte, versucht das Programm weitere Zugriffsarten und merkt sich diejenige, die funktioniert. Manche Gehäuse, vor allem ältere für IDE-Laufwerke, leiten SMART-Werte grundsätzlich nicht durch.</p>
+      <p><strong>Abfrage in Schritten bei USB-Laufwerken:</strong> Bei Laufwerken an USB liest das Programm zuerst die SMART-Werte und danach die Protokolle des Laufwerks einzeln. Das Wartefenster nennt den laufenden Schritt. Kommt auf einen Schritt keine Antwort, wird mit den vorhandenen Werten bewertet. In der Anzeige steht dann zum Beispiel „Fehlerprotokoll: nicht gelesen“, und die Begründung nennt, was nicht vorlag.</p>
+      <p><strong>Keine Antwort:</strong> Kommt auf die Abfrage der Werte innerhalb der Wartezeit keine Antwort, nennt das Programm das als eigenen Grund. Das Laufwerk abziehen, neu anstecken und erneut prüfen.</p>
+      <p><strong>NVMe-SSD ohne Werte über den üblichen Weg:</strong> Bei eingebauten NVMe-SSDs liest das Programm die Werte in diesem Fall direkt über Windows. Anzeige und Bewertung sind dieselben.</p>
     </div>
     <div class="warn">
       <p><strong>Ohne SMART-Werte gibt es kein Urteil.</strong> Das Programm zeigt dann „Keine Zustandsbewertung möglich“ und nennt den Grund. Eine Schätzung an dieser Stelle wäre eine Behauptung ohne Grundlage.</p>
@@ -466,7 +484,7 @@
       <tr><td><code>Config\</code></td><td>Die Einstellungen (<code>SSD-Check-config.ini</code>) – wird bei Bedarf selbst angelegt</td></tr>
       <tr><td><code>S-IT-Verlauf\</code></td><td>Die aufgezeichneten Messpunkte, je Laufwerk eine Datei. Enthält Kennzahlen, Datum und Seriennummer. Zum Löschen genügt es, den Ordner oder einzelne Dateien zu entfernen.</td></tr>
       <tr><td><code>S-IT-Diagnose\</code></td><td>Die auf der Seite DIAG erstellten Archive</td></tr>
-      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="Disclaimer.txt">Haftungsausschluss</a> (<code>Disclaimer.txt</code>) – bitte vor der Nutzung lesen. Dazu die Lizenzbedingungen des Programms und von smartctl.</td></tr>
+      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="../Lizenz-Disclaimer/Disclaimer.txt">Haftungsausschluss</a> (<code>Disclaimer.txt</code>) – bitte vor der Nutzung lesen. Dazu die Lizenzbedingungen des Programms und von smartctl.</td></tr>
       <tr><td><code>..\_Backups\</code></td><td>Liegt eine Ebene höher. Es wird gemeinsam für alle mit Setup installierten S-IT-Tools genutzt: die Sicherungen des Verlaufs</td></tr>
     </table>
     <div class="info">
@@ -496,8 +514,11 @@
     <p>Nein, das ist eine wichtige Entscheidung: Das Urteil beruht auf einem Beleg für einen Defekt, und dieser Beleg hat Vorrang vor dem Wert der Restlebensdauer. Der Verschleißwert sagt, wie viel Flash-Vorrat rechnerisch übrig ist. Er sagt nichts darüber, ob gerade Sektoren unlesbar werden (siehe Abschnitt 4, Grundsatz 1). Welcher Messwert zu dem Urteil geführt hat, steht in den Laufwerksdetails.</p>
     <h3>Ein altes Laufwerk mit hohen Werten wird nur gelb – warum nicht rot?</h3>
     <p>Weil hohe Werte kein Defekt sind. Solange ein Laufwerk fehlerfrei arbeitet, lautet das Urteil höchstens „Beobachten“, verbunden mit dem Rat zu einer aktuellen Datensicherung. Rot vergibt das Programm nur mit Beleg (siehe Abschnitt 4, Grundsatz 2).</p>
+    <h3>Ein fast neues Laufwerk steht auf „Beobachten“ – ist es defekt?</h3>
+    <p>Nein. „Beobachten“ heißt: Es ist ein Wert aufgezeichnet, der bei einem Laufwerk ohne Auffälligkeiten nicht vorkommt, ein Defekt ist aber nicht belegt. Welcher Wert das ist und was das Urteil ändern würde, steht unter <strong>Begründung anzeigen</strong> auf der Seite <span class="k">Laufwerksdetails</span>. Prüfen Sie das Laufwerk nach einigen Tagen erneut: Ist der Wert gestiegen, gilt er als Beleg.</p>
     <h3>Ein anderes Prüfprogramm zeigt etwas anderes an – wer hat recht?</h3>
     <p>Meist beide, die Werte stammen aus derselben Quelle. Unterschiede entstehen durch die <em>Auslegung</em>: Manche Programme rechnen herstellerabhängige Rohwerte in Prozente um, die so nicht gemeint sind. Dieses Programm verwendet nur Werte, die eindeutig gemeldet werden. Auch der Zeitpunkt spielt eine Rolle – zwei Messungen mit einer Stunde Abstand zeigen unterschiedliche Temperaturen und Betriebsstunden.</p>
+    <p>Lautet das Urteil hier „Beobachten“ und in einem anderen Programm „Gut“, liegt das meist daran, dass dieses Programm neben den Grenzwerten des Herstellers auch die aufgezeichneten Zähler selbst und das Fehlerprotokoll des Laufwerks bewertet. Welcher Wert zu dem Urteil geführt hat, steht in der Begründung.</p>
     <h3>Fenster und Schrift sind zu klein oder zu groß</h3>
     <p>Unter <span class="k">Ansicht</span> eine andere Skalierung wählen (80 % bis 200 %). „Automatisch“ stellt die selbsttätige Anpassung wieder her. Die Einstellung wirkt nach einem Neustart des Programms und bleibt erhalten.</p>
     <h3>Kann ich das Programm von einem USB-Stick verwenden?</h3>
@@ -535,7 +556,7 @@
 
 <footer>
   <p style="margin-bottom:6px">Alle Angaben ohne Gewähr – die Bewertung ist eine Momentaufnahme und keine Zusicherung über den Zustand eines Laufwerks.
-    <a href="Disclaimer.txt" style="color:#BDC3C7">Vollständiger Haftungsausschluss</a></p>
+    <a href="../Lizenz-Disclaimer/Disclaimer.txt" style="color:#BDC3C7">Vollständiger Haftungsausschluss</a></p>
   S-IT SSD-Check &nbsp;•&nbsp; © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Autor: Hans Udo Sattler
 </footer>
 </body>

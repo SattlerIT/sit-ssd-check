@@ -173,6 +173,7 @@
     <p>La bande située sous la liste montre tous les lecteurs en proportion de leur capacité. La couleur de chaque bloc indique la situation : vérifié et en ordre, vérifié avec une particularité, constat, pas de valeurs SMART disponibles ou pas encore vérifié. La légende se trouve en dessous.</p>
     <h4>Lettres de lecteur attribuées</h4>
     <p>En dessous, chaque lettre de lecteur apparaît sous forme de vignette avec son nom et son occupation. Les lecteurs réseau et ceux qu'un programme met à disposition (un stockage en nuage, par exemple) sont marqués « non vérifiable » : aucun support de données de cet ordinateur ne se trouve derrière eux.</p>
+    <p><strong>F11</strong> permet de replier et de déplier cette zone.</p>
     <div class="info">
       <p><strong>À propos de la capacité indiquée :</strong> Le programme donne la capacité telle qu'elle figure sur l'emballage – par pas de mille (1 To = 1000 Go). Windows calcule par pas de 1024 et affiche donc un nombre plus petit pour le même lecteur, par exemple 931 Go pour un lecteur de 1 To. Les deux indications désignent la même quantité.</p>
     </div>
@@ -180,7 +181,10 @@
   <div class="box">
     <h3>Détails du lecteur</h3>
     <p>En haut figure le verdict : un mot dans la couleur du feu tricolore, la durée de vie restante, un pronostic et une recommandation. <strong>Plus d'infos sur le pronostic</strong> explique sur quoi repose le pronostic.</p>
-    <p>En dessous, les valeurs sont réparties en trois colonnes. <strong>Lecteur</strong> : modèle, fabricant, numéro de contrôle, micrologiciel, interface et capacité. <strong>État</strong> : état SMART, durée de vie, blocs de réserve, heures de fonctionnement, température et quantité de données écrites. <strong>Compteurs d'erreurs</strong> : secteurs réalloués, secteurs en attente, secteurs non corrigibles, erreurs de lecture signalées, erreurs de support, erreurs CRC et compteurs de cycles. Pour savoir s'il existe un défaut, regardez la troisième colonne.</p>
+    <p>Si le verdict n'est pas vert, le même cadre indique en quelques phrases quelle valeur y a conduit. <strong>Afficher la justification</strong> ouvre la justification complète (voir la section 4, principe 6). <strong>F11</strong> ou un clic sur <strong>Replier pour le résumé</strong> réduit le cadre à une ligne ; le même geste le déplie de nouveau.</p>
+    <p>En dessous, les valeurs sont réparties en trois colonnes. <strong>Lecteur</strong> : modèle, fabricant, numéro de contrôle, micrologiciel, interface et capacité. <strong>État</strong> : état SMART, durée de vie, blocs de réserve, heures de fonctionnement, température et quantité de données écrites. <strong>Compteurs d'erreurs</strong> : secteurs réalloués, secteurs en attente, secteurs non corrigibles, erreurs non corrigibles, erreurs de support, erreurs CRC et compteurs de cycles. Pour savoir s'il existe un défaut, regardez la troisième colonne.</p>
+    <p>Sous les colonnes se trouve le cadre <strong>Autres valeurs importantes du lecteur</strong>, avec entre autres la température, les autotests, les chocs, les erreurs CRC et le journal d'erreurs du lecteur. Ces valeurs aident à situer le verdict. Elles sont données à titre d'information et ne font pas partie de l'évaluation. Si le journal d'erreurs a contribué au verdict, il figure avec les compteurs d'erreurs.</p>
+    <p><strong>Valeurs signalées par Windows :</strong> si aucune valeur SMART n'a pu être lue pour un lecteur, le programme affiche dans un cadre à part ce que Windows signale pour ce lecteur – par exemple les heures de fonctionnement, la température et les erreurs de lecture et d'écriture non corrigées. Ces valeurs ne sont pas vérifiées et n'entrent pas dans le verdict. Dans le rapport, elles figurent dans une section à part.</p>
     <h4>Le feu tricolore</h4>
     <ul>
       <li><span class="ampel" style="background:#27AE60;"></span><strong>Très bon</strong> – à partir de 95 % de durée de vie restante : presque pas d'usure, aucune erreur ; utilisable sans restriction</li>
@@ -222,12 +226,15 @@
       <li>Secteurs en attente – zones qui n'ont pas pu être lues de façon sûre</li>
       <li>Secteurs non corrigibles hors ligne – les données qu'ils contiennent sont perdues</li>
       <li>Erreurs de support (sur les SSD NVMe)</li>
-      <li>Dix secteurs réalloués ou plus</li>
-      <li>Dix erreurs de lecture signalées ou plus</li>
+      <li>Secteurs réalloués : sur les SSD à partir de dix et uniquement avec confirmation (voir ci-dessous), sur les disques durs dès le premier</li>
+      <li>Erreurs non corrigibles : sur les SSD à partir de dix et uniquement avec confirmation, sur les disques durs dès la première (exception ci-dessous)</li>
       <li>Blocs de réserve en dessous du seuil du fabricant</li>
     </ul>
     <p>S'y ajoute un cas sans défaut : si la durée de vie restante et la quantité écrite montrent ensemble que la réserve de mémoire flash d'un SSD est presque épuisée et qu'il ne pourra bientôt plus qu'être lu, le rouge est également attribué. Si seule une durée de vie restante critique est signalée sans qu'une autre valeur mesurée la confirme, le verdict reste orange, avec la mention que la valeur n'est pas confirmée.</p>
     <p><strong>Une exception pour les secteurs en attente :</strong> Sur les SSD de certains fabricants, ce compteur est connu pour passer brièvement à une petite valeur puis retomber à 0 sans qu'il y ait de défaut. Si une valeur supérieure à 0 y est lue pour la première fois, le verdict est donc d'abord « À surveiller ». Elle ne devient une preuve que si elle est toujours présente lors d'une vérification ultérieure, au plus tôt le lendemain. L'historique doit être activé pour cela.</p>
+    <p><strong>Les compteurs d'erreurs d'un SSD ont besoin d'une confirmation :</strong> ce que les compteurs des secteurs réalloués, des erreurs non corrigibles et des secteurs non corrigibles hors ligne enregistrent n'est pas identique chez tous les fabricants. Sur un SSD, ils ne valent donc preuve que s'ils sont confirmés par ailleurs : par des commandes de lecture ou d'écriture échouées dans le journal d'erreurs du lecteur, par une valeur qui a atteint son seuil de défaillance, par l'état SMART « échoué », par une autre preuve ou par une augmentation depuis une vérification antérieure. Sans aucune confirmation, le verdict est « À surveiller ».</p>
+    <p><strong>Erreurs non corrigibles d'un disque dur sans dommage de secteur :</strong> si le journal d'erreurs du lecteur ne contient aucune erreur de lecture et qu'aucun secteur réalloué, en attente ou non corrigible n'est enregistré, le verdict est également « À surveiller ». Une commande d'écriture échouée est souvent due à un choc pendant le fonctionnement. Si une erreur s'ajoute lors d'une vérification ultérieure, cela vaut preuve.</p>
+    <p><strong>Erreurs de lecture dans le journal d'erreurs d'un disque dur :</strong> si le journal d'erreurs contient des erreurs de lecture non corrigibles datant des 200 dernières heures de fonctionnement et qu'aucun dommage de secteur n'est enregistré, le verdict est « À surveiller ». La justification indique leur nombre et l'écart en heures de fonctionnement. Si aucune autre erreur de lecture ne s'ajoute pendant 200 heures de fonctionnement, la remarque disparaît.</p>
   </div>
   <div class="grundsatz">
     <h3>Principe 3 : les valeurs non crédibles sont écartées</h3>
@@ -247,6 +254,11 @@
     <p>Si une valeur n'a pas pu être lue ou a dû être écartée, cela est indiqué à l'emplacement de la valeur elle-même et dans le rapport. Vous devez pouvoir voir sur quoi repose un verdict et sur quoi il ne repose pas.</p>
     <p>C'est aussi pourquoi la couleur <strong>grise</strong> existe. Elle ne signifie pas « mauvais », mais « aucune valeur n'est disponible à ce sujet ». Le programme ne rend pas de verdict sans fondement.</p>
   </div>
+  <div class="grundsatz">
+    <h3>Principe 6 : chaque verdict est justifié</h3>
+    <p>Pour chaque verdict qui n'est pas vert, le programme indique ses raisons. La justification suit toujours le même ordre : le constat avec ses chiffres, la raison pour laquelle le verdict n'est pas meilleur, la raison pour laquelle aucun défaut n'est prouvé, et ce qui modifierait le verdict. En cas de défaut prouvé, on y trouve le constat, la raison et ce qu'il faut faire maintenant.</p>
+    <p>« À surveiller » n'est pas un « À remplacer ! » atténué. C'est un constat ouvert : quelque chose est enregistré qui n'apparaît pas sur un lecteur sans anomalie, mais la confirmation manque. Il est tranché par une seconde vérification après quelques jours.</p>
+  </div>
   <div class="danger">
       <p><strong>La limite de toute vérification :</strong> Le programme dit ce qui est mesurable, pas ce qui va se produire. Même un lecteur classé vert peut tomber en panne demain – par exemple à cause d'un défaut de l'électronique qu'aucune valeur SMART n'annonce. Inversement, un lecteur classé rouge peut encore fonctionner des mois. <strong>Une vérification ne remplace pas une sauvegarde.</strong></p>
   </div>
@@ -261,10 +273,10 @@
       <tr><td><strong>Écrit jusqu'ici (TBW)</strong></td><td>La quantité totale de données écrites sur le SSD – la mesure de l'usure. Elle ne devient parlante que rapportée à la capacité : 10 To, c'est énorme sur un SSD de 256 Go et presque rien sur un SSD de 4 To.</td></tr>
       <tr><td><strong>Heures de fonctionnement</strong></td><td>Durée de mise sous tension pure. <code>0 h</code> correspond à un lecteur sortant d'usine, <code>n/d</code> uniquement si la valeur n'est pas signalée. Pour les SSD, ce n'est pas une mesure de l'usure ; pour les disques durs, un facteur de risque statistique.</td></tr>
       <tr><td><strong>Température</strong></td><td>La température actuelle du lecteur. La valeur à partir de laquelle le programme avertit dépend du type ; un SSD NVMe chauffe davantage en fonctionnement qu'un disque dur.</td></tr>
-      <tr><td><strong>Secteurs réalloués</strong></td><td>Zones déjà remplacées par de la réserve. Quelques-unes sont sans gravité ; à partir de dix, cela vaut preuve d'un défaut.</td></tr>
+      <tr><td><strong>Secteurs réalloués</strong></td><td>Zones déjà remplacées par de la réserve. Quelques-unes sont sans gravité ; à partir de dix, cela vaut preuve d'un défaut. Sur les SSD, cela ne vaut qu'avec confirmation (voir la section 4, principe 2). Sur les disques durs, le premier vaut déjà preuve.</td></tr>
       <tr><td><strong>Secteurs en attente</strong></td><td>Zones qui n'ont pas pu être déchiffrées de façon sûre à la lecture et qui sont marquées pour contrôle. Une valeur supérieure à 0 est la preuve d'un défaut (pour l'exception, voir la section 4, principe 2).</td></tr>
-      <tr><td><strong>Non corrigibles hors ligne</strong></td><td>Zones qui n'étaient plus lisibles même avec toutes les méthodes de correction – les données qu'elles contiennent sont perdues. Toute valeur supérieure à 0 est la preuve d'un défaut.</td></tr>
-      <tr><td><strong>Erreurs de lecture signalées</strong></td><td>Zones qui devaient être lues et n'ont pas pu être fournies – l'ordinateur a reçu une erreur de lecture. Ce compteur est nécessaire, car une zone devenue illisible ne peut être remplacée que lorsqu'on y <em>écrit</em> de nouveau : pour des données qui ne sont que lues – photos, archives, anciennes sauvegardes –, les secteurs réalloués restent à 0. À partir de dix, cela vaut preuve d'un défaut ; quelques incidents isolés peuvent provenir d'un faux contact ou d'une coupure de courant pendant la lecture.</td></tr>
+      <tr><td><strong>Non corrigibles hors ligne</strong></td><td>Zones qui n'étaient plus lisibles même avec toutes les méthodes de correction – les données qu'elles contiennent sont perdues. Toute valeur supérieure à 0 est la preuve d'un défaut. Sur les SSD, cela ne vaut qu'avec confirmation (voir la section 4, principe 2).</td></tr>
+      <tr><td><strong>Erreurs non corrigibles</strong></td><td>Commandes de lecture ou d'écriture qui se sont terminées par une erreur non corrigible. Lors d'une erreur de lecture, une zone n'a pas pu être fournie ; lors d'une erreur d'écriture, une écriture n'a pas été exécutée, souvent après un choc. Le journal d'erreurs du lecteur indique de quelle sorte il s'agit. Ce compteur est nécessaire, car une zone devenue illisible ne peut être remplacée que lorsqu'on y <em>écrit</em> de nouveau : pour des données qui ne sont que lues – photos, archives, anciennes sauvegardes –, les secteurs réalloués restent à 0. À partir de quand le compteur vaut preuve est indiqué dans la section 4, principe 2.</td></tr>
       <tr><td><strong>Erreurs de support</strong></td><td>L'indication équivalente pour les SSD NVMe. Au-dessus de 0, c'est la preuve d'un défaut.</td></tr>
       <tr><td><strong>Erreurs CRC</strong></td><td>Erreurs de transmission sur la <em>liaison</em> – câble, connecteur ou pont USB –, et non sur le lecteur lui-même. Le compteur n'est jamais remis à zéro : une valeur constante signifie qu'il n'y a pas de nouvelles erreurs, seule une valeur croissante indique un problème actuel. Des valeurs anciennes élevées n'entraînent pas de dévalorisation.</td></tr>
       <tr><td><strong>Cycles de chargement/parcage</strong></td><td>Uniquement pour les disques durs : combien de fois les têtes ont été parquées. La valeur de conception habituelle est d'environ 300 000. Nettement plus indique un parcage fréquent des têtes – usure mécanique, mais ni défaut ni dévalorisation.</td></tr>
@@ -327,6 +339,7 @@
   <h2 id="tempo">7. Vitesse</h2>
   <div class="box">
     <p>La page <span class="k">Vitesse</span> mesure sur demande la vitesse de lecture et d'écriture du lecteur sélectionné. Un fichier de test de 256 Mo est créé à cet effet puis supprimé après la mesure ; les données présentes restent inchangées. La mesure se fait en trois passes. La première sert de mise en température ; c'est la moyenne des deux suivantes qui est affichée.</p>
+    <p><strong>Les SSD NVMe</strong> sont mesurés avec un fichier de test de 1 Go, avec quatre requêtes simultanées et sans passer par la mémoire de Windows – les programmes des fabricants mesurent de la même manière. <strong>Par USB :</strong> si les valeurs mesurées se situent dans la plage de l'USB 2, la ligne « via USB 2 » sert de comparaison.</p>
     <p>Le résultat s'affiche dans des vignettes :</p>
     <table>
       <tr><th style="width:180px">Vignette</th><th>Ce qu'elle montre</th></tr>
@@ -386,6 +399,7 @@
       <tr><td><strong>Rapport court</strong></td><td>Verdict, recommandation et principales indications sur une seule feuille.</td></tr>
       <tr><td><strong>Rapport complet</strong></td><td>En plus, toutes les valeurs individuelles, les résultats de l'authenticité et de la vitesse, et les explications correspondantes.</td></tr>
     </table>
+    <p><strong>Justification :</strong> si le verdict n'est pas vert, le rapport contient la justification sous la même forme que la fenêtre « Justification du verdict ».</p>
     <p><strong>Questions avant le rapport :</strong> Si le contrôle de capacité est possible mais n'a pas été effectué, le programme pose la question au préalable – un rapport sans cette indication peut faire passer un support de données contrefait pour vérifié. Pour les lecteurs internes, il rappelle en outre la mesure de vitesse ; ce rappel peut être désactivé. Dans les deux cas, le rapport peut aussi être créé sans l'indication. Un contrôle non effectué est mentionné comme tel dans le rapport et n'est pas un défaut du lecteur.</p>
     <p><strong>Numéro de série :</strong> Le rapport contient toujours le numéro de contrôle. Le numéro de série n'y figure en plus que s'il est activé sous <span class="k">Paramètres</span>.</p>
     <p><strong>Impression :</strong> Le rapport est prévu pour le format A4 portrait à 100 %. Si le contenu ne tient pas sur une feuille, le saut de page se fait à un endroit judicieux ; une rubrique n'est pas coupée. Il peut être enregistré en PDF via la boîte de dialogue d'impression du navigateur (CTRL + P).</p>
@@ -405,6 +419,10 @@
     </table>
     <div class="info">
       <p><strong>Résultats différents selon le boîtier ou l'adaptateur :</strong> Pour le même lecteur, un nombre différent de valeurs peut être lu sur deux connexions différentes. Si une valeur affiche <code>n/d</code> alors que vous l'attendez : essayez un autre adaptateur ou connectez directement le lecteur.</p>
+      <p><strong>Boîtiers USB sans valeurs :</strong> si un boîtier USB ne fournit aucune valeur, le programme essaie d'autres modes d'accès et retient celui qui fonctionne. Certains boîtiers, surtout les anciens pour lecteurs IDE, ne transmettent pas du tout les valeurs SMART.</p>
+      <p><strong>Interrogation par étapes pour les lecteurs USB :</strong> pour les lecteurs raccordés en USB, le programme lit d'abord les valeurs SMART, puis les journaux du lecteur un par un. La fenêtre d'attente indique l'étape en cours. Si une étape reste sans réponse, l'évaluation se fait avec les valeurs disponibles. L'affichage indique alors par exemple « Journal d'erreurs : non lu », et la justification précise ce qui n'était pas disponible.</p>
+      <p><strong>Aucune réponse :</strong> si la demande des valeurs reste sans réponse pendant le délai d'attente, le programme l'indique comme motif à part. Débrancher le lecteur, le rebrancher et répéter la vérification.</p>
+      <p><strong>SSD NVMe sans valeurs par la voie habituelle :</strong> pour les SSD NVMe internes, le programme lit dans ce cas les valeurs directement via Windows. L'affichage et l'évaluation sont les mêmes.</p>
     </div>
     <div class="warn">
       <p><strong>Sans valeurs SMART, pas de verdict.</strong> Le programme affiche alors « Évaluation de l'état impossible » et en donne la raison. Une estimation à cet endroit serait une affirmation sans fondement.</p>
@@ -469,7 +487,7 @@
       <tr><td><code>Config\</code></td><td>Les paramètres (<code>SSD-Check-config.ini</code>) – créé automatiquement au besoin</td></tr>
       <tr><td><code>S-IT-Verlauf\</code></td><td>Les points de mesure enregistrés, un fichier par lecteur. Contient les chiffres clés, la date et le numéro de série. Pour effacer, il suffit de supprimer le dossier ou certains fichiers.</td></tr>
       <tr><td><code>S-IT-Diagnose\</code></td><td>Les archives créées sur la page DIAG</td></tr>
-      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="Disclaimer.txt">Clause de non-responsabilité</a> (<code>Disclaimer.txt</code>) – à lire avant utilisation. S'y ajoutent les conditions de licence du programme et de smartctl.</td></tr>
+      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="../Lizenz-Disclaimer/Disclaimer.txt">Clause de non-responsabilité</a> (<code>Disclaimer.txt</code>) – à lire avant utilisation. S'y ajoutent les conditions de licence du programme et de smartctl.</td></tr>
       <tr><td><code>..\_Backups\</code></td><td>Situé un niveau plus haut. Il est utilisé en commun par tous les outils S-IT installés avec un programme d'installation : les sauvegardes de l'historique</td></tr>
     </table>
     <div class="info">
@@ -499,8 +517,11 @@
     <p>Non, c'est une décision importante : le verdict repose sur une preuve de défaut, et cette preuve prime sur la valeur de durée de vie restante. La valeur d'usure dit quelle réserve de mémoire flash reste par le calcul. Elle ne dit rien sur le fait que des secteurs deviennent illisibles en ce moment (voir la section 4, principe 1). La valeur mesurée qui a conduit au verdict figure dans les détails du lecteur.</p>
     <h3>Un vieux lecteur aux valeurs élevées n'est classé qu'en jaune – pourquoi pas en rouge ?</h3>
     <p>Parce que des valeurs élevées ne sont pas un défaut. Tant qu'un lecteur fonctionne sans erreur, le verdict est au plus « À surveiller », accompagné du conseil de disposer d'une sauvegarde à jour. Le programme n'attribue le rouge qu'avec preuve (voir la section 4, principe 2).</p>
+    <h3>Un lecteur presque neuf est sur « À surveiller » – est-il défectueux ?</h3>
+    <p>Non. « À surveiller » signifie : une valeur est enregistrée qui n'apparaît pas sur un lecteur sans anomalie, mais aucun défaut n'est prouvé. La valeur en question et ce qui modifierait le verdict figurent sous <strong>Afficher la justification</strong> sur la page <span class="k">Détails du lecteur</span>. Vérifiez de nouveau le lecteur après quelques jours : si la valeur a augmenté, elle vaut preuve.</p>
     <h3>Un autre programme de vérification affiche autre chose – qui a raison ?</h3>
     <p>Le plus souvent les deux ; les valeurs proviennent de la même source. Les différences tiennent à l'<em>interprétation</em> : certains programmes convertissent des valeurs brutes propres au fabricant en pourcentages qui ne sont pas conçus ainsi. Ce programme n'utilise que des valeurs signalées sans ambiguïté. Le moment joue aussi un rôle – deux mesures à une heure d'intervalle montrent des températures et des heures de fonctionnement différentes.</p>
+    <p>Si le verdict est ici « À surveiller » et « Bon » dans un autre programme, cela tient le plus souvent au fait que ce programme évalue, en plus des seuils du fabricant, les compteurs enregistrés eux-mêmes et le journal d'erreurs du lecteur. La valeur qui a conduit au verdict figure dans la justification.</p>
     <h3>La fenêtre et le texte sont trop petits ou trop grands</h3>
     <p>Choisissez une autre échelle sous <span class="k">Affichage</span> (de 80 % à 200 %). « Automatique » rétablit l'ajustement automatique. Le réglage prend effet après un redémarrage du programme et est conservé.</p>
     <h3>Puis-je utiliser le programme depuis une clé USB ?</h3>
@@ -538,7 +559,7 @@
 
 <footer>
   <p style="margin-bottom:6px">Toutes les indications sont fournies sans garantie – l'évaluation est un instantané et non une assurance sur l'état d'un lecteur.
-    <a href="Disclaimer.txt" style="color:#BDC3C7">Clause de non-responsabilité complète</a></p>
+    <a href="../Lizenz-Disclaimer/Disclaimer.txt" style="color:#BDC3C7">Clause de non-responsabilité complète</a></p>
   S-IT SSD-Check &nbsp;•&nbsp; © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Auteur : Hans Udo Sattler
 </footer>
 </body>

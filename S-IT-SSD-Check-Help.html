@@ -170,6 +170,7 @@
     <p>The band below the list shows all drives in proportion to their capacity. The colour of each block gives the status: checked and in order, checked with something that stands out, finding, no SMART values available, or not yet checked. The legend is below it.</p>
     <h4>Assigned drive letters</h4>
     <p>Below that, every drive letter appears as a tile with its label and usage. Network drives and drives provided by a program (a cloud storage, for example) are marked “not checkable”: there is no storage device of this computer behind them.</p>
+    <p><strong>F11</strong> collapses and expands this area.</p>
     <div class="info">
       <p><strong>About capacity figures:</strong> The program states the capacity the way it is printed on the packaging – in steps of one thousand (1 TB = 1000 GB). Windows calculates in steps of 1024 and therefore shows a smaller number for the same drive, for example 931 GB for a 1 TB drive. Both figures mean the same amount.</p>
     </div>
@@ -177,7 +178,10 @@
   <div class="box">
     <h3>Drive details</h3>
     <p>At the top is the verdict: a word in the traffic-light colour, the remaining life, a forecast and a recommendation. <strong>More about the forecast</strong> explains what the forecast is based on.</p>
-    <p>Below are the values in three columns. <strong>Drive</strong>: model, manufacturer, check number, firmware, interface and capacity. <strong>Condition</strong>: SMART status, service life, spare blocks, power-on hours, temperature and amount of data written. <strong>Error counters</strong>: reallocated sectors, pending sectors, uncorrectable sectors, reported read errors, media errors, CRC errors and the cycle counters. If you want to know whether there is a defect, look at the third column.</p>
+    <p>If the verdict is not green, the same box states in a few sentences which value led to it. <strong>Show reasons</strong> opens the full reasons (see section 4, principle 6). <strong>F11</strong> or a click on <strong>Collapse to summary</strong> turns the box into a single line; the same way expands it again.</p>
+    <p>Below are the values in three columns. <strong>Drive</strong>: model, manufacturer, check number, firmware, interface and capacity. <strong>Condition</strong>: SMART status, service life, spare blocks, power-on hours, temperature and amount of data written. <strong>Error counters</strong>: reallocated sectors, pending sectors, uncorrectable sectors, uncorrectable errors, media errors, CRC errors and the cycle counters. If you want to know whether there is a defect, look at the third column.</p>
+    <p>Below the columns is the box <strong>Further important drive values</strong>, with temperature, self-tests, shocks, CRC errors and the drive's error log, among others. These values help to put the verdict into context. They are for information and are not part of the assessment. If the error log has contributed to the verdict, it is shown with the error counters.</p>
+    <p><strong>Values reported by Windows:</strong> If no SMART values could be read for a drive, the program shows in a separate box what Windows reports for this drive – for example operating hours, temperature and uncorrected read and write errors. These values have not been verified and do not enter the verdict. In the report they appear in a separate section.</p>
     <h4>The traffic light</h4>
     <ul>
       <li><span class="ampel" style="background:#27AE60;"></span><strong>Very good</strong> – 95 % remaining life or more: hardly any wear, no errors; fit for unrestricted use</li>
@@ -219,12 +223,15 @@
       <li>Pending sectors – areas that could not be read reliably</li>
       <li>Offline uncorrectable sectors – the data in them is lost</li>
       <li>Media errors (on NVMe SSDs)</li>
-      <li>Ten or more reallocated sectors</li>
-      <li>Ten or more reported read errors</li>
+      <li>Reallocated sectors: on SSDs from ten and only with confirmation (see below), on hard disks from the first</li>
+      <li>Uncorrectable errors: on SSDs from ten and only with confirmation, on hard disks from the first (exception see below)</li>
       <li>Spare blocks below the manufacturer's threshold</li>
     </ul>
     <p>There is one more case without a defect: if remaining life and amount written together show that the flash reserve of an SSD is almost used up and it will soon be readable only, red is given as well. If only a critical remaining life is reported without any other measured value confirming it, the verdict stays orange, with a note that the value is unconfirmed.</p>
     <p><strong>An exception for pending sectors:</strong> On SSDs of certain manufacturers this counter is known to jump briefly to a small value and fall back to 0 without any defect. If a value above 0 is read there for the first time, the verdict is therefore “Watch” at first. It only becomes evidence if it is still present at a later check, on the following day at the earliest. The history must be switched on for this.</p>
+    <p><strong>Error counters of an SSD need confirmation:</strong> What the counters for reallocated sectors, uncorrectable errors and offline uncorrectable sectors record is not the same with every manufacturer. On an SSD they therefore count as evidence only when they are confirmed elsewhere: by failed read or write commands in the drive's error log, by a value that has reached its failure threshold, by the SMART status “failed”, by further evidence or by an increase since an earlier check. Without any confirmation the verdict is “Watch”.</p>
+    <p><strong>Uncorrectable errors of a hard disk without sector damage:</strong> If the drive's error log contains no read error and no reallocated, pending or uncorrectable sector is recorded, the verdict is also “Watch”. A failed write command is often caused by a shock during operation. If an error is added at a later check, that counts as evidence.</p>
+    <p><strong>Read errors in the error log of a hard disk:</strong> If the error log contains uncorrectable read errors from the last 200 operating hours and no sector damage is recorded, the verdict is “Watch”. The reasons state the number and the distance in operating hours. If no further read error is added for 200 operating hours, the note no longer applies.</p>
   </div>
   <div class="grundsatz">
     <h3>Principle 3: Implausible values are discarded</h3>
@@ -244,6 +251,11 @@
     <p>If a value could not be read or had to be discarded, this is stated at the place of the value itself and in the report. You should be able to see what a verdict is based on and what it is not based on.</p>
     <p>That is also why the colour <strong>grey</strong> exists. It does not mean “bad”, it means “no values are available for this”. The program does not give a verdict without a basis.</p>
   </div>
+  <div class="grundsatz">
+    <h3>Principle 6: Every verdict comes with its reasons</h3>
+    <p>For every verdict that is not green, the program states its reasons. The reasons always follow the same order: the finding with its figures, the reason why the verdict is not better, the reason why no defect is proven, and what would change the verdict. With a proven defect it lists the finding, the reason and what to do now.</p>
+    <p>“Watch” is not a weakened “Replace!”. It is an open finding: something is recorded that does not occur on a drive without anomalies, but the confirmation is missing. It is decided by a second check after a few days.</p>
+  </div>
   <div class="danger">
       <p><strong>The limit of every check:</strong> The program states what can be measured, not what will happen. Even a drive rated green can fail tomorrow – for example through an electronics defect that no SMART value announces. Conversely, a drive rated red can still run for months. <strong>A check is no substitute for a backup.</strong></p>
   </div>
@@ -258,10 +270,10 @@
       <tr><td><strong>Written so far (TBW)</strong></td><td>The total amount of data written to the SSD – the measure of wear. It only becomes meaningful in relation to the capacity: 10 TB is a great deal on a 256 GB SSD and almost nothing on a 4 TB one.</td></tr>
       <tr><td><strong>Power-on hours</strong></td><td>Pure switched-on time. <code>0 h</code> stands for a brand-new drive, <code>n/a</code> only if the value is not reported. Not a measure of wear on SSDs, a statistical risk factor on hard disks.</td></tr>
       <tr><td><strong>Temperature</strong></td><td>The current temperature of the drive. The value from which the program warns depends on the type; an NVMe SSD gets warmer in operation than a hard disk.</td></tr>
-      <tr><td><strong>Reallocated sectors</strong></td><td>Areas that have already been replaced by spare capacity. A few are uncritical; from ten on it counts as evidence of a defect.</td></tr>
+      <tr><td><strong>Reallocated sectors</strong></td><td>Areas that have already been replaced by spare capacity. A few are uncritical; from ten on it counts as evidence of a defect. On SSDs this applies only with confirmation (see section 4, principle 2). On hard disks the first one already counts as evidence.</td></tr>
       <tr><td><strong>Pending sectors</strong></td><td>Areas that could not be read reliably and are flagged for checking. A value above 0 is evidence of a defect (for the exception see section 4, principle 2).</td></tr>
-      <tr><td><strong>Offline uncorrectable</strong></td><td>Areas that were no longer readable even with all correction methods – the data in them is lost. Any value above 0 is evidence of a defect.</td></tr>
-      <tr><td><strong>Reported read errors</strong></td><td>Areas that were to be read and could not be delivered – the computer received a read error. This counter is necessary because an area that is no longer readable can only be replaced when it is <em>written</em> to again: with data that is only read – photos, archives, old backups – the reallocated sectors stay at 0. From ten on it counts as evidence of a defect; a smaller number of individual incidents can stem from a loose contact or a power failure during reading.</td></tr>
+      <tr><td><strong>Offline uncorrectable</strong></td><td>Areas that were no longer readable even with all correction methods – the data in them is lost. Any value above 0 is evidence of a defect. On SSDs this applies only with confirmation (see section 4, principle 2).</td></tr>
+      <tr><td><strong>Uncorrectable errors</strong></td><td>Read or write commands that ended with an uncorrectable error. With a read error an area could not be delivered; with a write error a write operation was not carried out, often after a shock. Which kind it is shows in the drive's error log. This counter is necessary because an area that is no longer readable can only be replaced when it is <em>written</em> to again: with data that is only read – photos, archives, old backups – the reallocated sectors stay at 0. From when the counter counts as evidence is described in section 4, principle 2.</td></tr>
       <tr><td><strong>Media errors</strong></td><td>The corresponding figure on NVMe SSDs. Above 0 is evidence of a defect.</td></tr>
       <tr><td><strong>CRC errors</strong></td><td>Transmission errors on the <em>connection</em> – cable, plug or USB bridge – not on the drive itself. The counter is never reset: a constant value means no new errors, only a rising one points to a current problem. High older values do not lead to a lower rating.</td></tr>
       <tr><td><strong>Load/unload cycles</strong></td><td>Hard disks only: how often the heads were parked. The usual design figure is around 300,000. Considerably more indicates frequent head parking – mechanical wear, but no defect and no lower rating.</td></tr>
@@ -324,6 +336,7 @@
   <h2 id="tempo">7. Speed</h2>
   <div class="box">
     <p>The <span class="k">Speed</span> page measures on request how fast the selected drive reads and writes. For this a test file of 256 MB is created and removed again after the measurement; the existing data remains unchanged. The measurement runs in three passes. The first one serves as a warm-up; the mean of the two following ones is displayed.</p>
+    <p><strong>NVMe SSDs</strong> are measured with a test file of 1 GB, with four requests at the same time and bypassing the Windows memory cache – the manufacturers' programs measure in the same way. <strong>Via USB:</strong> if the measured values are in the range of USB 2, the row “via USB 2” is used for comparison.</p>
     <p>The result is shown in tiles:</p>
     <table>
       <tr><th style="width:180px">Tile</th><th>What it shows</th></tr>
@@ -383,6 +396,7 @@
       <tr><td><strong>Short report</strong></td><td>Verdict, recommendation and the most important details on one page.</td></tr>
       <tr><td><strong>Full report</strong></td><td>In addition all individual values, the results of authenticity and speed, and the explanations for them.</td></tr>
     </table>
+    <p><strong>Reasons:</strong> If the verdict is not green, the report contains the reasons in the same form as the window “Reasons for the verdict”.</p>
     <p><strong>Questions before the report:</strong> If the capacity check is possible but has not been carried out, the program asks beforehand – a report without this information can make a counterfeit storage device appear checked. For built-in drives it also reminds you of the speed measurement; this reminder can be switched off. In both cases the report can also be created without the information. A check that was not carried out is named as such in the report and is not a fault of the drive.</p>
     <p><strong>Serial number:</strong> The report always contains the check number. The serial number is only added if it is switched on under <span class="k">Settings</span>.</p>
     <p><strong>Printing:</strong> The report is set up for A4 portrait at 100 %. If the content does not fit on one sheet, the page break is made at a sensible place; a section is not split. It can be saved as a PDF via the print dialog of the browser (CTRL + P).</p>
@@ -402,6 +416,10 @@
     </table>
     <div class="info">
       <p><strong>Different results depending on enclosure or adapter:</strong> For the same drive, a different number of values can be read on two different connections. If a value shows <code>n/a</code> although you expect it: try another adapter or connect the drive directly.</p>
+      <p><strong>USB enclosures without values:</strong> If a USB enclosure delivers no values, the program tries further access methods and remembers the one that works. Some enclosures, especially older ones for IDE drives, do not pass SMART values through at all.</p>
+      <p><strong>Query in steps for USB drives:</strong> For drives connected via USB the program first reads the SMART values and then the drive's logs one by one. The waiting window names the current step. If a step gets no response, the assessment uses the values that are available. The display then shows, for example, “Error log: not read”, and the reasons state what was not available.</p>
+      <p><strong>No response:</strong> If there is no response to the query for the values within the waiting time, the program states this as a separate reason. Unplug the drive, plug it in again and repeat the check.</p>
+      <p><strong>NVMe SSD without values via the usual route:</strong> For built-in NVMe SSDs the program reads the values directly via Windows in this case. Display and assessment are the same.</p>
     </div>
     <div class="warn">
       <p><strong>Without SMART values there is no verdict.</strong> The program then shows “No condition assessment possible” and gives the reason. An estimate at this point would be a claim without a basis.</p>
@@ -466,7 +484,7 @@
       <tr><td><code>Config\</code></td><td>The settings (<code>SSD-Check-config.ini</code>) – created automatically when needed</td></tr>
       <tr><td><code>S-IT-Verlauf\</code></td><td>The recorded measuring points, one file per drive. Contains key figures, date and serial number. To delete, simply remove the folder or individual files.</td></tr>
       <tr><td><code>S-IT-Diagnose\</code></td><td>The archives created on the DIAG page</td></tr>
-      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="Disclaimer.txt">Disclaimer</a> (<code>Disclaimer.txt</code>) – please read before use. Also the licence terms of the program and of smartctl.</td></tr>
+      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="../Lizenz-Disclaimer/Disclaimer.txt">Disclaimer</a> (<code>Disclaimer.txt</code>) – please read before use. Also the licence terms of the program and of smartctl.</td></tr>
       <tr><td><code>..\_Backups\</code></td><td>One level up. It is shared by all S-IT tools installed with a setup: the backups of the history</td></tr>
     </table>
     <div class="info">
@@ -496,8 +514,11 @@
     <p>No, that is an important decision: the verdict is based on evidence of a defect, and this evidence takes precedence over the remaining-life value. The wear value says how much flash reserve is arithmetically left. It says nothing about whether sectors are becoming unreadable right now (see section 4, principle 1). Which measured value led to the verdict is stated in the drive details.</p>
     <h3>An old drive with high values is only rated yellow – why not red?</h3>
     <p>Because high values are not a defect. As long as a drive works without errors, the verdict is “Watch” at most, combined with the advice to keep an up-to-date backup. The program only gives red with evidence (see section 4, principle 2).</p>
+    <h3>An almost new drive shows “Watch” – is it defective?</h3>
+    <p>No. “Watch” means: a value is recorded that does not occur on a drive without anomalies, but a defect is not proven. Which value it is and what would change the verdict is shown under <strong>Show reasons</strong> on the page <span class="k">Drive details</span>. Check the drive again after a few days: if the value has risen, it counts as evidence.</p>
     <h3>Another checking program shows something different – who is right?</h3>
     <p>Usually both; the values come from the same source. Differences arise from the <em>interpretation</em>: some programs convert manufacturer-specific raw values into percentages that are not meant that way. This program only uses values that are reported unambiguously. The point in time also plays a part – two measurements an hour apart show different temperatures and power-on hours.</p>
+    <p>If the verdict here is “Watch” and another program says “Good”, this is mostly because this program assesses not only the manufacturer's thresholds but also the recorded counters themselves and the drive's error log. Which value led to the verdict is stated in the reasons.</p>
     <h3>Window and text are too small or too large</h3>
     <p>Choose a different scaling under <span class="k">View</span> (80 % to 200 %). “Automatic” restores the automatic adjustment. The setting takes effect after the program is restarted and is kept.</p>
     <h3>Can I use the program from a USB flash drive?</h3>
@@ -535,7 +556,7 @@
 
 <footer>
   <p style="margin-bottom:6px">All information without guarantee – the assessment is a snapshot and no assurance about the condition of a drive.
-    <a href="Disclaimer.txt" style="color:#BDC3C7">Full disclaimer</a></p>
+    <a href="../Lizenz-Disclaimer/Disclaimer.txt" style="color:#BDC3C7">Full disclaimer</a></p>
   S-IT SSD-Check &nbsp;•&nbsp; © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Author: Hans Udo Sattler
 </footer>
 </body>

@@ -173,6 +173,7 @@
     <p>De band onder de lijst toont alle schijven in verhouding tot hun capaciteit. De kleur van elk blok geeft de stand aan: gecontroleerd en in orde, gecontroleerd met een opvallend punt, vondst, geen SMART-waarden beschikbaar of nog niet gecontroleerd. De legenda staat eronder.</p>
     <h4>Toegewezen stationsletters</h4>
     <p>Daaronder staat elke stationsletter als tegel met naam en bezetting. Netwerkstations en stations die door een programma worden aangeboden (bijvoorbeeld cloudopslag) zijn gemarkeerd als „niet controleerbaar“: daarachter staat geen gegevensdrager van deze computer.</p>
+    <p>Met <strong>F11</strong> kan dit gedeelte worden in- en uitgeklapt.</p>
     <div class="info">
       <p><strong>Over de capaciteitsopgave:</strong> Het programma noemt de capaciteit zoals die op de verpakking staat – in stappen van duizend (1 TB = 1000 GB). Windows rekent in stappen van 1024 en toont daarom voor dezelfde schijf een kleiner getal, bijvoorbeeld 931 GB bij een schijf van 1 TB. Beide opgaven bedoelen dezelfde hoeveelheid.</p>
     </div>
@@ -180,7 +181,10 @@
   <div class="box">
     <h3>Schijfdetails</h3>
     <p>Bovenaan staat het oordeel: een woord in de stoplichtkleur, de resterende levensduur, een prognose en een advies. Achter <strong>Meer info over de prognose</strong> wordt uitgelegd waarop de prognose berust.</p>
-    <p>Daaronder staan de waarden in drie kolommen. <strong>Schijf</strong>: model, fabrikant, controlenummer, firmware, interface en capaciteit. <strong>Toestand</strong>: SMART-status, levensduur, reserveblokken, bedrijfsuren, temperatuur en geschreven hoeveelheid gegevens. <strong>Foutentellers</strong>: omgewisselde sectoren, zwevende sectoren, niet-corrigeerbare sectoren, gemelde leesfouten, mediafouten, CRC-fouten en de cyclustellers. Wie wil weten of er een defect is, kijkt in de derde kolom.</p>
+    <p>Is het oordeel niet groen, dan staat in hetzelfde kader in enkele zinnen welke waarde daartoe heeft geleid. <strong>Motivering tonen</strong> opent de volledige motivering (zie hoofdstuk 4, principe 6). Met <strong>F11</strong> of een klik op <strong>Inklappen voor samenvatting</strong> wordt het kader één regel; op dezelfde manier klapt het weer uit.</p>
+    <p>Daaronder staan de waarden in drie kolommen. <strong>Schijf</strong>: model, fabrikant, controlenummer, firmware, interface en capaciteit. <strong>Toestand</strong>: SMART-status, levensduur, reserveblokken, bedrijfsuren, temperatuur en geschreven hoeveelheid gegevens. <strong>Foutentellers</strong>: omgewisselde sectoren, zwevende sectoren, niet-corrigeerbare sectoren, oncorrigeerbare fouten, mediafouten, CRC-fouten en de cyclustellers. Wie wil weten of er een defect is, kijkt in de derde kolom.</p>
+    <p>Onder de kolommen staat het kader <strong>Overige belangrijke schijfwaarden</strong>, onder meer met temperatuur, zelftests, schokken, CRC-fouten en het foutenlogboek van de schijf. Deze waarden helpen het oordeel te plaatsen. Ze dienen ter informatie en maken geen deel uit van de beoordeling. Heeft het foutenlogboek aan het oordeel bijgedragen, dan staat het bij de foutentellers.</p>
+    <p><strong>Door Windows gemelde waarden:</strong> Konden voor een schijf geen SMART-waarden worden gelezen, dan toont het programma in een eigen kader wat Windows voor deze schijf meldt – bijvoorbeeld bedrijfsuren, temperatuur en niet herstelde lees- en schrijffouten. Deze waarden zijn niet nagecontroleerd en tellen niet mee in het oordeel. In het rapport staan ze in een eigen sectie.</p>
     <h4>Het stoplicht</h4>
     <ul>
       <li><span class="ampel" style="background:#27AE60;"></span><strong>Zeer goed</strong> – vanaf 95 % resterende levensduur: nauwelijks slijtage, geen fouten; onbeperkt bruikbaar</li>
@@ -222,12 +226,15 @@
       <li>Zwevende sectoren – gebieden die niet betrouwbaar konden worden gelezen</li>
       <li>Offline niet-corrigeerbare sectoren – de gegevens daarin zijn verloren</li>
       <li>Mediafouten (bij NVMe-SSD's)</li>
-      <li>Tien of meer omgewisselde sectoren</li>
-      <li>Tien of meer gemelde leesfouten</li>
+      <li>Omgewisselde sectoren: bij SSD's vanaf tien en alleen met bevestiging (zie hieronder), bij harde schijven vanaf de eerste</li>
+      <li>Oncorrigeerbare fouten: bij SSD's vanaf tien en alleen met bevestiging, bij harde schijven vanaf de eerste (uitzondering zie hieronder)</li>
       <li>Reserveblokken onder de drempel van de fabrikant</li>
     </ul>
     <p>Daarbij komt één geval zonder defect: tonen resterende levensduur en geschreven hoeveelheid samen aan dat de flashvoorraad van een SSD bijna is opgebruikt en dat ze binnenkort alleen nog kan worden gelezen, dan wordt ook rood gegeven. Wordt alleen een kritieke resterende levensduur gemeld zonder dat een andere meetwaarde dat bevestigt, dan blijft het bij oranje, met de opmerking dat de waarde onbevestigd is.</p>
     <p><strong>Een uitzondering bij zwevende sectoren:</strong> Bij SSD's van enkele fabrikanten springt deze teller, zoals bekend, kort naar een kleine waarde en valt weer terug naar 0 zonder dat er een defect is. Wordt daar voor het eerst een waarde boven 0 gelezen, dan luidt het oordeel daarom eerst „In de gaten houden“. Bewijs wordt het pas als de waarde bij een latere controle, op zijn vroegst de volgende dag, nog steeds aanwezig is. Daarvoor moet de geschiedenis zijn ingeschakeld.</p>
+    <p><strong>Foutentellers van een SSD hebben een bevestiging nodig:</strong> Wat de tellers voor omgewisselde sectoren, oncorrigeerbare fouten en offline oncorrigeerbare sectoren registreren, is niet bij elke fabrikant hetzelfde. Bij een SSD gelden ze daarom pas als bewijs wanneer ze elders zijn bevestigd: door mislukte lees- of schrijfopdrachten in het foutenlogboek van de schijf, door een waarde die haar uitvalgrens heeft bereikt, door de SMART-status „niet geslaagd“, door een ander bewijs of door een stijging sinds een eerdere controle. Ontbreekt elke bevestiging, dan luidt het oordeel „In de gaten houden“.</p>
+    <p><strong>Oncorrigeerbare fouten van een harde schijf zonder sectorschade:</strong> Staat in het foutenlogboek van de schijf geen leesfout en is geen omgewisselde, zwevende of oncorrigeerbare sector geregistreerd, dan luidt het oordeel eveneens „In de gaten houden“. Een mislukte schrijfopdracht ontstaat vaak door een schok tijdens het gebruik. Komt er bij een latere controle een fout bij, dan geldt dat als bewijs.</p>
+    <p><strong>Leesfouten in het foutenlogboek van een harde schijf:</strong> Staan in het foutenlogboek onherstelbare leesfouten uit de laatste 200 bedrijfsuren en is er geen sectorschade geregistreerd, dan luidt het oordeel „In de gaten houden“. De onderbouwing noemt het aantal en de afstand in bedrijfsuren. Komt er 200 bedrijfsuren lang geen leesfout bij, dan vervalt de melding.</p>
   </div>
   <div class="grundsatz">
     <h3>Principe 3: Ongeloofwaardige waarden worden verworpen</h3>
@@ -247,6 +254,11 @@
     <p>Kon een waarde niet worden gelezen of moest ze worden verworpen, dan staat dat op de plaats van de waarde zelf en in het rapport. U moet kunnen zien waarop een oordeel berust en waarop niet.</p>
     <p>Daarom bestaat ook de kleur <strong>grijs</strong>. Die betekent niet „slecht“, maar „hiervoor zijn geen waarden beschikbaar“. Een oordeel zonder basis geeft het programma niet.</p>
   </div>
+  <div class="grundsatz">
+    <h3>Principe 6: Elk oordeel wordt gemotiveerd</h3>
+    <p>Bij elk oordeel dat niet groen is, noemt het programma zijn redenen. De motivering heeft altijd dezelfde volgorde: de bevinding met haar cijfers, de reden waarom het oordeel niet beter uitvalt, de reden waarom geen defect is bewezen, en wat het oordeel zou veranderen. Bij een bewezen defect staan daar de bevinding, de reden en wat nu te doen is.</p>
+    <p>„In de gaten houden“ is geen afgezwakt „Vervangen!“. Het is een open bevinding: er is iets geregistreerd dat bij een schijf zonder bijzonderheden niet voorkomt, maar de bevestiging ontbreekt. De beslissing valt bij een tweede controle na enkele dagen.</p>
+  </div>
   <div class="danger">
       <p><strong>De grens van elke controle:</strong> Het programma zegt wat meetbaar is, niet wat er zal gebeuren. Ook een groen beoordeelde schijf kan morgen uitvallen – bijvoorbeeld door een defect in de elektronica dat geen enkele SMART-waarde aankondigt. Omgekeerd kan een rood beoordeelde schijf nog maanden werken. <strong>Een controle vervangt geen back-up.</strong></p>
   </div>
@@ -261,10 +273,10 @@
       <tr><td><strong>Tot nu toe geschreven (TBW)</strong></td><td>De totale hoeveelheid gegevens die naar de SSD is geschreven – de maat voor de slijtage. Zeggingskracht krijgt ze pas in verhouding tot de capaciteit: 10 TB is op een SSD van 256 GB heel veel en op een van 4 TB bijna niets.</td></tr>
       <tr><td><strong>Bedrijfsuren</strong></td><td>Zuivere inschakeltijd. <code>0 uur</code> staat voor een fabrieksnieuwe schijf, <code>n.b.</code> alleen als de waarde niet wordt gemeld. Bij SSD's geen maat voor de slijtage, bij harde schijven een statistische risicofactor.</td></tr>
       <tr><td><strong>Temperatuur</strong></td><td>De actuele temperatuur van de schijf. Vanaf welke waarde het programma waarschuwt, hangt af van het type; een NVMe-SSD wordt tijdens gebruik warmer dan een harde schijf.</td></tr>
-      <tr><td><strong>Omgewisselde sectoren</strong></td><td>Gebieden die al door reserve zijn vervangen. Enkele zijn onkritiek, vanaf tien geldt het als bewijs voor een defect.</td></tr>
+      <tr><td><strong>Omgewisselde sectoren</strong></td><td>Gebieden die al door reserve zijn vervangen. Enkele zijn onkritiek, vanaf tien geldt het als bewijs voor een defect. Bij SSD's geldt dat alleen met bevestiging (zie hoofdstuk 4, principe 2). Bij harde schijven geldt de eerste al als bewijs.</td></tr>
       <tr><td><strong>Zwevende sectoren</strong></td><td>Gebieden die bij het lezen niet betrouwbaar konden worden ontcijferd en voor controle zijn gemarkeerd. Een waarde boven 0 is bewijs voor een defect (voor de uitzondering zie hoofdstuk 4, principe 2).</td></tr>
-      <tr><td><strong>Offline oncorrigeerbaar</strong></td><td>Gebieden die ook met alle correctiemethoden niet meer leesbaar waren – de gegevens daarin zijn verloren. Elke waarde boven 0 is bewijs voor een defect.</td></tr>
-      <tr><td><strong>Gemelde leesfouten</strong></td><td>Gebieden die gelezen moesten worden en niet konden worden geleverd – de computer kreeg daarbij een leesfout. De teller is nodig omdat een niet meer leesbaar gebied pas kan worden vervangen wanneer er weer naar wordt <em>geschreven</em>: bij gegevens die alleen worden gelezen – foto's, archieven, oude back-ups – blijven de omgewisselde sectoren op 0. Vanaf tien geldt het als bewijs voor een defect; afzonderlijke voorvallen in kleiner aantal kunnen komen van een los contact of een stroomuitval tijdens het lezen.</td></tr>
+      <tr><td><strong>Offline oncorrigeerbaar</strong></td><td>Gebieden die ook met alle correctiemethoden niet meer leesbaar waren – de gegevens daarin zijn verloren. Elke waarde boven 0 is bewijs voor een defect. Bij SSD's geldt dat alleen met bevestiging (zie hoofdstuk 4, principe 2).</td></tr>
+      <tr><td><strong>Oncorrigeerbare fouten</strong></td><td>Lees- of schrijfopdrachten die met een oncorrigeerbare fout eindigden. Bij een leesfout kon een gebied niet worden geleverd; bij een schrijffout werd een schrijfbewerking niet uitgevoerd, vaak na een schok. Om welke soort het gaat, staat in het foutenlogboek van de schijf. De teller is nodig omdat een niet meer leesbaar gebied pas kan worden vervangen wanneer er weer naar wordt <em>geschreven</em>: bij gegevens die alleen worden gelezen – foto's, archieven, oude back-ups – blijven de omgewisselde sectoren op 0. Vanaf wanneer de teller als bewijs geldt, staat in hoofdstuk 4, principe 2.</td></tr>
       <tr><td><strong>Mediafouten</strong></td><td>De overeenkomstige opgave bij NVMe-SSD's. Boven 0 is bewijs voor een defect.</td></tr>
       <tr><td><strong>CRC-fouten</strong></td><td>Overdrachtsfouten op de <em>verbinding</em> – kabel, stekker of USB-brug –, niet op de schijf zelf. De teller wordt nooit teruggezet: een gelijkblijvende waarde betekent geen nieuwe fouten, alleen een stijgende wijst op een actueel probleem. Het leidt niet tot een lagere beoordeling als er hoge oudere waarden zijn.</td></tr>
       <tr><td><strong>Laad-/parkeercycli</strong></td><td>Alleen bij harde schijven: hoe vaak de koppen zijn geparkeerd. De gebruikelijke ontwerpwaarde ligt rond 300.000. Duidelijk meer wijst op veelvuldig parkeren van de koppen – mechanische slijtage, maar geen defect en geen lagere beoordeling.</td></tr>
@@ -327,6 +339,7 @@
   <h2 id="tempo">7. Snelheid</h2>
   <div class="box">
     <p>De pagina <span class="k">Snelheid</span> meet op verzoek hoe snel de geselecteerde schijf leest en schrijft. Daarvoor wordt een testbestand van 256 MB aangemaakt en na de meting weer verwijderd; de aanwezige gegevens blijven ongewijzigd. Er wordt in drie doorlopen gemeten. De eerste dient als opwarming; getoond wordt het gemiddelde van de twee volgende.</p>
+    <p><strong>NVMe-SSD's</strong> worden gemeten met een testbestand van 1 GB, met vier aanvragen tegelijk en buiten het werkgeheugen van Windows om – zo meten ook de programma's van de fabrikanten. <strong>Via USB:</strong> liggen de meetwaarden in het bereik van USB 2, dan geldt ter vergelijking de regel „via USB 2”.</p>
     <p>Het resultaat staat in tegels:</p>
     <table>
       <tr><th style="width:180px">Tegel</th><th>Wat ze toont</th></tr>
@@ -386,6 +399,7 @@
       <tr><td><strong>Kort rapport</strong></td><td>Oordeel, advies en de belangrijkste gegevens op één blad.</td></tr>
       <tr><td><strong>Volledig rapport</strong></td><td>Daarnaast alle afzonderlijke waarden, de resultaten van echtheid en snelheid en de toelichtingen daarbij.</td></tr>
     </table>
+    <p><strong>Motivering:</strong> Is het oordeel niet groen, dan staat in het rapport de motivering in dezelfde vorm als in het venster „Motivering van het oordeel“.</p>
     <p><strong>Vragen vóór het rapport:</strong> Is de capaciteitscontrole mogelijk maar niet uitgevoerd, dan vraagt het programma dat vooraf – een rapport zonder deze opgave kan een vervalste gegevensdrager als gecontroleerd laten overkomen. Bij ingebouwde schijven herinnert het bovendien aan de snelheidsmeting; die herinnering kan worden uitgeschakeld. In beide gevallen kan het rapport ook zonder de opgave worden gemaakt. Een niet-uitgevoerde controle wordt in het rapport als zodanig genoemd en is geen gebrek van de schijf.</p>
     <p><strong>Serienummer:</strong> In het rapport staat altijd het controlenummer. Het serienummer staat er alleen bij als het onder <span class="k">Instellingen</span> is ingeschakeld.</p>
     <p><strong>Afdrukken:</strong> Het rapport is ingericht voor A4 staand op 100 %. Past de inhoud niet op één blad, dan wordt op een zinvolle plaats afgebroken; een gedeelte wordt daarbij niet gesplitst. Als PDF kan het via het afdrukvenster van de browser (CTRL + P) worden opgeslagen.</p>
@@ -405,6 +419,10 @@
     </table>
     <div class="info">
       <p><strong>Verschillende resultaten afhankelijk van behuizing of adapter:</strong> Voor dezelfde schijf kan aan twee verschillende aansluitingen een verschillend aantal waarden worden gelezen. Staat bij een waarde <code>n.b.</code> terwijl u haar verwacht: een andere adapter proberen of de schijf rechtstreeks aansluiten.</p>
+      <p><strong>USB-behuizingen zonder waarden:</strong> Levert een USB-behuizing geen waarden, dan probeert het programma andere toegangswijzen en onthoudt het de wijze die werkt. Sommige behuizingen, vooral oudere voor IDE-schijven, geven SMART-waarden helemaal niet door.</p>
+      <p><strong>Opvragen in stappen bij USB-schijven:</strong> Bij schijven aan USB leest het programma eerst de SMART-waarden en daarna de logboeken van de schijf afzonderlijk. Het wachtvenster noemt de lopende stap. Komt er op een stap geen antwoord, dan wordt met de aanwezige waarden beoordeeld. In de weergave staat dan bijvoorbeeld „Foutenlogboek: niet gelezen”, en de onderbouwing noemt wat niet beschikbaar was.</p>
+      <p><strong>Geen antwoord:</strong> Komt er op het opvragen van de waarden binnen de wachttijd geen antwoord, dan noemt het programma dat als eigen reden. De schijf loskoppelen, opnieuw aansluiten en opnieuw controleren.</p>
+      <p><strong>NVMe-SSD zonder waarden langs de gebruikelijke weg:</strong> Bij ingebouwde NVMe-SSD's leest het programma de waarden in dat geval rechtstreeks via Windows. Weergave en beoordeling zijn dezelfde.</p>
     </div>
     <div class="warn">
       <p><strong>Zonder SMART-waarden is er geen oordeel.</strong> Het programma toont dan „Geen toestandsbeoordeling mogelijk“ en noemt de reden. Een schatting op deze plaats zou een bewering zonder basis zijn.</p>
@@ -469,7 +487,7 @@
       <tr><td><code>Config\</code></td><td>De instellingen (<code>SSD-Check-config.ini</code>) – wordt zo nodig vanzelf aangemaakt</td></tr>
       <tr><td><code>S-IT-Verlauf\</code></td><td>De vastgelegde meetpunten, per schijf één bestand. Bevat kerncijfers, datum en serienummer. Om te wissen volstaat het de map of afzonderlijke bestanden te verwijderen.</td></tr>
       <tr><td><code>S-IT-Diagnose\</code></td><td>De op de pagina DIAG gemaakte archieven</td></tr>
-      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="Disclaimer.txt">Disclaimer</a> (<code>Disclaimer.txt</code>) – graag vóór gebruik lezen. Daarnaast de licentievoorwaarden van het programma en van smartctl.</td></tr>
+      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="../Lizenz-Disclaimer/Disclaimer.txt">Disclaimer</a> (<code>Disclaimer.txt</code>) – graag vóór gebruik lezen. Daarnaast de licentievoorwaarden van het programma en van smartctl.</td></tr>
       <tr><td><code>..\_Backups\</code></td><td>Staat één niveau hoger. Het wordt gezamenlijk gebruikt door alle met een setup geïnstalleerde S-IT-tools: de back-ups van de geschiedenis</td></tr>
     </table>
     <div class="info">
@@ -499,8 +517,11 @@
     <p>Nee, dat is een belangrijke beslissing: het oordeel berust op een bewijs voor een defect, en dat bewijs gaat vóór de waarde van de resterende levensduur. De slijtagewaarde zegt hoeveel flashvoorraad er rekenkundig over is. Ze zegt niets over de vraag of er nu sectoren onleesbaar worden (zie hoofdstuk 4, principe 1). Welke meetwaarde tot het oordeel heeft geleid, staat in de schijfdetails.</p>
     <h3>Een oude schijf met hoge waarden wordt alleen geel – waarom niet rood?</h3>
     <p>Omdat hoge waarden geen defect zijn. Zolang een schijf foutloos werkt, luidt het oordeel hoogstens „In de gaten houden“, samen met het advies voor een actuele back-up te zorgen. Rood geeft het programma alleen met bewijs (zie hoofdstuk 4, principe 2).</p>
+    <h3>Een bijna nieuwe schijf staat op „In de gaten houden“ – is ze defect?</h3>
+    <p>Nee. „In de gaten houden“ betekent: er is een waarde geregistreerd die bij een schijf zonder bijzonderheden niet voorkomt, maar een defect is niet bewezen. Welke waarde dat is en wat het oordeel zou veranderen, staat onder <strong>Motivering tonen</strong> op de pagina <span class="k">Schijfdetails</span>. Controleer de schijf na enkele dagen opnieuw: is de waarde gestegen, dan geldt ze als bewijs.</p>
     <h3>Een ander controleprogramma toont iets anders – wie heeft gelijk?</h3>
     <p>Meestal beide; de waarden komen uit dezelfde bron. Verschillen ontstaan door de <em>uitleg</em>: sommige programma's rekenen fabrikantafhankelijke ruwe waarden om in percentages die zo niet bedoeld zijn. Dit programma gebruikt alleen waarden die eenduidig worden gemeld. Ook het tijdstip speelt een rol – twee metingen met een uur ertussen tonen verschillende temperaturen en bedrijfsuren.</p>
+    <p>Luidt het oordeel hier „In de gaten houden“ en in een ander programma „Goed“, dan komt dat meestal doordat dit programma naast de grenswaarden van de fabrikant ook de geregistreerde tellers zelf en het foutenlogboek van de schijf beoordeelt. Welke waarde tot het oordeel heeft geleid, staat in de motivering.</p>
     <h3>Venster en tekst zijn te klein of te groot</h3>
     <p>Onder <span class="k">Weergave</span> een andere schaal kiezen (80 % tot 200 %). „Automatisch“ herstelt de automatische aanpassing. De instelling werkt na een herstart van het programma en blijft behouden.</p>
     <h3>Kan ik het programma vanaf een USB-stick gebruiken?</h3>
@@ -538,7 +559,7 @@
 
 <footer>
   <p style="margin-bottom:6px">Alle gegevens onder voorbehoud – de beoordeling is een momentopname en geen garantie over de toestand van een schijf.
-    <a href="Disclaimer.txt" style="color:#BDC3C7">Volledige disclaimer</a></p>
+    <a href="../Lizenz-Disclaimer/Disclaimer.txt" style="color:#BDC3C7">Volledige disclaimer</a></p>
   S-IT SSD-Check &nbsp;•&nbsp; © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Auteur: Hans Udo Sattler
 </footer>
 </body>

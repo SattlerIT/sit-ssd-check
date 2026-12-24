@@ -173,6 +173,7 @@
     <p>Pasek pod listą pokazuje wszystkie dyski proporcjonalnie do ich pojemności. Kolor każdego bloku informuje o stanie: sprawdzony i w porządku, sprawdzony z nieprawidłowością, ustalenie, brak wartości SMART albo jeszcze niesprawdzony. Legenda znajduje się poniżej.</p>
     <h4>Przypisane litery dysków</h4>
     <p>Poniżej każda litera dysku ma własny kafelek z nazwą i zajętością. Dyski sieciowe oraz dyski udostępniane przez program (na przykład pamięć w chmurze) są oznaczone jako „nie można sprawdzić”: nie stoi za nimi żaden nośnik danych tego komputera.</p>
+    <p>Klawisz <strong>F11</strong> zwija i rozwija ten obszar.</p>
     <div class="info">
       <p><strong>O podawaniu pojemności:</strong> Program podaje pojemność tak, jak widnieje ona na opakowaniu – w krokach co tysiąc (1 TB = 1000 GB). System Windows liczy w krokach co 1024 i dlatego pokazuje dla tego samego dysku mniejszą liczbę, na przykład 931 GB przy dysku 1 TB. Obie wartości oznaczają tę samą ilość.</p>
     </div>
@@ -180,7 +181,10 @@
   <div class="box">
     <h3>Szczegóły dysku</h3>
     <p>U góry znajduje się ocena: słowo w kolorze sygnalizatora, pozostała żywotność, prognoza i zalecenie. <strong>Więcej informacji o prognozie</strong> wyjaśnia, na czym opiera się prognoza.</p>
-    <p>Poniżej wartości są ułożone w trzech kolumnach. <strong>Dysk</strong>: model, producent, numer kontrolny, oprogramowanie układowe, interfejs i pojemność. <strong>Stan</strong>: stan SMART, żywotność, bloki rezerwowe, godziny pracy, temperatura i ilość zapisanych danych. <strong>Liczniki błędów</strong>: sektory przeniesione, sektory oczekujące, sektory niekorygowalne, zgłoszone błędy odczytu, błędy nośnika, błędy CRC i liczniki cykli. Kto chce wiedzieć, czy występuje usterka, patrzy w trzecią kolumnę.</p>
+    <p>Jeśli ocena nie jest zielona, w tym samym polu w kilku zdaniach podano, która wartość do niej doprowadziła. <strong>Pokaż uzasadnienie</strong> otwiera pełne uzasadnienie (zob. rozdział 4, zasada 6). Klawisz <strong>F11</strong> albo kliknięcie <strong>Zwiń do podsumowania</strong> zmienia pole w jeden wiersz; tak samo można je ponownie rozwinąć.</p>
+    <p>Poniżej wartości są ułożone w trzech kolumnach. <strong>Dysk</strong>: model, producent, numer kontrolny, oprogramowanie układowe, interfejs i pojemność. <strong>Stan</strong>: stan SMART, żywotność, bloki rezerwowe, godziny pracy, temperatura i ilość zapisanych danych. <strong>Liczniki błędów</strong>: sektory przeniesione, sektory oczekujące, sektory niekorygowalne, błędy niekorygowalne, błędy nośnika, błędy CRC i liczniki cykli. Kto chce wiedzieć, czy występuje usterka, patrzy w trzecią kolumnę.</p>
+    <p>Pod kolumnami znajduje się pole <strong>Pozostałe ważne wartości dysku</strong>, między innymi z temperaturą, autotestami, wstrząsami, błędami CRC i dziennikiem błędów dysku. Te wartości pomagają umiejscowić ocenę. Służą informacji i nie są częścią oceny. Jeśli dziennik błędów przyczynił się do oceny, znajduje się przy licznikach błędów.</p>
+    <p><strong>Wartości zgłaszane przez Windows:</strong> jeśli dla dysku nie udało się odczytać wartości SMART, program pokazuje w osobnej ramce to, co dla tego dysku zgłasza Windows – na przykład godziny pracy, temperaturę oraz nieskorygowane błędy odczytu i zapisu. Te wartości nie zostały sprawdzone i nie wpływają na ocenę. W raporcie znajdują się w osobnej sekcji.</p>
     <h4>Sygnalizator</h4>
     <ul>
       <li><span class="ampel" style="background:#27AE60;"></span><strong>Bardzo dobry</strong> – od 95 % pozostałej żywotności: prawie bez zużycia, bez błędów; nadaje się do użytku bez ograniczeń</li>
@@ -222,12 +226,15 @@
       <li>Sektory oczekujące – obszary, których nie udało się pewnie odczytać</li>
       <li>Sektory niekorygowalne offline – zawarte w nich dane są utracone</li>
       <li>Błędy nośnika (w dyskach SSD NVMe)</li>
-      <li>Dziesięć lub więcej sektorów przeniesionych</li>
-      <li>Dziesięć lub więcej zgłoszonych błędów odczytu</li>
+      <li>Sektory przeniesione: w dyskach SSD od dziesięciu i tylko z potwierdzeniem (zob. niżej), w dyskach twardych od pierwszego</li>
+      <li>Błędy niekorygowalne: w dyskach SSD od dziesięciu i tylko z potwierdzeniem, w dyskach twardych od pierwszego (wyjątek niżej)</li>
       <li>Bloki rezerwowe poniżej progu producenta</li>
     </ul>
     <p>Dochodzi do tego jeden przypadek bez usterki: jeżeli pozostała żywotność i ilość zapisanych danych wspólnie wskazują, że zapas pamięci flash dysku SSD jest prawie wyczerpany i wkrótce będzie go można już tylko odczytywać, również przyznawany jest czerwony. Jeżeli zgłaszana jest tylko krytyczna pozostała żywotność, a żadna inna wartość pomiarowa tego nie potwierdza, pozostaje kolor pomarańczowy z informacją, że wartość jest niepotwierdzona.</p>
     <p><strong>Wyjątek przy sektorach oczekujących:</strong> W dyskach SSD niektórych producentów ten licznik, jak wiadomo, na krótko skacze do małej wartości i wraca do 0, choć nie ma usterki. Jeżeli po raz pierwszy zostanie tam odczytana wartość powyżej 0, ocena brzmi więc najpierw „Obserwować”. Dowodem staje się dopiero wtedy, gdy utrzymuje się przy późniejszym sprawdzeniu, najwcześniej następnego dnia. Historia musi być w tym celu włączona.</p>
+    <p><strong>Liczniki błędów dysku SSD wymagają potwierdzenia:</strong> to, co rejestrują liczniki sektorów przeniesionych, błędów niekorygowalnych i sektorów niekorygowalnych offline, nie jest takie samo u każdego producenta. W dysku SSD liczą się one więc jako dowód dopiero wtedy, gdy są potwierdzone w innym miejscu: nieudanymi poleceniami odczytu lub zapisu w dzienniku błędów dysku, wartością, która osiągnęła próg awarii, stanem SMART „niezaliczony”, innym dowodem albo wzrostem od wcześniejszego sprawdzenia. Bez żadnego potwierdzenia ocena brzmi „Obserwować”.</p>
+    <p><strong>Błędy niekorygowalne dysku twardego bez uszkodzenia sektorów:</strong> jeśli w dzienniku błędów dysku nie ma błędu odczytu i nie zarejestrowano żadnego sektora przeniesionego, oczekującego ani niekorygowalnego, ocena również brzmi „Obserwować”. Nieudane polecenie zapisu często powstaje wskutek wstrząsu podczas pracy. Jeśli przy późniejszym sprawdzeniu dojdzie błąd, liczy się to jako dowód.</p>
+    <p><strong>Błędy odczytu w dzienniku błędów dysku twardego:</strong> jeśli w dzienniku błędów są niekorygowalne błędy odczytu z ostatnich 200 godzin pracy, a nie zarejestrowano uszkodzenia sektorów, ocena brzmi „Obserwować”. Uzasadnienie podaje ich liczbę i odstęp w godzinach pracy. Jeśli przez 200 godzin pracy nie dojdzie żaden kolejny błąd odczytu, uwaga znika.</p>
   </div>
   <div class="grundsatz">
     <h3>Zasada 3: niewiarygodne wartości są odrzucane</h3>
@@ -247,6 +254,11 @@
     <p>Jeżeli wartości nie udało się odczytać albo trzeba ją było odrzucić, jest to podane w miejscu samej wartości oraz w raporcie. Użytkownik powinien widzieć, na czym ocena się opiera, a na czym nie.</p>
     <p>Dlatego istnieje też kolor <strong>szary</strong>. Nie oznacza „źle”, lecz „nie ma do tego wartości”. Program nie wydaje oceny bez podstawy.</p>
   </div>
+  <div class="grundsatz">
+    <h3>Zasada 6: każda ocena ma uzasadnienie</h3>
+    <p>Do każdej oceny, która nie jest zielona, program podaje powody. Uzasadnienie ma zawsze tę samą kolejność: stwierdzenie z liczbami, powód, dla którego ocena nie jest lepsza, powód, dla którego usterka nie jest dowiedziona, oraz to, co zmieniłoby ocenę. Przy dowiedzionej usterce podane są stwierdzenie, powód i to, co teraz zrobić.</p>
+    <p>„Obserwować” nie jest złagodzonym „Wymienić!”. To stwierdzenie otwarte: zarejestrowano coś, co w dysku bez zastrzeżeń nie występuje, ale brakuje potwierdzenia. Rozstrzyga je drugie sprawdzenie po kilku dniach.</p>
+  </div>
   <div class="danger">
       <p><strong>Granica każdego sprawdzenia:</strong> Program mówi, co da się zmierzyć, a nie co się wydarzy. Także dysk oceniony na zielono może jutro ulec awarii – na przykład wskutek usterki elektroniki, której nie zapowiada żadna wartość SMART. I odwrotnie: dysk oceniony na czerwono może działać jeszcze miesiącami. <strong>Sprawdzenie nie zastępuje kopii zapasowej.</strong></p>
   </div>
@@ -261,10 +273,10 @@
       <tr><td><strong>Dotychczas zapisano (TBW)</strong></td><td>Łączna ilość danych zapisanych na dysku SSD – miara zużycia. Nabiera znaczenia dopiero w odniesieniu do pojemności: 10 TB to bardzo dużo dla SSD 256 GB i prawie nic dla SSD 4 TB.</td></tr>
       <tr><td><strong>Godziny pracy</strong></td><td>Sam czas włączenia. <code>0 h</code> oznacza dysk fabrycznie nowy, <code>b.d.</code> tylko wtedy, gdy wartość nie jest zgłaszana. W dyskach SSD nie jest miarą zużycia, w dyskach twardych to statystyczny czynnik ryzyka.</td></tr>
       <tr><td><strong>Temperatura</strong></td><td>Aktualna temperatura dysku. Od jakiej wartości program ostrzega, zależy od rodzaju dysku; SSD NVMe nagrzewa się podczas pracy bardziej niż dysk twardy.</td></tr>
-      <tr><td><strong>Sektory przeniesione</strong></td><td>Obszary, które zostały już zastąpione rezerwą. Pojedyncze nie są groźne; od dziesięciu uznaje się to za dowód usterki.</td></tr>
+      <tr><td><strong>Sektory przeniesione</strong></td><td>Obszary, które zostały już zastąpione rezerwą. Pojedyncze nie są groźne; od dziesięciu uznaje się to za dowód usterki. W dyskach SSD obowiązuje to tylko z potwierdzeniem (zob. rozdział 4, zasada 2). W dyskach twardych już pierwszy liczy się jako dowód.</td></tr>
       <tr><td><strong>Sektory oczekujące</strong></td><td>Obszary, których przy odczycie nie udało się pewnie odczytać i które są oznaczone do sprawdzenia. Wartość powyżej 0 jest dowodem usterki (wyjątek: zob. rozdział 4, zasada 2).</td></tr>
-      <tr><td><strong>Niekorygowalne offline</strong></td><td>Obszary, których nie dało się już odczytać nawet wszystkimi metodami korekcji – zawarte w nich dane są utracone. Każda wartość powyżej 0 jest dowodem usterki.</td></tr>
-      <tr><td><strong>Zgłoszone błędy odczytu</strong></td><td>Obszary, które miały zostać odczytane i nie mogły zostać dostarczone – komputer otrzymał przy tym błąd odczytu. Licznik jest potrzebny, ponieważ obszar, którego nie da się już odczytać, może zostać zastąpiony dopiero wtedy, gdy znów nastąpi w nim <em>zapis</em>: przy danych, które są tylko odczytywane – zdjęcia, archiwa, stare kopie – sektory przeniesione pozostają na 0. Od dziesięciu uznaje się to za dowód usterki; pojedyncze zdarzenia w mniejszej liczbie mogą wynikać z luźnego styku albo zaniku zasilania podczas odczytu.</td></tr>
+      <tr><td><strong>Niekorygowalne offline</strong></td><td>Obszary, których nie dało się już odczytać nawet wszystkimi metodami korekcji – zawarte w nich dane są utracone. Każda wartość powyżej 0 jest dowodem usterki. W dyskach SSD obowiązuje to tylko z potwierdzeniem (zob. rozdział 4, zasada 2).</td></tr>
+      <tr><td><strong>Błędy niekorygowalne</strong></td><td>Polecenia odczytu lub zapisu, które zakończyły się błędem niekorygowalnym. Przy błędzie odczytu obszar nie mógł zostać dostarczony; przy błędzie zapisu zapis nie został wykonany, często po wstrząsie. O jaki rodzaj chodzi, pokazuje dziennik błędów dysku. Licznik jest potrzebny, ponieważ obszar, którego nie da się już odczytać, może zostać zastąpiony dopiero wtedy, gdy znów nastąpi w nim <em>zapis</em>: przy danych, które są tylko odczytywane – zdjęcia, archiwa, stare kopie – sektory przeniesione pozostają na 0. Od kiedy licznik liczy się jako dowód, opisano w rozdziale 4, zasada 2.</td></tr>
       <tr><td><strong>Błędy nośnika</strong></td><td>Odpowiednik w dyskach SSD NVMe. Powyżej 0 to dowód usterki.</td></tr>
       <tr><td><strong>Błędy CRC</strong></td><td>Błędy transmisji na <em>połączeniu</em> – kabel, wtyk albo mostek USB – a nie na samym dysku. Licznik nigdy nie jest zerowany: stała wartość oznacza brak nowych błędów, tylko rosnąca wskazuje na aktualny problem. Wysokie starsze wartości nie prowadzą do obniżenia oceny.</td></tr>
       <tr><td><strong>Cykle ładowania/parkowania</strong></td><td>Tylko w dyskach twardych: ile razy parkowano głowice. Typowa wartość projektowa to około 300 000. Wyraźnie więcej wskazuje na częste parkowanie głowic – zużycie mechaniczne, ale nie usterka i bez obniżenia oceny.</td></tr>
@@ -327,6 +339,7 @@
   <h2 id="tempo">7. Szybkość</h2>
   <div class="box">
     <p>Strona <span class="k">Szybkość</span> na życzenie mierzy, jak szybko wybrany dysk czyta i zapisuje. W tym celu tworzony jest plik testowy o rozmiarze 256 MB, usuwany po pomiarze; istniejące dane pozostają bez zmian. Pomiar odbywa się w trzech przebiegach. Pierwszy służy rozgrzaniu; wyświetlana jest średnia z dwóch kolejnych.</p>
+    <p><strong>Dyski SSD NVMe</strong> są mierzone plikiem testowym 1 GB, z czterema żądaniami jednocześnie i z pominięciem pamięci podręcznej Windows – tak samo mierzą programy producentów. <strong>Przez USB:</strong> jeśli zmierzone wartości mieszczą się w zakresie USB 2, do porównania służy wiersz „przez USB 2”.</p>
     <p>Wynik jest pokazany w kafelkach:</p>
     <table>
       <tr><th style="width:180px">Kafelek</th><th>Co pokazuje</th></tr>
@@ -386,6 +399,7 @@
       <tr><td><strong>Raport skrócony</strong></td><td>Ocena, zalecenie i najważniejsze dane na jednej stronie.</td></tr>
       <tr><td><strong>Raport pełny</strong></td><td>Dodatkowo wszystkie pojedyncze wartości, wyniki autentyczności i szybkości oraz objaśnienia do nich.</td></tr>
     </table>
+    <p><strong>Uzasadnienie:</strong> jeśli ocena nie jest zielona, raport zawiera uzasadnienie w tej samej postaci co okno „Uzasadnienie oceny”.</p>
     <p><strong>Pytania przed raportem:</strong> Jeżeli kontrola pojemności jest możliwa, ale nie została wykonana, program wcześniej o to pyta – raport bez tej informacji może sprawić, że podrobiony nośnik danych będzie wyglądał na sprawdzony. Przy dyskach wbudowanych przypomina ponadto o pomiarze szybkości; to przypomnienie można wyłączyć. W obu przypadkach raport można utworzyć także bez tej informacji. Niewykonana kontrola jest w raporcie tak właśnie nazwana i nie jest wadą dysku.</p>
     <p><strong>Numer seryjny:</strong> W raporcie zawsze znajduje się numer kontrolny. Numer seryjny pojawia się dodatkowo tylko wtedy, gdy jest włączony w <span class="k">Ustawieniach</span>.</p>
     <p><strong>Wydruk:</strong> Raport jest przygotowany na format A4 w pionie przy 100 %. Jeżeli treść nie mieści się na jednej kartce, podział następuje w sensownym miejscu; sekcja nie jest przy tym dzielona. Jako PDF można go zapisać przez okno drukowania przeglądarki (CTRL + P).</p>
@@ -405,6 +419,10 @@
     </table>
     <div class="info">
       <p><strong>Różne wyniki zależnie od obudowy lub adaptera:</strong> Dla tego samego dysku na dwóch różnych podłączeniach można odczytać różną liczbę wartości. Jeżeli przy wartości widać <code>b.d.</code>, choć jest oczekiwana: wypróbować inny adapter albo podłączyć dysk bezpośrednio.</p>
+      <p><strong>Obudowy USB bez wartości:</strong> jeśli obudowa USB nie dostarcza wartości, program próbuje innych sposobów dostępu i zapamiętuje ten, który działa. Niektóre obudowy, zwłaszcza starsze do dysków IDE, w ogóle nie przekazują wartości SMART.</p>
+      <p><strong>Odczyt krokami w przypadku dysków USB:</strong> w przypadku dysków podłączonych przez USB program odczytuje najpierw wartości SMART, a potem dzienniki dysku pojedynczo. Okno oczekiwania podaje bieżący krok. Jeśli na któryś krok nie nadejdzie odpowiedź, ocena opiera się na dostępnych wartościach. Na ekranie widnieje wtedy na przykład „Dziennik błędów: nie odczytano”, a uzasadnienie podaje, czego nie było.</p>
+      <p><strong>Brak odpowiedzi:</strong> jeśli na zapytanie o wartości nie nadejdzie odpowiedź w czasie oczekiwania, program podaje to jako osobną przyczynę. Odłącz dysk, podłącz go ponownie i powtórz kontrolę.</p>
+      <p><strong>Dysk SSD NVMe bez wartości zwykłą drogą:</strong> w przypadku wbudowanych dysków SSD NVMe program odczytuje wtedy wartości bezpośrednio przez Windows. Wyświetlanie i ocena są takie same.</p>
     </div>
     <div class="warn">
       <p><strong>Bez wartości SMART nie ma oceny.</strong> Program pokazuje wtedy „Ocena stanu niemożliwa” i podaje powód. Szacunek w tym miejscu byłby twierdzeniem bez podstawy.</p>
@@ -469,7 +487,7 @@
       <tr><td><code>Config\</code></td><td>Ustawienia (<code>SSD-Check-config.ini</code>) – plik tworzony w razie potrzeby samoczynnie</td></tr>
       <tr><td><code>S-IT-Verlauf\</code></td><td>Zapisane punkty pomiarowe, jeden plik na dysk. Zawiera kluczowe wartości, datę i numer seryjny. Aby je usunąć, wystarczy skasować folder albo pojedyncze pliki.</td></tr>
       <tr><td><code>S-IT-Diagnose\</code></td><td>Archiwa utworzone na stronie DIAG</td></tr>
-      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="Disclaimer.txt">Wyłączenie odpowiedzialności</a> (<code>Disclaimer.txt</code>) – prosimy przeczytać przed użyciem. Do tego warunki licencji programu i programu smartctl.</td></tr>
+      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="../Lizenz-Disclaimer/Disclaimer.txt">Wyłączenie odpowiedzialności</a> (<code>Disclaimer.txt</code>) – prosimy przeczytać przed użyciem. Do tego warunki licencji programu i programu smartctl.</td></tr>
       <tr><td><code>..\_Backups\</code></td><td>Znajduje się o poziom wyżej. Korzystają z niego wspólnie wszystkie narzędzia S-IT zainstalowane instalatorem: kopie zapasowe historii</td></tr>
     </table>
     <div class="info">
@@ -499,8 +517,11 @@
     <p>Nie, to ważna decyzja: ocena opiera się na dowodzie usterki, a ten dowód ma pierwszeństwo przed wartością pozostałej żywotności. Wartość zużycia mówi, ile zapasu pamięci flash rachunkowo zostało. Nic nie mówi o tym, czy właśnie teraz sektory stają się nieczytelne (zob. rozdział 4, zasada 1). Która wartość pomiarowa doprowadziła do oceny, podano w szczegółach dysku.</p>
     <h3>Stary dysk z wysokimi wartościami jest tylko żółty – dlaczego nie czerwony?</h3>
     <p>Ponieważ wysokie wartości nie są usterką. Dopóki dysk pracuje bez błędów, ocena brzmi najwyżej „Obserwować”, wraz z radą, aby mieć aktualną kopię zapasową. Czerwony program przyznaje tylko z dowodem (zob. rozdział 4, zasada 2).</p>
+    <h3>Prawie nowy dysk ma ocenę „Obserwować” – czy jest uszkodzony?</h3>
+    <p>Nie. „Obserwować” znaczy: zarejestrowano wartość, która w dysku bez zastrzeżeń nie występuje, ale usterka nie jest dowiedziona. Która to wartość i co zmieniłoby ocenę, podano pod <strong>Pokaż uzasadnienie</strong> na stronie <span class="k">Szczegóły dysku</span>. Sprawdź dysk ponownie po kilku dniach: jeśli wartość wzrosła, liczy się jako dowód.</p>
     <h3>Inny program sprawdzający pokazuje coś innego – kto ma rację?</h3>
     <p>Zwykle oba; wartości pochodzą z tego samego źródła. Różnice wynikają z <em>interpretacji</em>: niektóre programy przeliczają zależne od producenta wartości surowe na procenty, które nie są tak pomyślane. Ten program używa tylko wartości zgłaszanych jednoznacznie. Znaczenie ma też chwila pomiaru – dwa pomiary w odstępie godziny pokazują różne temperatury i godziny pracy.</p>
+    <p>Jeśli ocena brzmi tutaj „Obserwować”, a w innym programie „Dobry”, wynika to najczęściej z tego, że ten program ocenia oprócz progów producenta także same zarejestrowane liczniki i dziennik błędów dysku. Która wartość doprowadziła do oceny, podano w uzasadnieniu.</p>
     <h3>Okno i tekst są za małe albo za duże</h3>
     <p>W <span class="k">Widoku</span> wybrać inne skalowanie (od 80 % do 200 %). „Automatycznie” przywraca samoczynne dopasowanie. Ustawienie działa po ponownym uruchomieniu programu i jest zachowywane.</p>
     <h3>Czy mogę używać programu z pamięci USB?</h3>
@@ -538,7 +559,7 @@
 
 <footer>
   <p style="margin-bottom:6px">Wszystkie informacje bez gwarancji – ocena jest obrazem chwili i nie stanowi zapewnienia o stanie dysku.
-    <a href="Disclaimer.txt" style="color:#BDC3C7">Pełne wyłączenie odpowiedzialności</a></p>
+    <a href="../Lizenz-Disclaimer/Disclaimer.txt" style="color:#BDC3C7">Pełne wyłączenie odpowiedzialności</a></p>
   S-IT SSD-Check &nbsp;•&nbsp; © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Autor: Hans Udo Sattler
 </footer>
 </body>

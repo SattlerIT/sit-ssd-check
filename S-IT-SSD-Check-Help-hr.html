@@ -173,6 +173,7 @@
     <p>Traka ispod popisa prikazuje sve diskove razmjerno njihovu kapacitetu. Boja svakog bloka označava stanje: provjereno i u redu, provjereno s nečim što odskače, nalaz, nema SMART vrijednosti ili još nije provjereno. Legenda je ispod.</p>
     <h4>Dodijeljena slova pogona</h4>
     <p>Ispod toga svako slovo pogona ima svoju pločicu s nazivom i zauzećem. Mrežni pogoni i pogoni koje daje neki program (na primjer pohrana u oblaku) označeni su kao „ne može se provjeriti“: iza njih ne stoji nijedan medij za pohranu ovog računala.</p>
+    <p>Tipkom <strong>F11</strong> ovo se područje sažima i ponovno otvara.</p>
     <div class="info">
       <p><strong>O navođenju kapaciteta:</strong> Program navodi kapacitet onako kako piše na pakiranju – u koracima po tisuću (1 TB = 1000 GB). Windows računa u koracima po 1024 i zato za isti disk prikazuje manji broj, na primjer 931 GB kod diska od 1 TB. Oba podatka označavaju istu količinu.</p>
     </div>
@@ -180,7 +181,10 @@
   <div class="box">
     <h3>Detalji diska</h3>
     <p>Gore stoji ocjena: riječ u boji semafora, preostali vijek trajanja, prognoza i preporuka. <strong>Više informacija o prognozi</strong> objašnjava na čemu se prognoza temelji.</p>
-    <p>Ispod su vrijednosti u tri stupca. <strong>Disk</strong>: model, proizvođač, kontrolni broj, firmver, sučelje i kapacitet. <strong>Stanje</strong>: SMART status, vijek trajanja, rezervni blokovi, radni sati, temperatura i količina zapisanih podataka. <strong>Brojači pogrešaka</strong>: premješteni sektori, sektori na čekanju, neispravljivi sektori, prijavljene pogreške čitanja, pogreške medija, CRC pogreške i brojači ciklusa. Tko želi znati postoji li kvar, gleda treći stupac.</p>
+    <p>Ako ocjena nije zelena, u istom okviru u nekoliko rečenica stoji koja je vrijednost do nje dovela. <strong>Prikaži obrazloženje</strong> otvara potpuno obrazloženje (vidi odjeljak 4, načelo 6). Tipkom <strong>F11</strong> ili klikom na <strong>Sažmi u pregled</strong> okvir postaje jedan redak; na isti se način ponovno otvara.</p>
+    <p>Ispod su vrijednosti u tri stupca. <strong>Disk</strong>: model, proizvođač, kontrolni broj, firmver, sučelje i kapacitet. <strong>Stanje</strong>: SMART status, vijek trajanja, rezervni blokovi, radni sati, temperatura i količina zapisanih podataka. <strong>Brojači pogrešaka</strong>: premješteni sektori, sektori na čekanju, neispravljivi sektori, neispravljive pogreške, pogreške medija, CRC pogreške i brojači ciklusa. Tko želi znati postoji li kvar, gleda treći stupac.</p>
+    <p>Ispod stupaca nalazi se okvir <strong>Ostale važne vrijednosti diska</strong>, među ostalim s temperaturom, samotestovima, udarcima, CRC pogreškama i dnevnikom pogrešaka diska. Te vrijednosti pomažu ocjenu smjestiti u kontekst. Služe kao informacija i nisu dio ocjene. Ako je dnevnik pogrešaka pridonio ocjeni, naveden je uz brojače pogrešaka.</p>
+    <p><strong>Vrijednosti koje javlja Windows:</strong> ako se za disk nisu mogle pročitati SMART vrijednosti, program u zasebnom okviru prikazuje što za taj disk javlja Windows – primjerice radne sate, temperaturu te neispravljene pogreške čitanja i pisanja. Te vrijednosti nisu provjerene i ne ulaze u ocjenu. U izvješću se nalaze u zasebnom odjeljku.</p>
     <h4>Semafor</h4>
     <ul>
       <li><span class="ampel" style="background:#27AE60;"></span><strong>Vrlo dobro</strong> – od 95 % preostalog vijeka trajanja: gotovo bez trošenja, bez pogrešaka; upotrebljivo bez ograničenja</li>
@@ -222,12 +226,15 @@
       <li>Sektori na čekanju – područja koja se nisu mogla pouzdano pročitati</li>
       <li>Offline neispravljivi sektori – podaci u njima su izgubljeni</li>
       <li>Pogreške medija (kod NVMe SSD-ova)</li>
-      <li>Deset ili više premještenih sektora</li>
-      <li>Deset ili više prijavljenih pogrešaka čitanja</li>
+      <li>Premješteni sektori: kod SSD-ova od deset i samo uz potvrdu (vidi niže), kod tvrdih diskova od prvoga</li>
+      <li>Neispravljive pogreške: kod SSD-ova od deset i samo uz potvrdu, kod tvrdih diskova od prve (iznimka niže)</li>
       <li>Rezervni blokovi ispod praga proizvođača</li>
     </ul>
     <p>Tome se pridružuje jedan slučaj bez kvara: ako preostali vijek trajanja i zapisana količina zajedno pokazuju da je zaliha flash memorije SSD-a gotovo potrošena i da će se uskoro moći samo čitati, također se daje crveno. Ako je prijavljen samo kritičan preostali vijek trajanja, a nijedna druga izmjerena vrijednost to ne potvrđuje, ostaje narančasta, uz napomenu da vrijednost nije potvrđena.</p>
     <p><strong>Iznimka kod sektora na čekanju:</strong> Kod SSD-ova pojedinih proizvođača ovaj brojač, kao što je poznato, nakratko skoči na malu vrijednost i vrati se na 0, a da kvara nema. Ako se ondje prvi put pročita vrijednost veća od 0, ocjena zato najprije glasi „Pratiti“. Dokazom postaje tek ako i pri kasnijoj provjeri, najranije sljedećeg dana, i dalje postoji. Za to povijest mora biti uključena.</p>
+    <p><strong>Brojači pogrešaka SSD-a trebaju potvrdu:</strong> ono što bilježe brojači premještenih sektora, neispravljivih pogrešaka i offline neispravljivih sektora nije isto kod svakog proizvođača. Kod SSD-a zato vrijede kao dokaz tek kada su potvrđeni na drugom mjestu: neuspjelim naredbama čitanja ili pisanja u dnevniku pogrešaka diska, vrijednošću koja je dosegla svoj prag kvara, SMART statusom „nije prošao“, drugim dokazom ili porastom od ranije provjere. Ako nema nikakve potvrde, ocjena glasi „Pratiti“.</p>
+    <p><strong>Neispravljive pogreške tvrdog diska bez oštećenja sektora:</strong> ako u dnevniku pogrešaka diska nema pogreške čitanja i nije zabilježen nijedan premješteni sektor, sektor na čekanju ni neispravljivi sektor, ocjena također glasi „Pratiti“. Neuspjela naredba pisanja često nastaje zbog udarca tijekom rada. Ako se pri kasnijoj provjeri pojavi nova pogreška, to vrijedi kao dokaz.</p>
+    <p><strong>Pogreške čitanja u dnevniku pogrešaka tvrdog diska:</strong> ako se u dnevniku pogrešaka nalaze neispravljive pogreške čitanja iz posljednjih 200 radnih sati, a nije zabilježeno oštećenje sektora, ocjena glasi „Pratiti“. Obrazloženje navodi njihov broj i razmak u radnim satima. Ako tijekom 200 radnih sati ne dođe nova pogreška čitanja, napomena otpada.</p>
   </div>
   <div class="grundsatz">
     <h3>Načelo 3: nevjerodostojne vrijednosti se odbacuju</h3>
@@ -247,6 +254,11 @@
     <p>Ako se vrijednost nije mogla pročitati ili ju je trebalo odbaciti, to stoji na mjestu same vrijednosti i u izvješću. Trebate moći vidjeti na čemu se ocjena temelji, a na čemu ne.</p>
     <p>Zato postoji i <strong>siva</strong> boja. Ona ne znači „loše“, nego „za ovo nema dostupnih vrijednosti“. Program ne daje ocjenu bez temelja.</p>
   </div>
+  <div class="grundsatz">
+    <h3>Načelo 6: svaka se ocjena obrazlaže</h3>
+    <p>Za svaku ocjenu koja nije zelena program navodi svoje razloge. Obrazloženje uvijek ima isti redoslijed: nalaz s brojkama, razlog zašto ocjena nije bolja, razlog zašto kvar nije dokazan i što bi ocjenu promijenilo. Kod dokazanog kvara ondje stoje nalaz, razlog i što sada učiniti.</p>
+    <p>„Pratiti“ nije ublaženo „Zamijeniti!“. To je otvoren nalaz: zabilježeno je nešto što se kod diska bez primjedbi ne pojavljuje, ali potvrda nedostaje. O njemu odlučuje druga provjera nakon nekoliko dana.</p>
+  </div>
   <div class="danger">
       <p><strong>Granica svake provjere:</strong> Program govori što se može izmjeriti, a ne što će se dogoditi. I disk ocijenjen zeleno može sutra otkazati – na primjer zbog kvara elektronike koji ne najavljuje nijedna SMART vrijednost. Obrnuto, disk ocijenjen crveno može raditi još mjesecima. <strong>Provjera ne zamjenjuje sigurnosnu kopiju.</strong></p>
   </div>
@@ -261,10 +273,10 @@
       <tr><td><strong>Dosad zapisano (TBW)</strong></td><td>Ukupna količina podataka zapisanih na SSD – mjera trošenja. Smisao dobiva tek u odnosu na kapacitet: 10 TB je vrlo mnogo na SSD-u od 256 GB, a gotovo ništa na onome od 4 TB.</td></tr>
       <tr><td><strong>Radni sati</strong></td><td>Čisto vrijeme uključenosti. <code>0 h</code> označava tvornički nov disk, <code>n.p.</code> samo ako se vrijednost ne prijavljuje. Kod SSD-ova nije mjera trošenja, kod tvrdih diskova statistički je čimbenik rizika.</td></tr>
       <tr><td><strong>Temperatura</strong></td><td>Trenutačna temperatura diska. Od koje vrijednosti program upozorava ovisi o vrsti diska; NVMe SSD se u radu zagrijava više od tvrdog diska.</td></tr>
-      <tr><td><strong>Premješteni sektori</strong></td><td>Područja koja su već zamijenjena rezervom. Pojedinačni nisu kritični; od deset naviše to se smatra dokazom o kvaru.</td></tr>
+      <tr><td><strong>Premješteni sektori</strong></td><td>Područja koja su već zamijenjena rezervom. Pojedinačni nisu kritični; od deset naviše to se smatra dokazom o kvaru. Kod SSD-ova to vrijedi samo uz potvrdu (vidi odjeljak 4, načelo 2). Kod tvrdih diskova već prvi vrijedi kao dokaz.</td></tr>
       <tr><td><strong>Sektori na čekanju</strong></td><td>Područja koja se pri čitanju nisu mogla pouzdano odčitati i označena su za provjeru. Vrijednost veća od 0 dokaz je o kvaru (za iznimku vidi odjeljak 4, načelo 2).</td></tr>
-      <tr><td><strong>Offline neispravljivo</strong></td><td>Područja koja se ni svim postupcima ispravljanja više nisu mogla pročitati – podaci u njima su izgubljeni. Svaka vrijednost veća od 0 dokaz je o kvaru.</td></tr>
-      <tr><td><strong>Prijavljene pogreške čitanja</strong></td><td>Područja koja je trebalo pročitati, a nisu mogla biti isporučena – računalo je pritom dobilo pogrešku čitanja. Brojač je potreban jer se područje koje se više ne može pročitati može zamijeniti tek kad se u njega ponovno <em>zapisuje</em>: kod podataka koji se samo čitaju – fotografije, arhive, stare sigurnosne kopije – premješteni sektori ostaju na 0. Od deset naviše to se smatra dokazom o kvaru; pojedinačni slučajevi u manjem broju mogu potjecati od labavog kontakta ili nestanka struje tijekom čitanja.</td></tr>
+      <tr><td><strong>Offline neispravljivo</strong></td><td>Područja koja se ni svim postupcima ispravljanja više nisu mogla pročitati – podaci u njima su izgubljeni. Svaka vrijednost veća od 0 dokaz je o kvaru. Kod SSD-ova to vrijedi samo uz potvrdu (vidi odjeljak 4, načelo 2).</td></tr>
+      <tr><td><strong>Neispravljive pogreške</strong></td><td>Naredbe čitanja ili pisanja koje su završile neispravljivom pogreškom. Kod pogreške čitanja područje nije moglo biti isporučeno; kod pogreške pisanja zapisivanje nije izvršeno, često nakon udarca. O kojoj je vrsti riječ pokazuje dnevnik pogrešaka diska. Brojač je potreban jer se područje koje se više ne može pročitati može zamijeniti tek kad se u njega ponovno <em>zapisuje</em>: kod podataka koji se samo čitaju – fotografije, arhive, stare sigurnosne kopije – premješteni sektori ostaju na 0. Od kada brojač vrijedi kao dokaz stoji u odjeljku 4, načelo 2.</td></tr>
       <tr><td><strong>Pogreške medija</strong></td><td>Odgovarajući podatak kod NVMe SSD-ova. Iznad 0 dokaz je o kvaru.</td></tr>
       <tr><td><strong>CRC pogreške</strong></td><td>Pogreške prijenosa na <em>vezi</em> – kabel, utikač ili USB most – a ne na samom disku. Brojač se nikad ne vraća na nulu: nepromijenjena vrijednost znači da nema novih pogrešaka, samo rastuća upućuje na trenutačni problem. Visoke starije vrijednosti ne dovode do snižavanja ocjene.</td></tr>
       <tr><td><strong>Ciklusi učitavanja/parkiranja</strong></td><td>Samo kod tvrdih diskova: koliko su puta glave parkirane. Uobičajena projektna vrijednost iznosi oko 300.000. Znatno više upućuje na često parkiranje glava – mehaničko trošenje, ali ne kvar i bez snižavanja ocjene.</td></tr>
@@ -327,6 +339,7 @@
   <h2 id="tempo">7. Brzina</h2>
   <div class="box">
     <p>Stranica <span class="k">Brzina</span> na zahtjev mjeri koliko brzo odabrani disk čita i zapisuje. Za to se stvara ispitna datoteka od 256 MB koja se nakon mjerenja uklanja; postojeći podaci ostaju nepromijenjeni. Mjeri se u tri prolaza. Prvi služi zagrijavanju; prikazuje se srednja vrijednost dvaju sljedećih.</p>
+    <p><strong>NVMe SSD-ovi</strong> mjere se testnom datotekom od 1 GB, s četiri zahtjeva istodobno i mimo memorije sustava Windows – tako mjere i programi proizvođača. <strong>Preko USB-a:</strong> ako su izmjerene vrijednosti u rasponu USB 2, za usporedbu vrijedi redak „preko USB 2”.</p>
     <p>Rezultat stoji u pločicama:</p>
     <table>
       <tr><th style="width:180px">Pločica</th><th>Što prikazuje</th></tr>
@@ -386,6 +399,7 @@
       <tr><td><strong>Kratko izvješće</strong></td><td>Ocjena, preporuka i najvažniji podaci na jednom listu.</td></tr>
       <tr><td><strong>Potpuno izvješće</strong></td><td>Dodatno sve pojedinačne vrijednosti, rezultati autentičnosti i brzine te objašnjenja uz njih.</td></tr>
     </table>
+    <p><strong>Obrazloženje:</strong> ako ocjena nije zelena, izvješće sadrži obrazloženje u istom obliku kao prozor „Obrazloženje ocjene“.</p>
     <p><strong>Upiti prije izvješća:</strong> Ako je provjera kapaciteta moguća, ali nije provedena, program to prethodno pita – izvješće bez tog podatka može krivotvoreni medij za pohranu prikazati kao provjeren. Kod ugrađenih diskova usto podsjeća na mjerenje brzine; taj se podsjetnik može isključiti. U oba slučaja izvješće se može izraditi i bez tog podatka. Neprovedena provjera u izvješću je navedena kao takva i nije nedostatak diska.</p>
     <p><strong>Serijski broj:</strong> U izvješću uvijek stoji kontrolni broj. Serijski broj stoji dodatno samo ako je uključen pod <span class="k">Postavke</span>.</p>
     <p><strong>Ispis:</strong> Izvješće je pripremljeno za A4 uspravno pri 100 %. Ako sadržaj ne stane na jedan list, prijelom se radi na smislenom mjestu; odjeljak se pritom ne dijeli. Kao PDF može se spremiti putem dijaloga za ispis u pregledniku (CTRL + P).</p>
@@ -405,6 +419,10 @@
     </table>
     <div class="info">
       <p><strong>Različiti rezultati ovisno o kućištu ili adapteru:</strong> Za isti disk na dva različita priključka može se pročitati različit broj vrijednosti. Ako kod vrijednosti stoji <code>n.p.</code> iako je očekujete: isprobajte drugi adapter ili disk priključite izravno.</p>
+      <p><strong>USB kućišta bez vrijednosti:</strong> ako USB kućište ne daje vrijednosti, program isprobava druge načine pristupa i pamti onaj koji radi. Neka kućišta, osobito starija za IDE diskove, SMART vrijednosti uopće ne prosljeđuju.</p>
+      <p><strong>Upit u koracima kod USB diskova:</strong> kod diskova priključenih preko USB-a program najprije čita SMART vrijednosti, a zatim dnevnike diska jedan po jedan. Prozor čekanja navodi korak u tijeku. Ako na neki korak ne stigne odgovor, ocjenjuje se prema dostupnim vrijednostima. U prikazu tada stoji primjerice „Dnevnik pogrešaka: nije pročitano“, a obrazloženje navodi što nije bilo dostupno.</p>
+      <p><strong>Nema odgovora:</strong> ako na upit za vrijednosti ne stigne odgovor unutar vremena čekanja, program to navodi kao zaseban razlog. Odspojite disk, ponovno ga priključite i ponovite provjeru.</p>
+      <p><strong>NVMe SSD bez vrijednosti uobičajenim putem:</strong> kod ugrađenih NVMe SSD-ova program u tom slučaju vrijednosti čita izravno preko Windowsa. Prikaz i ocjena su isti.</p>
     </div>
     <div class="warn">
       <p><strong>Bez SMART vrijednosti nema ocjene.</strong> Program tada prikazuje „Ocjena stanja nije moguća“ i navodi razlog. Procjena na ovom mjestu bila bi tvrdnja bez temelja.</p>
@@ -469,7 +487,7 @@
       <tr><td><code>Config\</code></td><td>Postavke (<code>SSD-Check-config.ini</code>) – izrađuje se samostalno po potrebi</td></tr>
       <tr><td><code>S-IT-Verlauf\</code></td><td>Zabilježene mjerne točke, jedna datoteka po disku. Sadržava ključne vrijednosti, datum i serijski broj. Za brisanje je dovoljno ukloniti mapu ili pojedine datoteke.</td></tr>
       <tr><td><code>S-IT-Diagnose\</code></td><td>Arhive izrađene na stranici DIAG</td></tr>
-      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="Disclaimer.txt">Izjava o odricanju od odgovornosti</a> (<code>Disclaimer.txt</code>) – molimo pročitajte prije uporabe. Uz to licencni uvjeti programa i programa smartctl.</td></tr>
+      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="../Lizenz-Disclaimer/Disclaimer.txt">Izjava o odricanju od odgovornosti</a> (<code>Disclaimer.txt</code>) – molimo pročitajte prije uporabe. Uz to licencni uvjeti programa i programa smartctl.</td></tr>
       <tr><td><code>..\_Backups\</code></td><td>Nalazi se jednu razinu više. Zajednički je koriste svi alati S-IT instalirani instalacijskim programom: sigurnosne kopije povijesti</td></tr>
     </table>
     <div class="info">
@@ -499,8 +517,11 @@
     <p>Ne, to je važna odluka: ocjena se temelji na dokazu o kvaru, a taj dokaz ima prednost pred vrijednošću preostalog vijeka trajanja. Vrijednost trošenja govori koliko je zalihe flash memorije računski preostalo. Ne govori ništa o tome postaju li upravo sada sektori nečitljivi (vidi odjeljak 4, načelo 1). Koja je izmjerena vrijednost dovela do ocjene, stoji u detaljima diska.</p>
     <h3>Stari disk s visokim vrijednostima samo je žut – zašto ne crven?</h3>
     <p>Zato što visoke vrijednosti nisu kvar. Dok disk radi bez pogrešaka, ocjena glasi najviše „Pratiti“, uz savjet da imate aktualnu sigurnosnu kopiju. Crveno program daje samo uz dokaz (vidi odjeljak 4, načelo 2).</p>
+    <h3>Gotovo nov disk ima ocjenu „Pratiti“ – je li neispravan?</h3>
+    <p>Ne. „Pratiti“ znači: zabilježena je vrijednost koja se kod diska bez primjedbi ne pojavljuje, ali kvar nije dokazan. Koja je to vrijednost i što bi ocjenu promijenilo stoji pod <strong>Prikaži obrazloženje</strong> na stranici <span class="k">Detalji diska</span>. Ponovno provjerite disk nakon nekoliko dana: ako je vrijednost porasla, vrijedi kao dokaz.</p>
     <h3>Drugi program za provjeru prikazuje nešto drugo – tko je u pravu?</h3>
     <p>Najčešće oba; vrijednosti potječu iz istog izvora. Razlike nastaju zbog <em>tumačenja</em>: neki programi neobrađene vrijednosti ovisne o proizvođaču preračunavaju u postotke koji nisu tako zamišljeni. Ovaj program koristi samo vrijednosti koje se prijavljuju jednoznačno. Ulogu ima i trenutak – dva mjerenja u razmaku od sat vremena pokazuju različite temperature i radne sate.</p>
+    <p>Ako ocjena ovdje glasi „Pratiti“, a u drugom programu „Dobro“, to je najčešće zato što ovaj program osim pragova proizvođača ocjenjuje i same zabilježene brojače te dnevnik pogrešaka diska. Koja je vrijednost dovela do ocjene stoji u obrazloženju.</p>
     <h3>Prozor i tekst su premali ili preveliki</h3>
     <p>Pod <span class="k">Prikaz</span> odaberite drugo skaliranje (od 80 % do 200 %). „Automatski“ vraća samostalno prilagođavanje. Postavka djeluje nakon ponovnog pokretanja programa i ostaje sačuvana.</p>
     <h3>Mogu li program koristiti s USB memorije?</h3>
@@ -538,7 +559,7 @@
 
 <footer>
   <p style="margin-bottom:6px">Svi podaci bez jamstva – ocjena je trenutačna snimka i nije jamstvo o stanju diska.
-    <a href="Disclaimer.txt" style="color:#BDC3C7">Potpuna izjava o odricanju od odgovornosti</a></p>
+    <a href="../Lizenz-Disclaimer/Disclaimer.txt" style="color:#BDC3C7">Potpuna izjava o odricanju od odgovornosti</a></p>
   S-IT SSD-Check &nbsp;•&nbsp; © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Autor: Hans Udo Sattler
 </footer>
 </body>

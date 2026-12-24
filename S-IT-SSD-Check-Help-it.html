@@ -173,6 +173,7 @@
     <p>La banda sotto l'elenco mostra tutte le unità in proporzione alla loro capacità. Il colore di ogni blocco indica la situazione: verificata e in ordine, verificata con un'anomalia, riscontro, nessun valore SMART disponibile oppure non ancora verificata. La legenda si trova sotto.</p>
     <h4>Lettere di unità assegnate</h4>
     <p>Sotto, ogni lettera di unità compare come riquadro con nome e occupazione. Le unità di rete e quelle messe a disposizione da un programma (per esempio uno spazio cloud) sono contrassegnate come «non verificabile»: dietro di esse non c'è alcun supporto dati di questo computer.</p>
+    <p>Con <strong>F11</strong> quest'area si comprime e si espande.</p>
     <div class="info">
       <p><strong>Sull'indicazione della capacità:</strong> Il programma indica la capacità così come è riportata sulla confezione, in multipli di mille (1 TB = 1000 GB). Windows calcola in multipli di 1024 e mostra quindi un numero più piccolo per la stessa unità, per esempio 931 GB per un'unità da 1 TB. Entrambe le indicazioni si riferiscono alla stessa quantità.</p>
     </div>
@@ -180,7 +181,10 @@
   <div class="box">
     <h3>Dettagli dell'unità</h3>
     <p>In alto c'è il giudizio: una parola nel colore del semaforo, la durata residua, una previsione e un consiglio. <strong>Altre informazioni sulla previsione</strong> spiega su che cosa si basa la previsione.</p>
-    <p>Sotto ci sono i valori in tre colonne. <strong>Unità</strong>: modello, produttore, numero di verifica, firmware, interfaccia e capacità. <strong>Stato</strong>: stato SMART, durata, blocchi di riserva, ore di funzionamento, temperatura e quantità di dati scritti. <strong>Contatori di errori</strong>: settori riallocati, settori in sospeso, settori non correggibili, errori di lettura segnalati, errori del supporto, errori CRC e i contatori dei cicli. Chi vuole sapere se esiste un difetto guarda la terza colonna.</p>
+    <p>Se il giudizio non è verde, lo stesso riquadro indica in poche frasi quale valore lo ha determinato. <strong>Mostra la motivazione</strong> apre la motivazione completa (vedere la sezione 4, principio 6). Con <strong>F11</strong> o con un clic su <strong>Comprimi per il riepilogo</strong> il riquadro diventa una sola riga; allo stesso modo si espande di nuovo.</p>
+    <p>Sotto ci sono i valori in tre colonne. <strong>Unità</strong>: modello, produttore, numero di verifica, firmware, interfaccia e capacità. <strong>Stato</strong>: stato SMART, durata, blocchi di riserva, ore di funzionamento, temperatura e quantità di dati scritti. <strong>Contatori di errori</strong>: settori riallocati, settori in sospeso, settori non correggibili, errori non correggibili, errori del supporto, errori CRC e i contatori dei cicli. Chi vuole sapere se esiste un difetto guarda la terza colonna.</p>
+    <p>Sotto le colonne si trova il riquadro <strong>Altri valori importanti dell'unità</strong>, con tra l'altro temperatura, autotest, urti, errori CRC e il registro errori dell'unità. Questi valori aiutano a inquadrare il giudizio. Servono da informazione e non fanno parte della valutazione. Se il registro errori ha contribuito al giudizio, compare tra i contatori di errori.</p>
+    <p><strong>Valori segnalati da Windows:</strong> se per un'unità non è stato possibile leggere valori SMART, il programma mostra in un riquadro a parte ciò che Windows segnala per quell'unità, ad esempio ore di funzionamento, temperatura ed errori di lettura e scrittura non corretti. Questi valori non sono verificati e non entrano nel giudizio. Nel rapporto compaiono in una sezione a parte.</p>
     <h4>Il semaforo</h4>
     <ul>
       <li><span class="ampel" style="background:#27AE60;"></span><strong>Ottimo</strong> – dal 95 % di durata residua: usura quasi nulla, nessun errore; utilizzabile senza limitazioni</li>
@@ -222,12 +226,15 @@
       <li>Settori in sospeso: aree che non è stato possibile leggere in modo sicuro</li>
       <li>Settori non correggibili offline: i dati che contengono sono persi</li>
       <li>Errori del supporto (negli SSD NVMe)</li>
-      <li>Dieci o più settori riallocati</li>
-      <li>Dieci o più errori di lettura segnalati</li>
+      <li>Settori riallocati: nelle SSD da dieci in su e solo con conferma (vedere sotto), nei dischi rigidi dal primo</li>
+      <li>Errori non correggibili: nelle SSD da dieci in su e solo con conferma, nei dischi rigidi dal primo (eccezione sotto)</li>
       <li>Blocchi di riserva sotto la soglia del produttore</li>
     </ul>
     <p>Si aggiunge un caso senza difetto: se durata residua e quantità scritta dimostrano insieme che la riserva di memoria flash di un SSD è quasi esaurita e che presto potrà solo essere letto, viene assegnato ugualmente il rosso. Se è segnalata soltanto una durata residua critica senza che un altro valore misurato la confermi, il giudizio resta arancione, con l'indicazione che il valore non è confermato.</p>
     <p><strong>Un'eccezione per i settori in sospeso:</strong> Negli SSD di alcuni produttori questo contatore, com'è noto, sale brevemente a un valore piccolo e torna a 0 senza che vi sia un difetto. Se lì viene letto per la prima volta un valore superiore a 0, il giudizio è quindi inizialmente «Da tenere d'occhio». Diventa una prova solo se è ancora presente a una verifica successiva, non prima del giorno seguente. Per questo la cronologia deve essere attivata.</p>
+    <p><strong>I contatori di errori di una SSD richiedono una conferma:</strong> ciò che registrano i contatori dei settori riallocati, degli errori non correggibili e dei settori non correggibili offline non è lo stesso per tutti i produttori. In una SSD valgono quindi come prova solo se sono confermati altrove: da comandi di lettura o scrittura falliti nel registro errori dell'unità, da un valore che ha raggiunto la propria soglia di guasto, dallo stato SMART «non superato», da un'altra prova o da un aumento rispetto a una verifica precedente. Senza alcuna conferma il giudizio è «Da tenere d'occhio».</p>
+    <p><strong>Errori non correggibili di un disco rigido senza danni ai settori:</strong> se nel registro errori dell'unità non c'è alcun errore di lettura e non risulta alcun settore riallocato, in sospeso o non correggibile, il giudizio è ugualmente «Da tenere d'occhio». Un comando di scrittura fallito è spesso dovuto a un urto durante il funzionamento. Se in una verifica successiva si aggiunge un errore, ciò vale come prova.</p>
+    <p><strong>Errori di lettura nel registro errori di un disco rigido:</strong> se nel registro errori risultano errori di lettura non correggibili delle ultime 200 ore di funzionamento e non è registrato alcun danno ai settori, il giudizio è «Da tenere d'occhio». La motivazione indica il numero e la distanza in ore di funzionamento. Se per 200 ore di funzionamento non si aggiunge alcun altro errore di lettura, l'avviso decade.</p>
   </div>
   <div class="grundsatz">
     <h3>Principio 3: i valori non credibili vengono scartati</h3>
@@ -247,6 +254,11 @@
     <p>Se un valore non ha potuto essere letto o ha dovuto essere scartato, questo è indicato nel punto del valore stesso e nel rapporto. L'utente deve poter vedere su che cosa si basa un giudizio e su che cosa no.</p>
     <p>Per questo esiste anche il colore <strong>grigio</strong>. Non significa «cattivo», ma «per questo non sono disponibili valori». Il programma non esprime un giudizio privo di fondamento.</p>
   </div>
+  <div class="grundsatz">
+    <h3>Principio 6: ogni giudizio è motivato</h3>
+    <p>Per ogni giudizio che non è verde il programma indica le proprie ragioni. La motivazione segue sempre lo stesso ordine: l'esito con le sue cifre, la ragione per cui il giudizio non è migliore, la ragione per cui non è provato alcun difetto e che cosa cambierebbe il giudizio. Con un difetto provato vi figurano l'esito, la ragione e che cosa fare adesso.</p>
+    <p>«Da tenere d'occhio» non è un «Sostituire!» attenuato. È un esito aperto: risulta qualcosa che in un'unità senza anomalie non compare, ma manca la conferma. Lo decide una seconda verifica dopo qualche giorno.</p>
+  </div>
   <div class="danger">
       <p><strong>Il limite di ogni verifica:</strong> Il programma dice ciò che è misurabile, non ciò che accadrà. Anche un'unità valutata verde può guastarsi domani, per esempio per un difetto dell'elettronica che nessun valore SMART preannuncia. Viceversa, un'unità valutata rossa può funzionare ancora per mesi. <strong>Una verifica non sostituisce un backup.</strong></p>
   </div>
@@ -261,10 +273,10 @@
       <tr><td><strong>Scritti finora (TBW)</strong></td><td>La quantità totale di dati scritti sull'SSD: la misura dell'usura. Diventa significativa solo in rapporto alla capacità: 10 TB sono moltissimi su un SSD da 256 GB e quasi nulla su uno da 4 TB.</td></tr>
       <tr><td><strong>Ore di funzionamento</strong></td><td>Puro tempo di accensione. <code>0 h</code> indica un'unità nuova di fabbrica, <code>n.d.</code> solo se il valore non viene segnalato. Negli SSD non è una misura dell'usura; nei dischi rigidi è un fattore di rischio statistico.</td></tr>
       <tr><td><strong>Temperatura</strong></td><td>La temperatura attuale dell'unità. Il valore a partire dal quale il programma avvisa dipende dal tipo; un SSD NVMe in funzione si scalda più di un disco rigido.</td></tr>
-      <tr><td><strong>Settori riallocati</strong></td><td>Aree già sostituite con la riserva. Poche non sono critiche; da dieci in su vale come prova di un difetto.</td></tr>
+      <tr><td><strong>Settori riallocati</strong></td><td>Aree già sostituite con la riserva. Poche non sono critiche; da dieci in su vale come prova di un difetto. Nelle SSD ciò vale solo con conferma (vedere la sezione 4, principio 2). Nei dischi rigidi vale come prova già il primo.</td></tr>
       <tr><td><strong>Settori in sospeso</strong></td><td>Aree che in lettura non è stato possibile decifrare in modo sicuro e che sono segnate per un controllo. Un valore superiore a 0 è la prova di un difetto (per l'eccezione vedere la sezione 4, principio 2).</td></tr>
-      <tr><td><strong>Non correggibili offline</strong></td><td>Aree che non erano più leggibili nemmeno con tutti i metodi di correzione: i dati che contengono sono persi. Qualsiasi valore superiore a 0 è la prova di un difetto.</td></tr>
-      <tr><td><strong>Errori di lettura segnalati</strong></td><td>Aree che dovevano essere lette e non hanno potuto essere fornite: il computer ha ricevuto un errore di lettura. Il contatore è necessario perché un'area non più leggibile può essere sostituita solo quando vi si <em>scrive</em> di nuovo: con dati che vengono soltanto letti (foto, archivi, vecchi backup) i settori riallocati restano a 0. Da dieci in su vale come prova di un difetto; pochi episodi isolati possono derivare da un contatto instabile o da un'interruzione di corrente durante la lettura.</td></tr>
+      <tr><td><strong>Non correggibili offline</strong></td><td>Aree che non erano più leggibili nemmeno con tutti i metodi di correzione: i dati che contengono sono persi. Qualsiasi valore superiore a 0 è la prova di un difetto. Nelle SSD ciò vale solo con conferma (vedere la sezione 4, principio 2).</td></tr>
+      <tr><td><strong>Errori non correggibili</strong></td><td>Comandi di lettura o scrittura terminati con un errore non correggibile. Con un errore di lettura un'area non ha potuto essere fornita; con un errore di scrittura una scrittura non è stata eseguita, spesso dopo un urto. Di quale tipo si tratti lo mostra il registro errori dell'unità. Il contatore è necessario perché un'area non più leggibile può essere sostituita solo quando vi si <em>scrive</em> di nuovo: con dati che vengono soltanto letti (foto, archivi, vecchi backup) i settori riallocati restano a 0. Da quando il contatore vale come prova è indicato nella sezione 4, principio 2.</td></tr>
       <tr><td><strong>Errori del supporto</strong></td><td>Il dato corrispondente negli SSD NVMe. Sopra 0 è la prova di un difetto.</td></tr>
       <tr><td><strong>Errori CRC</strong></td><td>Errori di trasmissione sul <em>collegamento</em> (cavo, connettore o bridge USB), non sull'unità stessa. Il contatore non viene mai azzerato: un valore costante significa nessun nuovo errore, solo un valore in crescita indica un problema attuale. La presenza di valori elevati meno recenti non comporta un declassamento.</td></tr>
       <tr><td><strong>Cicli di carico/parcheggio</strong></td><td>Solo nei dischi rigidi: quante volte sono state parcheggiate le testine. Il valore di progetto abituale è di circa 300.000. Molto di più indica un parcheggio frequente delle testine: usura meccanica, ma né difetto né declassamento.</td></tr>
@@ -327,6 +339,7 @@
   <h2 id="tempo">7. Velocità</h2>
   <div class="box">
     <p>La pagina <span class="k">Velocità</span> misura su richiesta la velocità di lettura e scrittura dell'unità selezionata. A questo scopo viene creato un file di prova da 256 MB, rimosso dopo la misurazione; i dati presenti restano invariati. Si misura in tre passate. La prima serve da riscaldamento; viene mostrata la media delle due successive.</p>
+    <p><strong>Le SSD NVMe</strong> vengono misurate con un file di prova da 1 GB, con quattro richieste contemporanee e senza passare dalla memoria di Windows – così misurano anche i programmi dei produttori. <strong>Via USB:</strong> se i valori misurati rientrano nell'intervallo di USB 2, per il confronto vale la riga «via USB 2».</p>
     <p>Il risultato compare in riquadri:</p>
     <table>
       <tr><th style="width:180px">Riquadro</th><th>Che cosa mostra</th></tr>
@@ -386,6 +399,7 @@
       <tr><td><strong>Rapporto breve</strong></td><td>Giudizio, consiglio e i dati più importanti su un solo foglio.</td></tr>
       <tr><td><strong>Rapporto completo</strong></td><td>In più tutti i singoli valori, i risultati di autenticità e velocità e le relative spiegazioni.</td></tr>
     </table>
+    <p><strong>Motivazione:</strong> se il giudizio non è verde, il rapporto contiene la motivazione nella stessa forma della finestra «Motivazione del giudizio».</p>
     <p><strong>Domande prima del rapporto:</strong> Se la verifica della capacità è possibile ma non è stata eseguita, il programma lo chiede prima: un rapporto senza questa indicazione può far apparire come verificato un supporto dati contraffatto. Per le unità interne ricorda inoltre la misurazione della velocità; questo promemoria si può disattivare. In entrambi i casi il rapporto si può creare anche senza l'indicazione. Una verifica non eseguita è indicata come tale nel rapporto e non è un difetto dell'unità.</p>
     <p><strong>Numero di serie:</strong> Nel rapporto c'è sempre il numero di verifica. Il numero di serie compare in più solo se è attivato in <span class="k">Impostazioni</span>.</p>
     <p><strong>Stampa:</strong> Il rapporto è predisposto per A4 verticale al 100 %. Se il contenuto non sta in un foglio, l'interruzione avviene in un punto sensato; una sezione non viene divisa. Si può salvare come PDF tramite la finestra di stampa del browser (CTRL + P).</p>
@@ -405,6 +419,10 @@
     </table>
     <div class="info">
       <p><strong>Risultati diversi a seconda del box o dell'adattatore:</strong> Per la stessa unità si può leggere un numero diverso di valori su due collegamenti differenti. Se per un valore compare <code>n.d.</code> benché lo si attenda: provare un altro adattatore o collegare l'unità direttamente.</p>
+      <p><strong>Contenitori USB senza valori:</strong> se un contenitore USB non fornisce valori, il programma prova altre modalità di accesso e ricorda quella che funziona. Alcuni contenitori, soprattutto quelli più vecchi per unità IDE, non trasmettono affatto i valori SMART.</p>
+      <p><strong>Interrogazione a passi per le unità USB:</strong> per le unità collegate via USB il programma legge prima i valori SMART e poi i registri dell'unità uno alla volta. La finestra di attesa indica il passo in corso. Se un passo non riceve risposta, la valutazione avviene con i valori disponibili. Nella visualizzazione compare allora, ad esempio, «Registro errori: non letto», e la motivazione indica che cosa non era disponibile.</p>
+      <p><strong>Nessuna risposta:</strong> se la richiesta dei valori non riceve risposta entro il tempo di attesa, il programma lo indica come motivo a parte. Scollegare l'unità, ricollegarla e ripetere la verifica.</p>
+      <p><strong>SSD NVMe senza valori per la via consueta:</strong> per le SSD NVMe interne il programma legge in questo caso i valori direttamente tramite Windows. Visualizzazione e valutazione sono le stesse.</p>
     </div>
     <div class="warn">
       <p><strong>Senza valori SMART non c'è giudizio.</strong> Il programma mostra allora «Valutazione dello stato non possibile» e ne indica il motivo. Una stima in questo punto sarebbe un'affermazione priva di fondamento.</p>
@@ -469,7 +487,7 @@
       <tr><td><code>Config\</code></td><td>Le impostazioni (<code>SSD-Check-config.ini</code>); viene creato automaticamente quando serve</td></tr>
       <tr><td><code>S-IT-Verlauf\</code></td><td>I punti di misura registrati, un file per unità. Contiene dati chiave, data e numero di serie. Per eliminare basta rimuovere la cartella o singoli file.</td></tr>
       <tr><td><code>S-IT-Diagnose\</code></td><td>Gli archivi creati nella pagina DIAG</td></tr>
-      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="Disclaimer.txt">Esclusione di responsabilità</a> (<code>Disclaimer.txt</code>) – da leggere prima dell'uso. Inoltre le condizioni di licenza del programma e di smartctl.</td></tr>
+      <tr><td><code>Lizenz-Disclaimer\</code></td><td><a href="../Lizenz-Disclaimer/Disclaimer.txt">Esclusione di responsabilità</a> (<code>Disclaimer.txt</code>) – da leggere prima dell'uso. Inoltre le condizioni di licenza del programma e di smartctl.</td></tr>
       <tr><td><code>..\_Backups\</code></td><td>Si trova un livello più in alto. Viene usata in comune da tutti gli strumenti S-IT installati con un programma di installazione: i backup della cronologia</td></tr>
     </table>
     <div class="info">
@@ -499,8 +517,11 @@
     <p>No, è una decisione importante: il giudizio si basa su una prova di difetto, e questa prova ha la precedenza sul valore di vita residua. Il valore di usura dice quanta riserva di memoria flash rimane secondo il calcolo. Non dice nulla sul fatto che in questo momento dei settori stiano diventando illeggibili (vedere la sezione 4, principio 1). Quale valore misurato ha portato al giudizio è indicato nei dettagli dell'unità.</p>
     <h3>Una vecchia unità con valori alti risulta solo gialla: perché non rossa?</h3>
     <p>Perché valori alti non sono un difetto. Finché un'unità funziona senza errori, il giudizio è al massimo «Da tenere d'occhio», insieme al consiglio di avere un backup aggiornato. Il programma assegna il rosso solo con una prova (vedere la sezione 4, principio 2).</p>
+    <h3>Un'unità quasi nuova è su «Da tenere d'occhio»: è difettosa?</h3>
+    <p>No. «Da tenere d'occhio» significa: risulta un valore che in un'unità senza anomalie non compare, ma non è provato alcun difetto. Quale valore sia e che cosa cambierebbe il giudizio è indicato sotto <strong>Mostra la motivazione</strong> nella pagina <span class="k">Dettagli dell'unità</span>. Verificare di nuovo l'unità dopo qualche giorno: se il valore è aumentato, vale come prova.</p>
     <h3>Un altro programma di verifica mostra qualcosa di diverso: chi ha ragione?</h3>
     <p>Di solito entrambi; i valori provengono dalla stessa fonte. Le differenze nascono dall'<em>interpretazione</em>: alcuni programmi convertono valori grezzi dipendenti dal produttore in percentuali che non sono intese così. Questo programma usa solo valori segnalati in modo univoco. Conta anche il momento: due misurazioni a un'ora di distanza mostrano temperature e ore di funzionamento diverse.</p>
+    <p>Se qui il giudizio è «Da tenere d'occhio» e in un altro programma «Buono», di solito dipende dal fatto che questo programma valuta, oltre alle soglie del produttore, anche i contatori registrati e il registro errori dell'unità. Quale valore ha determinato il giudizio è indicato nella motivazione.</p>
     <h3>Finestra e testo sono troppo piccoli o troppo grandi</h3>
     <p>Scegliere un'altra scala in <span class="k">Visualizzazione</span> (dall'80 % al 200 %). «Automatico» ripristina l'adattamento automatico. L'impostazione ha effetto dopo il riavvio del programma e viene conservata.</p>
     <h3>Posso usare il programma da una chiavetta USB?</h3>
@@ -538,7 +559,7 @@
 
 <footer>
   <p style="margin-bottom:6px">Tutte le indicazioni sono fornite senza garanzia: la valutazione è un'istantanea e non un'assicurazione sullo stato di un'unità.
-    <a href="Disclaimer.txt" style="color:#BDC3C7">Esclusione di responsabilità completa</a></p>
+    <a href="../Lizenz-Disclaimer/Disclaimer.txt" style="color:#BDC3C7">Esclusione di responsabilità completa</a></p>
   S-IT SSD-Check &nbsp;•&nbsp; © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Autore: Hans Udo Sattler
 </footer>
 </body>
