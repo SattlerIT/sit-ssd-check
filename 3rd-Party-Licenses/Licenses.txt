@@ -4,14 +4,14 @@
 ============================================================
 
  DEUTSCH .......... Zeile   21
- ENGLISH .......... Zeile   53
- NEDERLANDS ....... Zeile   85
- FRANÇAIS ......... Zeile  117
- ESPAÑOL .......... Zeile  150
- ITALIANO ......... Zeile  182
- POLSKI ........... Zeile  214
- HRVATSKI ......... Zeile  245
- ČEŠTINA .......... Zeile  276
+ ENGLISH .......... Zeile   62
+ NEDERLANDS ....... Zeile  103
+ FRANÇAIS ......... Zeile  144
+ ESPAÑOL .......... Zeile  186
+ ITALIANO ......... Zeile  227
+ POLSKI ........... Zeile  268
+ HRVATSKI ......... Zeile  309
+ ČEŠTINA .......... Zeile  350
 
  Die Lizenz des Fremdprogramms liegt in diesem Ordner
  ("Lizenz-Disclaimer"): smartmontools-LICENSE.txt, GPL-2.0.txt
@@ -35,10 +35,19 @@ VERWENDETES FREMDPROGRAMM
 Es wird unveraendert mitgeliefert und behaelt seine Lizenz.
 
   smartctl.exe (smartmontools)
-      Liest die SMART-Werte der Laufwerke aus - die Grundlage
-      jeder Bewertung.
+      Liest die SMART-Werte der Laufwerke aus.
       Lizenz:    GNU GPL v2
       Projekt:   www.smartmontools.org
+
+QUELLENHINWEIS
+--------------
+Der Zugriff auf NVMe-SSDs hinter dem Intel-RST-Treiber ist
+eigener Programmcode. Aufbau und Feldpositionen der Abfrage
+sind dem folgenden Projekt entnommen.
+
+  go-dparm (jc-lab/go-dparm)
+      Lizenz:    Apache License 2.0
+      Projekt:   github.com/jc-lab/go-dparm
 
 SPRACHPAKETE
 ------------
@@ -67,10 +76,19 @@ THIRD-PARTY PROGRAM USED
 It is shipped unchanged and keeps its licence.
 
   smartctl.exe (smartmontools)
-      Reads the drives' SMART values - the basis of every
-      rating.
+      Reads the drives' SMART values.
       Licence:   GNU GPL v2
       Project:   www.smartmontools.org
+
+SOURCE NOTE
+-----------
+Access to NVMe SSDs behind the Intel RST driver is the
+program's own code. The structure and field positions of the
+query are taken from the following project.
+
+  go-dparm (jc-lab/go-dparm)
+      Licence:   Apache License 2.0
+      Project:   github.com/jc-lab/go-dparm
 
 LANGUAGE PACKS
 --------------
@@ -99,10 +117,19 @@ GEBRUIKT PROGRAMMA VAN DERDEN
 Het wordt ongewijzigd meegeleverd en behoudt zijn licentie.
 
   smartctl.exe (smartmontools)
-      Leest de SMART-waarden van de schijven uit - de basis
-      van elke beoordeling.
+      Leest de SMART-waarden van de schijven uit.
       Licentie:  GNU GPL v2
       Project:   www.smartmontools.org
+
+BRONVERMELDING
+--------------
+De toegang tot NVMe-SSD's achter het Intel-RST-stuurprogramma
+is eigen programmacode. Opbouw en veldposities van de
+opvraging zijn ontleend aan het volgende project.
+
+  go-dparm (jc-lab/go-dparm)
+      Licentie:  Apache License 2.0
+      Project:   github.com/jc-lab/go-dparm
 
 TAALPAKKETTEN
 -------------
@@ -132,10 +159,19 @@ PROGRAMME TIERS UTILISÉ
 Il est fourni sans modification et conserve sa licence.
 
   smartctl.exe (smartmontools)
-      Lit les valeurs SMART des lecteurs - la base de chaque
-      évaluation.
+      Lit les valeurs SMART des lecteurs.
       Licence :  GNU GPL v2
       Projet :   www.smartmontools.org
+
+MENTION DE SOURCE
+-----------------
+L'accès aux SSD NVMe derrière le pilote Intel RST est un code
+propre au programme. La structure et la position des champs
+de la requête sont reprises du projet suivant.
+
+  go-dparm (jc-lab/go-dparm)
+      Licence :  Apache License 2.0
+      Projet :   github.com/jc-lab/go-dparm
 
 PAQUETS DE LANGUE
 -----------------
@@ -164,10 +200,19 @@ PROGRAMA DE TERCEROS UTILIZADO
 Se entrega sin modificar y conserva su licencia.
 
   smartctl.exe (smartmontools)
-      Lee los valores SMART de las unidades: la base de toda
-      valoración.
+      Lee los valores SMART de las unidades.
       Licencia:  GNU GPL v2
       Proyecto:  www.smartmontools.org
+
+MENCIÓN DE FUENTE
+-----------------
+El acceso a las SSD NVMe detrás del controlador Intel RST es
+código propio del programa. La estructura y la posición de
+los campos de la consulta proceden del siguiente proyecto.
+
+  go-dparm (jc-lab/go-dparm)
+      Licencia:  Apache License 2.0
+      Proyecto:  github.com/jc-lab/go-dparm
 
 PAQUETES DE IDIOMA
 ------------------
@@ -196,10 +241,19 @@ PROGRAMMA DI TERZI UTILIZZATO
 Viene fornito senza modifiche e mantiene la propria licenza.
 
   smartctl.exe (smartmontools)
-      Legge i valori SMART delle unità - la base di ogni
-      valutazione.
+      Legge i valori SMART delle unità.
       Licenza:   GNU GPL v2
       Progetto:  www.smartmontools.org
+
+INDICAZIONE DELLA FONTE
+-----------------------
+L'accesso alle SSD NVMe dietro il driver Intel RST è codice
+proprio del programma. La struttura e la posizione dei campi
+della richiesta sono riprese dal seguente progetto.
+
+  go-dparm (jc-lab/go-dparm)
+      Licenza:   Apache License 2.0
+      Progetto:  github.com/jc-lab/go-dparm
 
 PACCHETTI LINGUA
 ----------------
@@ -228,9 +282,19 @@ WYKORZYSTANY PROGRAM INNEGO PRODUCENTA
 Jest dostarczany bez zmian i zachowuje swoją licencję.
 
   smartctl.exe (smartmontools)
-      Odczytuje wartości SMART dysków - podstawę każdej oceny.
+      Odczytuje wartości SMART dysków.
       Licencja:  GNU GPL v2
       Projekt:   www.smartmontools.org
+
+WSKAZANIE ŹRÓDŁA
+----------------
+Dostęp do dysków SSD NVMe za sterownikiem Intel RST to własny
+kod programu. Budowa i położenie pól zapytania pochodzą z
+następującego projektu.
+
+  go-dparm (jc-lab/go-dparm)
+      Licencja:  Apache License 2.0
+      Projekt:   github.com/jc-lab/go-dparm
 
 PAKIETY JĘZYKOWE
 ----------------
@@ -259,9 +323,19 @@ KORIŠTENI PROGRAM TREĆE STRANE
 Isporučuje se nepromijenjen i zadržava svoju licencu.
 
   smartctl.exe (smartmontools)
-      Čita SMART vrijednosti pogona - osnovu svake ocjene.
+      Čita SMART vrijednosti pogona.
       Licenca:   GNU GPL v2
       Projekt:   www.smartmontools.org
+
+NAVOD IZVORA
+------------
+Pristup NVMe SSD-ovima iza upravljačkog programa Intel RST
+vlastiti je kod programa. Struktura i položaj polja upita
+preuzeti su iz sljedećeg projekta.
+
+  go-dparm (jc-lab/go-dparm)
+      Licenca:   Apache License 2.0
+      Projekt:   github.com/jc-lab/go-dparm
 
 JEZIČNI PAKETI
 --------------
@@ -290,9 +364,19 @@ POUŽITÝ PROGRAM TŘETÍ STRANY
 Dodává se beze změn a zachovává si svou licenci.
 
   smartctl.exe (smartmontools)
-      Čte hodnoty SMART disků - základ každého hodnocení.
+      Čte hodnoty SMART disků.
       Licence:   GNU GPL v2
       Projekt:   www.smartmontools.org
+
+UVEDENÍ ZDROJE
+--------------
+Přístup k NVMe SSD za ovladačem Intel RST je vlastní kód
+programu. Stavba a pozice polí dotazu jsou převzaty z
+následujícího projektu.
+
+  go-dparm (jc-lab/go-dparm)
+      Licence:   Apache License 2.0
+      Projekt:   github.com/jc-lab/go-dparm
 
 JAZYKOVÉ BALÍČKY
 ----------------
