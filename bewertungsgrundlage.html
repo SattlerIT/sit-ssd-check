@@ -76,7 +76,7 @@
   <div class="hero-inner">
     <h1>Grundlage der Bewertung</h1>
     <p>Worauf das Urteil des Programms beruht: welche Normen, Herstellerunterlagen, eigenen Messreihen und Tests an echter Hardware eingegangen sind – und wo die Grenzen liegen.</p>
-    <p class="stand">Fassung für Anwender · Stand: 12.12.2026 · © 2026 Sattler IT-Service, Greifenstein | Autor: Hans Udo Sattler</p>
+    <p class="stand">Fassung für Anwender · Stand: 23.12.2026 · © 2026 Sattler IT-Service, Greifenstein | Autor: Hans Udo Sattler</p>
   </div>
 </div>
 
@@ -110,7 +110,7 @@
 <li>SATA-SSDs, einschließlich solcher mit Firmware, die ihre Werte gar nicht nach der üblichen Skala normiert</li>
 <li>Festplatten vom älteren IDE-Modell am Adapter bis zur 2-TB-Platte, in Notebook- und Desktopbauart</li>
 <li>Dauerbetriebs-Baureihen für NAS und Videoüberwachung, die nach anderen Maßstäben zu beurteilen sind als Desktopplatten</li>
-<li>NVMe-Laufwerke mit eigenen genormten Warnbits</li>
+<li>NVMe-Laufwerke mit eigenen genormten Warnbits – auch hinter dem RST-Controller von Intel, über den die SSD in vielen Notebooks angebunden ist</li>
 <li>Laufwerke an USB-Brücken, die je nach Adapter unterschiedlich viel durchreichen</li>
 <li>Laufwerke, deren Werte gar nicht erreichbar sind – hier ist das Ergebnis eine begründete Aussage und kein Urteil</li>
 <li>USB-Datenträger und Speicherkarten ohne jede Selbstauskunft: Für sie gibt es die Größenprüfung (Abschnitt 7)</li>
@@ -131,6 +131,15 @@
 <p>Aus „kein Defekt belegt“ folgt nicht „gesund“ – es folgt nur, dass kein Beleg gefunden wurde. Grün setzt deshalb voraus, dass sowohl die Fehlerzähler als auch die Verschleißwerte beurteilt werden konnten. Sonst steht dort Grau mit Begründung.</p>
 <h3>Jeder Bereich wird für sich beurteilt</h3>
 <p>Fehlerzähler, Verschleiß und Laufzeit werden getrennt beurteilt. Fehlen für einen dieser Bereiche die Werte oder widersprechen sie sich, steht das an dieser Stelle mit dem Grund. Eine solche Lücke ist kein Mangel des Laufwerks und verschlechtert das Urteil deshalb nicht. Die übrigen Bereiche werden ganz normal bewertet; ein gutes Urteil bleibt damit möglich, wenn ihre Werte dafür sprechen.</p>
+<h3>Die Bauart folgt der Technik, nicht dem Namen</h3>
+<p>Ob ein Laufwerk als SSD oder als Festplatte beurteilt wird, entscheidet darüber, welche Maßstäbe angelegt werden. Eine falsche Einordnung führt deshalb zwangsläufig zu einem falschen Urteil. Die Einordnung folgt einer festen Rangfolge, und keine Bezeichnung kann eine technische Angabe überstimmen:</p>
+<ul>
+<li>Wurde das Zustandsprotokoll einer NVMe gelesen, ist es eine SSD.</li>
+<li>Wird eine Drehzahl gemeldet, entscheidet sie: 0 steht für Flash-Speicher, jede andere Zahl für eine Festplatte.</li>
+<li>Nur wenn keine Drehzahl gemeldet wird, zählen Werte, die es nur bei einer Mechanik gibt, etwa Anlauf- und Parkvorgänge – und zwar nach ihrer Bezeichnung in der Laufwerks-Datenbank, nicht nach ihrer Nummer.</li>
+<li>Erst danach kommt die Baureihe aus dem Modellnamen.</li>
+</ul>
+<p>Der Grund für diese Reihenfolge: Hersteller benennen SSDs und Festplatten nach denselben Farben und Reihen, und dieselbe Attributnummer bedeutet bei verschiedenen Herstellern Verschiedenes. Der USB-Anschluss ist dabei keine Bauart. Eine Festplatte im USB-Gehäuse wird als Festplatte beurteilt.</p>
 <h3>Kein Urteil über Ungeprüftes</h3>
 <p>Eine Bestätigung gilt nur für das, was tatsächlich geprüft wurde. Das gilt besonders für die Größe: Wurde nur ein Teil des Datenträgers erreicht, lautet der Befund „nur zum Teil geprüft“ und nennt den erreichten Bereich.</p>
 <h3>Abgewiesen ist kein Befund</h3>
@@ -168,17 +177,39 @@
 <h3>Gegenrechnung des Verschleißes</h3>
 <p>Wo der Hersteller Löschzyklen und deren Auslegungsgrenze meldet, rechnet das Programm den Verschleiß unabhängig nach und stellt das Ergebnis neben die übrigen Quellen. Solche Rechnungen urteilen nicht, sie bestätigen oder widersprechen – und werden als das benannt.</p>
 <h3>Defektbelege bei Festplatten</h3>
-<p>Jeder der vier Fehlerzähler über null: umgesetzte Sektoren, schwebende Sektoren, offline nicht korrigierbare Sektoren, gemeldete Lesefehler. Diese Verschärfung geht auf ein Verhalten zurück, nicht auf einen Messwert: Bei einer Platte, für die umgesetzte Sektoren gemeldet wurden, stockte der Betrieb hörbar, das System hing und lief dann ruckartig weiter. Das ist genau das Lesewiederholungsverhalten, das diesen Zähler hochzählt.</p>
+<p>Jeder der vier Fehlerzähler über null: umgesetzte Sektoren, schwebende Sektoren, offline nicht korrigierbare Sektoren, unkorrigierbare Fehler beim Lesen oder Schreiben. Diese Verschärfung geht auf ein Verhalten zurück, nicht auf einen Messwert: Bei einer Platte, für die umgesetzte Sektoren gemeldet wurden, stockte der Betrieb hörbar, das System hing und lief dann ruckartig weiter. Das ist genau das Lesewiederholungsverhalten, das diesen Zähler hochzählt.</p>
+<p>Eine Ausnahme gilt für den Zähler der unkorrigierbaren Fehler: Steht im Fehlerprotokoll des Laufwerks kein Lesefehler und ist kein einziger umgesetzter, schwebender oder nicht korrigierbarer Sektor aufgezeichnet, lautet das Urteil „Beobachten“. Das Fehlerprotokoll enthält nur die letzten Einträge; sind mehr Fehler gezählt als dort stehen, nennt die Begründung beide Zahlen. Ein fehlgeschlagener Schreibbefehl ohne Sektorschaden tritt typischerweise auf, wenn die Spur beim Schreiben kurzzeitig nicht gehalten wird, zum Beispiel durch einen Stoß. Kommt bei einer späteren Messung ein weiterer Fehler hinzu, gilt das als Defektbeleg.</p>
+<p>Auch das Fehlerprotokoll einer Festplatte wird bewertet: Stehen dort nicht korrigierbare Lesefehler aus den letzten 200 Betriebsstunden und ist kein Sektorschaden aufgezeichnet, lautet das Urteil „Beobachten“. Ein Eintrag im Fehlerprotokoll allein gilt nicht als Defektbeleg; eine Stelle, die einmal nicht lesbar war, kann nach dem nächsten Überschreiben wieder fehlerfrei sein. Kommt 200 Betriebsstunden lang kein weiterer Lesefehler dazu, entfällt der Hinweis.</p>
 <h3>Defektbelege bei SSDs</h3>
 <p>Hier gelten eigene Schwellen, weil Blöcke bei einer SSD im Normalbetrieb umgesetzt werden. Dazu bei NVMe die beiden genormten Warnbits.</p>
+<p>Ein Fehlerzähler allein ist bei einer SSD kein Defektbeleg. Was ein solcher Zähler erfasst, ist nicht bei jedem Hersteller dasselbe. Als Beleg gilt er deshalb erst, wenn er an anderer Stelle bestätigt ist: durch fehlgeschlagene Lese- oder Schreibbefehle im Fehlerprotokoll des Laufwerks, durch einen Wert, der seine Ausfallgrenze erreicht hat, durch den SMART-Status „nicht bestanden“, durch einen weiteren Defektbeleg oder durch einen Anstieg seit einer früheren aufgezeichneten Messung. Fehlt jede Bestätigung, lautet das Urteil „Beobachten“ – mit der Angabe, welche Zähler aufgezeichnet sind und was im selben Datensatz nicht für einen Defekt spricht. Bei einer Wiederholung der Prüfung nach einigen Tagen zeigt sich, ob ein Zähler steigt.</p>
+<h3>Begründung zu jedem Urteil</h3>
+<p>Zu jedem Urteil, das nicht „Gut“ lautet, nennt das Programm seine Gründe. Im Urteilskasten der Seite „Laufwerksdetails“ steht eine Kurzfassung. Über „Begründung anzeigen“ öffnet sich die vollständige Fassung in fester Reihenfolge: der Befund mit seinen Zahlen, der Grund, warum das Urteil nicht besser ausfällt, der Grund, warum kein Defekt belegt ist, und was das Urteil ändern würde. Bei einem belegten Defekt stehen dort der Befund, der Grund und was jetzt zu tun ist. Dieselbe Begründung steht im Bericht.</p>
+<p>Ein Urteil kann deshalb von dem anderer Programme abweichen. Das Programm bewertet neben den Grenzwerten des Herstellers auch die aufgezeichneten Zähler selbst und das Fehlerprotokoll des Laufwerks. Welcher Wert zu dem Urteil geführt hat, steht in der Begründung.</p>
+<h3>Weitere aufgezeichnete Fehler</h3>
+<p>Für manche SSDs werden zusätzliche Fehlerzähler aufgezeichnet, etwa fehlgeschlagene Lösch- und Schreibvorgänge oder Umsetzvorgänge. Das Programm liest sie nur, wenn ihre Bedeutung über die Bezeichnung in der Laufwerks-Datenbank gesichert ist. Es zeigt sie an und nennt sie in der Begründung. In das Urteil fließen sie bis auf Weiteres nicht ein, weil für ihre Einordnung in Bewertungsstufen noch nicht genügend gemessene Laufwerke vorliegen. Ein Maßstab ohne diese Grundlage wäre geraten.</p>
+<h3>Ersatzname statt Modellname</h3>
+<p>Bei manchen SSDs wird statt des Modellnamens ein Ersatzname des Steuerbausteins gemeldet, zum Beispiel „SATAFIRM S11“. Das ist ein bekanntes Fehlerbild nach einem Firmware-Schaden, häufig nach einem Stromausfall. Hersteller und Modell lassen sich dann nicht mehr feststellen, gespeicherte Daten sind gefährdet. Das Programm erkennt diese Ersatznamen, erklärt das Fehlerbild und nennt anhand der aufgezeichneten Werte, ob eine Reparatur sinnvoll ist: Ein Neuaufspielen der Firmware behebt keine Schäden am Speicher selbst.</p>
+<h3>Werte hinter dem RST-Controller von Intel</h3>
+<p>In vielen Notebooks ist die NVMe-SSD über den RST-Controller von Intel angebunden. Die Zustandswerte, die Windows in diesem Fall bereitstellt, sind nicht verwertbar. Das Programm liest die Werte deshalb über die Schnittstelle des Intel-Treibers. Übernommen werden sie nur, wenn Modell oder Seriennummer mit dem übereinstimmen, was Windows für dieses Laufwerk angibt. So kann kein Wert einem falschen Laufwerk zugeordnet werden. Bewertet wird danach nach denselben Regeln wie bei jeder anderen NVMe-SSD.</p>
 <h3>Übertragungsfehler (CRC)</h3>
-<p>Kein Laufwerksdefekt, sondern ein Hinweis auf Kabel, Stecker oder Adapter. Entscheidend ist nicht der Stand, sondern der Anstieg – der Zähler wird nie zurückgesetzt. Steht er über mehrere Messungen still, wird das als eigene, positive Aussage genannt: An der jetzigen Verkabelung liegt es nicht.</p>
+<p>Kein Laufwerksdefekt, sondern ein Hinweis auf Kabel, Stecker oder Adapter. Entscheidend ist nicht der Stand, sondern der Anstieg – der Zähler wird nie zurückgesetzt. Steht er über mehrere Messungen still, wird das als eigene, positive Aussage genannt: An der jetzigen Verkabelung liegt es nicht. Ist er gestiegen, steht der Wert auf der Seite „Verlauf“ rot, und das Programm nennt, was zu tun ist: Kabel oder Anschluss wechseln. Das Fazit färbt er nicht rot.</p>
 <h3>Laufzeit</h3>
 <p>Weder Defekt noch Verschleiß, kann das Urteil aber verschieben – und steht dann mit ihrem Grund im Bewertungskasten. Maßstab sind die Auslegungsgrenzen der Hersteller, bei Dauerbetriebs-Baureihen mit höheren Schwellen. Diese Einordnung darf ausschließlich die Laufzeit entlasten, niemals den Fehlerpfad: Eine falsch erkannte Baureihe kann so weder ein Rot erzeugen noch ein Rot unterdrücken.</p>
+<p>Bei SSDs ist die Auslegung des jeweiligen Modells bereits in der gemeldeten Restlebensdauer enthalten: Für eine SSD aus dem Rechenzentrum wird nach derselben Schreibmenge ein höherer Wert gemeldet als für eine Desktop-SSD. Die Einordnung als Dauerbetriebs-Baureihe wirkt bei SSDs deshalb nur auf den Hinweis zur Laufzeit.</p>
 <h3>Werte, die äußere Ereignisse zählen</h3>
 <p>Erschütterungs- und Sturzsensor gehören in die Informationszeilen, nie in die Bewertung. Bei einer messbar gesunden Notebookplatte können hier auffällige Werte gemeldet werden, ohne dass dem Laufwerk etwas fehlt. Angezeigt werden sie trotzdem, weil sie Ihre Entscheidung verändern können.</p>
+<h3>Weitere wichtige Laufwerks-Werte</h3>
+<p>Auf der Seite „Laufwerksdetails“ und im Bericht stehen alle Werte, die nicht in das Urteil eingehen, in einem eigenen, abgesetzten Abschnitt „Weitere wichtige Laufwerks-Werte“: Temperaturen, Zyklen, Übertragungsfehler, Erschütterungen, Selbsttests, das Fehlerprotokoll und weitere Zähler. Hat das Fehlerprotokoll zum Urteil beigetragen, steht es bei den Fehlerzählern. So ist auf einen Blick zu erkennen, welche Werte zum Urteil geführt haben und welche helfen, es einzuordnen. Jeder dieser Werte ist an seinem ⓘ erklärt.</p>
+<p>Konnten für ein Laufwerk keine SMART-Werte gelesen werden, zeigt das Programm in einem eigenen Abschnitt „Von Windows gemeldete Werte“, was Windows für dieses Laufwerk meldet. Diese Werte sind nicht nachgeprüft und gehen nicht in das Urteil ein.</p>
+<p>Bei Laufwerken an USB liest das Programm zuerst die SMART-Werte und danach die Protokolle des Laufwerks einzeln. Kommt auf einen dieser Schritte keine Antwort, wird mit den vorhandenen Werten bewertet. Anzeige und Begründung nennen dann, was nicht vorlag, zum Beispiel „Fehlerprotokoll: nicht gelesen“. Ein nicht gelesenes Fehlerprotokoll allein gilt nicht als Defektbeleg: Sind bei einer Festplatte unkorrigierbare Fehler aufgezeichnet, aber kein Sektorschaden, lautet das Urteil in diesem Fall „Beobachten“.</p>
 <h3>Werte ohne gesicherte Bedeutung</h3>
 <p>Sie sind für das Programm irrelevant. Ein Beispiel ist ein Verbindungszähler, der an einer frischen, fehlerfreien Platte binnen zwei Betriebsstunden in die Tausende geht – er zählt die Stromsparschaltung der Verbindung und keine Fehler.</p>
+<h3>Geschriebene Datenmenge: Zähler mit Überlauf</h3>
+<p>Bei manchen Laufwerken hat der Zähler der Laufwerksstatistik für die geschriebenen Sektoren nur 32 Bit. Er beginnt nach rund 2,2 TB wieder bei null und zeigt danach zu wenig an. Das Programm erkennt den Fall an einer Gegenrechnung: Trifft „Stand der Statistik plus ein ganzes Vielfaches von 2,2 TB“ den zweiten Zähler des Laufwerks auf ein Gigabyte genau, gilt der Wert mit Überlauf. Gefunden wurde das an einem Laufwerk, das 2,1 TB anzeigte und 4,3 TB geschrieben hatte; die Rechnung ging an allen acht Messungen dieses Laufwerks auf und an keinem anderen der Sammlung.</p>
+<h3>Geschwindigkeit: wie gemessen und womit verglichen wird</h3>
+<p>Gemessen wird mit einer Testdatei, die danach gelöscht wird; der erste Durchlauf zählt nicht. Bei SATA, USB und Festplatten ist die Datei 256 MB groß. Eine NVMe-SSD erreicht ihre Werte erst, wenn mehrere Anfragen gleichzeitig anstehen. Deshalb misst das Programm dort mit 1 GB, mit vier Anfragen gleichzeitig und am Arbeitsspeicher von Windows vorbei.</p>
+<p>Verglichen wird mit dem Rahmen, der an diesem Anschluss üblich ist. Ob ein Gerät an USB 2 oder USB 3 angeschlossen ist, meldet Windows nicht verlässlich. Liegt das gemessene Lesen im Bereich von USB 2, gilt deshalb die Zeile „über USB 2“ – ein Laufwerk, das an diesem Anschluss nicht schneller sein kann, steht dann nicht „unter dem üblichen Rahmen“.</p>
 <h3>Unglaubwürdige Werte</h3>
 <p>Gemeldete Werte sind gelegentlich falsch. Was die Plausibilitätsprüfung nicht besteht, wird verworfen und fließt nicht in die Bewertung ein. Die Anzeige sagt dann „k.A.“ und nennt auf Klick den Grund. Aus demselben Grund steht bei einem nicht gemeldeten Wert „k.A.“ und nicht „0“: Eine Null wäre die Behauptung einer Messung, die es nicht gibt.</p>
 </section>
@@ -212,6 +243,7 @@
 <h3>Was mit den vorhandenen Daten geschieht</h3>
 <p>Der Inhalt jeder Probenstelle wird vorher gelesen und hinterher unverändert zurückgeschrieben. Das erste und das letzte Megabyte bleiben unberührt; dort liegen die Partitionstabelle und ihre Sicherungskopie. Bewegt werden dabei einige Megabyte, nicht der Inhalt des ganzen Datenträgers.</p>
 <p>Technisch bedingt ist es so: Bei einem gefälschten Datenträger lässt sich der Inhalt nicht vollständig erhalten. Auf ihm ist weniger Speicher vorhanden als angegeben. Was über den vorhandenen Speicher hinaus geschrieben wird, landet wieder am Anfang und überschreibt die Daten, die dort liegen. Das geschieht bei einem solchen Datenträger bereits im normalen Gebrauch, und genau das weist die Messung nach. Vorhandene Daten sollten deshalb vor der Messung gesichert sein.</p>
+<p>Die Prüfung lässt sich jederzeit abbrechen, auch durch Schließen des Programms. Sie hält dann nach dem laufenden Zugriff an, schreibt alle bereits beschriebenen Probenstellen mit ihrem ursprünglichen Inhalt zurück und gibt den Datenträger erst danach frei. Antwortet ein Datenträger sehr langsam, wird während der Prüfung darauf hingewiesen.</p>
 <h3>Die Befunde und wie sie zustande kommen</h3>
 <h4>Kapazität bestätigt</h4>
 <p>An allen Stellen über die angegebene Größe wurde geschrieben und unverändert zurückgelesen. Diese Aussage gilt nur, wenn nahezu der gesamte angegebene Bereich erreicht wurde.</p>
@@ -241,8 +273,9 @@
 <ul>
 <li>Die gemeldeten Werte sind die Sicht des Laufwerks auf sich selbst. Rund ein Drittel der ausgefallenen Platten zeigte vorher keinerlei Warnsignale. Ein unauffälliges Urteil ist eine Momentaufnahme und ersetzt kein Backup.</li>
 <li>Für einige Controller fehlt die sichere Erkennung, weil kein passendes Laufwerk zum Prüfen vorlag. Der betreffende Lebensdauer-Wert bleibt dort ungelesen. Das ist die sichere, aber nicht die vollständige Seite.</li>
+<li>Hinter einem RAID-Controller sind die Werte nur zum Teil erreichbar: NVMe-SSDs hinter dem RST-Controller von Intel werden gelesen, SATA-Laufwerke dort und Verbünde aus mehreren Laufwerken bisher nicht. In diesen Fällen lautet das Ergebnis „nicht beurteilbar“, mit Grund.</li>
 <li>Die Anbindung einer NVMe-SSD steht in keinem Datensatz des Laufwerks. Ein gemessener Geschwindigkeitswert ist ohne sie nicht vollständig einzuordnen.</li>
-<li>Die Geschwindigkeitsmessung arbeitet mit einer kleinen Testdatei und ist für sehr schnelle NVMe-Laufwerke zu knapp bemessen.</li>
+<li>Die Geschwindigkeitsmessung arbeitet bei NVMe-SSDs mit vier Anfragen gleichzeitig. Die Angaben der Hersteller entstehen mit noch mehr gleichzeitigen Anfragen und liegen deshalb höher als ein hier gemessener Wert.</li>
 <li>Die Größenprüfung arbeitet mit Stichproben, nicht mit einem vollständigen Schreibtest über den ganzen Datenträger. Sie grenzt eine gefundene Grenze auf wenige Megabyte genau ein. Ein gefälschter Datenträger, der das Schreiben nach einem völlig unregelmäßigen Muster an andere Stellen lenkt, bliebe unentdeckt; solche Datenträger sind nicht bekannt.</li>
 <li>Die Plausibilitätsprüfung erkennt zurückgesetzte Zähler, nicht jede Manipulation. Liegen frühere Messungen im Verlauf vor, fällt zusätzlich ein Zähler auf, der kleiner geworden ist.</li>
 <li>Das Programm kann keine Zukunft vorhersagen. Auch ein grün bewertetes Laufwerk kann morgen ausfallen, etwa durch einen Elektronikdefekt, den kein Wert ankündigt. Umgekehrt kann ein rot bewertetes Laufwerk noch monatelang laufen. Das Programm sagt, was messbar ist, nicht was passieren wird.</li>
@@ -253,6 +286,7 @@
 <h2><span class="nr">9</span>Was das Programm nicht tut</h2>
 <ul>
 <li>Es lädt zur Laufzeit nichts nach. Die Laufwerks-Datenbank, mit der Baureihen und Attributnamen erkannt werden, ist eine mitgelieferte Datei.</li>
+<li>Geänderte Maßstäbe – Schwellen, Richtwerte, Dauerbetriebs-Baureihen – werden als unterschriebene Wertedatei nachgeliefert, die Sie selbst neben das Programm legen. Eine Datei, deren Unterschrift nicht stimmt, wird nicht angenommen; dann gelten die im Programm eingebauten Werte.</li>
 <li>Es sendet von sich aus nichts: keine Telemetrie, kein Aufruf nach außen, keine Registrierung.</li>
 <li>Es verändert an Ihren Laufwerken nichts – mit der einen Ausnahme der Größenprüfung, die Sie ausdrücklich starten und die den Inhalt jeder Probenstelle zurückschreibt.</li>
 <li>Es stellt keine Diagnose, die über das Messbare hinausgeht. Wo die Daten kein Urteil hergeben, steht das auch so da.</li>
