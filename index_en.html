@@ -444,11 +444,11 @@
       </ul>
       <p class="hero-fuer">For your own PC and laptop and for external USB drives. Useful for second-hand and auction goods – with a printable report.</p>
       <div class="btn-row">
-        <a href="https://github.com/SattlerIT/sit-ssd-check/releases/download/v2.0/sit-ssdcheck_latest.zip" class="btn-download">⬇ Download v2.0</a>
+        <a href="https://github.com/SattlerIT/sit-ssd-check/releases/download/v2.0.5/sit-ssdcheck_latest.zip" class="btn-download">⬇ Download v2.0.5</a>
         <a href="S-IT-SSD-Check-Help.html" target="_blank" class="btn-secondary">📖 Online help</a>
         <a href="Manual/S-IT-SSD-Check-Manual.pdf" target="_blank" class="btn-secondary">📘 Manual (PDF)</a>
       </div>
-      <span class="btn-hint">Version 2.0 &middot; The download contains the setup and the program archive. Please unpack the zip completely and start <strong style="white-space:nowrap">S-IT-SSDCheck-Setup.exe</strong> &ndash; the setup installs the program or sets it up as a portable version, for example on a USB&nbsp;stick.</span>
+      <span class="btn-hint">Version 2.0.5 &middot; The download contains the setup and the program archive. Please unpack the zip completely and start <strong style="white-space:nowrap">S-IT-SSDCheck-Setup.exe</strong> &ndash; the setup installs the program or sets it up as a portable version, for example on a USB&nbsp;stick.</span>
     </div>
     <div class="hero-screenshot">
       <img src="screenshots_en/screenshot-overview.png" alt="S-IT SSD-Check – drive overview with traffic light">
@@ -509,10 +509,13 @@
     suitable without restriction – <strong>Good</strong> in a slightly lighter shade so that the two levels
     can be told apart at a glance. The levels only say how much of the service life has been used. The
     assessment text states the share in plain words so that you can judge for yourself. And independently
-    of that: a <strong>proven defect</strong> – pending or uncorrectable sectors, media errors – always
-    switches the light to red, even if “100 % remaining life” is reported for the drive. For hard disks the
-    levels are <strong>SMART o.k.</strong>, <strong>SMART o.k. – monitor</strong> or <strong>Error – check</strong>:
-    a hard disk wears mechanically, not in flash memory.</p>
+    of that: a <strong>proven defect</strong> – such as pending sectors or media errors – switches the
+    light to red, even if “100 % remaining life” is reported for the drive. If error counters are above
+    zero without a defect being proven, the verdict is <strong>Watch</strong> – with reasons.</p>
+    <p class="ampel-note"><strong>Hard disks have their own verdicts.</strong> No remaining life in per cent
+    is recorded for a hard disk; it wears mechanically, not in flash memory. There the verdict is
+    <strong>SMART o.k.</strong>, <strong>SMART o.k. – watch</strong>, <strong>Watch</strong> or
+    <strong>Errors – check</strong>. “Very good” to “Caution” exist only for SSDs.</p>
   </div>
 
   <!-- FEATURES -->
@@ -521,7 +524,7 @@
     <div class="card">
       <div class="card-icon">💾</div>
       <h3>Every drive</h3>
-      <p>SSD (2.5" SATA, M.2 SATA, M.2 NVMe), hard disk and USB storage – internal, via USB adapter or docking station. SSDs and hard disks are rated by their own rules.</p>
+      <p>SSD (2.5" SATA, M.2 SATA, M.2 NVMe), hard disk and USB storage – internal, via USB adapter or docking station. SSDs and hard disks are rated by their own rules. NVMe SSDs are also read via Windows if no values arrive in the usual way.</p>
     </div>
     <div class="card">
       <div class="card-icon">🚦</div>
@@ -530,8 +533,8 @@
     </div>
     <div class="card">
       <div class="card-icon">🧭</div>
-      <h3>Comprehensible assessment</h3>
-      <p>Verdict, reasoning and recommendation, below them every value with a plain-language assessment. Red only with a proven defect; implausible values are shown as “n/a” instead of being asserted.</p>
+      <h3>Verdict with reasons <span style="font-size:10px;font-weight:700;color:#fff;background:var(--green);padding:1px 7px;border-radius:10px;vertical-align:middle">NEW</span></h3>
+      <p>Verdict and recommendation, below them every value with a plain-language assessment. “Show reasons” states the finding, why the verdict is not better and what would change it. Red only with a proven defect; implausible values are shown as “n/a” instead of being asserted.</p>
     </div>
     <div class="card">
       <div class="card-icon">🛡️</div>
@@ -546,7 +549,7 @@
     <div class="card">
       <div class="card-icon">⚡</div>
       <h3>Speed</h3>
-      <p>Reading and writing, rated against the connection type: a USB stick is compared with USB sticks, not with an NVMe SSD. If a stick has no free space, it is measured read-only.</p>
+      <p>Reading and writing, rated against the connection type: a USB stick is compared with USB sticks, not with an NVMe SSD. NVMe SSDs are measured with 1 GB and four simultaneous requests; a drive on USB 2 is recognised as such. If a stick has no free space, it is measured read-only.</p>
     </div>
     <div class="card">
       <div class="card-icon">📈</div>
@@ -828,10 +831,12 @@
     <strong>⚠ Best via USB adapter / docking station:</strong> The most reliable results come from
     drives connected directly or via a USB-SATA adapter or docking station – provided the adapter
     supports SMART passthrough (good experience with Realtek RTL9210 and ASMedia chips; some cheap
-    enclosures do not pass on all values or block detection). For drives installed in
-    <strong>RAID / Intel RST systems</strong> (common in branded laptops), the SMART values often
-    cannot be read for reasons on the manufacturer's side – in that case remove the drive and check
-    it via an adapter.
+    enclosures do not pass on all values or block detection). If an adapter does not answer a query,
+    the program assesses the drive with the values that are available and states what was missing.
+    In <strong>RAID / Intel RST systems</strong> (common in branded laptops), the program reads NVMe
+    SSDs in a way of its own. For SATA drives, SMART values often do not arrive there – the program
+    then shows what Windows reports for the drive; for a verdict, remove the drive and check it via an
+    adapter.
     <br><br>
     <a href="erlaeuterung_ssd.html" style="color:#7D6608;font-weight:600">
       → Detailed explanation (in German): purpose, suitable adapters &amp; limits of the assessment
@@ -854,7 +859,7 @@
 
   <div class="ok-box">
     <strong>How to recognise the genuine file:</strong> Download the program only from this page or from the <a href="https://github.com/SattlerIT/sit-ssd-check/releases" style="color:inherit">release section on GitHub</a>. The file <strong>sit-ssdcheck_latest.zip</strong> has the checksum (SHA-256):<br>
-    <span class="hash">7644623bae4c5dc51b4d0eedec82f7f7e0d3f4d90067785482d04c7b25574e90</span><br>
+    <span class="hash">1a1fd1a41cec330dc00619f0d9f1264a7b920cd88e6d0945097e99d622a18951</span><br>
     To check it, open PowerShell in the folder where the file is located: <span class="hash">Get-FileHash .\sit-ssdcheck_latest.zip</span><br>
     If the value matches, the file is unchanged.
   </div>
@@ -862,6 +867,21 @@
   <!-- CHANGELOG -->
   <div class="section-title">📋 Changelog</div>
   <div class="changelog">
+    <div class="changelog-entry">
+      <div class="changelog-version">v2.0.5 <span>December 2026</span></div>
+      <ul>
+        <li><strong>Verdict with reasons:</strong> short explanation in the verdict box, the full version via “Show reasons”; the same reasons in the report</li>
+        <li><strong>New verdict “Watch”:</strong> error counters of an SSD only count as evidence of a defect once they are confirmed elsewhere; likewise for a hard disk with write errors but no sector damage</li>
+        <li><strong>More drives are read:</strong> NVMe SSDs also via Windows, more USB enclosures and adapters; if an adapter does not answer a query, the drive is assessed with the values that are available</li>
+        <li><strong>Values reported by Windows</strong> are shown if no SMART values could be read – marked as such and without influence on the verdict</li>
+        <li><strong>Further important drive values</strong> in a separate box: highest temperature, self-tests, shocks and other recorded values</li>
+        <li><strong>Speed:</strong> NVMe SSDs with a 1 GB test file and four simultaneous requests; a drive on USB 2 is recognised as such</li>
+        <li><strong>Data written:</strong> on some SSDs the counter starts again from zero after about 2.2 TB; the program recognises this and shows the full amount</li>
+        <li><strong>Capacity check</strong> can be cancelled in a controlled way at any time</li>
+        <li><strong>History:</strong> if CRC errors rise, the program names the cause – cable or port</li>
+        <li><strong>English interface:</strong> dates and numbers in English format</li>
+      </ul>
+    </div>
     <div class="changelog-entry">
       <div class="changelog-version">v2.0 <span>December 2026</span></div>
       <ul>

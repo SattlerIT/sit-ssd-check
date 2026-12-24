@@ -446,11 +446,11 @@
       </ul>
       <p class="hero-fuer">Für den eigenen PC und Laptop und für externe USB-Laufwerke. Gut bei Gebraucht- und Auktionsware – mit ausdruckbarem Bericht.</p>
       <div class="btn-row">
-        <a href="https://github.com/SattlerIT/sit-ssd-check/releases/download/v2.0/sit-ssdcheck_latest.zip" class="btn-download">⬇ Download v2.0</a>
+        <a href="https://github.com/SattlerIT/sit-ssd-check/releases/download/v2.0.5/sit-ssdcheck_latest.zip" class="btn-download">⬇ Download v2.0.5</a>
         <a href="S-IT-SSD-Check-Hilfe.html" target="_blank" class="btn-secondary">📖 Hilfe online</a>
         <a href="Manual/S-IT-SSD-Check-Handbuch.pdf" target="_blank" class="btn-secondary">📘 Handbuch (PDF)</a>
       </div>
-      <span class="btn-hint">Version 2.0 &middot; Der Download enthält das Setup und das Programmarchiv. Bitte die Zip vollständig entpacken und <strong style="white-space:nowrap">S-IT-SSDCheck-Setup.exe</strong> starten &ndash; das Setup installiert das Programm oder richtet es portabel ein, zum Beispiel auf einem USB&#8209;Stick.</span>
+      <span class="btn-hint">Version 2.0.5 &middot; Der Download enthält das Setup und das Programmarchiv. Bitte die Zip vollständig entpacken und <strong style="white-space:nowrap">S-IT-SSDCheck-Setup.exe</strong> starten &ndash; das Setup installiert das Programm oder richtet es portabel ein, zum Beispiel auf einem USB&#8209;Stick.</span>
     </div>
     <div class="hero-screenshot">
       <img src="screenshots/screenshot-overview.png" alt="S-IT SSD-Check – Laufwerksübersicht mit Ampel">
@@ -511,10 +511,14 @@
     uneingeschränkt geeignet – <strong>Gut</strong> in einem etwas helleren Ton, damit die beiden Stufen
     auf einen Blick unterscheidbar sind. Die Stufen sagen nur, wie viel Lebensdauer schon verbraucht ist. Der
     Bewertungstext nennt den Anteil im Klartext, damit man selbst urteilen kann. Und unabhängig
-    davon: Ein <strong>nachgewiesener Defekt</strong> – schwebende oder nicht korrigierbare Sektoren,
-    Medienfehler – schaltet die Ampel immer auf Rot, auch wenn das Laufwerk „100 % Restlebensdauer"
-    meldet. Bei Festplatten heißt es <strong>SMART o.k.</strong>, <strong>SMART o.k. – beobachten</strong>
-    oder <strong>Fehler – prüfen</strong>: Eine HDD verschleißt mechanisch, nicht am Flash.</p>
+    davon: Ein <strong>nachgewiesener Defekt</strong> – etwa schwebende Sektoren oder Medienfehler –
+    schaltet die Ampel auf Rot, auch wenn das Laufwerk „100 % Restlebensdauer" meldet. Stehen
+    Fehlerzähler über null, ohne dass ein Defekt belegt ist, lautet das Urteil <strong>Beobachten</strong>
+    – mit Begründung.</p>
+    <p class="ampel-note"><strong>Festplatten haben eigene Urteile.</strong> Für eine Festplatte wird keine
+    Restlebensdauer in Prozent aufgezeichnet; sie verschleißt mechanisch, nicht am Flash. Dort lautet das
+    Urteil <strong>SMART o.k.</strong>, <strong>SMART o.k. – beobachten</strong>, <strong>Beobachten</strong>
+    oder <strong>Fehler – prüfen</strong>. „Sehr gut" bis „Vorsicht" gibt es nur bei SSDs.</p>
   </div>
 
   <!-- VIDEO -->
@@ -532,7 +536,7 @@
     <div class="card">
       <div class="card-icon">💾</div>
       <h3>Jedes Laufwerk</h3>
-      <p>SSD (2,5"-SATA, M.2 SATA, M.2 NVMe), Festplatte und USB-Datenträger – intern, über USB-Adapter oder Dockingstation. SSD und Festplatte werden nach eigenen Regeln bewertet.</p>
+      <p>SSD (2,5"-SATA, M.2 SATA, M.2 NVMe), Festplatte und USB-Datenträger – intern, über USB-Adapter oder Dockingstation. SSD und Festplatte werden nach eigenen Regeln bewertet. NVMe-SSDs liest das Programm zusätzlich über Windows, wenn auf dem üblichen Weg keine Werte ankommen.</p>
     </div>
     <div class="card">
       <div class="card-icon">🚦</div>
@@ -541,8 +545,8 @@
     </div>
     <div class="card">
       <div class="card-icon">🧭</div>
-      <h3>Nachvollziehbare Bewertung</h3>
-      <p>Urteil, Begründung und Empfehlung, darunter jeder Wert mit einer Einordnung im Klartext. Rot gibt es nur mit belegtem Defekt; unglaubwürdige Werte werden als „k.A.“ ausgewiesen statt behauptet.</p>
+      <h3>Urteil mit Begründung <span style="font-size:10px;font-weight:700;color:#fff;background:var(--green);padding:1px 7px;border-radius:10px;vertical-align:middle">NEU</span></h3>
+      <p>Urteil und Empfehlung, darunter jeder Wert mit einer Einordnung im Klartext. „Begründung anzeigen“ nennt den Befund, warum das Urteil nicht besser ausfällt und was es ändern würde. Rot gibt es nur mit belegtem Defekt; unglaubwürdige Werte werden als „k.A.“ ausgewiesen statt behauptet.</p>
     </div>
     <div class="card">
       <div class="card-icon">🛡️</div>
@@ -557,7 +561,7 @@
     <div class="card">
       <div class="card-icon">⚡</div>
       <h3>Geschwindigkeit</h3>
-      <p>Lesen und Schreiben, eingeordnet nach Anschluss: Ein USB-Stick wird mit USB-Sticks verglichen, nicht mit einer NVMe-SSD. Hat ein Stick keinen freien Platz, wird nur gelesen.</p>
+      <p>Lesen und Schreiben, eingeordnet nach Anschluss: Ein USB-Stick wird mit USB-Sticks verglichen, nicht mit einer NVMe-SSD. NVMe-SSDs werden mit 1 GB und vier gleichzeitigen Anfragen gemessen; ein Laufwerk an USB 2 wird als solches erkannt. Hat ein Stick keinen freien Platz, wird nur gelesen.</p>
     </div>
     <div class="card">
       <div class="card-icon">📈</div>
@@ -850,9 +854,12 @@
     liefert das Tool bei direkt oder per USB-SATA-Adapter bzw. Dockingstation angeschlossenen
     Laufwerken – vorausgesetzt, der Adapter unterstützt SMART-Passthrough (gute Erfahrung mit
     Realtek-RTL9210- und ASMedia-Chips; manche günstigen Gehäuse reichen nicht alle Werte durch
-    oder blockieren die Erkennung). Bei intern in <strong>RAID-/Intel-RST-Systemen</strong>
-    verbauten Laufwerken (häufig in Marken-Laptops) sind die SMART-Werte herstellerbedingt oft
-    nicht auslesbar – in diesem Fall das Laufwerk ausbauen und per Adapter prüfen.
+    oder blockieren die Erkennung). Antwortet ein Adapter auf eine Abfrage nicht, bewertet das Programm
+    mit den vorhandenen Werten und nennt, was nicht vorlag. Bei intern in
+    <strong>RAID-/Intel-RST-Systemen</strong> verbauten Laufwerken (häufig in Marken-Laptops) liest das
+    Programm NVMe-SSDs auf einem eigenen Weg. Für SATA-Laufwerke kommen dort oft keine SMART-Werte an –
+    dann zeigt das Programm, was Windows für das Laufwerk meldet; für ein Urteil das Laufwerk ausbauen
+    und per Adapter prüfen.
     <br><br>
     <a href="erlaeuterung_ssd.html" style="color:#7D6608;font-weight:600">
       → Ausführliche Erläuterung: Tool-Zweck, geeignete Adapter &amp; Bewertungsgrenzen
@@ -877,7 +884,7 @@
 
   <div class="ok-box">
     <strong>So erkennen Sie die echte Datei:</strong> Laden Sie das Programm ausschließlich von dieser Seite oder aus dem <a href="https://github.com/SattlerIT/sit-ssd-check/releases" style="color:inherit">Release-Bereich auf GitHub</a>. Die Datei <strong>sit-ssdcheck_latest.zip</strong> hat die Prüfsumme (SHA-256):<br>
-    <span class="hash">7644623bae4c5dc51b4d0eedec82f7f7e0d3f4d90067785482d04c7b25574e90</span><br>
+    <span class="hash">1a1fd1a41cec330dc00619f0d9f1264a7b920cd88e6d0945097e99d622a18951</span><br>
     Sie prüfen das in der PowerShell, in dem Ordner, in dem die Datei liegt: <span class="hash">Get-FileHash .\sit-ssdcheck_latest.zip</span><br>
     Stimmt die Zeichenfolge überein, ist die Datei unverändert.
   </div>
@@ -885,6 +892,21 @@
   <!-- CHANGELOG -->
   <div class="section-title">📋 Changelog</div>
   <div class="changelog">
+    <div class="changelog-entry">
+      <div class="changelog-version">v2.0.5 <span>Dezember 2026</span></div>
+      <ul>
+        <li><strong>Urteil mit Begründung:</strong> Kurzbegründung im Urteilskasten, über „Begründung anzeigen“ die vollständige Fassung; dieselbe Begründung im Bericht</li>
+        <li><strong>Neues Urteil „Beobachten“:</strong> Fehlerzähler einer SSD gelten erst als Defektbeleg, wenn sie an anderer Stelle bestätigt sind; ebenso bei einer Festplatte mit Schreibfehlern ohne Sektorschaden</li>
+        <li><strong>Mehr Laufwerke werden gelesen:</strong> NVMe-SSDs zusätzlich über Windows, mehr USB-Gehäuse und Adapter; antwortet ein Adapter auf eine Abfrage nicht, wird mit den vorhandenen Werten bewertet</li>
+        <li><strong>Von Windows gemeldete Werte</strong> werden angezeigt, wenn keine SMART-Werte gelesen werden konnten – gekennzeichnet und ohne Einfluss auf das Urteil</li>
+        <li><strong>Weitere wichtige Laufwerks-Werte</strong> in einem eigenen Kasten: Höchsttemperatur, Selbsttests, Erschütterungen und weitere aufgezeichnete Werte</li>
+        <li><strong>Geschwindigkeit:</strong> NVMe-SSDs mit 1 GB Testdatei und vier gleichzeitigen Anfragen; ein Laufwerk an USB 2 wird als solches erkannt</li>
+        <li><strong>Geschriebene Datenmenge:</strong> Bei manchen SSDs beginnt der Zähler nach rund 2,2 TB wieder bei null; das Programm erkennt das und zeigt die vollständige Menge</li>
+        <li><strong>Größenprüfung</strong> lässt sich jederzeit geregelt abbrechen</li>
+        <li><strong>Verlauf:</strong> Steigen die CRC-Fehler, nennt das Programm die Ursache – Kabel oder Anschluss</li>
+        <li><strong>Englische Oberfläche:</strong> Datum und Zahlen im englischen Format</li>
+      </ul>
+    </div>
     <div class="changelog-entry">
       <div class="changelog-version">v2.0 <span>Dezember 2026</span></div>
       <ul>

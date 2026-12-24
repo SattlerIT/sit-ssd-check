@@ -47,7 +47,7 @@
 <body>
 <header>
   <h1>S-IT SSD-Check &ndash; ChangeLog</h1>
-  <p>Aktuell: Version 2.0 &nbsp;&bull;&nbsp;
+  <p>Aktuell: Version 2.0.5 &nbsp;&bull;&nbsp;
      © 2026 Hans Udo Sattler &nbsp;&bull;&nbsp; Sattler IT-Service, Greifenstein</p>
 </header>
 
@@ -72,12 +72,83 @@
     <span><span class="tag-user">Nutzer-Feedback</span> von Anwendern angeregt</span>
   </div>
 
-  <!-- v2.0 -->
+  <!-- v2.0.5 -->
   <div class="version-block">
     <div class="version-header current">
-      <div class="v-badge">v2.0</div>
+      <div class="v-badge">v2.0.5</div>
       <div class="v-date">Dezember 2026</div>
       <div class="v-tag">Aktuell</div>
+    </div>
+
+    <div class="section">
+      <h3>Urteil und Begr&uuml;ndung</h3>
+      <ul>
+        <li class="new"><span class="highlight">Urteil mit Begr&uuml;ndung.</span>
+            Im Urteilskasten steht eine Kurzbegr&uuml;ndung. &bdquo;Begr&uuml;ndung anzeigen&ldquo;
+            &ouml;ffnet die vollst&auml;ndige Fassung: der Befund, warum das Urteil nicht besser
+            ausf&auml;llt und was es &auml;ndern w&uuml;rde. Dieselbe Begr&uuml;ndung steht im Bericht.</li>
+        <li class="new"><span class="highlight">Neues Urteil &bdquo;Beobachten&ldquo;.</span>
+            Fehlerz&auml;hler einer SSD gelten erst als Defektbeleg, wenn sie an anderer Stelle
+            best&auml;tigt sind. Bis dahin lautet das Urteil &bdquo;Beobachten&ldquo; &ndash; mit der
+            Empfehlung, die Datensicherung aktuell zu halten und die Pr&uuml;fung in einigen Tagen
+            zu wiederholen. Dasselbe gilt f&uuml;r eine Festplatte mit Schreibfehlern ohne
+            Sektorschaden. <span class="tag-user">Nutzer-Feedback</span></li>
+        <li class="new"><span class="highlight">Weitere wichtige Laufwerks-Werte</span>
+            in einem eigenen Kasten: H&ouml;chsttemperatur, Selbsttests, Ersch&uuml;tterungen,
+            Lade-/Parkzyklen und weitere aufgezeichnete Werte. Sie dienen zur Information und
+            sind nicht Bestandteil der Bewertung. <span class="tag-user">Nutzer-Feedback</span></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Erkennung</h3>
+      <ul>
+        <li><span class="highlight">Mehr Laufwerke werden gelesen.</span>
+            NVMe-SSDs fragt das Programm zus&auml;tzlich &uuml;ber Windows ab, wenn auf dem
+            &uuml;blichen Weg keine Werte ankommen; auch NVMe-SSDs in Ger&auml;ten mit Intel RST
+            werden gelesen. Weitere USB-Geh&auml;use und Adapter werden unterst&uuml;tzt.
+            <span class="tag-user">Nutzer-Feedback</span></li>
+        <li>Antwortet ein USB-Adapter auf eine Abfrage nicht, bewertet das Programm mit den
+            vorhandenen Werten und nennt, was nicht vorlag.</li>
+        <li class="new"><span class="highlight">Von Windows gemeldete Werte.</span>
+            Konnten f&uuml;r ein Laufwerk keine SMART-Werte gelesen werden, zeigt das Programm,
+            was Windows f&uuml;r dieses Laufwerk meldet &ndash; gekennzeichnet und ohne Einfluss
+            auf das Urteil.</li>
+        <li>Geschriebene Datenmenge: Bei manchen SSDs beginnt der Z&auml;hler nach rund 2,2&nbsp;TB
+            wieder bei null. Das Programm erkennt das und zeigt die vollst&auml;ndige Menge.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Geschwindigkeit, Echtheit, Verlauf</h3>
+      <ul>
+        <li>NVMe-SSDs werden mit 1&nbsp;GB Testdatei und vier gleichzeitigen Anfragen gemessen;
+            die Messwerte liegen damit n&auml;her an dem, was das Laufwerk leistet.</li>
+        <li>Ein Laufwerk an USB&nbsp;2 wird als solches erkannt und nach USB&nbsp;2 eingeordnet &ndash;
+            mit dem Hinweis, dass es an einer USB-3-Buchse schneller sein kann.</li>
+        <li>Die Gr&ouml;&szlig;enpr&uuml;fung l&auml;sst sich jederzeit geregelt abbrechen.
+            <span class="tag-user">Nutzer-Feedback</span></li>
+        <li>Verlauf: Steigen die CRC-Fehler, nennt das Programm die Ursache &ndash; Kabel oder
+            Anschluss.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Sprachen &amp; Installation</h3>
+      <ul>
+        <li>Englische Oberfl&auml;che: Datum und Zahlen im englischen Format.</li>
+        <li>Ein Update von 2.0 oder 1.x &uuml;bernimmt Einstellungen, Messungsverlauf und
+            Diagnose-Dateien.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- v2.0 -->
+  <div class="version-block">
+    <div class="version-header older">
+      <div class="v-badge">v2.0</div>
+      <div class="v-date">Dezember 2026</div>
+      <div class="v-tag older">Vorversion</div>
     </div>
 
     <div class="section">
